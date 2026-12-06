@@ -24,9 +24,13 @@
   <link rel="preload" href="assets/fonts/Jameel-Noori-Nastaleeq-Kasheeda.woff2" as="font" type="font/woff2" fetchpriority="high" crossorigin>
 
   <script>
-    // Priority 1: Explicit ?lang= query -> Priority 2: Manual Saved Choice ('portal_lang') -> Default: Always Urdu ('ur')
+    // Priority 1: Explicit ?lang= query -> Priority 2: Manual Saved Choice ('portal_lang') -> Priority 3: Arab countries -> 'ar', all others (PK, BD, IN, etc.) -> 'ur'
     (function () {
+      var ARAB_COUNTRIES_RE = /^(SA|AE|QA|KW|OM|BH|EG|JO|LB|IQ|SY|YE|LY|TN|DZ|MA|SD|SO|MR|DJ|KM|PS)$/;
+      var ARAB_TZ_RE = /^(Asia\/(Riyadh|Dubai|Qatar|Kuwait|Muscat|Bahrain|Amman|Beirut|Baghdad|Damascus|Aden|Gaza|Hebron)|Africa\/(Cairo|Tripoli|Tunis|Algiers|Casablanca|El_Aaiun|Khartoum|Mogadishu|Djibouti)|Indian\/Comoro)$/i;
       var detected = '';
+      var needsGeoLang = false;
+
       try {
         var qs = new URLSearchParams(window.location.search);
         var qLang = (qs.get('lang') || '').trim().toLowerCase();
@@ -45,11 +49,26 @@
       }
 
       if (!detected) {
+        needsGeoLang = true;
+        try {
+          var cachedCountry = (localStorage.getItem('madrasa_portal_detected_country_v1') || '').trim().toUpperCase();
+          if (ARAB_COUNTRIES_RE.test(cachedCountry)) {
+            detected = 'ar';
+          } else if (!cachedCountry) {
+            var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').trim();
+            if (ARAB_TZ_RE.test(tz)) {
+              detected = 'ar';
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (!detected) {
         detected = 'ur';
       }
 
       window.__initialPortalLang = detected;
-      window.__portalNeedsGeoLang = false;
+      window.__portalNeedsGeoLang = needsGeoLang;
       document.documentElement.lang = detected;
       document.documentElement.dir = (detected === 'ur' || detected === 'ar') ? 'rtl' : 'ltr';
 
@@ -3303,13 +3322,11 @@
         'SA', 'AE', 'QA', 'KW', 'OM', 'BH', 'EG', 'JO', 'LB', 'IQ', 'SY',
         'YE', 'LY', 'TN', 'DZ', 'MA', 'SD', 'SO', 'MR', 'DJ', 'KM', 'PS'
       ]);
-      const SOUTH_ASIA_URDU_CODES = new Set(['PK', 'IN', 'NP']);
 
       function inferLanguageFromCountry(countryCode) {
         const c = String(countryCode || '').trim().toUpperCase();
         if (ARAB_LEAGUE_CODES.has(c)) return 'ar';
-        if (SOUTH_ASIA_URDU_CODES.has(c)) return 'ur';
-        return 'en';
+        return 'ur';
       }
 
       const BASE_COUNTRIES = [
@@ -8201,8 +8218,30 @@
        * ====================================================================== */
       function getFallbackCountrySync() {
         try {
-          const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-          if (/kathmandu|katmandu/i.test(tz)) return 'NP';
+          const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').trim();
+          const tzMap = {
+            'Asia/Kathmandu': 'NP',
+            'Asia/Katmandu': 'NP',
+            'Asia/Karachi': 'PK',
+            'Asia/Dhaka': 'BD',
+            'Asia/Riyadh': 'SA',
+            'Asia/Dubai': 'AE',
+            'Asia/Qatar': 'QA',
+            'Asia/Kuwait': 'KW',
+            'Asia/Muscat': 'OM',
+            'Asia/Bahrain': 'BH',
+            'Africa/Cairo': 'EG',
+            'Asia/Amman': 'JO',
+            'Asia/Beirut': 'LB',
+            'Asia/Baghdad': 'IQ',
+            'Asia/Damascus': 'SY',
+            'Asia/Aden': 'YE',
+            'Africa/Tripoli': 'LY',
+            'Africa/Tunis': 'TN',
+            'Africa/Algiers': 'DZ',
+            'Africa/Casablanca': 'MA'
+          };
+          if (tzMap[tz]) return tzMap[tz];
         } catch (err) {}
         return 'IN';
       }
@@ -8471,6 +8510,14 @@
           }
 
           saveGeoStateToStorage();
+
+          if (!state.hasUserChosenLang && window.__portalNeedsGeoLang) {
+            const autoLang = inferLanguageFromCountry(detectedCode);
+            if (autoLang !== state.lang) {
+              applyPortalLanguage(autoLang, { persist: false });
+            }
+          }
+
           populateCountryAndCurrencySelects();
           if (!dom.postJobDialog.open) applyCountryDefaultsToJobForm(state.activeCountry);
           if (!dom.registerTeacherDialog.open) applyCountryDefaultsToTeacherForm(state.activeCountry);
@@ -10472,17 +10519,20 @@
           if (['ur', 'ar', 'en', 'hi'].includes(qsLang)) {
             state.lang = qsLang;
             state.hasUserChosenLang = true;
+            window.__portalNeedsGeoLang = false;
           } else {
             const savedLang = (localStorage.getItem(STORAGE_KEYS.portalLang) || '').trim().toLowerCase();
             if (['ur', 'ar', 'en', 'hi'].includes(savedLang)) {
               state.lang = savedLang;
               state.hasUserChosenLang = true;
+              window.__portalNeedsGeoLang = false;
             } else {
-              state.lang = 'ur';
+              state.lang = window.__initialPortalLang || 'ur';
+              state.hasUserChosenLang = false;
             }
           }
         } catch (err) {
-          state.lang = 'ur';
+          state.lang = window.__initialPortalLang || 'ur';
         }
 
         const fontsReadyPromise = ensurePortalFontsReady(state.lang);

@@ -20,6 +20,8 @@
 
   <script>
     (function () {
+      var ARAB_COUNTRIES_RE = /^(SA|AE|QA|KW|OM|BH|EG|JO|LB|IQ|SY|YE|LY|TN|DZ|MA|SD|SO|MR|DJ|KM|PS)$/;
+      var ARAB_TZ_RE = /^(Asia\/(Riyadh|Dubai|Qatar|Kuwait|Muscat|Bahrain|Amman|Beirut|Baghdad|Damascus|Aden|Gaza|Hebron)|Africa\/(Cairo|Tripoli|Tunis|Algiers|Casablanca|El_Aaiun|Khartoum|Mogadishu|Djibouti)|Indian\/Comoro)$/i;
       var detected = '';
       try {
         var qs = new URLSearchParams(window.location.search);
@@ -30,6 +32,17 @@
         try {
           var saved = (localStorage.getItem('portal_lang') || '').trim().toLowerCase();
           if (saved === 'ur' || saved === 'ar' || saved === 'en' || saved === 'hi') detected = saved;
+        } catch (e) {}
+      }
+      if (!detected) {
+        try {
+          var cachedCountry = (localStorage.getItem('madrasa_portal_detected_country_v1') || '').trim().toUpperCase();
+          if (ARAB_COUNTRIES_RE.test(cachedCountry)) {
+            detected = 'ar';
+          } else if (!cachedCountry) {
+            var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').trim();
+            if (ARAB_TZ_RE.test(tz)) detected = 'ar';
+          }
         } catch (e) {}
       }
       if (!detected) detected = 'ur';
