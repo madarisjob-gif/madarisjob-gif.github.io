@@ -1755,6 +1755,7 @@
         <span id="storage-mode-badge">ڈیٹا محفوظ کرنے کا نظام: لوکل اسٹوریج فعال (براہِ راست Supabase کے لیے تیار)</span>
       </div>
       <div class="flex items-center gap-4 flex-wrap justify-center">
+        <button type="button" id="footer-purpose-btn" data-i18n="footer.purposeNotice" class="text-emerald-800 hover:text-emerald-950 underline underline-offset-4 font-bold py-2 px-1">ویب سائٹ کا مقصد</button>
         <button type="button" id="footer-about-btn" data-i18n="footer.aboutContact" class="text-emerald-800 hover:text-emerald-950 underline underline-offset-4 font-bold py-2 px-1">ہمارے بارے میں و رابطہ</button>
         <a href="mailto:madarisjob@gmail.com" dir="ltr" class="inline-flex items-center gap-1.5 text-emerald-900 hover:text-emerald-950 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1 font-bold text-xs font-latin-num">
           <span aria-hidden="true">✉️</span>
@@ -2864,6 +2865,58 @@
     </div>
   </dialog>
 
+  <!-- ================= DIALOG 7C: PORTAL WELCOME & PURPOSE ANNOUNCEMENT ================= -->
+  <dialog id="welcome-notice-dialog" class="portal-dialog dialog-compact" closedby="any" aria-labelledby="welcome-notice-heading">
+    <div class="flex items-center justify-between gap-3 px-5 py-4 bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-800 text-white border-b border-emerald-700/60">
+      <div>
+        <span data-i18n="welcomeNotice.badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-400 text-slate-950 mb-1.5">📢 اہم اعلان و پیغام</span>
+        <h1 id="welcome-notice-heading" class="font-nastaliq-title text-xl sm:text-2xl font-bold text-white" data-i18n="welcomeNotice.heading">خوش آمدید — اس ویب سائٹ کا مقصد</h1>
+        <p class="text-xs text-emerald-100 mt-0.5" data-i18n="welcomeNotice.subtitle">مدارس، مکاتب و مساجد اور اہلِ علم اساتذہ و ائمہ کرام کا بااعتماد رابطہ پلیٹ فارم</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" value="cancel" data-i18n-aria-label="common.close" aria-label="بند کریں" class="w-10 h-10 rounded-xl bg-emerald-900/90 hover:bg-emerald-800 text-white flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <div class="dialog-scroll-body p-5 space-y-4">
+      <div class="rounded-2xl bg-emerald-50/90 border border-emerald-200 p-4 space-y-2">
+        <p class="font-urdu-body text-sm sm:text-base text-slate-800 leading-relaxed" data-i18n="welcomeNotice.missionBody">
+          اس ویب سائٹ کو بنانے کا بنیادی مقصد یہ ہے کہ دینی مدارس، مکاتب اور مساجد کی انتظامیہ کو باصلاحیت و مخلص اساتذہ، حفاظ، قراء، علمائے کرام اور ائمہ و مؤذنین آسانی سے مل سکیں — اور قابل حضرات کو کسی واسطے یا فیس کے بغیر عزت و وقار کے ساتھ دینی خدمت کا موقع میسر آئے۔
+        </p>
+      </div>
+
+      <ul class="space-y-2 text-xs sm:text-sm text-slate-700 bg-amber-50/60 border border-amber-200/80 rounded-2xl p-4">
+        <li class="flex items-start gap-2">
+          <span class="text-emerald-700 font-extrabold shrink-0" aria-hidden="true">✓</span>
+          <span class="font-urdu-body" data-i18n="welcomeNotice.point1">مکمل مفت اور براہِ راست رابطہ (واٹس ایپ / فون کال)، بغیر کسی کمیشن یا درمیانی ایجنٹ کے۔</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-emerald-700 font-extrabold shrink-0" aria-hidden="true">✓</span>
+          <span class="font-urdu-body" data-i18n="welcomeNotice.point2">مدارس و مساجد اپنی ضرورت اور اساتذہ و ائمہ اپنے کوائف چند لمحوں میں درج کر کے 4 ہندسوں کے پِن سے خود مینیج کر سکتے ہیں۔</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-emerald-700 font-extrabold shrink-0" aria-hidden="true">✓</span>
+          <span class="font-urdu-body" data-i18n="welcomeNotice.point3">اردو، عربی، انگریزی اور ہندی چاروں زبانوں میں نیپال، بھارت اور دنیا بھر کے لیے سہولت۔</span>
+        </li>
+      </ul>
+
+      <label for="welcome-mute-7d" class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-600 font-semibold cursor-pointer select-none px-1">
+        <input type="checkbox" id="welcome-mute-7d" class="w-4 h-4 rounded border-slate-300 text-emerald-700 focus:ring-emerald-600 shrink-0">
+        <span data-i18n="welcomeNotice.mute7d">اگلے 7 دن تک یہ اعلان دوبارہ نہ دکھائیں</span>
+      </label>
+
+      <div class="pt-2 border-t border-slate-200 flex items-center justify-end gap-2">
+        <button type="button" id="welcome-continue-btn" data-i18n="welcomeNotice.continueBtn" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm min-h-[46px]">
+          سمجھ گیا — ویب سائٹ دیکھیں
+        </button>
+      </div>
+    </div>
+  </dialog>
+
   <!-- ================= DIALOG 8: COUNTRY QUICK-SWITCH & IP LOCATION MODAL ================= -->
   <dialog id="country-switch-dialog" class="portal-dialog dialog-compact" closedby="any" aria-labelledby="country-switch-heading">
     <div class="flex items-center justify-between gap-3 px-5 py-4 bg-emerald-950 text-white border-b border-emerald-800">
@@ -3148,7 +3201,8 @@
         geoScopeManual: 'madrasa_portal_geo_scope_manual_v1',
         geoSamplesSeeded: 'madrasa_portal_geo_samples_seeded_v1',
         customCountries: 'madrasa_portal_custom_countries_v1',
-        recordTranslations: 'madarisjob_dynamic_translations_v1'
+        recordTranslations: 'madarisjob_dynamic_translations_v1',
+        welcomeNoticeSeen: 'madarisjob_welcome_notice_seen_v1'
       };
 
       const ARAB_LEAGUE_CODES = new Set([
@@ -4037,6 +4091,7 @@
             whatsappBtn: 'واٹس ایپ سلام و رابطہ'
           },
           footer: {
+            purposeNotice: 'ویب سائٹ کا مقصد',
             aboutContact: 'ہمارے بارے میں و رابطہ',
             restoreSample: 'نمونہ ڈیٹا بحال کریں',
             adminPanel: 'ایڈمن پینل',
@@ -4061,6 +4116,17 @@
             openMailBtn: 'ای میل بھیجیں',
             legalNote: 'رازداری کی پالیسی اور شرائط و ضوابط تفصیل سے دیکھیں:',
             openLegalBtn: 'رازداری و شرائط'
+          },
+          welcomeNotice: {
+            badge: '📢 اہم اعلان و پیغام',
+            heading: 'خوش آمدید — اس ویب سائٹ کا مقصد',
+            subtitle: 'مدارس، مکاتب و مساجد اور اہلِ علم اساتذہ و ائمہ کرام کا بااعتماد رابطہ پلیٹ فارم',
+            missionBody: 'اس ویب سائٹ کو بنانے کا بنیادی مقصد یہ ہے کہ دینی مدارس، مکاتب اور مساجد کی انتظامیہ کو باصلاحیت و مخلص اساتذہ، حفاظ، قراء، علمائے کرام اور ائمہ و مؤذنین آسانی سے مل سکیں — اور قابل حضرات کو کسی واسطے یا فیس کے بغیر عزت و وقار کے ساتھ دینی خدمت کا موقع میسر آئے۔',
+            point1: 'مکمل مفت اور براہِ راست رابطہ (واٹس ایپ / فون کال)، بغیر کسی کمیشن یا درمیانی ایجنٹ کے۔',
+            point2: 'مدارس و مساجد اپنی ضرورت اور اساتذہ و ائمہ اپنے کوائف چند لمحوں میں درج کر کے 4 ہندسوں کے پِن سے خود مینیج کر سکتے ہیں۔',
+            point3: 'اردو، عربی، انگریزی اور ہندی چاروں زبانوں میں نیپال، بھارت اور دنیا بھر کے لیے سہولت۔',
+            mute7d: 'اگلے 7 دن تک یہ اعلان دوبارہ نہ دکھائیں',
+            continueBtn: 'سمجھ گیا — ویب سائٹ دیکھیں'
           },
           cookie: {
             title: 'MadarisJob.com پر کوکیز و اسٹوریج',
@@ -4492,6 +4558,7 @@
             whatsappBtn: 'تواصل عبر واتساب'
           },
           footer: {
+            purposeNotice: 'رسالة البوابة',
             aboutContact: 'من نحن واتصل بنا',
             restoreSample: 'استعادة البيانات التجريبية',
             adminPanel: 'لوحة المشرف',
@@ -4516,6 +4583,17 @@
             openMailBtn: 'إرسال بريد',
             legalNote: 'اطلع على تفاصيل الخصوصية والشروط وسياسة ملفات تعريف الارتباط:',
             openLegalBtn: 'السياسات القانونية'
+          },
+          welcomeNotice: {
+            badge: '📢 إعلان ترحيبي وهدف البوابة',
+            heading: 'أهلاً وسهلاً — هدف إنشاء هذه البوابة',
+            subtitle: 'منصة موثوقة ومجانية لربط المدارس والمساجد بالمعلمين والأئمة المؤهلين',
+            missionBody: 'الهدف الأساسي من إنشاء هذه البوابة هو تيسير تواصل المدارس الإسلامية والكتاتيب ولجان المساجد مع المعلمين والحفاظ والقراء والعلماء والأئمة والمؤذنين المؤهلين بكل شفافية وموثوقية — وإتاحة فرص الخدمة الدينية والتعليمية لأهلها بكرامة ومن دون وسطاء أو رسوم.',
+            point1: 'تواصل مجاني ومباشر عبر واتساب أو الهاتف من دون أي عمولة أو وسطاء.',
+            point2: 'إمكانية نشر احتياجات المدارس والمساجد أو ملفات المعلمين والأئمة وإدارتها برمز سري من 4 أرقام.',
+            point3: 'متاح بأربع لغات (العربية والأردية والإنجليزية والهندية) لخدمة الهند ونيبال والعالم أجمع.',
+            mute7d: 'عدم إظهار هذا الإعلان مجدداً لمدة 7 أيام',
+            continueBtn: 'فهمت — تصفح البوابة'
           },
           cookie: {
             title: 'ملفات تعريف الارتباط على MadarisJob.com',
@@ -4947,6 +5025,7 @@
             whatsappBtn: 'WhatsApp Message'
           },
           footer: {
+            purposeNotice: 'Portal Mission',
             aboutContact: 'About Us & Contact',
             restoreSample: 'Restore Sample Data',
             adminPanel: 'Admin Panel',
@@ -4971,6 +5050,17 @@
             openMailBtn: 'Send Email',
             legalNote: 'Review our Privacy Policy, Terms & Cookie Policy details:',
             openLegalBtn: 'Legal & Policies'
+          },
+          welcomeNotice: {
+            badge: '📢 Welcome & Purpose Notice',
+            heading: 'Welcome — Why This Portal Was Built',
+            subtitle: 'A Trusted Free Bridge Connecting Madrasas, Mosques, Teachers & Imams',
+            missionBody: 'This portal was created with one clear purpose: to help Islamic madrasas, makatib, and mosque committees easily find qualified, sincere Teachers, Huffaz, Qaris, Ulama, and Imams — and to connect deserving scholars directly with honorable opportunities of religious service, completely free and without middlemen.',
+            point1: '100% free direct contact via WhatsApp or phone call with zero commission or brokers.',
+            point2: 'Post openings or candidate profiles in seconds and manage them anytime with your 4-digit PIN.',
+            point3: 'Available in 4 languages (Urdu, Arabic, English & Hindi) across Nepal, India, and worldwide.',
+            mute7d: 'Do not show this announcement again for 7 days',
+            continueBtn: 'Got it — Explore Website'
           },
           cookie: {
             title: 'Cookies & Storage on MadarisJob.com',
@@ -5402,6 +5492,7 @@
             whatsappBtn: 'व्हाट्सएप संदेश'
           },
           footer: {
+            purposeNotice: 'वेबसाइट का उद्देश्य',
             aboutContact: 'हमारे बारे में और संपर्क',
             restoreSample: 'नमूना डेटा बहाल करें',
             adminPanel: 'एडमिन पैनल',
@@ -5426,6 +5517,17 @@
             openMailBtn: 'ईमेल भेजें',
             legalNote: 'गोपनीयता नीति, नियम और कुकी नीति का विवरण देखें:',
             openLegalBtn: 'कानूनी और नीतियाँ'
+          },
+          welcomeNotice: {
+            badge: '📢 स्वागत एवं मुख्य सूचना',
+            heading: 'स्वागत है — इस वेबसाइट को बनाने का उद्देश्य',
+            subtitle: 'मदरसों, मकतबों, मस्जिदों और योग्य शिक्षकों व इमामों को जोड़ने वाला भरोसेमंद मंच',
+            missionBody: 'इस वेबसाइट को बनाने का मुख्य उद्देश्य यह है कि दीनी मदरसों, मकतबों और मस्जिदों को आसानी से योग्य व ईमानदार शिक्षक, हाफ़िज़, क़ारी, आलिम और इमाम-मुअज़्ज़िन मिल सकें — और योग्य उस्तादों व इमामों को बिना किसी बिचौलिए या शुल्क के सम्मान के साथ धार्मिक सेवा का अवसर प्राप्त हो।',
+            point1: 'व्हाट्सएप या फ़ोन कॉल के ज़रिए पूरी तरह मुफ़्त और सीधा संपर्क — बिना किसी कमीशन के।',
+            point2: 'अपनी आवश्यकता या प्रोफ़ाइल कुछ ही सेकंड में प्रकाशित करें और 4-अंकों के पिन से स्वयं प्रबंधित करें।',
+            point3: 'उर्दू, अरबी, अंग्रेज़ी और हिंदी चारों भाषाओं में नेपाल, भारत और दुनिया भर के लिए उपलब्ध।',
+            mute7d: 'अगले 7 दिनों तक यह सूचना दोबारा न दिखाएँ',
+            continueBtn: 'समझ गया — वेबसाइट देखें'
           },
           cookie: {
             title: 'MadarisJob.com पर कुकीज़ और स्टोरेज',
@@ -9806,6 +9908,10 @@
           dom.adminPasswordSuccessBanner.hidden = true;
         });
 
+        document.getElementById('footer-purpose-btn')?.addEventListener('click', () => {
+          const dlg = document.getElementById('welcome-notice-dialog');
+          if (dlg && !dlg.open) dlg.showModal();
+        });
         document.getElementById('footer-about-btn')?.addEventListener('click', () => {
           document.getElementById('about-contact-dialog')?.showModal();
         });
@@ -9992,6 +10098,58 @@
             }
           }
         } catch (err) {}
+
+        // Welcome & Purpose Notice: shows gently after load at most once per 24h (or 7 days if muted)
+        (function setupWelcomeNotice() {
+          const dlg = document.getElementById('welcome-notice-dialog');
+          const continueBtn = document.getElementById('welcome-continue-btn');
+          const mute7dBox = document.getElementById('welcome-mute-7d');
+          if (!dlg) return;
+
+          const recordDismissal = () => {
+            const days = (mute7dBox && mute7dBox.checked) ? 7 : 1;
+            try {
+              localStorage.setItem(STORAGE_KEYS.welcomeNoticeSeen, JSON.stringify({ ts: Date.now(), days }));
+            } catch (err) {}
+            try {
+              sessionStorage.setItem('madarisjob_welcome_shown_session', '1');
+            } catch (err) {}
+          };
+
+          dlg.addEventListener('close', recordDismissal);
+          if (continueBtn) {
+            continueBtn.addEventListener('click', () => {
+              recordDismissal();
+              if (dlg.open) dlg.close('accepted');
+            });
+          }
+
+          let shouldAutoShow = true;
+          try {
+            if (window.location.search && window.location.search.includes('open=')) shouldAutoShow = false;
+            if (sessionStorage.getItem('madarisjob_welcome_shown_session') === '1') shouldAutoShow = false;
+            const raw = localStorage.getItem(STORAGE_KEYS.welcomeNoticeSeen);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              const ts = Number(parsed && parsed.ts) || 0;
+              const days = Math.max(1, Number(parsed && parsed.days) || 1);
+              if (ts > 0 && (Date.now() - ts) < days * 24 * 60 * 60 * 1000) {
+                shouldAutoShow = false;
+              }
+            }
+          } catch (err) {}
+
+          if (shouldAutoShow) {
+            setTimeout(() => {
+              if (!dlg.open && !document.querySelector('dialog[open]')) {
+                try {
+                  sessionStorage.setItem('madarisjob_welcome_shown_session', '1');
+                  dlg.showModal();
+                } catch (err) {}
+              }
+            }, 900);
+          }
+        })();
       }
 
       document.addEventListener('DOMContentLoaded', initApp);
