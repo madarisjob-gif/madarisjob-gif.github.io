@@ -1714,10 +1714,10 @@
 
   <!-- ================= FOOTER ================= -->
   <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 border-t border-slate-200 mt-8">
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-600">
-      <div class="flex items-center gap-2 text-center sm:text-start">
+    <div id="footer-content-row" class="flex flex-col sm:flex-row items-center sm:justify-center gap-4 text-xs sm:text-sm text-slate-600">
+      <div id="storage-mode-wrap" hidden class="hidden items-center gap-2 text-center sm:text-start">
         <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0" aria-hidden="true"></span>
-        <span id="storage-mode-badge">ڈیٹا محفوظ کرنے کا نظام: لوکل اسٹوریج فعال (براہِ راست Supabase کے لیے تیار)</span>
+        <span id="storage-mode-badge"></span>
       </div>
       <div class="flex items-center gap-4 flex-wrap justify-center">
         <button type="button" id="footer-purpose-btn" data-i18n="footer.purposeNotice" class="text-emerald-800 hover:text-emerald-950 underline underline-offset-4 font-bold py-2 px-1">ویب سائٹ کا مقصد</button>
@@ -7840,6 +7840,8 @@
         mosqueImamsSection: document.getElementById('mosque-imams-section'),
         mosqueImamsCountLabel: document.getElementById('mosque-imams-count-label'),
         mosqueImamsGrid: document.getElementById('mosque-imams-grid'),
+        footerContentRow: document.getElementById('footer-content-row'),
+        storageModeWrap: document.getElementById('storage-mode-wrap'),
         storageModeBadge: document.getElementById('storage-mode-badge'),
         restoreSampleBtn: document.getElementById('restore-sample-btn'),
         jobDetailDialog: document.getElementById('job-detail-dialog'),
@@ -9685,6 +9687,16 @@
         if (avatarBtn) avatarBtn.classList.toggle('is-admin', state.isAdmin);
         const indicator = document.getElementById('admin-avatar-indicator');
         if (indicator) indicator.classList.toggle('hidden', !state.isAdmin);
+        if (dom.storageModeWrap) {
+          dom.storageModeWrap.hidden = !state.isAdmin;
+          dom.storageModeWrap.classList.toggle('hidden', !state.isAdmin);
+          dom.storageModeWrap.classList.toggle('flex', state.isAdmin);
+        }
+        if (dom.footerContentRow) {
+          dom.footerContentRow.classList.toggle('sm:justify-between', state.isAdmin);
+          dom.footerContentRow.classList.toggle('sm:justify-center', !state.isAdmin);
+        }
+        updateStorageBadge();
       }
 
       function resetMaskedPasswordInputs(container) {
@@ -10005,6 +10017,15 @@
 
       function updateStorageBadge() {
         if (!dom.storageModeBadge) return;
+        if (!state.isAdmin) {
+          if (dom.storageModeWrap) {
+            dom.storageModeWrap.hidden = true;
+            dom.storageModeWrap.classList.add('hidden');
+            dom.storageModeWrap.classList.remove('flex');
+          }
+          dom.storageModeBadge.textContent = '';
+          return;
+        }
         if (!isSupabaseConfigured()) {
           dom.storageModeBadge.textContent = t('footer.storageLocal');
           return;
