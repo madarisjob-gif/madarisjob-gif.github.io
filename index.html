@@ -2924,49 +2924,78 @@
       <!-- ================= VISITOR ANALYTICS SECTION ================= -->
       <div id="visitorAnalyticsSection" style="margin: 0; font-family: 'Segoe UI', system-ui, sans-serif;">
 
-        <!-- Header & Refresh Button -->
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 12px; flex-wrap: wrap;">
-          <div></div>
-          <button type="button" id="admin-refresh-visitor-stats-btn" data-i18n="adminDash.visitorRefresh" style="background: #2563eb; color: #ffffff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
-            🔄 تازہ کریں
-          </button>
+        <!-- Header & Actions Bar -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 0.78rem; font-weight: 700;">
+              <span style="width: 8px; height: 8px; border-radius: 999px; background: #10b981; display: inline-block;"></span>
+              <span>لائیو اس وقت: <strong id="liveVisitorsCount" class="font-latin-num">0</strong></span>
+            </span>
+            <span id="visitorsLastUpdatedMeta" style="font-size: 0.75rem; color: #64748b;"></span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <button type="button" id="admin-refresh-visitor-stats-btn" data-i18n="adminDash.visitorRefresh" style="background: #2563eb; color: #ffffff; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.82rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+              🔄 تازہ کریں
+            </button>
+            <button type="button" id="admin-reset-visitor-stats-btn" style="background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+              🗑️ صفر کریں (Reset)
+            </button>
+          </div>
+        </div>
+
+        <div id="admin-reset-visitor-confirm" hidden style="margin-bottom: 14px; padding: 12px 14px; border-radius: 10px; background: #fff1f2; border: 1px solid #fda4af; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+          <span style="font-size: 0.82rem; font-weight: 700; color: #881337;">کیا آپ پرانا ٹیسٹ / وزیٹر ڈیٹا صفر (0) کر کے نئے سرے سے گنتی شروع کرنا چاہتے ہیں؟</span>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <button type="button" id="admin-reset-visitor-yes" style="background: #be123c; color: #ffffff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">ہاں، صفر کریں</button>
+            <button type="button" id="admin-reset-visitor-cancel" style="background: #ffffff; color: #334155; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer;">منسوخ</button>
+          </div>
         </div>
 
         <!-- KPI Summary Cards -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 16px;">
 
-          <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
-            <span style="font-size: 0.8rem; color: #64748b; font-weight: 600;">کل وزٹس (Total Visits)</span>
-            <div id="totalVisitsCount" style="font-size: 1.6rem; font-weight: 700; color: #0f172a; margin-top: 4px;">0</div>
+          <div style="background: #ffffff; border: 1px solid #d1fae5; border-radius: 10px; padding: 13px 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+            <span style="font-size: 0.78rem; color: #065f46; font-weight: 700;">منفرد افراد (Unique People)</span>
+            <div id="uniqueVisitorsCount" class="font-latin-num" style="font-size: 1.55rem; font-weight: 800; color: #064e3b; margin-top: 3px;">0</div>
+            <div style="font-size: 0.72rem; color: #64748b; margin-top: 2px;">الگ الگ صارفین / ڈیوائسز</div>
           </div>
 
-          <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
-            <span style="font-size: 0.8rem; color: #16a34a; font-weight: 600;">آج کے وزٹس (Today)</span>
-            <div id="todayVisitsCount" style="font-size: 1.6rem; font-weight: 700; color: #16a34a; margin-top: 4px;">0</div>
+          <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 13px 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+            <span style="font-size: 0.78rem; color: #16a34a; font-weight: 700;">آج کے وزٹرز (Today)</span>
+            <div id="todayVisitsCount" class="font-latin-num" style="font-size: 1.55rem; font-weight: 800; color: #16a34a; margin-top: 3px;">0</div>
+            <div id="todayViewsSubCount" style="font-size: 0.72rem; color: #64748b; margin-top: 2px;">0 پیج ویوز</div>
           </div>
 
-          <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
-            <span style="font-size: 0.8rem; color: #2563eb; font-weight: 600;">موبائل وزٹرز (Mobile)</span>
-            <div id="mobileVisitsCount" style="font-size: 1.6rem; font-weight: 700; color: #2563eb; margin-top: 4px;">0</div>
+          <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 13px 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+            <span style="font-size: 0.78rem; color: #475569; font-weight: 700;">کل روزانہ وزٹس (Visits)</span>
+            <div id="totalVisitsCount" class="font-latin-num" style="font-size: 1.55rem; font-weight: 800; color: #0f172a; margin-top: 3px;">0</div>
+            <div id="totalPageViewsCount" style="font-size: 0.72rem; color: #64748b; margin-top: 2px;">0 پیج اوپنز</div>
           </div>
 
-          <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
-            <span style="font-size: 0.8rem; color: #9333ea; font-weight: 600;">کمپیوٹر وزٹرز (Desktop)</span>
-            <div id="desktopVisitsCount" style="font-size: 1.6rem; font-weight: 700; color: #9333ea; margin-top: 4px;">0</div>
+          <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 13px 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
+            <span style="font-size: 0.78rem; color: #2563eb; font-weight: 700;">موبائل / کمپیوٹر</span>
+            <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 3px; flex-wrap: wrap;">
+              <span style="font-size: 0.85rem; color: #1d4ed8; font-weight: 700;">📱 <span id="mobileVisitsCount" class="font-latin-num">0</span></span>
+              <span style="color: #cbd5e1;">|</span>
+              <span style="font-size: 0.85rem; color: #7e22ce; font-weight: 700;">💻 <span id="desktopVisitsCount" class="font-latin-num">0</span></span>
+            </div>
+            <div style="font-size: 0.72rem; color: #64748b; margin-top: 6px;">کل گزشتہ وزٹرز: <strong id="yesterdayVisitsCount" class="font-latin-num">0</strong></div>
           </div>
 
         </div>
 
+        <div id="visitorBreakdownSummary" style="margin-bottom: 14px;"></div>
+
         <!-- Visitors Table Container -->
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
           <div style="overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse; text-align: right; direction: rtl; font-size: 0.875rem;">
+            <table style="width: 100%; border-collapse: collapse; text-align: right; direction: rtl; font-size: 0.85rem;">
               <thead>
                 <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; color: #475569;">
-                  <th style="padding: 12px 14px; font-weight: 600;">تاریخ اور وقت</th>
-                  <th style="padding: 12px 14px; font-weight: 600;">علاقہ و ملک (Location)</th>
-                  <th style="padding: 12px 14px; font-weight: 600;">ڈیوائس (Device)</th>
-                  <th style="padding: 12px 14px; font-weight: 600;">صفحہ (Page)</th>
+                  <th style="padding: 11px 13px; font-weight: 700;">وقت / اسٹیٹس</th>
+                  <th style="padding: 11px 13px; font-weight: 700;">علاقہ و ملک</th>
+                  <th style="padding: 11px 13px; font-weight: 700;">ڈیوائس و زبان</th>
+                  <th style="padding: 11px 13px; font-weight: 700;">صفحہ و ذریعہ</th>
                 </tr>
               </thead>
               <tbody id="visitorTableBody">
@@ -9380,6 +9409,9 @@
             if (!['ur', 'ar', 'en', 'hi'].includes(targetLang)) return;
             window.__portalNeedsGeoLang = false;
             applyPortalLanguage(targetLang, { persist: true });
+            if (window.MIB_ANALYTICS && typeof window.MIB_ANALYTICS.trackLanguageChange === 'function') {
+              window.MIB_ANALYTICS.trackLanguageChange(targetLang);
+            }
             showToast(t('toast.langSwitched'));
           });
         });
@@ -9968,13 +10000,10 @@
 
   <!-- ================= VISITOR TRACKING + ADMIN VISITOR STATS ================= -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/portal-analytics.js?v=20261203_visitors_v1"></script>
-  <script src="js/visitor-analytics.js?v=20261203_visitors_v1"></script>
+  <script src="js/portal-analytics.js?v=20261206_visitors_v2"></script>
+  <script src="js/visitor-analytics.js?v=20261206_visitors_v2"></script>
   <script>
-  /* اس کو اپلائی کردو — Visitor Tracker admin stats.
-     Adapted to the existing privacy-first analytics engine
-     (window.MIB_ANALYTICS + Supabase `site_collections`.`visitorAnalytics`)
-     instead of a separate `supabaseClient` + `site_visits` table. */
+  /* Live Visitor Tracker admin stats backed by Supabase `site_collections.visitorAnalytics`. */
   (function () {
     'use strict';
 
@@ -9987,36 +10016,23 @@
         .replace(/'/g, '&#39;');
     }
 
-    function madrasaDateKey(dateObj) {
-      try {
-        return new Intl.DateTimeFormat('en-CA', {
-          timeZone: 'Asia/Kathmandu', year: 'numeric', month: '2-digit', day: '2-digit'
-        }).format(dateObj || new Date());
-      } catch (e) {
-        return (dateObj || new Date()).toISOString().slice(0, 10);
-      }
+    function emptyState() {
+      return { uniqueVisitors: 0, totalVisits: 0, totalPageViews: 0, daily: {}, devices: {}, activeSessions: {}, recentVisits: [] };
     }
 
-    function emptyState() {
-      return { totalVisits: 0, totalPageViews: 0, daily: {}, devices: {}, recentVisits: [] };
-    }
+    let modalAutoRefreshTimer = null;
 
     async function loadAdminVisitorStats() {
       var tableBody = document.getElementById('visitorTableBody');
-      var totalCountEl = document.getElementById('totalVisitsCount');
-      var todayCountEl = document.getElementById('todayVisitsCount');
-      var mobileCountEl = document.getElementById('mobileVisitsCount');
-      var desktopCountEl = document.getElementById('desktopVisitsCount');
       if (!tableBody) return;
 
-      if (tableBody) {
+      if (!tableBody.dataset.loadedOnce) {
         tableBody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:16px; color:#64748b;">تازہ ترین ڈیٹا لایا جا رہا ہے...</td></tr>';
       }
 
       var state = emptyState();
 
       try {
-        // Refresh from Supabase when available, then read normalized state.
         if (window.MIB_ANALYTICS && typeof window.MIB_ANALYTICS.refresh === 'function') {
           try {
             var fresh = await window.MIB_ANALYTICS.refresh(true);
@@ -10027,56 +10043,67 @@
           state = window.MIB_ANALYTICS.getState() || state;
         }
 
-        var daily = (state && state.daily) || {};
-        var devices = (state && state.devices) || {};
+        if (window.MIB_ANALYTICS && typeof window.MIB_ANALYTICS.render === 'function') {
+          window.MIB_ANALYTICS.render(state);
+        }
+
+        var nowMs = Date.now();
+        var activeMap = (window.MIB_ANALYTICS && typeof window.MIB_ANALYTICS.pruneActiveSessions === 'function')
+          ? window.MIB_ANALYTICS.pruneActiveSessions(state.activeSessions || {}, nowMs)
+          : {};
         var recent = (state && Array.isArray(state.recentVisits)) ? state.recentVisits : [];
 
-        var todayKey = madrasaDateKey(new Date());
-        var todayCount = Number((daily[todayKey] && daily[todayKey].visits) || 0);
-        var mobileCount = Number(devices.Mobile || 0);
-        var desktopCount = Number(devices.Desktop || 0);
-        var totalCount = Number((state && state.totalVisits) || 0);
-
-        // KPIs (same element ids as the provided snippet)
-        if (totalCountEl) totalCountEl.textContent = String(totalCount);
-        if (todayCountEl) todayCountEl.textContent = String(todayCount);
-        if (mobileCountEl) mobileCountEl.textContent = String(mobileCount);
-        if (desktopCountEl) desktopCountEl.textContent = String(desktopCount);
+        tableBody.dataset.loadedOnce = '1';
 
         if (!recent.length) {
           tableBody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px; color:#94a3b8;">ابھی تک کوئی وزٹ ریکارڈ نہیں ہوا۔</td></tr>';
           return;
         }
 
-        // Table rows — mapped to the existing privacy-first visitor fields.
-        tableBody.innerHTML = recent.slice(0, 100).map(function (v) {
+        var langLabels = { ur: 'اردو', ar: 'العربية', en: 'English', hi: 'हिंदी', ne: 'नेपाली' };
+        tableBody.innerHTML = recent.slice(0, 60).map(function (v) {
           v = v || {};
-          var createdRaw = v.time || v.created_at || (v.lastSeen ? new Date(v.lastSeen).toISOString() : null);
+          var createdRaw = v.lastSeen || v.time || v.created_at;
           var dateObj = createdRaw ? new Date(createdRaw) : new Date();
           var formattedDate = dateObj.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
           var formattedTime = dateObj.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+          var isLive = Boolean((v.lastSeen && (nowMs - v.lastSeen) <= 3 * 60 * 1000) || (v.uid && Object.values(activeMap).some(function (s) { return s && s.uid === v.uid; })));
+          var relText = (window.MIB_ANALYTICS && typeof window.MIB_ANALYTICS.formatRelativeTimeUrdu === 'function')
+            ? window.MIB_ANALYTICS.formatRelativeTimeUrdu(v.lastSeen || v.time)
+            : formattedTime;
+          var opens = Number(v.openCount) || 1;
 
           var device = v.device || v.device_type || 'Desktop';
-          var isMobile = device === 'Mobile';
-          var deviceBadge = isMobile
-            ? '<span style="background: #e0f2fe; color: #0284c7; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">📱 موبائل</span>'
-            : '<span style="background: #f3e8ff; color: #7e22ce; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">💻 کمپیوٹر</span>';
+          var os = v.os ? ' • ' + v.os : '';
+          var deviceBadge = device === 'Mobile'
+            ? '<span style="background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 700;">📱 موبائل' + esc(os) + '</span>'
+            : (device === 'Tablet'
+              ? '<span style="background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 700;">📱 ٹیبلٹ' + esc(os) + '</span>'
+              : '<span style="background: #f3e8ff; color: #7e22ce; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 700;">💻 کمپیوٹر' + esc(os) + '</span>');
 
-          // Existing engine tracks timezone-derived region; no city/country PII.
-          var region = v.region || '';
-          var page = v.page || v.visited_page || '/';
+          var langBadge = '<span style="background: #fef9c3; color: #854d0e; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 600;">' + esc(langLabels[v.lang] || v.lang || 'اردو') + '</span>';
+          var region = v.region || 'نامعلوم';
+          var page = v.page || v.visited_page || 'ہوم پیج';
+          var source = v.source || 'Direct';
 
           return (
-            '<tr style="border-bottom: 1px solid #f1f5f9; transition: background 0.15s;" onmouseover="this.style.background=\'#f8fafc\'" onmouseout="this.style.background=\'transparent\'">' +
-              '<td style="padding: 10px 14px; color: #475569; white-space: nowrap;">' +
-                '<div style="font-weight: 600; color: #1e293b;">' + esc(formattedDate) + '</div>' +
-                '<div style="font-size: 11px; color: #94a3b8;">' + esc(formattedTime) + '</div>' +
+            '<tr style="border-bottom: 1px solid #f1f5f9;">' +
+              '<td style="padding: 10px 12px; color: #475569; white-space: nowrap;">' +
+                (isLive
+                  ? '<span style="display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;font-size:11px;font-weight:700;">● لائیو ابھی</span>'
+                  : '<div style="font-weight: 600; color: #1e293b;">' + esc(formattedDate) + ' • ' + esc(formattedTime) + '</div>') +
+                '<div style="font-size: 11px; color: #64748b; margin-top: 2px;">' + esc(relText) + (opens > 1 ? ' • ' + opens + ' بار کھولا' : '') + '</div>' +
               '</td>' +
-              '<td style="padding: 10px 14px;">' +
-                '<span style="font-weight: 600; color: #0f172a;">📍 ' + esc(region || 'نامعلوم') + '</span>' +
+              '<td style="padding: 10px 12px;">' +
+                '<span style="font-weight: 600; color: #0f172a;">📍 ' + esc(region) + '</span>' +
               '</td>' +
-              '<td style="padding: 10px 14px;">' + deviceBadge + '</td>' +
-              '<td style="padding: 10px 14px; color: #64748b; font-size: 12px; direction: ltr; text-align: left;">' + esc(page) + '</td>' +
+              '<td style="padding: 10px 12px;">' +
+                '<div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;">' + deviceBadge + langBadge + '</div>' +
+              '</td>' +
+              '<td style="padding: 10px 12px; color: #475569; font-size: 12px;">' +
+                '<div style="font-weight:600;color:#0f172a;">' + esc(page) + '</div>' +
+                '<div style="font-size:11px;color:#64748b;margin-top:2px;">' + esc(source) + '</div>' +
+              '</td>' +
             '</tr>'
           );
         }).join('');
@@ -10087,15 +10114,36 @@
       }
     }
 
-    // Public hook (snippet used `loadAdminVisitorStats()` inline on the Refresh button).
     window.loadAdminVisitorStats = loadAdminVisitorStats;
+
+    function startModalAutoRefresh() {
+      stopModalAutoRefresh();
+      modalAutoRefreshTimer = setInterval(function () {
+        var dlg = document.getElementById('visitorAnalyticsDialog');
+        if (dlg && dlg.open) {
+          loadAdminVisitorStats();
+        } else {
+          stopModalAutoRefresh();
+        }
+      }, 10000);
+    }
+
+    function stopModalAutoRefresh() {
+      if (modalAutoRefreshTimer) {
+        clearInterval(modalAutoRefreshTimer);
+        modalAutoRefreshTimer = null;
+      }
+    }
 
     function openVisitorStats() {
       var dlg = document.getElementById('visitorAnalyticsDialog');
+      var confirmBox = document.getElementById('admin-reset-visitor-confirm');
+      if (confirmBox) confirmBox.hidden = true;
       if (dlg && typeof dlg.showModal === 'function') {
-        try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
+        try { if (!dlg.open) dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
       }
       loadAdminVisitorStats();
+      startModalAutoRefresh();
     }
 
     function wire() {
@@ -10103,10 +10151,35 @@
       if (btn && !btn.__visitorWired) { btn.addEventListener('click', openVisitorStats); btn.__visitorWired = true; }
       var refreshBtn = document.getElementById('admin-refresh-visitor-stats-btn');
       if (refreshBtn && !refreshBtn.__visitorWired) { refreshBtn.addEventListener('click', loadAdminVisitorStats); refreshBtn.__visitorWired = true; }
-      // When the panel opens, populate it.
+
+      var resetBtn = document.getElementById('admin-reset-visitor-stats-btn');
+      var confirmBox = document.getElementById('admin-reset-visitor-confirm');
+      var yesBtn = document.getElementById('admin-reset-visitor-yes');
+      var cancelBtn = document.getElementById('admin-reset-visitor-cancel');
+      if (resetBtn && confirmBox && !resetBtn.__visitorWired) {
+        resetBtn.addEventListener('click', function () {
+          confirmBox.hidden = !confirmBox.hidden;
+        });
+        resetBtn.__visitorWired = true;
+      }
+      if (cancelBtn && confirmBox && !cancelBtn.__visitorWired) {
+        cancelBtn.addEventListener('click', function () { confirmBox.hidden = true; });
+        cancelBtn.__visitorWired = true;
+      }
+      if (yesBtn && confirmBox && !yesBtn.__visitorWired) {
+        yesBtn.addEventListener('click', async function () {
+          confirmBox.hidden = true;
+          if (window.MIB_ANALYTICS && typeof window.MIB_ANALYTICS.reset === 'function') {
+            await window.MIB_ANALYTICS.reset({ skipConfirm: true });
+            await loadAdminVisitorStats();
+          }
+        });
+        yesBtn.__visitorWired = true;
+      }
+
       var dlg = document.getElementById('visitorAnalyticsDialog');
       if (dlg && !dlg.__visitorWired) {
-        dlg.addEventListener('close', function () {});
+        dlg.addEventListener('close', stopModalAutoRefresh);
         dlg.__visitorWired = true;
       }
     }
@@ -10116,13 +10189,6 @@
     } else {
       wire();
     }
-
-    // جب ایڈمن پینل کھلے تو خودکار طور پر ڈیٹا لوڈ ہو جائے (parity with provided snippet)
-    document.addEventListener('DOMContentLoaded', function () {
-      if (document.getElementById('visitorAnalyticsSection')) {
-        // Initial paint happens on open; nothing auto-fires the dialog on page load.
-      }
-    });
   })();
   </script>
 

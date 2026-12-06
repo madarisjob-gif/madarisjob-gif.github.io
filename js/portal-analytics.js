@@ -35,11 +35,30 @@
   }
 
   function isInitialized() {
-    return Boolean(supabaseClient);
+    return Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
   }
 
   async function fetchCollection(name) {
-    if (!supabaseClient || !name) return null;
+    if (!name) return null;
+    try {
+      const res = await fetch(
+        `${SUPABASE_URL}/rest/v1/site_collections?key=eq.${encodeURIComponent(String(name))}&select=data`,
+        {
+          cache: 'no-store',
+          headers: {
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+            'Cache-Control': 'no-cache, no-store'
+          }
+        }
+      );
+      if (res.ok) {
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows[0] && rows[0].data) return rows[0].data;
+        return null;
+      }
+    } catch (e) {}
+    if (!supabaseClient) return null;
     try {
       const res = await supabaseClient
         .from('site_collections')
@@ -53,8 +72,28 @@
 
   async function saveCollection(name, data, options) {
     options = options || {};
-    if (!supabaseClient) return false;
+    if (!name) return false;
     if (!data && !options.allowEmpty) return false;
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/site_collections`, {
+        method: 'POST',
+        cache: 'no-store',
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          'Content-Type': 'application/json',
+          'Cache-Control': 'no-cache, no-store',
+          Prefer: 'resolution=merge-duplicates,return=minimal'
+        },
+        body: JSON.stringify({
+          key: String(name),
+          data: data,
+          updated_at: new Date().toISOString()
+        })
+      });
+      if (res.ok) return true;
+    } catch (e) {}
+    if (!supabaseClient) return false;
     try {
       const res = await supabaseClient
         .from('site_collections')
