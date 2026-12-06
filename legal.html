@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MadarisJob.com — رازداری و قانونی پالیسیاں</title>
+  <meta name="description" content="MadarisJob.com Privacy Policy, Terms of Use, Cookie Storage Notice, and Official Support Contact (madarisjob@gmail.com).">
+  <link rel="icon" type="image/jpeg" href="assets/madarisjob-logo.jpg">
+  <link rel="canonical" href="https://madarisjob.com/legal.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://madarisjob.com/legal.html">
+  <meta property="og:title" content="MadarisJob.com — Legal & Privacy Policies">
+
+  <link rel="preload" href="assets/fonts/Jameel-Noori-Nastaleeq.woff2" as="font" type="font/woff2" fetchpriority="high" crossorigin>
+  <link rel="preload" href="assets/fonts/Jameel-Noori-Nastaleeq-Kasheeda.woff2" as="font" type="font/woff2" fetchpriority="high" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    (function () {
+      var detected = '';
+      try {
+        var qs = new URLSearchParams(window.location.search);
+        var qLang = (qs.get('lang') || '').trim().toLowerCase();
+        if (qLang === 'ur' || qLang === 'ar' || qLang === 'en' || qLang === 'hi') detected = qLang;
+      } catch (e) {}
+      if (!detected) {
+        try {
+          var saved = (localStorage.getItem('portal_lang') || '').trim().toLowerCase();
+          if (saved === 'ur' || saved === 'ar' || saved === 'en' || saved === 'hi') detected = saved;
+        } catch (e) {}
+      }
+      if (!detected) {
+        try {
+          var langs = Array.isArray(navigator.languages) ? navigator.languages : [navigator.language];
+          for (var i = 0; i < langs.length; i++) {
+            var base = String(langs[i] || '').toLowerCase().split(/[-_]/)[0];
+            if (base === 'ar' || base === 'ur' || base === 'en' || base === 'hi') {
+              detected = base;
+              break;
+            }
+          }
+        } catch (e) {}
+      }
+      if (!detected) detected = 'ur';
+      window.__initialLegalLang = detected;
+      document.documentElement.lang = detected;
+      document.documentElement.dir = (detected === 'ur' || detected === 'ar') ? 'rtl' : 'ltr';
+    })();
+  </script>
+
+  <style>
+    @font-face {
+      font-family: 'Jameel Noori Nastaleeq';
+      src: url('assets/fonts/Jameel-Noori-Nastaleeq.woff2') format('woff2'),
+           url('assets/fonts/JameelNooriNastaleeqRegular.woff') format('woff');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'Jameel Noori Nastaleeq Kasheeda';
+      src: url('assets/fonts/Jameel-Noori-Nastaleeq-Kasheeda.woff2') format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    :root {
+      --fg: #0f172a;
+      --muted: #475569;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --line: #e2e8f0;
+      --accent: #065f46;
+      --accent-dark: #022c22;
+      --gold: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.8;
+    }
+    html[lang="ur"] body {
+      font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Amiri', serif;
+      font-size: 1.125rem;
+      line-height: 1.95;
+    }
+    html[lang="ur"] h1, html[lang="ur"] h2, html[lang="ur"] h3 {
+      font-family: 'Jameel Noori Nastaleeq Kasheeda', 'Jameel Noori Nastaleeq', serif;
+      line-height: 2;
+    }
+    html[lang="ar"] body {
+      font-family: 'Scheherazade New', serif;
+      font-size: 1.1875rem;
+      line-height: 1.85;
+    }
+    html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3, html[lang="ar"] button {
+      font-family: 'Amiri', serif;
+      line-height: 1.6;
+    }
+    html[lang="en"] body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 0.96875rem;
+      line-height: 1.65;
+    }
+    html[lang="hi"] body {
+      font-family: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif;
+      font-size: 0.96875rem;
+      line-height: 1.7;
+    }
+
+    .legal-langbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(2, 44, 34, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 0.55rem 1rem;
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+    .legal-langbar button {
+      padding: 0.35rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(6, 78, 59, 0.7);
+      color: #ecfdf5;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .legal-langbar button[aria-pressed="true"] {
+      background: var(--gold);
+      color: #0f172a;
+      border-color: var(--gold);
+    }
+    header.top {
+      background: linear-gradient(135deg, #065f46, #022c22);
+      color: #ffffff;
+      padding: 1.5rem 1rem;
+      border-bottom: 4px solid var(--gold);
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+    header.top h1 { margin: 0; font-size: 1.6rem; color: #ffffff; }
+    header.top p { margin: 0.35rem 0 0; color: #d1fae5; font-size: 0.95rem; }
+    .nav-links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin: 0.75rem 0 1rem;
+    }
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .nav-links a:hover { background: #ecfdf5; border-color: #6ee7b7; }
+    nav.toc {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    nav.toc ul {
+      margin: 0.6rem 0 0;
+      padding-inline-start: 1.2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.35rem 1rem;
+    }
+    nav.toc a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    nav.toc a:hover { text-decoration: underline; }
+    section.policy {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.35rem;
+      margin: 1rem 0;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    section.policy h2 {
+      margin: 0 0 0.75rem;
+      color: #064e3b;
+      font-size: 1.3rem;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 0.45rem;
+    }
+    section.policy h3 { margin: 0.9rem 0 0.3rem; font-size: 1.05rem; color: #0f172a; }
+    section.policy p { margin: 0.4rem 0; }
+    section.policy ul { margin: 0.4rem 0 0.75rem; padding-inline-start: 1.25rem; }
+    section.policy li { margin-bottom: 0.3rem; }
+    a { color: var(--accent); }
+    .email-link { direction: ltr; unicode-bidi: embed; font-family: 'Inter', sans-serif; font-weight: 700; }
+    footer.wrap { color: var(--muted); font-size: 0.9rem; padding-bottom: 2.5rem; text-align: center; }
+    @media print { .legal-langbar, .nav-links { display: none !important; } }
+  </style>
+</head>
+<body id="top">
+  <div class="legal-langbar" id="legal-langbar" role="group" aria-label="Language">
+    <button type="button" data-lang="ur" aria-pressed="false" style="font-family:'Jameel Noori Nastaleeq','Noto Nastaliq Urdu',serif;">اردو</button>
+    <button type="button" data-lang="ar" aria-pressed="false" style="font-family:'Amiri',serif;">العربية</button>
+    <button type="button" data-lang="en" aria-pressed="false" style="font-family:'Inter',sans-serif;">English</button>
+    <button type="button" data-lang="hi" aria-pressed="false" style="font-family:'Noto Sans Devanagari',sans-serif;">हिन्दी</button>
+  </div>
+
+  <header class="top">
+    <div class="wrap" style="padding:0">
+      <h1 id="legal-title">MadarisJob.com — رازداری و شرائطِ استعمال</h1>
+      <p id="legal-subtitle">مدارس و مساجد ملازمت و خدمات پورٹل کی بنیادی پالیسیاں</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="nav-links">
+      <a id="link-home" href="index.html">← پورٹل پر واپس جائیں</a>
+      <a id="link-portal" href="job-portal.html">جاب پورٹل کھولیں</a>
+    </div>
+
+    <nav class="toc" aria-label="Contents">
+      <strong id="toc-heading">فہرستِ مضامین</strong>
+      <ul id="toc-list"></ul>
+    </nav>
+
+    <div id="policies-container"></div>
+
+    <div class="nav-links">
+      <a id="link-top" href="#top">↑ اوپر جائیں</a>
+    </div>
+  </main>
+
+  <footer id="legal-footer" class="wrap"></footer>
+
+  <script>
+  (function () {
+    'use strict';
+    var KEY = 'portal_lang';
+    var EMAIL = 'madarisjob@gmail.com';
+    var RTL = { ur: true, ar: true };
+
+    var CONTENT = {
+      ur: {
+        docTitle: 'MadarisJob.com — رازداری کی پالیسی اور شرائطِ استعمال',
+        headerTitle: 'MadarisJob.com — رازداری کی پالیسی اور شرائطِ استعمال',
+        headerSub: 'مدارس، مساجد اور اساتذہ و ائمہ کرام کے لیے شفاف تعلیمی و دینی پورٹل کی ضروری معلومات',
+        backHome: '← مرکزی پورٹل پر واپس جائیں',
+        openPortal: 'مکمل ڈائریکٹری دیکھیں',
+        tocTitle: 'ضروری پالیسیاں',
+        topLink: '↑ اوپر جائیں',
+        footerText: 'MadarisJob.com · رابطہ و معاونت: <a class="email-link" href="mailto:' + EMAIL + '">' + EMAIL + '</a>',
+        sections: [
+          {
+            id: 'privacy',
+            title: '1. رازداری کی پالیسی (پرائیویسی)',
+            blocks: [
+              { h: 'ہم کون ہیں اور کیا جمع کرتے ہیں', p: 'MadarisJob.com ایک آزاد اور مفت پورٹل ہے جو مدارسِ اسلامیہ، مساجد کمیٹیوں اور اساتذہ، حفاظ، قراء اور ائمہ و مؤذنین کو آپس میں جوڑتا ہے۔ جب آپ کوئی ضرورت یا اپنا تعلیمی پروفائل درج کرتے ہیں تو صرف وہی تفصیلات محفوظ کی جاتی ہیں جو آپ خود فارم میں لکھتے ہیں، جیسے نام، ادارہ، شہر/ملک، قابلیت، تنخواہ/ہدیہ اور واٹس ایپ یا فون نمبر۔' },
+              { h: 'ڈیٹا کے استعمال کا مقصد', items: [
+                'آپ کا اشتہار یا پروفائل پورٹل پر دکھانا تاکہ متعلقہ مدارس یا اساتذہ براہِ راست رابطہ کر سکیں۔',
+                'آپ کی منتخب کردہ زبان، ملک اور کرنسی یاد رکھنا۔',
+                'غلط یا فرضی پوسٹس کو روکنا اور 30 روزہ خودکار میعاد کا انتظام کرنا۔'
+              ]},
+              { h: 'ڈیٹا کی حفاظت اور فروخت نہ کرنا', p: 'ہم آپ کی ذاتی معلومات کسی کو فروخت نہیں کرتے۔ پبلک ڈائریکٹری میں صرف وہی تفصیلات ظاہر ہوتی ہیں جو آپ خود شائع کرتے ہیں۔' }
+            ]
+          },
+          {
+            id: 'terms',
+            title: '2. شرائط و ضوابطِ استعمال',
+            blocks: [
+              { h: 'درست معلومات کی ذمہ داری', p: 'اداروں اور امیدواروں کے لیے لازم ہے کہ وہ صرف حقیقی، درست اور سچی معلومات درج کریں۔ جھوٹی ضرورت، دھوکہ دہی، امیدواروں سے ناجائز فیس لینا یا نامناسب مواد شائع کرنا سخت ممنوع ہے۔' },
+              { h: 'براہِ راست رابطہ اور ذمہ داری', p: 'MadarisJob.com صرف رابطہ کرانے کا ذریعہ ہے۔ ملازمت، مشاہرہ، رہائش اور باہمی معاہدوں کی تصدیق فریقین کی اپنی ذمہ داری ہے۔ کسی بھی فیصلے سے پہلے ادارے اور امیدوار کی تصدیق خود کر لیں۔' }
+            ]
+          },
+          {
+            id: 'cookie',
+            title: '3. کوکیز اور براؤزر اسٹوریج پالیسی',
+            blocks: [
+              { h: 'ضروری اسٹوریج', p: 'پورٹل آپ کے براؤزر میں مقامی اسٹوریج استعمال کرتا ہے تاکہ آپ کی پسندیدہ زبان، منتخب ملک، اور رضامندی کا ریکارڈ محفوظ رہے۔' },
+              { h: 'اختیاری اینالیٹکس', p: 'اگر آپ رضامندی دیں تو صرف مجموعی وزٹرز کی تعداد اور ملک کی عمومی معلومات دیکھی جاتی ہیں تاکہ پورٹل کو بہتر بنایا جا سکے؛ کوئی ذاتی شناختی ریکارڈ فروخت نہیں کیا جاتا۔ آپ نیچے موجود کوکی ترتیبات سے کبھی بھی اپنی مرضی تبدیل کر سکتے ہیں۔' }
+            ]
+          },
+          {
+            id: 'rights',
+            title: '4. اشتہار مینیج کرنے، ترمیم اور حذف کرنے کے حقوق',
+            blocks: [
+              { h: '4 ہندسوں کا خفیہ پن اور 30 روزہ میعاد', p: 'ہر نیا اشتہار اور پروفائل خودکار طور پر 30 دن کے لیے شائع ہوتا ہے۔ آپ اپنے درج کردہ 4 ہندسوں کے خفیہ پن کوڈ کے ذریعے کسی بھی وقت اپنا اشتہار "بند" کر سکتے ہیں یا مستقل حذف کر سکتے ہیں۔' },
+              { h: 'ای میل کے ذریعے حذف کروانا', p: 'اگر آپ اپنا پن کوڈ بھول جائیں یا اپنا کوئی ڈیٹا فوری ہٹوانا چاہیں تو ہمیں <a class="email-link" href="mailto:' + EMAIL + '">' + EMAIL + '</a> پر تفصیل بھیج کر حذف کروا سکتے ہیں۔' }
+            ]
+          },
+          {
+            id: 'disclaimer',
+            title: '5. دستبرداری (اہم انتباہ)',
+            blocks: [
+              { p: 'اس پورٹل پر شائع ہونے والی تمام معلومات صارفین کی طرف سے درج کی جاتی ہیں۔ پورٹل کسی بھی ملازمت، تنخواہ یا سند کی ضمانت نہیں دیتا۔ براہِ کرم کسی بھی مالی لین دین یا سفر سے پہلے متعلقہ ادارے یا فرد کی مکمل تصدیق ضرور کریں۔' }
+            ]
+          },
+          {
+            id: 'contact',
+            title: '6. رابطہ، شکایات اور معاونت',
+            blocks: [
+              { p: 'کسی بھی شکایت، غلط اشتہار کی اطلاع، رازداری کی درخواست یا مشورے کے لیے ہمارے آفیشل ای میل پر رابطہ کریں:' },
+              { items: [
+                'آفیشل ای میل: <a class="email-link" href="mailto:' + EMAIL + '">' + EMAIL + '</a>',
+                'ویب سائٹ: <a class="email-link" href="https://madarisjob.com">https://madarisjob.com</a>'
+              ]}
+            ]
+          }
+        ]
+      },
+      ar: {
+        docTitle: 'MadarisJob.com — سياسة الخصوصية والشروط والأحكام',
+        headerTitle: 'MadarisJob.com — سياسة الخصوصية والشروط والأحكام',
+        headerSub: 'السياسات الأساسية لبوابة توظيف وخدمات المدارس الإسلامية والمساجد والأئمة والمعلمين',
+        backHome: '← العودة إلى البوابة الرئيسية',
+        openPortal: 'فتح دليل الوظائف الكامل',
+        tocTitle: 'المحتويات الرئيسية',
+        topLink: '↑ العودة للأعلى',
+        footerText: 'MadarisJob.com · للتواصل والدعم: <a class="email-link" href="mailto:' + EMAIL + '">' + EMAIL + '</a>',
+        sections: [
+          {
+            id: 'privacy',
+            title: '١. سياسة الخصوصية',
+            blocks: [
+              { h: 'البيانات التي نجمعها', p: 'منصة MadarisJob.com بوابة مجانية مستقلة تربط المدارس الإسلامية ولجان المساجد مباشرة بالمعلمين والأئمة والحفاظ والمؤذنين. عند نشر شاغر أو تسجيل ملف شخصي، نحفظ فقط المعلومات التي تدخلها بنفسك مثل الاسم واسم المؤسسة والمدينة والدولة والمؤهلات والراتب المقترح ورقم الهاتف أو واتساب.' },
+              { h: 'كيف نستخدم البيانات', items: [
+                'عرض الإعلان أو الملف الشخصي لتيسير التواصل المباشر بين المؤسسات والمتقدمين.',
+                'تذكّر اللغة والدولة والعملة المختارة لتحسين تجربة التصفح.',
+                'منع الإعلانات الوهمية وإدارة الصلاحية التلقائية لمدة ثلاثين يوماً.'
+              ]},
+              { h: 'عدم بيع البيانات', p: 'نحن لا نبيع بياناتك الشخصية لأي طرف ثالث مطلقاً، ولا يُنشر في الدليل العام إلا ما تختار نشره.' }
+            ]
+          },
+          {
+            id: 'terms',
+            title: '٢. الشروط والأحكام',
+            blocks: [
+              { h: 'دقة المعلومات', p: 'يلتزم المعلنون والمتقدمون بتقديم معلومات صحيحة وحقيقية فقط. يُمنع نشر الشواغر الوهمية أو الاحتيالية أو مطالبة المتقدمين بأي رسوم مالية أو نشر محتوى مخالف.' },
+              { h: 'التواصل المباشر', p: 'تعمل البوابة كوسيط عرض فقط، ويتم الاتفاق والتوظيف مباشرة بين إدارة المدرسة أو لجنة المسجد والمتقدم، ويجب على الطرفين التحقق المستقل قبل أي تعاقد.' }
+            ]
+          },
+          {
+            id: 'cookie',
+            title: '٣. سياسة ملفات تعريف الارتباط والتخزين',
+            blocks: [
+              { h: 'التخزين الضروري', p: 'يستخدم الموقع التخزين المحلي في المتصفح لحفظ لغتك المختارة ودولتك وتفضيلات الموافقة حتى يعمل الموقع بشكل صحيح.' },
+              { h: 'التحليلات الاختيارية', p: 'عند موافقتك فقط، تُسجَّل إحصاءات عامة مجهولة الهوية لعدد الزيارات وتوزيع الدول دون بيع أي بيانات شخصية، ويمكنك تعديل اختياراتك في أي وقت من إعدادات الخصوصية.' }
+            ]
+          },
+          {
+            id: 'rights',
+            title: '٤. حقوق إدارة البيانات والحذف',
+            blocks: [
+              { h: 'رمز الحماية السري والصلاحية', p: 'يستمر الإعلان أو الملف لمدة ثلاثين يوماً، ويمكنك في أي لحظة إغلاق إعلانك أو حذفه نهائياً عبر رمز الحماية السري المكوّن من أربعة أرقام الذي أدخلته عند النشر.' },
+              { h: 'طلب الحذف عبر البريد الإلكتروني', p: 'إذا فقدت رمز الحماية أو رغبت في إزالة أي بيانات فوراً، تواصل معنا على <a class="email-link" href="mailto:' + EMAIL + '">' + EMAIL + '</a> وسنتولى حذفها.' }
+            ]
+          },
+          {
+            id: 'disclaimer',
+            title: '٥. إخلاء المسؤولية',
+            blocks: [
+              { p: 'جميع الإعلانات والسير الذاتية المنشورة مقدَّمة من أصحابها مباشرة، ولا تضمن المنصة صحة الشهادات أو الوعود التعاقدية. يُنصح بالتحقق التام من الطرف الآخر قبل أي التزام مالي أو سفر.' }
+            ]
+          },
+          {
+            id: 'contact',
+            title: '٦. التواصل والشكاوى والدعم الفني',
+            blocks: [
+              { p: 'للبلاغات أو طلبات الحذف أو أي استفسار، يُرجى مراسلة مكتب الإدارة الرسمي:' },
+              { items: [
+                'البريد الإلكتروني الرسمي: <a class="email-link" href="mailto:' + EMAIL + '">' + EMAIL + '</a>',
+                'الموقع الإلكتروني: <a class="email-link" href="https://madarisjob.com">https://madarisjob.com</a>'
+              ]}
+            ]
+          }
+        ]
+      },
+      en: {
+        docTitle: 'MadarisJob.com — Privacy Policy & Terms of Use',
+        headerTitle: 'MadarisJob.com — Privacy Policy & Terms of Use',
+        headerSub: 'Essential privacy, usage terms, storage, and contact policies for our Islamic Education & Mosque portal',
+        backHome: '← Back to Home Portal',
+        openPortal: 'Open Job Directory',
+        tocTitle: 'Contents',
+        topLink: '↑ Back to Top',
+        footerText: 'MadarisJob.com · Support & Privacy Contact: <a class="email-link" href="mailto:' + EMAIL + '">' + EMAIL + '</a>',
+        sections: [
+          {
+            id: 'privacy',
+            title: '1. Privacy Policy',
+            blocks: [
+              { h: 'Information We Collect', p: 'MadarisJob.com is a free, independent directory connecting Islamic seminaries, schools, and mosque committees directly with teachers, Huffaz, Qaris, Imams, and Muazzins. When you submit a listing or profile, we store only the information you enter—such as name, institution, city/country, qualifications, expected stipend/salary, and phone/WhatsApp number.' },
+              { h: 'How We Use Information', items: [
+                'Display your vacancy or profile publicly so institutions and candidates can contact one another directly.',
+                'Remember your preferred language, active country, and currency settings.',
+                'Prevent spam/misuse and enforce the automatic 30-day listing validity period.'
+              ]},
+              { h: 'No Sale of Personal Data', p: 'We never sell your personal contact data to third parties. Only the public listing fields you submit are shown on the directory.' }
+            ]
+          },
+          {
+            id: 'terms',
+            title: '2. Terms & Conditions of Use',
+            blocks: [
+              { h: 'Truthful Listings & Conduct', p: 'Users and institutions must submit accurate, genuine vacancies and qualifications. Fake openings, fraudulent offers, charging job-application fees, or abusive content are strictly prohibited and may be removed without notice.' },
+              { h: 'Direct Engagement', p: 'MadarisJob.com acts solely as an information directory and is not a party to any employment contract. Both institutions and candidates are responsible for verifying credentials and terms before agreeing to employment.' }
+            ]
+          },
+          {
+            id: 'cookie',
+            title: '3. Cookies & Browser Storage Policy',
+            blocks: [
+              { h: 'Essential Storage', p: 'We use local browser storage solely to remember your selected language, country scope, session access, and cookie consent choice.' },
+              { h: 'Optional Analytics', p: 'When you consent, anonymous aggregate visit counters help us understand overall portal usage without storing or selling personal identity records. You may update your preference anytime via Cookie Settings in the footer.' }
+            ]
+          },
+          {
+            id: 'rights',
+            title: '4. Your Data Control & Removal Rights',
+            blocks: [
+              { h: '4-Digit Secret PIN & 30-Day Validity', p: 'Listings remain active automatically for 30 days. You can mark any listing as filled/closed or permanently delete it at any time using your 4-digit Secret PIN.' },
+              { h: 'Email Removal Requests', p: 'If you forget your PIN or wish to request immediate removal or correction of any record, write to <a class="email-link" href="mailto:' + EMAIL + '">' + EMAIL + '</a>.' }
+            ]
+          },
+          {
+            id: 'disclaimer',
+            title: '5. Platform Disclaimer',
+            blocks: [
+              { p: 'All job openings and candidate profiles are user-submitted. MadarisJob.com does not guarantee hiring outcomes, salaries, background checks, or third-party links. Always verify details independently before traveling or sharing financial information.' }
+            ]
+          },
+          {
+            id: 'contact',
+            title: '6. Official Contact & Complaints',
+            blocks: [
+              { p: 'For abuse reports, privacy requests, verification questions, or technical help, please contact our official desk:' },
+              { items: [
+                'Official Email: <a class="email-link" href="mailto:' + EMAIL + '">' + EMAIL + '</a>',
+                'Website: <a class="email-link" href="https://madarisjob.com">https://madarisjob.com</a>'
+              ]}
+            ]
+          }
+        ]
+      },
+      hi: {
+        docTitle: 'MadarisJob.com — गोपनीयता नीति और उपयोग की शर्तें',
+        headerTitle: 'MadarisJob.com — गोपनीयता नीति और उपयोग की शर्तें',
+        headerSub: 'मदरसों, मस्जिदों और शिक्षकों व इमामों के लिए पोर्टल की आवश्यक नीतियाँ एवं नियम',
+        backHome: '← मुख्य पोर्टल पर वापस जाएँ',
+        openPortal: 'नौकरी पोर्टल खोलें',
+        tocTitle: 'मुख्य विषय',
+        topLink: '↑ ऊपर जाएँ',
+        footerText: 'MadarisJob.com · सहायता एवं संपर्क: <a class="email-link" href="mailto:' + EMAIL + '">' + EMAIL + '</a>',
+        sections: [
+          {
+            id: 'privacy',
+            title: '1. गोपनीयता नीति',
+            blocks: [
+              { h: 'हम कौन सी जानकारी सहेजते हैं', p: 'MadarisJob.com एक मुफ़्त और स्वतंत्र पोर्टल है जो मदरसों, मस्जिद समितियों तथा शिक्षकों, हाफ़िज़, क़ारी, इमाम और मुअज़्ज़िनों को सीधे जोड़ता है। जब आप कोई आवश्यकता या प्रोफ़ाइल दर्ज करते हैं, तो केवल वही जानकारी सहेजी जाती है जो आप फ़ॉर्म में भरते हैं—जैसे नाम, संस्थान, शहर/देश, योग्यता, अपेक्षित वेतन और फ़ोन या व्हाट्सएप नंबर।' },
+              { h: 'जानकारी का उपयोग', items: [
+                'आपकी पोस्ट या प्रोफ़ाइल पोर्टल पर दिखाना ताकि संबंधित संस्थान या उम्मीदवार आपसे सीधे संपर्क कर सकें।',
+                'आपकी चुनी हुई भाषा, देश और मुद्रा की सेटिंग याद रखना।',
+                'गलत पोस्ट रोकना और 30 दिन की स्वतः वैधता का प्रबंधन करना।'
+              ]},
+              { h: 'डेटा की सुरक्षा', p: 'हम आपका व्यक्तिगत डेटा किसी को नहीं बेचते। पोर्टल पर केवल वही विवरण दिखाई देते हैं जिन्हें आप स्वयं प्रकाशित करते हैं।' }
+            ]
+          },
+          {
+            id: 'terms',
+            title: '2. उपयोग की शर्तें और नियम',
+            blocks: [
+              { h: 'सही जानकारी की ज़िम्मेदारी', p: 'सभी संस्थानों और आवेदकों के लिए आवश्यक है कि वे केवल सच्ची और सटीक जानकारी दर्ज करें। फ़र्ज़ी रिक्तियाँ, धोखाधड़ी, आवेदकों से अनधिकृत शुल्क लेना या अनुचित सामग्री डालना सख़्त मना है।' },
+              { h: 'सीधा संपर्क', p: 'MadarisJob.com केवल जानकारी जोड़ने का मंच है। नौकरी, वेतन, आवास और समझौतों की जांच व पुष्टि करना दोनों पक्षों की अपनी ज़िम्मेदारी है।' }
+            ]
+          },
+          {
+            id: 'cookie',
+            title: '3. कुकीज़ और ब्राउज़र स्टोरेज नीति',
+            blocks: [
+              { h: 'आवश्यक स्टोरेज', p: 'वेबसाइट आपकी चुनी हुई भाषा, देश और सहमति सेटिंग्स याद रखने के लिए ब्राउज़र के स्थानीय स्टोरेज का उपयोग करती है।' },
+              { h: 'वैकल्पिक एनालिटिक्स', p: 'आपकी अनुमति मिलने पर ही वेबसाइट के कुल विज़िट और देशों की सामान्य संख्या देखी जाती है; कोई व्यक्तिगत डेटा बेचा नहीं जाता। आप फ़ुटर में कुकी सेटिंग्स से अपनी पसंद कभी भी बदल सकते हैं।' }
+            ]
+          },
+          {
+            id: 'rights',
+            title: '4. विज्ञापन प्रबंधन और हटाने के अधिकार',
+            blocks: [
+              { h: '4-अंकों का गुप्त पिन और 30 दिन वैधता', p: 'हर नई पोस्ट स्वतः 30 दिनों तक सक्रिय रहती है। आप अपने 4-अंकों के गुप्त पिन कोड से अपनी पोस्ट को कभी भी बंद कर सकते हैं या हमेशा के लिए हटा सकते हैं।' },
+              { h: 'ईमेल द्वारा हटाने का अनुरोध', p: 'यदि आप अपना पिन भूल जाएँ या कोई विवरण तुरंत हटवाना चाहें, तो हमें <a class="email-link" href="mailto:' + EMAIL + '">' + EMAIL + '</a> पर ईमेल भेजें।' }
+            ]
+          },
+          {
+            id: 'disclaimer',
+            title: '5. अस्वीकरण (महत्वपूर्ण सूचना)',
+            blocks: [
+              { p: 'इस पोर्टल पर सभी रिक्तियाँ और प्रोफ़ाइल उपयोगकर्ताओं द्वारा दर्ज किए जाते हैं। पोर्टल किसी नौकरी, वेतन या प्रमाणपत्र की गारंटी नहीं देता। यात्रा या किसी लेन-देन से पहले संस्थान या व्यक्ति की पूरी पुष्टि अवश्य करें।' }
+            ]
+          },
+          {
+            id: 'contact',
+            title: '6. संपर्क, शिकायत और सहायता',
+            blocks: [
+              { p: 'किसी भी शिकायत, गलत पोस्ट की सूचना, गोपनीयता अनुरोध या सहायता के लिए हमारे आधिकारिक ईमेल पर संपर्क करें:' },
+              { items: [
+                'आधिकारिक ईमेल: <a class="email-link" href="mailto:' + EMAIL + '">' + EMAIL + '</a>',
+                'वेबसाइट: <a class="email-link" href="https://madarisjob.com">https://madarisjob.com</a>'
+              ]}
+            ]
+          }
+        ]
+      }
+    };
+
+    function renderLegal(lang, persist) {
+      if (!CONTENT[lang]) lang = 'ur';
+      if (persist) {
+        try { localStorage.setItem(KEY, lang); } catch (e) {}
+      }
+      document.documentElement.lang = lang;
+      document.documentElement.dir = RTL[lang] ? 'rtl' : 'ltr';
+
+      var c = CONTENT[lang];
+      document.title = c.docTitle;
+      document.getElementById('legal-title').textContent = c.headerTitle;
+      document.getElementById('legal-subtitle').textContent = c.headerSub;
+      document.getElementById('link-home').textContent = c.backHome;
+      document.getElementById('link-portal').textContent = c.openPortal;
+      document.getElementById('toc-heading').textContent = c.tocTitle;
+      document.getElementById('link-top').textContent = c.topLink;
+      document.getElementById('legal-footer').innerHTML = c.footerText;
+
+      var tocList = document.getElementById('toc-list');
+      tocList.innerHTML = c.sections.map(function (sec) {
+        return '<li><a href="#' + sec.id + '">' + sec.title + '</a></li>';
+      }).join('');
+
+      var container = document.getElementById('policies-container');
+      container.innerHTML = c.sections.map(function (sec) {
+        var body = sec.blocks.map(function (b) {
+          var out = '';
+          if (b.h) out += '<h3>' + b.h + '</h3>';
+          if (b.p) out += '<p>' + b.p + '</p>';
+          if (b.items && b.items.length) {
+            out += '<ul>' + b.items.map(function (it) { return '<li>' + it + '</li>'; }).join('') + '</ul>';
+          }
+          return out;
+        }).join('');
+        return '<section id="' + sec.id + '" class="policy"><h2>' + sec.title + '</h2>' + body + '</section>';
+      }).join('');
+
+      var btns = document.querySelectorAll('#legal-langbar button');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-lang') === lang));
+      }
+    }
+
+    renderLegal(window.__initialLegalLang || 'ur', false);
+    document.getElementById('legal-langbar')?.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-lang]');
+      if (b) renderLegal(b.getAttribute('data-lang'), true);
+    });
+
+    if (window.location.hash) {
+      try {
+        var target = document.getElementById(window.location.hash.slice(1));
+        if (target) setTimeout(function () { target.scrollIntoView(); }, 50);
+      } catch (e) {}
+    }
+  })();
+  </script>
+</body>
+</html>

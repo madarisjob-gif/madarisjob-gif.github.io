@@ -1,0 +1,15 @@
+# Robots.txt for MadarisJob.com — International Madrasa & Mosque Job Portal
+# Official Web Portal: https://madarisjob.com
+
+User-agent: *
+Allow: /
+
+# Major Search Engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Sitemap Location
+Sitemap: https://madarisjob.com/sitemap.xml
