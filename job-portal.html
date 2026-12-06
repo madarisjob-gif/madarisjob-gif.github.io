@@ -2167,7 +2167,7 @@
         <button type="button" data-close-dialog="post-job-dialog" data-i18n="common.cancel" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold min-h-[48px]">
           منسوخ کریں
         </button>
-        <button type="submit" data-i18n="jobForm.submitBtn" class="px-6 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold shadow-sm min-h-[48px]">
+        <button type="submit" id="job-submit-btn" data-i18n="jobForm.submitBtn" class="px-6 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold shadow-sm min-h-[48px]">
           ملازمت شائع کریں
         </button>
       </div>
@@ -2568,7 +2568,7 @@
         <button type="button" data-close-dialog="register-teacher-dialog" data-i18n="common.cancel" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold min-h-[48px]">
           منسوخ کریں
         </button>
-        <button type="submit" data-i18n="teacherForm.submitBtn" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold shadow-sm min-h-[48px]">
+        <button type="submit" id="teacher-submit-btn" data-i18n="teacherForm.submitBtn" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold shadow-sm min-h-[48px]">
           کوائف محفوظ کریں
         </button>
       </div>
@@ -2637,6 +2637,13 @@
         </div>
 
         <div class="space-y-2.5">
+          <button type="button" id="manage-edit-btn" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm min-h-[48px]">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+            <span data-i18n="manageModal.editBtn">معلومات میں ترمیم / تبدیلی کریں</span>
+          </button>
+
           <button type="button" id="manage-toggle-status-btn" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-sm min-h-[48px]">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
@@ -4298,6 +4305,8 @@
             logoLabelMadrasa: 'مدرسہ کا لوگو یا تصویر (اختیاری)',
             logoLabelMosque: 'مسجد کی تصویر یا لوگو (اختیاری)',
             logoHint: 'لوگو یا مدرسہ/مسجد کی تصویر منتخب کریں (خودکار ہلکی WebP کمپریشن، نہ لگانے پر نام کا پہلا حرف دکھایا جائے گا)',
+            editHeading: 'اشتہار میں ترمیم / تبدیلی کریں',
+            updateBtn: 'تبدیلیاں محفوظ کریں',
             submitBtn: 'اشتہار شائع کریں (30 روزہ میعاد)'
           },
           teacherForm: {
@@ -4338,6 +4347,8 @@
             photoLabelTeacher: 'مدرس / استاد کی تصویر (اختیاری)',
             photoLabelImam: 'امام و خطیب کی تصویر (اختیاری)',
             photoHint: 'چاہیں تو اپنی صاف تصویر لگائیں (یہ مکمل طور پر اختیاری ہے؛ خودکار چھوٹی فائل میں محفوظ ہو گی)',
+            editHeading: 'پروفائل میں ترمیم / تبدیلی کریں',
+            updateBtn: 'تبدیلیاں محفوظ کریں',
             submitBtn: 'کوائف شائع کریں (30 روزہ میعاد)'
           },
           mediaForm: {
@@ -4379,6 +4390,7 @@
             expiryInfo: 'شائع شدہ: {date} • باقی ایام: {days} دن',
             toggleToActive: 'اسٹیٹس تبدیل کریں (دوبارہ فعال / ضرورت باقی ہے)',
             toggleToFulfilled: 'اسٹیٹس تبدیل کریں (ضرورت پوری ہو گئی / بند کریں)',
+            editBtn: 'معلومات میں ترمیم / تبدیلی کریں',
             deleteAskBtn: 'اشتہار فوری حذف کریں',
             deleteConfirmMsg: 'کیا آپ واقعی یہ اشتہار ہمیشہ کے لیے حذف کرنا چاہتے ہیں؟',
             deleteYes: 'ہاں، حذف کریں',
@@ -4487,7 +4499,9 @@
           },
           toast: {
             jobPublished: 'ماشاءاللہ! ملازمت 30 روزہ میعاد کے ساتھ شائع ہو گئی ہے۔ اپنا خفیہ پن کوڈ محفوظ رکھیں۔',
+            jobUpdated: 'آپ کے اشتہار میں کی گئی تبدیلیاں کامیابی سے محفوظ ہو گئیں۔',
             profilePublished: 'ماشاءاللہ! آپ کے کوائف 30 روزہ میعاد کے ساتھ درج کر لیے گئے ہیں۔',
+            profileUpdated: 'آپ کی پروفائل میں کی گئی تبدیلیاں کامیابی سے محفوظ ہو گئیں۔',
             listingDeletedUser: 'آپ کا اشتہار مستقل طور پر حذف کر دیا گیا ہے۔',
             listingDeletedAdmin: 'ایڈمن نے ریکارڈ کامیابی سے حذف کر دیا ہے۔',
             statusFulfilled: 'اسٹیٹس "ضرورت پوری ہو گئی" پر تبدیل کر دیا گیا۔',
@@ -4801,6 +4815,8 @@
             logoLabelMadrasa: 'شعار المدرسة أو صورتها (اختياري)',
             logoLabelMosque: 'صورة المسجد أو شعاره (اختياري)',
             logoHint: 'اختر شعاراً أو صورة واضحة (يتم ضغطها تلقائياً؛ عند الترك يظهر الحرف الأول للاسم)',
+            editHeading: 'تعديل بيانات الإعلان',
+            updateBtn: 'حفظ التعديلات',
             submitBtn: 'نشر الإعلان (صلاحية 30 يوماً)'
           },
           teacherForm: {
@@ -4841,6 +4857,8 @@
             photoLabelTeacher: 'صورة المعلم / الأستاذ (اختياري)',
             photoLabelImam: 'صورة الإمام والخطيب (اختياري)',
             photoHint: 'يمكنك إرفاق صورة شخصية واضحة اختيارياً (يتم ضغطها تلقائياً وتبقى اختيارية تماماً)',
+            editHeading: 'تعديل بيانات الملف الشخصي',
+            updateBtn: 'حفظ التعديلات',
             submitBtn: 'نشر الملف الشخصي (صلاحية 30 يوماً)'
           },
           mediaForm: {
@@ -4882,6 +4900,7 @@
             expiryInfo: 'تاريخ النشر: {date} • المتبقي: {days} يوم',
             toggleToActive: 'تغيير الحالة (إعادة تفعيل / الاحتياج قائم)',
             toggleToFulfilled: 'تغيير الحالة (تم استيفاء الاحتياج / إغلاق)',
+            editBtn: 'تعديل البيانات والمعلومات',
             deleteAskBtn: 'حذف الإعلان فوراً',
             deleteConfirmMsg: 'هل أنت متأكد من رغبتك في حذف هذا الإعلان نهائياً؟',
             deleteYes: 'نعم، احذف',
@@ -4990,7 +5009,9 @@
           },
           toast: {
             jobPublished: 'ما شاء الله! تم نشر الشاغر بصلاحية 30 يوماً. احتفظ برمز PIN السري.',
+            jobUpdated: 'تم حفظ التعديلات على إعلانك بنجاح.',
             profilePublished: 'ما شاء الله! تم تسجيل ملفك الشخصي بصلاحية 30 يوماً.',
+            profileUpdated: 'تم حفظ التعديلات على ملفك الشخصي بنجاح.',
             listingDeletedUser: 'تم حذف إعلانك نهائياً.',
             listingDeletedAdmin: 'قام المشرف بحذف السجل بنجاح.',
             statusFulfilled: 'تم تغيير الحالة إلى "تم استيفاء الاحتياج".',
@@ -5304,6 +5325,8 @@
             logoLabelMadrasa: 'Madrasa Logo or Photo (Optional)',
             logoLabelMosque: 'Mosque Photo or Logo (Optional)',
             logoHint: 'Upload a clear logo or photo (auto-compressed to WebP; optional — initials show if skipped)',
+            editHeading: 'Edit Listing Details',
+            updateBtn: 'Save Changes',
             submitBtn: 'Publish Listing (30-Day Validity)'
           },
           teacherForm: {
@@ -5344,6 +5367,8 @@
             photoLabelTeacher: 'Teacher Photo (Optional)',
             photoLabelImam: 'Imam / Khateeb Photo (Optional)',
             photoHint: 'Optionally attach a clear profile photo (auto-compressed; completely optional)',
+            editHeading: 'Edit Profile Details',
+            updateBtn: 'Save Changes',
             submitBtn: 'Publish Profile (30-Day Validity)'
           },
           mediaForm: {
@@ -5385,6 +5410,7 @@
             expiryInfo: 'Published: {date} • Days Left: {days} days',
             toggleToActive: 'Switch Status (Re-open / Active)',
             toggleToFulfilled: 'Switch Status (Mark Fulfilled / Closed)',
+            editBtn: 'Edit Listing / Profile Details',
             deleteAskBtn: 'Permanently Delete Listing',
             deleteConfirmMsg: 'Are you sure you want to permanently delete this listing?',
             deleteYes: 'Yes, Delete',
@@ -5493,7 +5519,9 @@
           },
           toast: {
             jobPublished: 'Vacancy published with 30-day validity! Please keep your 4-digit Secret PIN safe.',
+            jobUpdated: 'Your listing changes have been saved successfully.',
             profilePublished: 'Profile published with 30-day validity! Please keep your Secret PIN safe.',
+            profileUpdated: 'Your profile changes have been saved successfully.',
             listingDeletedUser: 'Your listing has been permanently deleted.',
             listingDeletedAdmin: 'Record deleted by Admin.',
             statusFulfilled: 'Status updated to "Fulfilled (Closed)".',
@@ -5807,6 +5835,8 @@
             logoLabelMadrasa: 'मदरसा लोगो या फ़ोटो (वैकल्पिक)',
             logoLabelMosque: 'मस्जिद की फ़ोटो या लोगो (वैकल्पिक)',
             logoHint: 'स्पष्ट लोगो या फ़ोटो चुनें (स्वतः कंप्रेस हो जाएगी; खाली छोड़ने पर नाम का पहला अक्षर दिखेगा)',
+            editHeading: 'रिक्ति विवरण संपादित करें',
+            updateBtn: 'बदलाव सहेजें',
             submitBtn: 'सूची प्रकाशित करें (30-दिन वैधता)'
           },
           teacherForm: {
@@ -5847,6 +5877,8 @@
             photoLabelTeacher: 'शिक्षक / मुदर्रिस की फ़ोटो (वैकल्पिक)',
             photoLabelImam: 'इमाम व खतीब की फ़ोटो (वैकल्पिक)',
             photoHint: 'चाहें तो अपनी स्पष्ट फ़ोटो लगाएँ (पूरी तरह वैकल्पिक है; स्वतः छोटे आकार में सेव होगी)',
+            editHeading: 'प्रोफ़ाइल विवरण संपादित करें',
+            updateBtn: 'बदलाव सहेजें',
             submitBtn: 'प्रोफ़ाइल प्रकाशित करें (30-दिन वैधता)'
           },
           mediaForm: {
@@ -5888,6 +5920,7 @@
             expiryInfo: 'प्रकाशित: {date} • शेष दिन: {days} दिन',
             toggleToActive: 'स्थिति बदलें (पुनः खोलें / सक्रिय)',
             toggleToFulfilled: 'स्थिति बदलें (पूर्ण / बंद करें)',
+            editBtn: 'विवरण संपादित करें / बदलें',
             deleteAskBtn: 'सूची स्थायी रूप से हटाएँ',
             deleteConfirmMsg: 'क्या आप वाकई इस सूची को स्थायी रूप से हटाना चाहते हैं?',
             deleteYes: 'हाँ, हटाएँ',
@@ -5996,7 +6029,9 @@
           },
           toast: {
             jobPublished: 'रिक्ति 30-दिन की वैधता के साथ प्रकाशित! कृपया अपना 4-अंकों का गुप्त पिन सुरक्षित रखें।',
+            jobUpdated: 'आपकी सूची के बदलाव सफलतापूर्वक सहेजे गए।',
             profilePublished: 'प्रोफ़ाइल 30-दिन की वैधता के साथ प्रकाशित! कृपया अपना गुप्त पिन सुरक्षित रखें।',
+            profileUpdated: 'आपकी प्रोफ़ाइल के बदलाव सफलतापूर्वक सहेजे गए।',
             listingDeletedUser: 'आपकी सूची स्थायी रूप से हटा दी गई है।',
             listingDeletedAdmin: 'रिकॉर्ड एडमिन द्वारा हटा दिया गया।',
             statusFulfilled: 'स्थिति "पूर्ण (बंद)" में अपडेट की गई।',
@@ -7591,6 +7626,62 @@
         return updated;
       }
 
+      async function dbUpdateRecord(table, id, recordPayload) {
+        const isListings = table === 'listings';
+        const storageKey = isListings ? STORAGE_KEYS.listings : STORAGE_KEYS.profiles;
+        const fallback = isListings ? INITIAL_LISTINGS : INITIAL_PROFILES;
+        const mediaField = getMediaFieldForTable(table);
+        const mediaUrl = sanitizeImageUrl(recordPayload && recordPayload[mediaField] ? recordPayload[mediaField] : '');
+        const patch = { ...(recordPayload || {}) };
+        if (mediaUrl) patch[mediaField] = mediaUrl;
+        else delete patch[mediaField];
+
+        let cloudSaved = false;
+        if (isSupabaseConfigured()) {
+          try {
+            const res = await supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${encodeURIComponent(id)}`, {
+              method: 'PATCH',
+              headers: {
+                apikey: SUPABASE_KEY,
+                Authorization: `Bearer ${SUPABASE_KEY}`,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify(recordToDbRow(table, patch))
+            });
+            if (res.ok) {
+              cloudSaved = true;
+            } else {
+              console.warn(`Supabase dbUpdateRecord(${table}) queued local update:`, res.status);
+            }
+          } catch (err) {
+            console.warn(`Supabase dbUpdateRecord(${table}) kept local update:`, err);
+          }
+        }
+
+        if (mediaUrl) {
+          await saveRecordMedia(id, mediaUrl);
+        } else {
+          await clearRecordMedia(id);
+        }
+
+        const current = readLocalCollection(storageKey, fallback);
+        let updatedRecord = null;
+        const updated = current.map((item) => {
+          if (item.id !== id) return item;
+          const next = { ...item, ...patch, _pendingSync: !cloudSaved };
+          if (!mediaUrl) delete next[mediaField];
+          updatedRecord = next;
+          return next;
+        });
+        writeLocalCollection(storageKey, updated);
+        lastLiveSignature = computeFeedSignature(
+          isListings ? updated : state.listings,
+          isListings ? state.profiles : updated
+        );
+        if (cloudSaved) notifyCrossDeviceChange(table, 'update', id);
+        return { record: updatedRecord, list: updated };
+      }
+
       async function dbUpdateStatus(table, id, newStatus, extraUpdates = {}) {
         const isListings = table === 'listings';
         const storageKey = isListings ? STORAGE_KEYS.listings : STORAGE_KEYS.profiles;
@@ -7630,6 +7721,62 @@
           isListings ? state.profiles : updated
         );
         return updated;
+      }
+
+      async function dbUpdateRecord(table, id, recordPayload) {
+        const isListings = table === 'listings';
+        const storageKey = isListings ? STORAGE_KEYS.listings : STORAGE_KEYS.profiles;
+        const fallback = isListings ? INITIAL_LISTINGS : INITIAL_PROFILES;
+        const mediaField = getMediaFieldForTable(table);
+        const mediaUrl = sanitizeImageUrl(recordPayload && recordPayload[mediaField] ? recordPayload[mediaField] : '');
+        const patch = { ...(recordPayload || {}) };
+        if (mediaUrl) patch[mediaField] = mediaUrl;
+        else delete patch[mediaField];
+
+        let cloudSaved = false;
+        if (isSupabaseConfigured()) {
+          try {
+            const res = await supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${encodeURIComponent(id)}`, {
+              method: 'PATCH',
+              headers: {
+                apikey: SUPABASE_KEY,
+                Authorization: `Bearer ${SUPABASE_KEY}`,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify(recordToDbRow(table, patch))
+            });
+            if (res.ok) {
+              cloudSaved = true;
+            } else {
+              console.warn(`Supabase dbUpdateRecord(${table}) queued local update:`, res.status);
+            }
+          } catch (err) {
+            console.warn(`Supabase dbUpdateRecord(${table}) kept local update:`, err);
+          }
+        }
+
+        if (mediaUrl) {
+          await saveRecordMedia(id, mediaUrl);
+        } else {
+          await clearRecordMedia(id);
+        }
+
+        const current = readLocalCollection(storageKey, fallback);
+        let updatedRecord = null;
+        const updated = current.map((item) => {
+          if (item.id !== id) return item;
+          const next = { ...item, ...patch, _pendingSync: !cloudSaved };
+          if (!mediaUrl) delete next[mediaField];
+          updatedRecord = next;
+          return next;
+        });
+        writeLocalCollection(storageKey, updated);
+        lastLiveSignature = computeFeedSignature(
+          isListings ? updated : state.listings,
+          isListings ? state.profiles : updated
+        );
+        if (cloudSaved) notifyCrossDeviceChange(table, 'update', id);
+        return { record: updatedRecord, list: updated };
       }
 
       function clearSampleMockData() {
@@ -7759,6 +7906,8 @@
         isAdmin: false,
         pendingAdminDeleteId: null,
         managingTarget: null, // { table: 'listings'|'profiles', id: string }
+        editingJobId: null,
+        editingProfileId: null,
         activeJobDetailId: null,
         activeTeacherDetailId: null,
         cloudConnected: true,
@@ -7898,6 +8047,7 @@
         manageExpiryInfo: document.getElementById('manage-expiry-info'),
         manageToggleStatusBtn: document.getElementById('manage-toggle-status-btn'),
         manageToggleStatusLabel: document.getElementById('manage-toggle-status-label'),
+        manageEditBtn: document.getElementById('manage-edit-btn'),
         manageDeleteAskBtn: document.getElementById('manage-delete-ask-btn'),
         manageDeleteConfirmBox: document.getElementById('manage-delete-confirm-box'),
         manageDeleteConfirmBtn: document.getElementById('manage-delete-confirm-btn'),
@@ -8360,6 +8510,8 @@
         dialogs.forEach((dlg) => {
           dlg.addEventListener('close', () => {
             dlg.returnValue = '';
+            if (dlg.id === 'post-job-dialog') state.editingJobId = null;
+            if (dlg.id === 'register-teacher-dialog') state.editingProfileId = null;
           });
         });
 
@@ -8427,11 +8579,13 @@
         const headingEl = document.getElementById('post-job-heading');
         const subtitleEl = document.getElementById('post-job-subtitle');
         const logoHeadingEl = document.getElementById('job-logo-heading');
+        const submitBtnEl = document.getElementById('job-submit-btn');
 
         if (isMosque) {
-          headingEl.textContent = t('jobForm.headingMosque');
+          headingEl.textContent = state.editingJobId ? t('jobForm.editHeading') : t('jobForm.headingMosque');
           subtitleEl.textContent = t('jobForm.subtitleMosque');
           if (logoHeadingEl) logoHeadingEl.textContent = t('jobForm.logoLabelMosque');
+          if (submitBtnEl) submitBtnEl.textContent = t(state.editingJobId ? 'jobForm.updateBtn' : 'jobForm.submitBtn');
           madrasaLabel.innerHTML = `${escapeHtml(t('jobForm.madrasaLabelMosque'))} <span class="text-red-600" aria-hidden="true">*</span>`;
           madrasaInput.placeholder = t('jobForm.madrasaPlaceholderMosque');
           titleInput.placeholder = t('jobForm.titlePlaceholderMosque');
@@ -8440,9 +8594,10 @@
             dom.jobDepartmentSelect.value = 'شعبۂ امامت و خطابت';
           }
         } else {
-          headingEl.textContent = t('jobForm.headingMadrasa');
+          headingEl.textContent = state.editingJobId ? t('jobForm.editHeading') : t('jobForm.headingMadrasa');
           subtitleEl.textContent = t('jobForm.subtitleMadrasa');
           if (logoHeadingEl) logoHeadingEl.textContent = t('jobForm.logoLabelMadrasa');
+          if (submitBtnEl) submitBtnEl.textContent = t(state.editingJobId ? 'jobForm.updateBtn' : 'jobForm.submitBtn');
           madrasaLabel.innerHTML = `${escapeHtml(t('jobForm.madrasaLabel'))} <span class="text-red-600" aria-hidden="true">*</span>`;
           madrasaInput.placeholder = t('jobForm.madrasaPlaceholder');
           titleInput.placeholder = t('jobForm.titlePlaceholderMadrasa');
@@ -8477,11 +8632,13 @@
         const salaryLabel = document.getElementById('teacher-salary-label');
         const subjectsInput = document.getElementById('teacher-subjects');
         const photoHeadingEl = document.getElementById('teacher-photo-heading');
+        const submitBtnEl = document.getElementById('teacher-submit-btn');
 
         if (isImam) {
-          headingEl.textContent = t('teacherForm.headingImam');
+          headingEl.textContent = state.editingProfileId ? t('teacherForm.editHeading') : t('teacherForm.headingImam');
           subtitleEl.textContent = t('teacherForm.subtitleImam');
           if (photoHeadingEl) photoHeadingEl.textContent = t('teacherForm.photoLabelImam');
+          if (submitBtnEl) submitBtnEl.textContent = t(state.editingProfileId ? 'teacherForm.updateBtn' : 'teacherForm.submitBtn');
           nameLabel.innerHTML = `${escapeHtml(t('teacherForm.nameLabelImam'))} <span class="text-red-600" aria-hidden="true">*</span>`;
           expLabel.innerHTML = `${escapeHtml(t('teacherForm.expLabelImam'))} <span class="text-red-600" aria-hidden="true">*</span>`;
           salaryLabel.textContent = t('teacherForm.salaryLabelImam');
@@ -8490,9 +8647,10 @@
             dom.teacherDepartmentSelect.value = 'شعبۂ امامت و خطابت';
           }
         } else {
-          headingEl.textContent = t('teacherForm.headingTeacher');
+          headingEl.textContent = state.editingProfileId ? t('teacherForm.editHeading') : t('teacherForm.headingTeacher');
           subtitleEl.textContent = t('teacherForm.subtitleTeacher');
           if (photoHeadingEl) photoHeadingEl.textContent = t('teacherForm.photoLabelTeacher');
+          if (submitBtnEl) submitBtnEl.textContent = t(state.editingProfileId ? 'teacherForm.updateBtn' : 'teacherForm.submitBtn');
           nameLabel.innerHTML = `${escapeHtml(t('teacherForm.nameLabelTeacher'))} <span class="text-red-600" aria-hidden="true">*</span>`;
           expLabel.innerHTML = `${escapeHtml(t('teacherForm.expLabelTeacher'))} <span class="text-red-600" aria-hidden="true">*</span>`;
           salaryLabel.textContent = t('teacherForm.salaryLabelTeacher');
@@ -8602,6 +8760,38 @@
 
         return {
           getValue: () => uploadedDataUrl || sanitizeImageUrl(urlInput ? urlInput.value : ''),
+          setValue: (url) => {
+            const clean = sanitizeImageUrl(url);
+            if (!clean) {
+              uploadedDataUrl = '';
+              if (fileInput) fileInput.value = '';
+              if (urlInput) {
+                urlInput.value = '';
+                setFieldError(urlInput, '');
+              }
+              setStatus('');
+              renderPreview();
+              return;
+            }
+            if (clean.startsWith('data:image/')) {
+              uploadedDataUrl = clean;
+              if (fileInput) fileInput.value = '';
+              if (urlInput) {
+                urlInput.value = '';
+                setFieldError(urlInput, '');
+              }
+              setStatus(t('mediaForm.ready'));
+            } else {
+              uploadedDataUrl = '';
+              if (fileInput) fileInput.value = '';
+              if (urlInput) {
+                urlInput.value = clean;
+                setFieldError(urlInput, '');
+              }
+              setStatus('');
+            }
+            renderPreview();
+          },
           isProcessing: () => processing,
           refreshLabels: () => renderPreview(),
           reset: () => {
@@ -8620,17 +8810,78 @@
       let jobMediaUploader = null;
       let teacherMediaUploader = null;
 
+      function formatPhoneForEdit(rawPhone, countryCode = 'IN') {
+        const digits = String(rawPhone || '').replace(/\D/g, '');
+        if (!digits) return '';
+        if (countryCode === 'IN' && digits.length === 12 && digits.startsWith('91')) {
+          return digits.slice(2);
+        }
+        return '+' + digits;
+      }
+
       function openPostJobModal(defaultMode) {
         const mode = defaultMode || (state.activeTab === 'mosques' ? 'mosque' : 'madrasa');
+        state.editingJobId = null;
+        dom.postJobForm.reset();
         clearFormValidation(dom.postJobForm);
         if (jobMediaUploader) jobMediaUploader.reset();
         const salaryBox = document.getElementById('job-salary-negotiable');
         const salaryInput = document.getElementById('job-salary');
+        if (salaryBox) salaryBox.checked = false;
         if (salaryInput) {
-          salaryInput.disabled = Boolean(salaryBox && salaryBox.checked);
+          salaryInput.disabled = false;
         }
         applyCountryDefaultsToJobForm(state.activeCountry, { setSelect: true });
         setJobModalMode(mode, { syncDepartment: true });
+        dom.postJobDialog.showModal();
+      }
+
+      function openEditJobModal(job) {
+        if (!job) return;
+        state.editingJobId = job.id;
+        dom.postJobForm.reset();
+        clearFormValidation(dom.postJobForm);
+
+        const mode = isMosqueJob(job) ? 'mosque' : 'madrasa';
+        const countryCode = (job.country || state.activeCountry || 'IN').toUpperCase();
+        applyCountryDefaultsToJobForm(countryCode, { setSelect: true });
+        setJobModalMode(mode, { syncDepartment: false });
+
+        if (dom.jobCurrencySelect && job.currency) {
+          dom.jobCurrencySelect.value = job.currency.toUpperCase();
+        }
+        document.getElementById('job-madrasa').value = job.madrasa || '';
+        dom.jobPhoneInput.value = formatPhoneForEdit(job.phone, countryCode);
+        dom.jobLocationInput.value = job.location || '';
+        dom.jobDepartmentSelect.value = job.department || '';
+        document.getElementById('job-title').value = job.title || '';
+
+        const salaryBox = document.getElementById('job-salary-negotiable');
+        const salaryInput = document.getElementById('job-salary');
+        const rawSal = String(job.salary || '').trim();
+        const isNeg = !rawSal || KNOWN_SALARY_NEGOTIABLE_SET.has(rawSal) || KNOWN_SALARY_NEGOTIABLE_SET.has(rawSal.toLowerCase());
+        if (salaryBox && salaryInput) {
+          salaryBox.checked = isNeg;
+          salaryInput.disabled = isNeg;
+          salaryInput.value = isNeg ? '' : rawSal;
+        }
+
+        document.getElementById('job-secret-pin').value = job.secret_pin || '';
+
+        const facSet = new Set(Array.isArray(job.facilities) ? job.facilities : []);
+        dom.postJobForm.querySelectorAll('input[name="facilities"]').forEach((cb) => {
+          cb.checked = facSet.has(cb.value);
+        });
+
+        const respSet = new Set(Array.isArray(job.responsibilities) ? job.responsibilities : []);
+        dom.postJobForm.querySelectorAll('input[name="responsibilities"]').forEach((cb) => {
+          cb.checked = respSet.has(cb.value);
+        });
+
+        document.getElementById('job-requirements').value = job.requirements || '';
+        if (jobMediaUploader) {
+          jobMediaUploader.setValue(job.institutionLogoUrl || job.institution_logo_url || job.logoUrl || '');
+        }
         dom.postJobDialog.showModal();
       }
 
@@ -8655,10 +8906,57 @@
 
       function openRegisterTeacherModal(defaultMode) {
         const mode = defaultMode || (state.activeTab === 'mosques' ? 'imam' : 'teacher');
+        state.editingProfileId = null;
+        dom.registerTeacherForm.reset();
         clearFormValidation(dom.registerTeacherForm);
         if (teacherMediaUploader) teacherMediaUploader.reset();
         applyCountryDefaultsToTeacherForm(state.activeCountry, { setSelect: true });
         setTeacherModalMode(mode, { syncDepartment: true });
+        dom.registerTeacherDialog.showModal();
+      }
+
+      function openEditTeacherModal(profile) {
+        if (!profile) return;
+        state.editingProfileId = profile.id;
+        dom.registerTeacherForm.reset();
+        clearFormValidation(dom.registerTeacherForm);
+
+        const mode = isImamProfile(profile) ? 'imam' : 'teacher';
+        const countryCode = (profile.country || state.activeCountry || 'IN').toUpperCase();
+        applyCountryDefaultsToTeacherForm(countryCode, { setSelect: true });
+        setTeacherModalMode(mode, { syncDepartment: false });
+
+        if (dom.teacherCurrencySelect && profile.currency) {
+          dom.teacherCurrencySelect.value = profile.currency.toUpperCase();
+        }
+        document.getElementById('teacher-name').value = profile.name || '';
+        dom.teacherPhoneInput.value = formatPhoneForEdit(profile.phone, countryCode);
+        document.getElementById('teacher-qual-category').value = profile.qualCategory || '';
+        document.getElementById('teacher-degree').value = profile.degree || '';
+        document.getElementById('teacher-experience').value = String(profile.experienceYears ?? 0);
+        dom.teacherDepartmentSelect.value = profile.department || '';
+        dom.teacherCityInput.value = profile.city || '';
+
+        const rawSal = String(profile.desiredSalary || '').trim();
+        const isMutual = !rawSal || KNOWN_MUTUAL_CONSULTATION_SET.has(rawSal) || KNOWN_MUTUAL_CONSULTATION_SET.has(rawSal.toLowerCase());
+        document.getElementById('teacher-salary').value = isMutual ? '' : rawSal;
+        document.getElementById('teacher-secret-pin').value = profile.secret_pin || '';
+
+        if (mode === 'imam') {
+          dom.imamTajweed.value = profile.tajweedLevel || '';
+          dom.imamDarsLevel.value = profile.darsLevel || '';
+          dom.imamPreferredLocation.value = profile.preferredLocation || '';
+        }
+
+        const subjectsArr = Array.isArray(profile.subjects) ? profile.subjects : (profile.subjects ? [profile.subjects] : []);
+        document.getElementById('teacher-subjects').value = subjectsArr.join('، ');
+
+        const rawBio = String(profile.bio || '').trim();
+        document.getElementById('teacher-bio').value = (rawBio === 'اخلاص و محنت کے ساتھ خدمت کے لیے دستیاب۔') ? '' : rawBio;
+
+        if (teacherMediaUploader) {
+          teacherMediaUploader.setValue(profile.profilePhotoUrl || profile.photo || profile.photoUrl || profile.imageUrl || profile.avatarUrl || '');
+        }
         dom.registerTeacherDialog.showModal();
       }
 
@@ -10436,16 +10734,21 @@
               institutionLogoUrl: logoUrl
             };
 
-            const { record, list } = await dbInsert('listings', payload);
+            const isEditing = Boolean(state.editingJobId);
+            const editId = state.editingJobId;
+            const { record, list } = isEditing
+              ? await dbUpdateRecord('listings', editId, payload)
+              : await dbInsert('listings', payload);
             state.listings = list;
-            state.recentHighlightId = record.id;
+            state.recentHighlightId = record ? record.id : (editId || null);
 
-            if (!matchesGeoScope(record, state.geoScope, state.activeCountry)) {
+            if (record && !matchesGeoScope(record, state.geoScope, state.activeCountry)) {
               state.geoScope = (isCorridorCountry(record.country) && isCorridorCountry(state.activeCountry)) ? 'corridor' : 'global';
               state.hasUserChosenScope = true;
               saveGeoStateToStorage();
             }
 
+            state.editingJobId = null;
             dom.postJobForm.reset();
             if (jobMediaUploader) jobMediaUploader.reset();
             if (salaryInputEl) salaryInputEl.disabled = false;
@@ -10457,7 +10760,7 @@
             renderAllViews();
             translateLoadedRecordsForLang(state.lang);
 
-            showToast(t('toast.jobPublished'));
+            showToast(t(isEditing ? 'toast.jobUpdated' : 'toast.jobPublished'));
           });
         });
 
@@ -10506,16 +10809,21 @@
               profilePhotoUrl: photoUrl
             };
 
-            const { record, list } = await dbInsert('profiles', payload);
+            const isEditing = Boolean(state.editingProfileId);
+            const editId = state.editingProfileId;
+            const { record, list } = isEditing
+              ? await dbUpdateRecord('profiles', editId, payload)
+              : await dbInsert('profiles', payload);
             state.profiles = list;
-            state.recentHighlightId = record.id;
+            state.recentHighlightId = record ? record.id : (editId || null);
 
-            if (!matchesGeoScope(record, state.geoScope, state.activeCountry)) {
+            if (record && !matchesGeoScope(record, state.geoScope, state.activeCountry)) {
               state.geoScope = (isCorridorCountry(record.country) && isCorridorCountry(state.activeCountry)) ? 'corridor' : 'global';
               state.hasUserChosenScope = true;
               saveGeoStateToStorage();
             }
 
+            state.editingProfileId = null;
             dom.registerTeacherForm.reset();
             if (teacherMediaUploader) teacherMediaUploader.reset();
             dom.registerTeacherDialog.close('submitted');
@@ -10526,7 +10834,7 @@
             renderAllViews();
             translateLoadedRecordsForLang(state.lang);
 
-            showToast(t('toast.profilePublished'));
+            showToast(t(isEditing ? 'toast.profileUpdated' : 'toast.profilePublished'));
           });
         });
 
@@ -10561,6 +10869,20 @@
             setFieldError(dom.managePinInput, '');
           }
         });
+
+        if (dom.manageEditBtn) {
+          dom.manageEditBtn.addEventListener('click', () => {
+            const record = getManagedRecord();
+            if (!record || !state.managingTarget) return;
+            const { table } = state.managingTarget;
+            dom.manageListingDialog.close('edit');
+            if (table === 'listings') {
+              openEditJobModal(record);
+            } else {
+              openEditTeacherModal(record);
+            }
+          });
+        }
 
         dom.manageToggleStatusBtn.addEventListener('click', async () => {
           const record = getManagedRecord();
