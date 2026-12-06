@@ -46,3 +46,16 @@ create policy "portal update app_settings" on public.app_settings for update usi
 -- ensure verified column exists on older schemas
 alter table public.listings add column if not exists verified boolean default false;
 alter table public.profiles add column if not exists verified boolean default false;
+
+-- enable realtime postgres_changes when available
+do $$
+begin
+  alter publication supabase_realtime add table public.listings;
+exception when duplicate_object or undefined_object then null;
+end $$;
+
+do $$
+begin
+  alter publication supabase_realtime add table public.profiles;
+exception when duplicate_object or undefined_object then null;
+end $$;

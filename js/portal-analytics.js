@@ -23,7 +23,9 @@
       const factory =
         (window.supabase && typeof window.supabase.createClient === 'function' && window.supabase.createClient) || null;
       if (!factory) return null;
-      supabaseClient = factory(SUPABASE_URL, SUPABASE_ANON_KEY);
+      supabaseClient = factory(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        realtime: { params: { eventsPerSecond: 10 } }
+      });
       // Compatibility alias: snippets referencing `supabaseClient`.
       window.supabaseClient = supabaseClient;
       return supabaseClient;

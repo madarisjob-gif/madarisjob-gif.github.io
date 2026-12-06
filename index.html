@@ -6456,8 +6456,6 @@
         if (!ids.includes(id)) { ids.push(id); writeSyncedRecordIds(ids); }
       }
 
-      // Merge cloud + local by id. Local wins for the same id and deletions are
-      // remembered, so nothing the user saved can silently disappear.
       function mergeDbRecords(localList, cloudList, cloudOk = false) {
         const deleted = new Set(readDeletedRecordIds());
         const synced = new Set(readSyncedRecordIds());
@@ -6465,7 +6463,9 @@
         const byId = new Map();
         (cloudList || []).forEach((item) => {
           if (item && item.id && !deleted.has(item.id)) {
-            byId.set(item.id, item);
+            const cleanItem = { ...item };
+            delete cleanItem._pendingSync;
+            byId.set(item.id, cleanItem);
             markSyncedRecordId(item.id);
           }
         });
@@ -6473,6 +6473,8 @@
           if (!item || !item.id || deleted.has(item.id)) return;
           // Gone from a successful cloud read but synced before => deleted remotely.
           if (cloudOk && !cloudIds.has(item.id) && synced.has(item.id)) return;
+          // Prefer fresh cloud copy when synced cleanly; keep local only if offline edits pending.
+          if (cloudOk && cloudIds.has(item.id) && !item._pendingSync) return;
           byId.set(item.id, item);
         });
         return Array.from(byId.values()).sort((a, b) =>
@@ -6480,27 +6482,293 @@
         );
       }
 
-      function pushMissingRecordsToCloud(table, records, cloudRecords) {
-        if (!isSupabaseConfigured()) return;
+      async function supabaseFetchWithRetry(url, options = {}, { retries = 2, timeoutMs = 8000 } = {}) {
+        let lastErr = null;
+        for (let attempt = 0; attempt <= retries; attempt++) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), timeoutMs);
+          try {
+            const mergedHeaders = {
+              'Cache-Control': 'no-cache, no-store',
+              ...(options.headers || {})
+            };
+            const res = await fetch(url, {
+              ...options,
+              cache: 'no-store',
+              headers: mergedHeaders,
+              signal: controller.signal
+            });
+            clearTimeout(timer);
+            if (res.ok || (res.status >= 400 && res.status < 500 && res.status !== 408 && res.status !== 429)) {
+              if (res.ok && !state.cloudConnected) {
+                state.cloudConnected = true;
+                updateStorageBadge();
+              }
+              return res;
+            }
+            lastErr = new Error(`HTTP ${res.status}`);
+          } catch (err) {
+            clearTimeout(timer);
+            lastErr = err;
+          }
+          if (attempt < retries) {
+            await new Promise((r) => setTimeout(r, 350 * (attempt + 1)));
+          }
+        }
+        if (state.cloudConnected) {
+          state.cloudConnected = false;
+          updateStorageBadge();
+        }
+        throw lastErr || new Error('Supabase network unavailable');
+      }
+
+      async function flushPendingCloudDeletes() {
+        if (!isSupabaseConfigured() || navigator.onLine === false) return;
+        const pendingDeletes = readDeletedRecordIds();
+        if (!pendingDeletes.length) return;
+        const headers = { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` };
+        for (const id of pendingDeletes.slice(0, 30)) {
+          const table = String(id).startsWith('profile-') ? 'profiles' : 'listings';
+          try {
+            const res = await supabaseFetchWithRetry(
+              `${SUPABASE_URL}/rest/v1/${table}?id=eq.${encodeURIComponent(id)}`,
+              { method: 'DELETE', headers },
+              { retries: 1, timeoutMs: 6000 }
+            );
+            if (res.ok) unmarkDeletedRecordId(id);
+          } catch (err) {}
+        }
+      }
+
+      async function pushMissingRecordsToCloud(table, records, cloudRecords) {
+        if (!isSupabaseConfigured() || navigator.onLine === false) return 0;
         const synced = new Set(readSyncedRecordIds());
         const cloudIds = new Set((cloudRecords || []).map((item) => item && item.id).filter(Boolean));
         const pending = (records || []).filter((item) =>
-          item && item.id && !item.is_sample && !cloudIds.has(item.id) && !synced.has(item.id)
+          item && item.id && !item.is_sample && (item._pendingSync || (!cloudIds.has(item.id) && !synced.has(item.id)))
         );
-        if (!pending.length) return;
+        if (!pending.length) return 0;
         const headers = {
           apikey: SUPABASE_KEY,
           Authorization: `Bearer ${SUPABASE_KEY}`,
           'Content-Type': 'application/json',
-          Prefer: 'resolution=merge-duplicates'
+          Prefer: 'resolution=merge-duplicates,return=minimal'
         };
-        pending.slice(0, 50).forEach((record) => {
-          fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
-            method: 'POST',
-            headers,
-            body: JSON.stringify(recordToDbRow(table, record))
-          }).catch((err) => console.warn(`Supabase background sync(${table}) skipped:`, err));
+        let pushedCount = 0;
+        for (const record of pending.slice(0, 50)) {
+          try {
+            const res = await supabaseFetchWithRetry(
+              `${SUPABASE_URL}/rest/v1/${table}`,
+              { method: 'POST', headers, body: JSON.stringify(recordToDbRow(table, record)) },
+              { retries: 1, timeoutMs: 7000 }
+            );
+            if (res.ok) {
+              delete record._pendingSync;
+              markSyncedRecordId(record.id);
+              pushedCount++;
+            }
+          } catch (err) {
+            console.warn(`Supabase background sync(${table}) queued:`, err);
+          }
+        }
+        if (pushedCount > 0) {
+          const storageKey = table === 'listings' ? STORAGE_KEYS.listings : STORAGE_KEYS.profiles;
+          writeLocalCollection(storageKey, records);
+          notifyCrossDeviceChange(table, 'sync', 'batch');
+        }
+        return pushedCount;
+      }
+
+      let portalTabChannel = null;
+      let portalRealtimeChannel = null;
+      let realtimeReconnectTimer = null;
+      let realtimeReconnectAttempt = 0;
+      let cloudSyncInFlight = false;
+      let cloudSyncQueued = false;
+      let lastCloudSyncAt = 0;
+      let lastLiveSignature = '';
+
+      function computeFeedSignature(listings, profiles) {
+        const pack = (arr) => (arr || []).map((x) => `${x.id}|${x.status || ''}|${x.verified ? 1 : 0}|${x.created_at || ''}|${x.title || x.name || ''}|${x.salary || x.desiredSalary || ''}`).join(';');
+        return pack(listings) + '##' + pack(profiles);
+      }
+
+      function getPortalSupabaseClient() {
+        try {
+          if (window.supabaseClient) return window.supabaseClient;
+          if (window.supabase && typeof window.supabase.createClient === 'function' && isSupabaseConfigured()) {
+            window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+              realtime: { params: { eventsPerSecond: 10 } }
+            });
+            return window.supabaseClient;
+          }
+        } catch (err) {}
+        return null;
+      }
+
+      function notifyCrossDeviceChange(table, action, id) {
+        try {
+          if (!portalTabChannel && typeof BroadcastChannel !== 'undefined') {
+            portalTabChannel = new BroadcastChannel('madarisjob_tab_sync');
+          }
+          if (portalTabChannel) {
+            portalTabChannel.postMessage({ table, action, id, ts: Date.now() });
+          }
+        } catch (err) {}
+        try {
+          if (portalRealtimeChannel && state.realtimeConnected) {
+            portalRealtimeChannel.send({
+              type: 'broadcast',
+              event: 'portal-change',
+              payload: { table, action, id, ts: Date.now() }
+            }).catch(() => {});
+          }
+        } catch (err) {}
+      }
+
+      function scheduleCloudSync(reason = 'realtime', { immediate = false } = {}) {
+        const now = Date.now();
+        if (!immediate && reason === 'focus' && now - lastCloudSyncAt < 1800) return;
+        syncPortalDataFromCloud(reason);
+      }
+
+      async function syncPortalDataFromCloud(reason = 'auto') {
+        if (!isSupabaseConfigured()) return;
+        if (cloudSyncInFlight) {
+          cloudSyncQueued = true;
+          return;
+        }
+        cloudSyncInFlight = true;
+        try {
+          lastCloudSyncAt = Date.now();
+          await flushPendingCloudDeletes();
+          const data = await dbFetchAll();
+          const nextSig = computeFeedSignature(data.listings, data.profiles);
+          if (nextSig !== lastLiveSignature) {
+            lastLiveSignature = nextSig;
+            state.listings = data.listings;
+            state.profiles = data.profiles;
+            renderAllViews();
+            if (dom.jobDetailDialog.open && state.activeJobDetailId) {
+              openJobDetailModal(state.activeJobDetailId);
+            }
+            if (dom.teacherDetailDialog.open && state.activeTeacherDetailId) {
+              openTeacherDetailModal(state.activeTeacherDetailId);
+            }
+            translateLoadedRecordsForLang(state.lang);
+          }
+        } catch (err) {
+          console.warn(`Cloud sync(${reason}) retry scheduled:`, err);
+        } finally {
+          cloudSyncInFlight = false;
+          if (cloudSyncQueued) {
+            cloudSyncQueued = false;
+            setTimeout(() => syncPortalDataFromCloud('queued'), 250);
+          }
+        }
+      }
+
+      function scheduleRealtimeReconnect() {
+        if (realtimeReconnectTimer || !isSupabaseConfigured()) return;
+        const delayMs = Math.min(15000, 2000 * Math.pow(2, realtimeReconnectAttempt));
+        realtimeReconnectAttempt = Math.min(realtimeReconnectAttempt + 1, 4);
+        realtimeReconnectTimer = setTimeout(() => {
+          realtimeReconnectTimer = null;
+          initSupabaseRealtimeSync({ forceReconnect: true });
+        }, delayMs);
+      }
+
+      function initSupabaseRealtimeSync({ forceReconnect = false } = {}) {
+        const client = getPortalSupabaseClient();
+        if (!client) {
+          setTimeout(() => initSupabaseRealtimeSync(), 1500);
+          return;
+        }
+        if (portalRealtimeChannel) {
+          if (!forceReconnect && state.realtimeConnected) return;
+          try { client.removeChannel(portalRealtimeChannel); } catch (err) {}
+          portalRealtimeChannel = null;
+        }
+
+        const channel = client
+          .channel('madarisjob-live-sync')
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'listings' }, () => {
+            scheduleCloudSync('realtime-listings', { immediate: true });
+          })
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, () => {
+            scheduleCloudSync('realtime-profiles', { immediate: true });
+          })
+          .on('broadcast', { event: 'portal-change' }, () => {
+            scheduleCloudSync('broadcast', { immediate: true });
+          })
+          .subscribe((status) => {
+            if (status === 'SUBSCRIBED') {
+              const wasDisconnected = !state.realtimeConnected;
+              state.realtimeConnected = true;
+              realtimeReconnectAttempt = 0;
+              updateStorageBadge();
+              if (wasDisconnected) scheduleCloudSync('subscribed', { immediate: true });
+            } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+              state.realtimeConnected = false;
+              updateStorageBadge();
+              if (navigator.onLine !== false) scheduleRealtimeReconnect();
+            }
+          });
+
+        portalRealtimeChannel = channel;
+      }
+
+      function startContinuousCloudSync() {
+        if (window.__portalContinuousSyncStarted) return;
+        window.__portalContinuousSyncStarted = true;
+
+        initSupabaseRealtimeSync();
+
+        if (typeof BroadcastChannel !== 'undefined') {
+          try {
+            if (!portalTabChannel) portalTabChannel = new BroadcastChannel('madarisjob_tab_sync');
+            portalTabChannel.addEventListener('message', () => {
+              scheduleCloudSync('tab-broadcast', { immediate: true });
+            });
+          } catch (err) {}
+        }
+
+        window.addEventListener('storage', (e) => {
+          if (e.key === STORAGE_KEYS.listings || e.key === STORAGE_KEYS.profiles) {
+            scheduleCloudSync('storage-event', { immediate: true });
+          }
         });
+
+        window.addEventListener('online', () => {
+          state.cloudConnected = true;
+          updateStorageBadge();
+          initSupabaseRealtimeSync({ forceReconnect: true });
+          scheduleCloudSync('online', { immediate: true });
+        });
+
+        window.addEventListener('offline', () => {
+          state.cloudConnected = false;
+          state.realtimeConnected = false;
+          updateStorageBadge();
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            if (!state.realtimeConnected) initSupabaseRealtimeSync({ forceReconnect: true });
+            scheduleCloudSync('focus');
+          }
+        });
+
+        window.addEventListener('focus', () => {
+          if (!state.realtimeConnected) initSupabaseRealtimeSync({ forceReconnect: true });
+          scheduleCloudSync('focus');
+        });
+
+        setInterval(() => {
+          if (document.visibilityState === 'visible' && navigator.onLine !== false) {
+            syncPortalDataFromCloud('heartbeat');
+          }
+        }, 12000);
       }
 
 
@@ -6561,9 +6829,9 @@
           try {
             const headers = { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` };
             const [resListings, resProfiles, resTranslations] = await Promise.all([
-              fetch(`${SUPABASE_URL}/rest/v1/listings?select=*&order=created_at.desc`, { headers }),
-              fetch(`${SUPABASE_URL}/rest/v1/profiles?select=*&order=created_at.desc`, { headers }),
-              fetch(`${SUPABASE_URL}/rest/v1/site_collections?key=eq.${encodeURIComponent(RECORD_TRANSLATION_COLLECTION_KEY)}&select=data`, { headers }).catch(() => null)
+              supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/listings?select=*&order=created_at.desc`, { headers }),
+              supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/profiles?select=*&order=created_at.desc`, { headers }),
+              supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/site_collections?key=eq.${encodeURIComponent(RECORD_TRANSLATION_COLLECTION_KEY)}&select=data`, { headers }, { retries: 1, timeoutMs: 6000 }).catch(() => null)
             ]);
             if (resListings.ok) {
               cloudListings = (await resListings.json()).map((row) => normalizeRecordGeo(dbRowToRecord('listings', row)));
@@ -6607,9 +6875,10 @@
           ...recordPayload
         };
 
+        let syncedCloud = false;
         if (isSupabaseConfigured()) {
           try {
-            const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+            const res = await supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/${table}`, {
               method: 'POST',
               headers: {
                 apikey: SUPABASE_KEY,
@@ -6623,17 +6892,24 @@
               const [created] = await res.json();
               if (created && created.id) record.id = created.id;
               markSyncedRecordId(record.id);
+              syncedCloud = true;
             } else {
-              console.warn(`Supabase dbInsert(${table}) not stored in cloud; keeping local copy:`, res.status);
+              console.warn(`Supabase dbInsert(${table}) queued local copy:`, res.status);
             }
           } catch (err) {
             console.warn(`Supabase dbInsert(${table}) fallback to localStorage:`, err);
           }
         }
+        if (!syncedCloud) record._pendingSync = true;
 
         const current = readLocalCollection(storageKey, fallback);
         const updated = [record, ...current];
         writeLocalCollection(storageKey, updated);
+        lastLiveSignature = computeFeedSignature(
+          isListings ? updated : state.listings,
+          isListings ? state.profiles : updated
+        );
+        if (syncedCloud) notifyCrossDeviceChange(table, 'insert', record.id);
         return { record, list: updated };
       }
 
@@ -6647,14 +6923,17 @@
         markDeletedRecordId(id);
         if (isSupabaseConfigured()) {
           try {
-            const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${encodeURIComponent(id)}`, {
+            const res = await supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${encodeURIComponent(id)}`, {
               method: 'DELETE',
               headers: {
                 apikey: SUPABASE_KEY,
                 Authorization: `Bearer ${SUPABASE_KEY}`
               }
             });
-            if (res.ok) unmarkDeletedRecordId(id);
+            if (res.ok) {
+              unmarkDeletedRecordId(id);
+              notifyCrossDeviceChange(table, 'delete', id);
+            }
           } catch (err) {
             console.warn(`Supabase dbDelete(${table}) kept local deletion:`, err);
           }
@@ -6665,6 +6944,10 @@
         const current = readLocalCollection(storageKey, fallback);
         const updated = current.filter((item) => item.id !== id);
         writeLocalCollection(storageKey, updated);
+        lastLiveSignature = computeFeedSignature(
+          isListings ? updated : state.listings,
+          isListings ? state.profiles : updated
+        );
         return updated;
       }
 
@@ -6674,9 +6957,10 @@
         const fallback = isListings ? INITIAL_LISTINGS : INITIAL_PROFILES;
         const patch = { status: newStatus, ...extraUpdates };
 
+        let cloudSaved = false;
         if (isSupabaseConfigured()) {
           try {
-            const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${encodeURIComponent(id)}`, {
+            const res = await supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${encodeURIComponent(id)}`, {
               method: 'PATCH',
               headers: {
                 apikey: SUPABASE_KEY,
@@ -6685,15 +6969,26 @@
               },
               body: JSON.stringify(recordToDbRow(table, patch))
             });
-            if (!res.ok) console.warn(`Supabase dbUpdateStatus(${table}) kept local update:`, res.status);
+            if (res.ok) {
+              cloudSaved = true;
+              notifyCrossDeviceChange(table, 'update', id);
+            } else {
+              console.warn(`Supabase dbUpdateStatus(${table}) queued local update:`, res.status);
+            }
           } catch (err) {
             console.warn(`Supabase dbUpdateStatus(${table}) kept local update:`, err);
           }
         }
 
         const current = readLocalCollection(storageKey, fallback);
-        const updated = current.map((item) => (item.id === id ? { ...item, ...patch } : item));
+        const updated = current.map((item) => (
+          item.id === id ? { ...item, ...patch, _pendingSync: !cloudSaved } : item
+        ));
         writeLocalCollection(storageKey, updated);
+        lastLiveSignature = computeFeedSignature(
+          isListings ? updated : state.listings,
+          isListings ? state.profiles : updated
+        );
         return updated;
       }
 
@@ -6826,6 +7121,8 @@
         managingTarget: null, // { table: 'listings'|'profiles', id: string }
         activeJobDetailId: null,
         activeTeacherDetailId: null,
+        cloudConnected: true,
+        realtimeConnected: false,
         jobFilters: { query: '', department: 'سبھی', facility: 'all' },
         teacherFilters: { query: '', qualification: 'all', minExperience: 0 },
         mosqueFilters: { query: '', category: 'all', view: 'both' },
@@ -8903,7 +9200,15 @@
       }
 
       function updateStorageBadge() {
-        dom.storageModeBadge.textContent = t(isSupabaseConfigured() ? 'footer.storageCloud' : 'footer.storageLocal');
+        if (!dom.storageModeBadge) return;
+        if (!isSupabaseConfigured()) {
+          dom.storageModeBadge.textContent = t('footer.storageLocal');
+          return;
+        }
+        const suffix = state.cloudConnected === false
+          ? ' (Offline Queue)'
+          : (state.realtimeConnected ? ' • Live' : '');
+        dom.storageModeBadge.textContent = t('footer.storageCloud') + suffix;
       }
 
       async function handlePublicGridClick(e, clearFilterFn) {
@@ -9044,13 +9349,27 @@
         initGeoBootstrapSync();
         applyPortalLanguage(state.lang, { persist: false, skipFullRender: true, skipFontLoad: true });
 
+        // Instant first paint from LocalStorage, immediately refreshed by Supabase Cloud + Realtime.
+        const localListings = readLocalCollection(STORAGE_KEYS.listings, INITIAL_LISTINGS).filter((i) => !i.is_sample).map(normalizeRecordGeo);
+        const localProfiles = readLocalCollection(STORAGE_KEYS.profiles, INITIAL_PROFILES).filter((i) => !i.is_sample).map(normalizeRecordGeo);
+        state.listings = localListings;
+        state.profiles = localProfiles;
+        lastLiveSignature = computeFeedSignature(localListings, localProfiles);
+        if (localListings.length || localProfiles.length) {
+          renderCountryOptionsGrid();
+          renderAllViews();
+        }
+
+        await flushPendingCloudDeletes();
         const data = await dbFetchAll();
         state.listings = data.listings;
         state.profiles = data.profiles;
+        lastLiveSignature = computeFeedSignature(data.listings, data.profiles);
 
         renderCountryOptionsGrid();
         renderAllViews();
         translateLoadedRecordsForLang(state.lang);
+        startContinuousCloudSync();
 
         await fontsReadyPromise;
 
