@@ -3118,7 +3118,8 @@
         geoScope: 'madrasa_portal_geo_scope_v1',
         geoScopeManual: 'madrasa_portal_geo_scope_manual_v1',
         geoSamplesSeeded: 'madrasa_portal_geo_samples_seeded_v1',
-        customCountries: 'madrasa_portal_custom_countries_v1'
+        customCountries: 'madrasa_portal_custom_countries_v1',
+        recordTranslations: 'madarisjob_dynamic_translations_v1'
       };
 
       const ARAB_LEAGUE_CODES = new Set([
@@ -5715,6 +5716,318 @@
         return bucket[lang] || bucket.ur || val;
       }
 
+      const RECORD_TRANSLATION_COLLECTION_KEY = 'record_translations_v1';
+      const KNOWN_SALARY_NEGOTIABLE_SET = new Set([
+        'مذاکرے سے طے ہو گی',
+        'تنخواہ مذاکرے سے طے ہو گی',
+        'تنخواہ مذاکرے سے طے ہو گی (باہمی بات چیت سے)',
+        'تُحدَّد عبر التفاوض',
+        'تحدد عبر التفاوض',
+        'سيتم تحديد الراتب بالتشاور المتبادل',
+        'بالتشاور المتبادل',
+        'to be decided by discussion',
+        'salary to be decided by mutual discussion',
+        'negotiable',
+        'बातचीत से तय होगा',
+        'वेतन आपसी बातचीत से तय होगा'
+      ]);
+      const KNOWN_MUTUAL_CONSULTATION_SET = new Set([
+        'باہمی مشورے سے',
+        'mutual consultation',
+        'आपसी बातचीत से',
+        'आपसी परामर्श से'
+      ]);
+      const KNOWN_PHRASE_I18N = {
+        'امامت و مکتب تدریس': {
+          ur: 'امامت و مکتب تدریس',
+          ar: 'الإمامة وتدريس المكتب',
+          en: 'Imamat & Maktab Teaching',
+          hi: 'इमामत और मकतब शिक्षण'
+        },
+        'دینی و عصری تدریس': {
+          ur: 'دینی و عصری تدریس',
+          ar: 'التدريس الديني والمعاصر',
+          en: 'Islamic & Modern Teaching',
+          hi: 'दीनी और आधुनिक शिक्षण'
+        },
+        'اخلاص و محنت کے ساتھ خدمت کے لیے دستیاب۔': {
+          ur: 'اخلاص و محنت کے ساتھ خدمت کے لیے دستیاب۔',
+          ar: 'متاح للخدمة بإخلاص واجتهاد.',
+          en: 'Available to serve with sincerity and dedication.',
+          hi: 'निष्ठा और मेहनत के साथ सेवा के लिए उपलब्ध।'
+        },
+        'براہِ راست رابطہ پر فراہم کیے جائیں گے۔': {
+          ur: 'براہِ راست رابطہ پر فراہم کیے جائیں گے۔',
+          ar: 'تُقدَّم عند التواصل المباشر.',
+          en: 'Will be provided upon direct contact.',
+          hi: 'सीधे संपर्क करने पर प्रदान किए जाएंगे।'
+        }
+      };
+
+      const SALARY_PERIOD_LABELS = {
+        stipend: { ur: 'ماہانہ ہدیہ', ar: 'مكافأة شهرية', en: '/ month stipend', hi: '/ माह मानदेय' },
+        month: { ur: 'ماہانہ', ar: 'شهرياً', en: '/ month', hi: '/ माह' }
+      };
+
+      function loadDynamicTranslationsCache() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.recordTranslations);
+          const parsed = raw ? JSON.parse(raw) : null;
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      let dynamicTranslationsCache = loadDynamicTranslationsCache();
+      const inFlightRecordTranslations = new Map();
+
+      function saveDynamicTranslationsLocal() {
+        try {
+          ['ur', 'ar', 'en', 'hi'].forEach((lng) => {
+            const bucket = dynamicTranslationsCache[lng];
+            if (bucket && typeof bucket === 'object') {
+              const keys = Object.keys(bucket);
+              if (keys.length > 250) {
+                keys.slice(0, keys.length - 250).forEach((k) => delete bucket[k]);
+              }
+            }
+          });
+          localStorage.setItem(STORAGE_KEYS.recordTranslations, JSON.stringify(dynamicTranslationsCache));
+        } catch (err) {}
+      }
+
+      function mergeDynamicTranslations(incoming) {
+        if (!incoming || typeof incoming !== 'object') return false;
+        let changed = false;
+        ['ur', 'ar', 'en', 'hi'].forEach((lng) => {
+          const srcBucket = incoming[lng];
+          if (!srcBucket || typeof srcBucket !== 'object') return;
+          if (!dynamicTranslationsCache[lng] || typeof dynamicTranslationsCache[lng] !== 'object') {
+            dynamicTranslationsCache[lng] = {};
+          }
+          Object.keys(srcBucket).forEach((orig) => {
+            const val = srcBucket[orig];
+            if (typeof val === 'string' && val.trim() && dynamicTranslationsCache[lng][orig] !== val) {
+              dynamicTranslationsCache[lng][orig] = val;
+              changed = true;
+            }
+          });
+        });
+        if (changed) saveDynamicTranslationsLocal();
+        return changed;
+      }
+
+      async function saveDynamicTranslationsToSupabase() {
+        if (!isSupabaseConfigured()) return;
+        try {
+          await fetch(`${SUPABASE_URL}/rest/v1/site_collections`, {
+            method: 'POST',
+            headers: {
+              apikey: SUPABASE_KEY,
+              Authorization: `Bearer ${SUPABASE_KEY}`,
+              'Content-Type': 'application/json',
+              Prefer: 'resolution=merge-duplicates,return=minimal'
+            },
+            body: JSON.stringify({
+              key: RECORD_TRANSLATION_COLLECTION_KEY,
+              data: dynamicTranslationsCache,
+              updated_at: new Date().toISOString()
+            })
+          });
+        } catch (err) {}
+      }
+
+      function detectRecordTextLang(text) {
+        const s = String(text || '').trim();
+        if (!s) return null;
+        if (/[\u0900-\u097F]/.test(s)) return 'hi';
+        if (/[\u0600-\u06FF]/.test(s)) {
+          if (/[ٹڈڑںےہھگچپژ]/.test(s) || /(?:^|[\s،۔])(?:برائے|ضرورت|استاد|مدرسہ|درجہ|سال|سأل|تجربہ|مذاکرے|کا|کی|کے|کو|میں|سے|ہو|گی|رہائش|کھانا|نیپال|بھارت)(?:$|[\s،۔])/.test(s)) {
+            return 'ur';
+          }
+          if (/[ةأإآؤئى\u0647]/.test(s) || /(?:^|[\s،.])(?:مطلوب|معلم|أستاذ|مدرسة|المدرسة|تحفيظ|خبرة|سنوات|شهرياً|شهريا|في|من|على|إلى|عن|مع)(?:$|[\s،.])/.test(s)) {
+            return 'ar';
+          }
+          return 'ur';
+        }
+        if (/[A-Za-z]/.test(s)) return 'en';
+        return null;
+      }
+
+      function normalizeSalaryTextForLang(rawVal, field, targetLang) {
+        const trimmed = String(rawVal || '').trim();
+        if (!trimmed) return rawVal;
+        const lower = trimmed.toLowerCase();
+        if (KNOWN_SALARY_NEGOTIABLE_SET.has(trimmed) || KNOWN_SALARY_NEGOTIABLE_SET.has(lower)) {
+          return field === 'desiredSalary' ? t('common.mutualConsultation') : t('jobForm.salaryNegotiableShort');
+        }
+        if (KNOWN_MUTUAL_CONSULTATION_SET.has(trimmed) || KNOWN_MUTUAL_CONSULTATION_SET.has(lower)) {
+          return field === 'desiredSalary' ? t('common.mutualConsultation') : t('jobForm.salaryNegotiableShort');
+        }
+        let next = trimmed
+          .replace(/(?:ماہانہ ہدیہ|مكافأة شهرية|\/\s*month stipend|\/\s*माह मानदेय)/gi, SALARY_PERIOD_LABELS.stipend[targetLang] || SALARY_PERIOD_LABELS.stipend.en)
+          .replace(/(?:ماہانہ|شهرياً|شهريا|\/\s*month|\/\s*माह|मासिक)/gi, SALARY_PERIOD_LABELS.month[targetLang] || SALARY_PERIOD_LABELS.month.en);
+        return next;
+      }
+
+      function shouldSkipAutoTranslateText(text, field, targetLang) {
+        const s = String(text || '').trim();
+        if (!s || s.length < 2) return true;
+        if (field === 'salary' || field === 'desiredSalary') {
+          const norm = normalizeSalaryTextForLang(s, field, targetLang);
+          if (norm !== s) return true;
+          if (/^(?:[₹£$₨]\s*)?(?:[A-Z]{2,4}\s*)?[\d,.\-\s]+(?:\s*(?:\/?\s*month(?:\s+stipend)?|شهرياً|مكافأة شهرية|ماہانہ(?:\s+ہدیہ)?|\/\s*माह(?:\s+मानदेय)?))?$/i.test(s)) {
+            return true;
+          }
+        }
+        const lower = s.toLowerCase();
+        if (KNOWN_SALARY_NEGOTIABLE_SET.has(s) || KNOWN_SALARY_NEGOTIABLE_SET.has(lower) || KNOWN_MUTUAL_CONSULTATION_SET.has(s) || KNOWN_MUTUAL_CONSULTATION_SET.has(lower)) {
+          return true;
+        }
+        if (KNOWN_PHRASE_I18N[s]) return true;
+        const srcLang = detectRecordTextLang(s);
+        if (!srcLang || srcLang === targetLang) return true;
+        return false;
+      }
+
+      function translateTextSyncOnly(rawText, field, lang) {
+        if (typeof rawText !== 'string') return rawText;
+        const s = rawText.trim();
+        if (!s) return rawText;
+
+        if (field === 'salary' || field === 'desiredSalary') {
+          const salNorm = normalizeSalaryTextForLang(s, field, lang);
+          if (salNorm !== s) return salNorm;
+        } else {
+          const lower = s.toLowerCase();
+          if (KNOWN_SALARY_NEGOTIABLE_SET.has(s) || KNOWN_SALARY_NEGOTIABLE_SET.has(lower)) {
+            return t('jobForm.salaryNegotiableShort');
+          }
+          if (KNOWN_MUTUAL_CONSULTATION_SET.has(s) || KNOWN_MUTUAL_CONSULTATION_SET.has(lower)) {
+            return t('common.mutualConsultation');
+          }
+        }
+
+        if (KNOWN_PHRASE_I18N[s] && KNOWN_PHRASE_I18N[s][lang]) {
+          return KNOWN_PHRASE_I18N[s][lang];
+        }
+
+        const srcLang = detectRecordTextLang(s);
+        if (!srcLang || srcLang === lang) return rawText;
+
+        const cached = dynamicTranslationsCache[lang] && dynamicTranslationsCache[lang][s];
+        if (typeof cached === 'string' && cached.trim()) return cached;
+
+        return rawText;
+      }
+
+      async function translateSingleTextViaApi(rawText, srcLang, targetLang) {
+        const s = String(rawText || '').trim();
+        if (!s || !srcLang || srcLang === targetLang) return null;
+        if (dynamicTranslationsCache[targetLang] && dynamicTranslationsCache[targetLang][s]) {
+          return dynamicTranslationsCache[targetLang][s];
+        }
+        const reqKey = `${targetLang}::${s}`;
+        if (inFlightRecordTranslations.has(reqKey)) {
+          return inFlightRecordTranslations.get(reqKey);
+        }
+
+        const promise = (async () => {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 7500);
+          try {
+            const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(s)}&langpair=${encodeURIComponent(srcLang + '|' + targetLang)}&de=madarisjob@gmail.com`;
+            const res = await fetch(url, { signal: controller.signal });
+            if (!res.ok) return null;
+            const json = await res.json();
+            const out = json && json.responseData && typeof json.responseData.translatedText === 'string'
+              ? json.responseData.translatedText.trim()
+              : '';
+            if (!out || /^MYMEMORY WARNING/i.test(out) || /^INVALID LANGUAGE PAIR/i.test(out)) return null;
+            if (!dynamicTranslationsCache[targetLang]) dynamicTranslationsCache[targetLang] = {};
+            dynamicTranslationsCache[targetLang][s] = out;
+            return out;
+          } catch (err) {
+            return null;
+          } finally {
+            clearTimeout(timer);
+            inFlightRecordTranslations.delete(reqKey);
+          }
+        })();
+
+        inFlightRecordTranslations.set(reqKey, promise);
+        return promise;
+      }
+
+      async function translateLoadedRecordsForLang(targetLang = getActiveLang()) {
+        if (!['ur', 'ar', 'en', 'hi'].includes(targetLang)) return;
+        const jobFields = ['title', 'madrasa', 'location', 'salary', 'requirements'];
+        const profileFields = ['name', 'degree', 'city', 'preferredLocation', 'educationHistory', 'references', 'bio', 'desiredSalary', 'subjects'];
+        const pendingItems = new Map();
+
+        const collectText = (rawVal, field) => {
+          if (typeof rawVal !== 'string') return;
+          const s = rawVal.trim();
+          if (!s || shouldSkipAutoTranslateText(s, field, targetLang)) return;
+          if (dynamicTranslationsCache[targetLang] && dynamicTranslationsCache[targetLang][s]) return;
+          const srcLang = detectRecordTextLang(s);
+          if (srcLang && srcLang !== targetLang && !pendingItems.has(s)) {
+            pendingItems.set(s, srcLang);
+          }
+        };
+
+        (state.listings || []).forEach((job) => {
+          if (!job) return;
+          jobFields.forEach((f) => {
+            if (targetLang !== 'ur' && SAMPLE_RECORD_I18N[job.id]?.[targetLang]?.[f] !== undefined) return;
+            collectText(job[f], f);
+          });
+        });
+
+        (state.profiles || []).forEach((prof) => {
+          if (!prof) return;
+          profileFields.forEach((f) => {
+            if (targetLang !== 'ur' && SAMPLE_RECORD_I18N[prof.id]?.[targetLang]?.[f] !== undefined) return;
+            const val = prof[f];
+            if (Array.isArray(val)) val.forEach((entry) => collectText(entry, f));
+            else collectText(val, f);
+          });
+        });
+
+        if (pendingItems.size === 0) return;
+
+        const entries = Array.from(pendingItems.entries());
+        let addedCount = 0;
+        const concurrency = 3;
+        let idx = 0;
+
+        async function worker() {
+          while (idx < entries.length) {
+            const current = entries[idx++];
+            const [text, srcLang] = current;
+            const out = await translateSingleTextViaApi(text, srcLang, targetLang);
+            if (out) addedCount++;
+          }
+        }
+
+        await Promise.all(Array.from({ length: Math.min(concurrency, entries.length) }, () => worker()));
+
+        if (addedCount > 0) {
+          saveDynamicTranslationsLocal();
+          saveDynamicTranslationsToSupabase();
+          if (getActiveLang() === targetLang) {
+            renderAllViews();
+            if (dom.jobDetailDialog.open && state.activeJobDetailId) {
+              openJobDetailModal(state.activeJobDetailId);
+            }
+            if (dom.teacherDetailDialog.open && state.activeTeacherDetailId) {
+              openTeacherDetailModal(state.activeTeacherDetailId);
+            }
+          }
+        }
+      }
+
       function tRecord(item, field) {
         if (!item) return '';
         const lang = getActiveLang();
@@ -5722,7 +6035,11 @@
           const localized = SAMPLE_RECORD_I18N[item.id][lang][field];
           if (localized !== undefined) return localized;
         }
-        return item[field];
+        const raw = item[field];
+        if (Array.isArray(raw)) {
+          return raw.map((entry) => translateTextSyncOnly(entry, field, lang));
+        }
+        return translateTextSyncOnly(raw, field, lang);
       }
 
       function getLocalizedCountrySamples(meta, isMosque = false) {
@@ -6243,15 +6560,22 @@
         if (isSupabaseConfigured()) {
           try {
             const headers = { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` };
-            const [resListings, resProfiles] = await Promise.all([
+            const [resListings, resProfiles, resTranslations] = await Promise.all([
               fetch(`${SUPABASE_URL}/rest/v1/listings?select=*&order=created_at.desc`, { headers }),
-              fetch(`${SUPABASE_URL}/rest/v1/profiles?select=*&order=created_at.desc`, { headers })
+              fetch(`${SUPABASE_URL}/rest/v1/profiles?select=*&order=created_at.desc`, { headers }),
+              fetch(`${SUPABASE_URL}/rest/v1/site_collections?key=eq.${encodeURIComponent(RECORD_TRANSLATION_COLLECTION_KEY)}&select=data`, { headers }).catch(() => null)
             ]);
             if (resListings.ok) {
               cloudListings = (await resListings.json()).map((row) => normalizeRecordGeo(dbRowToRecord('listings', row)));
             }
             if (resProfiles.ok) {
               cloudProfiles = (await resProfiles.json()).map((row) => normalizeRecordGeo(dbRowToRecord('profiles', row)));
+            }
+            if (resTranslations && resTranslations.ok) {
+              const transRows = await resTranslations.json();
+              if (Array.isArray(transRows) && transRows[0] && transRows[0].data) {
+                mergeDynamicTranslations(transRows[0].data);
+              }
             }
           } catch (err) {
             console.warn('Supabase dbFetchAll fallback to localStorage:', err);
@@ -6500,6 +6824,8 @@
         isAdmin: false,
         pendingAdminDeleteId: null,
         managingTarget: null, // { table: 'listings'|'profiles', id: string }
+        activeJobDetailId: null,
+        activeTeacherDetailId: null,
         jobFilters: { query: '', department: 'سبھی', facility: 'all' },
         teacherFilters: { query: '', qualification: 'all', minExperience: 0 },
         mosqueFilters: { query: '', category: 'all', view: 'both' },
@@ -6977,6 +7303,7 @@
         renderHeaderCountryBadge();
         renderCountryOptionsGrid();
         renderAllViews();
+        translateLoadedRecordsForLang(state.lang);
       }
 
       function initGeoBootstrapSync() {
@@ -8011,6 +8338,7 @@
       function openJobDetailModal(jobId) {
         const job = state.listings.find((j) => j.id === jobId);
         if (!job) return;
+        state.activeJobDetailId = jobId;
 
         const mosqueMode = isMosqueJob(job);
         const isFulfilled = job.status === 'fulfilled';
@@ -8095,12 +8423,13 @@
         const closeBtn = dom.jobDetailFooter.querySelector('[data-close-detail]');
         if (closeBtn) closeBtn.addEventListener('click', () => dom.jobDetailDialog.close('close'));
 
-        dom.jobDetailDialog.showModal();
+        if (!dom.jobDetailDialog.open) dom.jobDetailDialog.showModal();
       }
 
       function openTeacherDetailModal(profileId) {
         const profile = state.profiles.find((t) => t.id === profileId);
         if (!profile) return;
+        state.activeTeacherDetailId = profileId;
 
         const imamMode = isImamProfile(profile);
         const isFulfilled = profile.status === 'fulfilled';
@@ -8206,7 +8535,7 @@
         const closeBtn = dom.teacherDetailFooter.querySelector('[data-close-detail]');
         if (closeBtn) closeBtn.addEventListener('click', () => dom.teacherDetailDialog.close('close'));
 
-        dom.teacherDetailDialog.showModal();
+        if (!dom.teacherDetailDialog.open) dom.teacherDetailDialog.showModal();
       }
 
       /* ======================================================================
@@ -8541,6 +8870,7 @@
         if (!skipFullRender) {
           renderCountryOptionsGrid();
           renderAllViews();
+          translateLoadedRecordsForLang(nextLang);
         }
         if (!skipFontLoad) {
           ensurePortalFontsReady(nextLang);
@@ -8720,6 +9050,7 @@
 
         renderCountryOptionsGrid();
         renderAllViews();
+        translateLoadedRecordsForLang(state.lang);
 
         await fontsReadyPromise;
 
@@ -8943,6 +9274,7 @@
           clearMosqueFilters(true);
           switchTab(mosqueService ? 'mosques' : 'jobs');
           renderAllViews();
+          translateLoadedRecordsForLang(state.lang);
 
           showToast(t('toast.jobPublished'));
         });
@@ -9002,6 +9334,7 @@
           clearMosqueFilters(true);
           switchTab(imamProfile ? 'mosques' : 'teachers');
           renderAllViews();
+          translateLoadedRecordsForLang(state.lang);
 
           showToast(t('toast.profilePublished'));
         });
