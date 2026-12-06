@@ -1221,7 +1221,7 @@
     }
 
     /* ---------- MOBILE RESPONSIVE HARDENING (any phone) ---------- */
-    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
     *, *::before, *::after { box-sizing: border-box; }
     html, body { max-width: 100%; overflow-x: hidden; }
     body { min-height: 100dvh; min-height: -webkit-fill-available; }
@@ -1232,6 +1232,7 @@
     table { max-width: 100%; }
     body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
     body > div.fixed.inset-x-0.bottom-0, body > div.fixed.bottom-0 { padding-bottom: env(safe-area-inset-bottom); }
+    .mobile-floating-dock { bottom: max(0.75rem, env(safe-area-inset-bottom, 0px)); }
     @media (max-width: 480px) {
       body { overflow-wrap: break-word; word-break: break-word; }
       header h1, .font-nastaliq-title { overflow-wrap: anywhere; }
@@ -1303,7 +1304,7 @@
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-7">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
         <!-- Brand Identity -->
         <div class="flex items-start gap-3 sm:gap-4 min-w-0">
@@ -1357,8 +1358,8 @@
 
     <!-- Top Navigation Tabs -->
     <nav data-i18n-aria-label="nav.ariaLabel" aria-label="پورٹل کے بنیادی حصے" class="bg-white/95 backdrop-blur border-t border-emerald-800/20 text-slate-800">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div role="tablist" data-i18n-aria-label="nav.tablistLabel" aria-label="ملازمتیں، اساتذہ اور مساجد ٹیبز" class="grid grid-cols-1 sm:inline-flex gap-2 py-2.5">
+      <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
+        <div role="tablist" data-i18n-aria-label="nav.tablistLabel" aria-label="ملازمتیں، اساتذہ اور مساجد ٹیبز" class="grid grid-cols-3 sm:inline-flex gap-1.5 sm:gap-2 py-2 sm:py-2.5">
           <button
             type="button"
             role="tab"
@@ -1366,14 +1367,14 @@
             aria-selected="true"
             aria-controls="panel-jobs"
             data-tab="jobs"
-            class="tab-btn inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl font-bold text-sm sm:text-base transition min-h-[48px] bg-emerald-800 text-white shadow-sm"
+            class="tab-btn inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-6 py-2 sm:py-2.5 rounded-xl font-bold text-[11px] sm:text-base text-center leading-tight transition min-h-[44px] sm:min-h-[48px] bg-emerald-800 text-white shadow-sm"
           >
-            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <rect x="2" y="7" width="20" height="14" rx="2"/>
               <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
             </svg>
             <span data-i18n="tabs.jobs">دستیاب ملازمتیں</span>
-            <span id="tab-jobs-badge" class="font-latin-num px-2 py-0.5 text-xs rounded-full bg-amber-400 text-slate-950 font-extrabold">0</span>
+            <span id="tab-jobs-badge" class="font-latin-num px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-xs rounded-full bg-amber-400 text-slate-950 font-extrabold">0</span>
           </button>
 
           <button
@@ -1384,16 +1385,16 @@
             aria-controls="panel-teachers"
             data-tab="teachers"
             tabindex="-1"
-            class="tab-btn inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl font-bold text-sm sm:text-base transition min-h-[48px] bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-900"
+            class="tab-btn inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-6 py-2 sm:py-2.5 rounded-xl font-bold text-[11px] sm:text-base text-center leading-tight transition min-h-[44px] sm:min-h-[48px] bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-900"
           >
-            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
               <circle cx="9" cy="7" r="4"/>
               <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
               <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
             </svg>
             <span data-i18n="tabs.teachers">خواہشمند ائمہ و اساتذہ</span>
-            <span id="tab-teachers-badge" class="font-latin-num px-2 py-0.5 text-xs rounded-full bg-slate-200 text-slate-800 font-extrabold">0</span>
+            <span id="tab-teachers-badge" class="font-latin-num px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-xs rounded-full bg-slate-200 text-slate-800 font-extrabold">0</span>
           </button>
 
           <button
@@ -1404,15 +1405,15 @@
             aria-controls="panel-mosques"
             data-tab="mosques"
             tabindex="-1"
-            class="tab-btn inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 rounded-xl font-bold text-sm sm:text-base transition min-h-[48px] bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-emerald-900 border border-amber-300/60"
+            class="tab-btn inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-2 sm:px-6 py-2 sm:py-2.5 rounded-xl font-bold text-[11px] sm:text-base text-center leading-tight transition min-h-[44px] sm:min-h-[48px] bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-emerald-900 border border-amber-300/60"
           >
-            <svg class="w-5 h-5 shrink-0 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M12 3c-2.5 2.5-5 4-5 7v2h10v-2c0-3-2.5-4.5-5-7Z"/>
               <path d="M5 12h14v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8Z"/>
               <path d="M10 21v-4a2 2 0 1 1 4 0v4"/>
             </svg>
             <span data-i18n="tabs.mosques">خدماتِ مساجد</span>
-            <span id="tab-mosques-badge" class="font-latin-num px-2 py-0.5 text-xs rounded-full bg-slate-200 text-slate-800 font-extrabold">0</span>
+            <span id="tab-mosques-badge" class="font-latin-num px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-xs rounded-full bg-slate-200 text-slate-800 font-extrabold">0</span>
           </button>
         </div>
       </div>
@@ -1774,22 +1775,26 @@
     </div>
   </footer>
 
-  <!-- ================= MOBILE BOTTOM STICKY ACTION BAR ================= -->
-  <div class="md:hidden fixed inset-x-0 bottom-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-8px_24px_rgba(2,44,34,0.12)] px-3 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))]">
-    <div class="grid grid-cols-2 gap-2.5 max-w-lg mx-auto">
-      <button type="button" id="mobile-post-job-btn" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 active:scale-[0.98] text-white font-bold text-sm shadow-sm min-h-[48px]">
-        <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
-        </svg>
-        <span data-i18n="mobile.postJob">نئی ملازمت درج کریں</span>
+  <!-- ================= MOBILE BOTTOM FLOATING ACTION DOCK ================= -->
+  <div class="md:hidden mobile-floating-dock fixed inset-x-3 z-40 mx-auto max-w-md rounded-2xl bg-emerald-950/92 backdrop-blur-xl border border-amber-400/35 shadow-[0_14px_34px_-6px_rgba(2,44,34,0.45)] p-1.5">
+    <div class="grid grid-cols-2 gap-1.5">
+      <button type="button" id="mobile-post-job-btn" class="inline-flex items-center justify-center gap-2 px-2.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 via-amber-300 to-amber-400 hover:brightness-105 active:scale-[0.98] text-slate-950 font-extrabold text-xs sm:text-sm shadow-sm transition min-h-[46px]">
+        <span class="w-7 h-7 rounded-lg bg-slate-950/10 flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
+          </svg>
+        </span>
+        <span data-i18n="mobile.postJob" class="leading-tight">ضرورت پوسٹ کریں</span>
       </button>
-      <button type="button" id="mobile-register-teacher-btn" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-slate-950 font-bold text-sm shadow-sm min-h-[48px]">
-        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-          <circle cx="9" cy="7" r="4"/>
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 8v6M22 11h-6"/>
-        </svg>
-        <span data-i18n="mobile.registerProfile">نام درج کریں</span>
+      <button type="button" id="mobile-register-teacher-btn" class="inline-flex items-center justify-center gap-2 px-2.5 py-2 rounded-xl bg-emerald-800/85 hover:bg-emerald-700/90 active:scale-[0.98] text-white border border-emerald-400/35 font-bold text-xs sm:text-sm shadow-sm transition min-h-[46px]">
+        <span class="w-7 h-7 rounded-lg bg-white/10 text-amber-300 flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 8v6M22 11h-6"/>
+          </svg>
+        </span>
+        <span data-i18n="mobile.registerProfile" class="leading-tight">استاد / امام اندراج</span>
       </button>
     </div>
   </div>
@@ -4141,8 +4146,8 @@
             savePrefs: 'ترتیبات محفوظ کریں'
           },
           mobile: {
-            postJob: 'نئی ملازمت درج کریں',
-            registerProfile: 'نام درج کریں'
+            postJob: 'ضرورت پوسٹ کریں',
+            registerProfile: 'استاد / امام اندراج'
           },
           form: {
             selectCountry: 'ملک منتخب کریں',
@@ -4608,8 +4613,8 @@
             savePrefs: 'حفظ التفضيلات'
           },
           mobile: {
-            postJob: 'أضف شاغراً جديداً',
-            registerProfile: 'سجّل ملفك'
+            postJob: 'نشر شاغر',
+            registerProfile: 'تسجيل معلم / إمام'
           },
           form: {
             selectCountry: 'اختر الدولة',
@@ -5075,8 +5080,8 @@
             savePrefs: 'Save Preferences'
           },
           mobile: {
-            postJob: 'Post a Vacancy',
-            registerProfile: 'Register Profile'
+            postJob: 'Post Opening',
+            registerProfile: 'Join Teacher / Imam'
           },
           form: {
             selectCountry: 'Select Country',
@@ -5542,8 +5547,8 @@
             savePrefs: 'प्राथमिकताएँ सहेजें'
           },
           mobile: {
-            postJob: 'रिक्ति पोस्ट करें',
-            registerProfile: 'प्रोफ़ाइल दर्ज करें'
+            postJob: 'ज़रूरत पोस्ट करें',
+            registerProfile: 'शिक्षक / इमाम जुड़ें'
           },
           form: {
             selectCountry: 'देश चुनें',
@@ -8127,11 +8132,11 @@
           if (active) {
             t.btn.classList.add(...activeClasses);
             t.btn.classList.remove(...inactiveClasses);
-            t.badge.className = 'font-latin-num px-2 py-0.5 text-xs rounded-full bg-amber-400 text-slate-950 font-extrabold';
+            t.badge.className = 'font-latin-num px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-xs rounded-full bg-amber-400 text-slate-950 font-extrabold';
           } else {
             t.btn.classList.remove(...activeClasses);
             t.btn.classList.add(...inactiveClasses);
-            t.badge.className = 'font-latin-num px-2 py-0.5 text-xs rounded-full bg-slate-200 text-slate-800 font-extrabold';
+            t.badge.className = 'font-latin-num px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-xs rounded-full bg-slate-200 text-slate-800 font-extrabold';
           }
         });
       }
