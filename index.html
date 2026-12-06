@@ -6,16 +6,16 @@
   <meta name="description" content="مدارسِ اسلامیہ، مکاتب اور مساجد کے لیے خالی ملازمتوں، امامت و خطابت اور اساتذہ کرام کے کوائف کا مستند اردو پورٹل">
   <title>Madaris Job | خالی ملازمتیں، ائمہ و اساتذہ ڈائریکٹری</title>
 
-  <!-- Standalone brand: madarisjob.com (separate from the old madrasa site) -->
+  <!-- Official Live Portal: https://madarisjob-gif.github.io -->
   <link rel="icon" type="image/jpeg" href="assets/madarisjob-logo.jpg">
   <link rel="apple-touch-icon" href="assets/madarisjob-logo.jpg">
-  <link rel="canonical" href="https://madarisjob.com/">
+  <link rel="canonical" href="https://madarisjob-gif.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://madarisjob.com/">
+  <meta property="og:url" content="https://madarisjob-gif.github.io/">
   <meta property="og:site_name" content="Madaris Job">
   <meta property="og:title" content="Madaris Job | Madrasa & Mosque Job & Services Portal">
   <meta property="og:description" content="مدارسِ اسلامیہ، مکاتب اور مساجد کے لیے خالی ملازمتوں، امامت و خطابت اور اساتذہ کرام کے کوائف کا مستند پورٹل">
-  <meta property="og:image" content="https://madarisjob.com/assets/madarisjob-logo.jpg">
+  <meta property="og:image" content="https://madarisjob-gif.github.io/assets/madarisjob-logo.jpg">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@madarisjob">
 
@@ -24,69 +24,32 @@
   <link rel="preload" href="assets/fonts/Jameel-Noori-Nastaleeq-Kasheeda.woff2" as="font" type="font/woff2" fetchpriority="high" crossorigin>
 
   <script>
-    // Priority 1: Manual Saved Choice ('portal_lang') -> Priority 2: System Language -> Priority 3: IP Geo Fallback (async)
+    // Priority 1: Explicit ?lang= query -> Priority 2: Manual Saved Choice ('portal_lang') -> Default: Always Urdu ('ur')
     (function () {
       var detected = '';
-      var needsGeoFallback = false;
       try {
-        var saved = (localStorage.getItem('portal_lang') || '').trim().toLowerCase();
-        if (saved === 'ur' || saved === 'ar' || saved === 'en' || saved === 'hi') {
-          detected = saved;
+        var qs = new URLSearchParams(window.location.search);
+        var qLang = (qs.get('lang') || '').trim().toLowerCase();
+        if (qLang === 'ur' || qLang === 'ar' || qLang === 'en' || qLang === 'hi') {
+          detected = qLang;
         }
       } catch (e) {}
 
       if (!detected) {
-        var langs = [];
         try {
-          if (Array.isArray(navigator.languages) && navigator.languages.length) {
-            langs = langs.concat(navigator.languages);
+          var saved = (localStorage.getItem('portal_lang') || '').trim().toLowerCase();
+          if (saved === 'ur' || saved === 'ar' || saved === 'en' || saved === 'hi') {
+            detected = saved;
           }
-          if (navigator.language) langs.push(navigator.language);
         } catch (e) {}
-
-        for (var i = 0; i < langs.length; i++) {
-          var code = String(langs[i] || '').toLowerCase();
-          // Known-bug fix: match the PRIMARY BCP-47 language subtag only.
-          // A region subtag like `-ar` (e.g. `es-AR`) must NOT force Arabic,
-          // and `ur`/`ar` substrings must not match unrelated languages.
-          var primary = code.replace(/;.*$/, '').split(/[-_]/)[0];
-          if (primary === 'ar') {
-            detected = 'ar';
-            break;
-          }
-          if (primary === 'ur') {
-            detected = 'ur';
-            break;
-          }
-          if (primary === 'en') {
-            detected = 'en';
-            break;
-          }
-          if (primary === 'hi') {
-            detected = 'hi';
-            break;
-          }
-        }
       }
 
       if (!detected) {
-        needsGeoFallback = true;
-        try {
-          var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-          if (/riyadh|dubai|qatar|kuwait|muscat|bahrain|cairo|baghdad|amman|beirut/i.test(tz)) {
-            detected = 'ar';
-          } else if (/karachi|kolkata|calcutta|kathmandu|katmandu/i.test(tz)) {
-            detected = 'ur';
-          } else {
-            detected = 'en';
-          }
-        } catch (e) {
-          detected = 'ur';
-        }
+        detected = 'ur';
       }
 
       window.__initialPortalLang = detected;
-      window.__portalNeedsGeoLang = needsGeoFallback;
+      window.__portalNeedsGeoLang = false;
       document.documentElement.lang = detected;
       document.documentElement.dir = (detected === 'ur' || detected === 'ar') ? 'rtl' : 'ltr';
 
@@ -2980,14 +2943,14 @@
 
     <div class="dialog-scroll-body p-4 sm:p-6">
       <!-- ================= VISITOR ANALYTICS SECTION ================= -->
-      <div id="visitorAnalyticsSection" style="margin: 0; font-family: 'Segoe UI', system-ui, sans-serif;">
+      <div id="visitorAnalyticsSection" class="font-urdu-body" style="margin: 0;">
 
         <!-- Header & Actions Bar -->
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap;">
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
             <span style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 0.78rem; font-weight: 700;">
               <span style="width: 8px; height: 8px; border-radius: 999px; background: #10b981; display: inline-block;"></span>
-              <span>لائیو اس وقت: <strong id="liveVisitorsCount" class="font-latin-num">0</strong></span>
+              <span data-i18n="visitorModal.liveNow">لائیو اس وقت:</span> <strong id="liveVisitorsCount" class="font-latin-num">0</strong>
             </span>
             <span id="visitorsLastUpdatedMeta" style="font-size: 0.75rem; color: #64748b;"></span>
           </div>
@@ -2995,17 +2958,17 @@
             <button type="button" id="admin-refresh-visitor-stats-btn" data-i18n="adminDash.visitorRefresh" style="background: #2563eb; color: #ffffff; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.82rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
               🔄 تازہ کریں
             </button>
-            <button type="button" id="admin-reset-visitor-stats-btn" style="background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+            <button type="button" id="admin-reset-visitor-stats-btn" data-i18n="visitorModal.resetBtn" style="background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
               🗑️ صفر کریں (Reset)
             </button>
           </div>
         </div>
 
-        <div id="admin-reset-visitor-confirm" hidden style="margin-bottom: 14px; padding: 12px 14px; border-radius: 10px; background: #fff1f2; border: 1px solid #fda4af; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
-          <span style="font-size: 0.82rem; font-weight: 700; color: #881337;">کیا آپ پرانا ٹیسٹ / وزیٹر ڈیٹا صفر (0) کر کے نئے سرے سے گنتی شروع کرنا چاہتے ہیں؟</span>
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <button type="button" id="admin-reset-visitor-yes" style="background: #be123c; color: #ffffff; border: none; padding: 6px 12px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; cursor: pointer;">ہاں، صفر کریں</button>
-            <button type="button" id="admin-reset-visitor-cancel" style="background: #ffffff; color: #334155; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer;">منسوخ</button>
+        <div id="admin-reset-visitor-confirm" hidden class="mb-3.5 p-3 rounded-xl bg-rose-50 border border-rose-300 flex items-center justify-between gap-2.5 flex-wrap">
+          <span data-i18n="visitorModal.resetConfirm" class="text-xs sm:text-sm font-bold text-rose-950">کیا آپ پرانا ٹیسٹ / وزیٹر ڈیٹا صفر (0) کر کے نئے سرے سے گنتی شروع کرنا چاہتے ہیں؟</span>
+          <div class="flex items-center gap-2">
+            <button type="button" id="admin-reset-visitor-yes" data-i18n="visitorModal.resetYes" class="bg-rose-700 hover:bg-rose-800 text-white px-3 py-1.5 rounded-lg text-xs font-bold">ہاں، صفر کریں</button>
+            <button type="button" id="admin-reset-visitor-cancel" data-i18n="visitorModal.resetCancel" class="bg-white text-slate-700 border border-slate-300 px-3 py-1.5 rounded-lg text-xs font-semibold">منسوخ</button>
           </div>
         </div>
 
@@ -3013,31 +2976,31 @@
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin-bottom: 16px;">
 
           <div style="background: #ffffff; border: 1px solid #d1fae5; border-radius: 10px; padding: 13px 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
-            <span style="font-size: 0.78rem; color: #065f46; font-weight: 700;">منفرد افراد (Unique People)</span>
+            <span data-i18n="visitorModal.uniquePeople" style="font-size: 0.78rem; color: #065f46; font-weight: 700;">منفرد افراد (Unique People)</span>
             <div id="uniqueVisitorsCount" class="font-latin-num" style="font-size: 1.55rem; font-weight: 800; color: #064e3b; margin-top: 3px;">0</div>
-            <div style="font-size: 0.72rem; color: #64748b; margin-top: 2px;">الگ الگ صارفین / ڈیوائسز</div>
+            <div data-i18n="visitorModal.uniqueSub" style="font-size: 0.72rem; color: #64748b; margin-top: 2px;">الگ الگ صارفین / ڈیوائسز</div>
           </div>
 
           <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 13px 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
-            <span style="font-size: 0.78rem; color: #16a34a; font-weight: 700;">آج کے وزٹرز (Today)</span>
+            <span data-i18n="visitorModal.todayVisitors" style="font-size: 0.78rem; color: #16a34a; font-weight: 700;">آج کے وزٹرز (Today)</span>
             <div id="todayVisitsCount" class="font-latin-num" style="font-size: 1.55rem; font-weight: 800; color: #16a34a; margin-top: 3px;">0</div>
             <div id="todayViewsSubCount" style="font-size: 0.72rem; color: #64748b; margin-top: 2px;">0 پیج ویوز</div>
           </div>
 
           <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 13px 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
-            <span style="font-size: 0.78rem; color: #475569; font-weight: 700;">کل روزانہ وزٹس (Visits)</span>
+            <span data-i18n="visitorModal.totalDailyVisits" style="font-size: 0.78rem; color: #475569; font-weight: 700;">کل روزانہ وزٹس (Visits)</span>
             <div id="totalVisitsCount" class="font-latin-num" style="font-size: 1.55rem; font-weight: 800; color: #0f172a; margin-top: 3px;">0</div>
             <div id="totalPageViewsCount" style="font-size: 0.72rem; color: #64748b; margin-top: 2px;">0 پیج اوپنز</div>
           </div>
 
           <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 13px 15px; box-shadow: 0 1px 2px rgba(0,0,0,0.04);">
-            <span style="font-size: 0.78rem; color: #2563eb; font-weight: 700;">موبائل / کمپیوٹر</span>
+            <span data-i18n="visitorModal.devicesTitle" style="font-size: 0.78rem; color: #2563eb; font-weight: 700;">موبائل / کمپیوٹر</span>
             <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 3px; flex-wrap: wrap;">
               <span style="font-size: 0.85rem; color: #1d4ed8; font-weight: 700;">📱 <span id="mobileVisitsCount" class="font-latin-num">0</span></span>
               <span style="color: #cbd5e1;">|</span>
               <span style="font-size: 0.85rem; color: #7e22ce; font-weight: 700;">💻 <span id="desktopVisitsCount" class="font-latin-num">0</span></span>
             </div>
-            <div style="font-size: 0.72rem; color: #64748b; margin-top: 6px;">کل گزشتہ وزٹرز: <strong id="yesterdayVisitsCount" class="font-latin-num">0</strong></div>
+            <div style="font-size: 0.72rem; color: #64748b; margin-top: 6px;"><span data-i18n="visitorModal.yesterdayLabel">کل گزشتہ وزٹرز:</span> <strong id="yesterdayVisitsCount" class="font-latin-num">0</strong></div>
           </div>
 
         </div>
@@ -3047,18 +3010,18 @@
         <!-- Visitors Table Container -->
         <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
           <div style="overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse; text-align: right; direction: rtl; font-size: 0.85rem;">
+            <table class="w-full border-collapse text-start text-xs sm:text-sm">
               <thead>
                 <tr style="background: #f8fafc; border-bottom: 1px solid #e2e8f0; color: #475569;">
-                  <th style="padding: 11px 13px; font-weight: 700;">وقت / اسٹیٹس</th>
-                  <th style="padding: 11px 13px; font-weight: 700;">علاقہ و ملک</th>
-                  <th style="padding: 11px 13px; font-weight: 700;">ڈیوائس و زبان</th>
-                  <th style="padding: 11px 13px; font-weight: 700;">صفحہ و ذریعہ</th>
+                  <th data-i18n="visitorModal.colTime" class="py-3 px-3 font-bold text-start">وقت / اسٹیٹس</th>
+                  <th data-i18n="visitorModal.colLocation" class="py-3 px-3 font-bold text-start">علاقہ و ملک</th>
+                  <th data-i18n="visitorModal.colDeviceLang" class="py-3 px-3 font-bold text-start">ڈیوائس و زبان</th>
+                  <th data-i18n="visitorModal.colPageSource" class="py-3 px-3 font-bold text-start">صفحہ و ذریعہ</th>
                 </tr>
               </thead>
               <tbody id="visitorTableBody">
                 <tr>
-                  <td colspan="4" style="text-align: center; padding: 24px; color: #94a3b8;">
+                  <td colspan="4" data-i18n="visitorModal.loadingText" style="text-align: center; padding: 24px; color: #94a3b8;">
                     ڈیٹا لوڈ ہو رہا ہے...
                   </td>
                 </tr>
@@ -4133,6 +4096,24 @@
             mute7d: 'اگلے 7 دن تک یہ اعلان دوبارہ نہ دکھائیں',
             continueBtn: 'سمجھ گیا — ویب سائٹ دیکھیں'
           },
+          visitorModal: {
+            liveNow: 'لائیو اس وقت:',
+            resetBtn: '🗑️ صفر کریں (Reset)',
+            resetConfirm: 'کیا آپ پرانا ٹیسٹ / وزیٹر ڈیٹا صفر (0) کر کے نئے سرے سے گنتی شروع کرنا چاہتے ہیں؟',
+            resetYes: 'ہاں، صفر کریں',
+            resetCancel: 'منسوخ',
+            uniquePeople: 'منفرد افراد (Unique People)',
+            uniqueSub: 'الگ الگ صارفین / ڈیوائسز',
+            todayVisitors: 'آج کے وزٹرز (Today)',
+            totalDailyVisits: 'کل روزانہ وزٹس (Visits)',
+            devicesTitle: 'موبائل / کمپیوٹر',
+            yesterdayLabel: 'کل گزشتہ وزٹرز:',
+            colTime: 'وقت / اسٹیٹس',
+            colLocation: 'علاقہ و ملک',
+            colDeviceLang: 'ڈیوائس و زبان',
+            colPageSource: 'صفحہ و ذریعہ',
+            loadingText: 'ڈیٹا لوڈ ہو رہا ہے...'
+          },
           cookie: {
             title: 'MadarisJob.com پر کوکیز و اسٹوریج',
             descPrefix: 'ویب سائٹ کو صحیح طریقے سے چلانے کے لیے ضروری اسٹوریج اور آپ کی رضامندی سے اختیاری اینالیٹکس استعمال ہوتے ہیں۔ تفصیل دیکھیں:',
@@ -4599,6 +4580,24 @@
             point3: 'متاح بأربع لغات (العربية والأردية والإنجليزية والهندية) لخدمة الهند ونيبال والعالم أجمع.',
             mute7d: 'عدم إظهار هذا الإعلان مجدداً لمدة 7 أيام',
             continueBtn: 'فهمت — تصفح البوابة'
+          },
+          visitorModal: {
+            liveNow: 'نشطون الآن:',
+            resetBtn: '🗑️ تصفير العداد (Reset)',
+            resetConfirm: 'هل تريد تصفير جميع إحصاءات الزوار الحالية والبدء من جديد؟',
+            resetYes: 'نعم، تصفير',
+            resetCancel: 'إلغاء',
+            uniquePeople: 'الزوار الفريدون',
+            uniqueSub: 'أجهزة ومتصفحات مستقلة',
+            todayVisitors: 'زوار اليوم',
+            totalDailyVisits: 'إجمالي الزيارات اليومية',
+            devicesTitle: 'الجوال / الحاسوب',
+            yesterdayLabel: 'زوار الأمس:',
+            colTime: 'الوقت / الحالة',
+            colLocation: 'المنطقة والدولة',
+            colDeviceLang: 'الجهاز واللغة',
+            colPageSource: 'الصفحة والمصدر',
+            loadingText: 'جارٍ تحميل البيانات...'
           },
           cookie: {
             title: 'ملفات تعريف الارتباط على MadarisJob.com',
@@ -5067,6 +5066,24 @@
             mute7d: 'Do not show this announcement again for 7 days',
             continueBtn: 'Got it — Explore Website'
           },
+          visitorModal: {
+            liveNow: 'Live Now:',
+            resetBtn: '🗑️ Reset Stats',
+            resetConfirm: 'Reset all visitor statistics to zero and start counting fresh?',
+            resetYes: 'Yes, Reset',
+            resetCancel: 'Cancel',
+            uniquePeople: 'Unique Visitors',
+            uniqueSub: 'Distinct users / devices',
+            todayVisitors: 'Today Visitors',
+            totalDailyVisits: 'Total Daily Visits',
+            devicesTitle: 'Mobile / Desktop',
+            yesterdayLabel: 'Yesterday:',
+            colTime: 'Time / Status',
+            colLocation: 'Region & Country',
+            colDeviceLang: 'Device & Language',
+            colPageSource: 'Page & Source',
+            loadingText: 'Loading visitor data...'
+          },
           cookie: {
             title: 'Cookies & Storage on MadarisJob.com',
             descPrefix: 'We use strictly necessary storage to run the site and optional analytics/advertising only with your consent. Read our:',
@@ -5533,6 +5550,24 @@
             point3: 'उर्दू, अरबी, अंग्रेज़ी और हिंदी चारों भाषाओं में नेपाल, भारत और दुनिया भर के लिए उपलब्ध।',
             mute7d: 'अगले 7 दिनों तक यह सूचना दोबारा न दिखाएँ',
             continueBtn: 'समझ गया — वेबसाइट देखें'
+          },
+          visitorModal: {
+            liveNow: 'अभी लाइव:',
+            resetBtn: '🗑️ रीसेट करें (Reset)',
+            resetConfirm: 'क्या आप पुराना विज़िटर डेटा शून्य (0) करके नई गिनती शुरू करना चाहते हैं?',
+            resetYes: 'हाँ, रीसेट करें',
+            resetCancel: 'रद्द करें',
+            uniquePeople: 'विशिष्ट विज़िटर (Unique)',
+            uniqueSub: 'अलग-अलग उपयोगकर्ता / डिवाइस',
+            todayVisitors: 'आज के विज़िटर',
+            totalDailyVisits: 'कुल दैनिक विज़िट',
+            devicesTitle: 'मोबाइल / कंप्यूटर',
+            yesterdayLabel: 'कल के विज़िटर:',
+            colTime: 'समय / स्थिति',
+            colLocation: 'क्षेत्र और देश',
+            colDeviceLang: 'डिवाइस और भाषा',
+            colPageSource: 'पेज और स्रोत',
+            loadingText: 'डेटा लोड हो रहा है...'
           },
           cookie: {
             title: 'MadarisJob.com पर कुकीज़ और स्टोरेज',
@@ -6433,12 +6468,28 @@
           if (digits.length === 10) return /^[6-9]\d{9}$/.test(digits);
           if (digits.length === 11 && digits.startsWith('0')) return /^[6-9]\d{9}$/.test(digits.slice(1));
           if (digits.length === 12 && digits.startsWith('91')) return /^[6-9]\d{9}$/.test(digits.slice(2));
-        } else if (code === 'NP') {
+          return false;
+        }
+        if (code === 'NP') {
           if (digits.length === 10) return /^9[6-9]\d{8}$/.test(digits);
           if (digits.length === 13 && digits.startsWith('977')) return /^9[6-9]\d{8}$/.test(digits.slice(3));
-          if (digits.length >= 8 && digits.length <= 13) return true;
+          const localNp = digits.startsWith('977') ? digits.slice(3) : (digits.startsWith('0') ? digits.slice(1) : digits);
+          return /^[1-9]\d{6,9}$/.test(localNp);
         }
-        return digits.length >= 8 && digits.length <= 15;
+        if (code === 'PK') {
+          const localPk = digits.startsWith('92') ? digits.slice(2) : (digits.startsWith('0') ? digits.slice(1) : digits);
+          return /^3\d{9}$/.test(localPk);
+        }
+        if (code === 'SA' || code === 'AE') {
+          const dial = meta.dialCode;
+          const localGulf = digits.startsWith(dial) ? digits.slice(dial.length) : (digits.startsWith('0') ? digits.slice(1) : digits);
+          return /^5\d{8}$/.test(localGulf);
+        }
+        if (code === 'BD') {
+          const localBd = digits.startsWith('880') ? digits.slice(3) : (digits.startsWith('0') ? digits.slice(1) : digits);
+          return /^1\d{9}$/.test(localBd);
+        }
+        return digits.length >= 9 && digits.length <= 15;
       }
 
       function formatDisplayPhone(rawPhone, countryCode = 'IN') {
@@ -6725,7 +6776,12 @@
       let lastLiveSignature = '';
 
       function computeFeedSignature(listings, profiles) {
-        const pack = (arr) => (arr || []).map((x) => `${x.id}|${x.status || ''}|${x.verified ? 1 : 0}|${x.created_at || ''}|${x.title || x.name || ''}|${x.salary || x.desiredSalary || ''}`).join(';');
+        const pack = (arr) => (arr || []).map((x) => [
+          x.id, x.status || '', x.verified ? 1 : 0, x.created_at || '',
+          x.title || x.name || '', x.madrasa || x.degree || '',
+          x.location || x.city || '', x.salary || x.desiredSalary || '',
+          x.requirements || x.bio || ''
+        ].join('|')).join(';');
         return pack(listings) + '##' + pack(profiles);
       }
 
@@ -7800,14 +7856,6 @@
           registerCustomCountryIfNeeded(detectedCode, data.country_name, data.currency);
           state.detectedCountry = detectedCode;
 
-          if (window.__portalNeedsGeoLang && !state.hasUserChosenLang) {
-            const ipLang = inferLanguageFromCountry(detectedCode);
-            window.__portalNeedsGeoLang = false;
-            if (ipLang !== state.lang) {
-              applyPortalLanguage(ipLang, { persist: false, skipFullRender: true, skipFontLoad: false });
-            }
-          }
-
           if (forceOverride || !state.isCountryManual) {
             state.activeCountry = detectedCode;
             state.geoDetectionSource = 'ip';
@@ -8003,9 +8051,33 @@
       function openPostJobModal(defaultMode) {
         const mode = defaultMode || (state.activeTab === 'mosques' ? 'mosque' : 'madrasa');
         clearFormValidation(dom.postJobForm);
+        const salaryBox = document.getElementById('job-salary-negotiable');
+        const salaryInput = document.getElementById('job-salary');
+        if (salaryInput) {
+          salaryInput.disabled = Boolean(salaryBox && salaryBox.checked);
+        }
         applyCountryDefaultsToJobForm(state.activeCountry, { setSelect: true });
         setJobModalMode(mode, { syncDepartment: true });
         dom.postJobDialog.showModal();
+      }
+
+      async function withFormSubmitLock(form, task) {
+        if (!form || form.dataset.submitting === '1') return;
+        const submitBtn = form.querySelector('button[type="submit"]');
+        form.dataset.submitting = '1';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.setAttribute('aria-busy', 'true');
+        }
+        try {
+          await task();
+        } finally {
+          delete form.dataset.submitting;
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.removeAttribute('aria-busy');
+          }
+        }
       }
 
       function openRegisterTeacherModal(defaultMode) {
@@ -9467,12 +9539,22 @@
 
       async function initApp() {
         try {
-          const savedLang = localStorage.getItem(STORAGE_KEYS.portalLang);
-          if (['ur', 'ar', 'en', 'hi'].includes(savedLang)) {
-            state.lang = savedLang;
+          const qsLang = (new URLSearchParams(window.location.search).get('lang') || '').trim().toLowerCase();
+          if (['ur', 'ar', 'en', 'hi'].includes(qsLang)) {
+            state.lang = qsLang;
             state.hasUserChosenLang = true;
+          } else {
+            const savedLang = (localStorage.getItem(STORAGE_KEYS.portalLang) || '').trim().toLowerCase();
+            if (['ur', 'ar', 'en', 'hi'].includes(savedLang)) {
+              state.lang = savedLang;
+              state.hasUserChosenLang = true;
+            } else {
+              state.lang = 'ur';
+            }
           }
-        } catch (err) {}
+        } catch (err) {
+          state.lang = 'ur';
+        }
 
         const fontsReadyPromise = ensurePortalFontsReady(state.lang);
         initDialogEnhancements();
@@ -9690,51 +9772,52 @@
           e.preventDefault();
           if (!validateForm(dom.postJobForm)) return;
 
-          const formData = new FormData(dom.postJobForm);
-          const department = String(formData.get('department') || '').trim();
-          const openingType = String(formData.get('openingType') || 'madrasa');
-          const mosqueService = openingType === 'mosque' || isMosqueDepartment(department);
-          const country = String(formData.get('country') || state.activeCountry || 'IN').toUpperCase();
-          const currency = String(formData.get('currency') || getCountryMeta(country).currency || 'INR').toUpperCase();
+          await withFormSubmitLock(dom.postJobForm, async () => {
+            const formData = new FormData(dom.postJobForm);
+            const department = String(formData.get('department') || '').trim();
+            const openingType = String(formData.get('openingType') || 'madrasa');
+            const mosqueService = openingType === 'mosque' || isMosqueDepartment(department);
+            const country = String(formData.get('country') || state.activeCountry || 'IN').toUpperCase();
+            const currency = String(formData.get('currency') || getCountryMeta(country).currency || 'INR').toUpperCase();
 
-          const payload = {
-            isMosqueService: mosqueService,
-            country,
-            currency,
-            madrasa: String(formData.get('madrasa') || '').trim(),
-            phone: normalizePhone(formData.get('phone'), country),
-            location: String(formData.get('location') || '').trim(),
-            department,
-            title: String(formData.get('title') || '').trim(),
-            salary: buildJobSalary(formData, currency),
-            secret_pin: String(formData.get('secret_pin') || '').trim(),
-            facilities: formData.getAll('facilities'),
-            responsibilities: mosqueService ? formData.getAll('responsibilities') : [],
-            requirements: String(formData.get('requirements') || '').trim()
-          };
+            const payload = {
+              isMosqueService: mosqueService,
+              country,
+              currency,
+              madrasa: String(formData.get('madrasa') || '').trim(),
+              phone: normalizePhone(formData.get('phone'), country),
+              location: String(formData.get('location') || '').trim(),
+              department,
+              title: String(formData.get('title') || '').trim(),
+              salary: buildJobSalary(formData, currency),
+              secret_pin: String(formData.get('secret_pin') || '').trim(),
+              facilities: formData.getAll('facilities'),
+              responsibilities: mosqueService ? formData.getAll('responsibilities') : [],
+              requirements: String(formData.get('requirements') || '').trim()
+            };
 
-          const { record, list } = await dbInsert('listings', payload);
-          state.listings = list;
-          state.recentHighlightId = record.id;
+            const { record, list } = await dbInsert('listings', payload);
+            state.listings = list;
+            state.recentHighlightId = record.id;
 
-          if (!matchesGeoScope(record, state.geoScope, state.activeCountry)) {
-            state.geoScope = (isCorridorCountry(record.country) && isCorridorCountry(state.activeCountry)) ? 'corridor' : 'global';
-            state.hasUserChosenScope = true;
-            saveGeoStateToStorage();
-          }
+            if (!matchesGeoScope(record, state.geoScope, state.activeCountry)) {
+              state.geoScope = (isCorridorCountry(record.country) && isCorridorCountry(state.activeCountry)) ? 'corridor' : 'global';
+              state.hasUserChosenScope = true;
+              saveGeoStateToStorage();
+            }
 
-          dom.postJobForm.reset();
-          const salaryInputEl = document.getElementById('job-salary');
-          if (salaryInputEl) salaryInputEl.disabled = false;
-          dom.postJobDialog.close('submitted');
+            dom.postJobForm.reset();
+            if (salaryInputEl) salaryInputEl.disabled = false;
+            dom.postJobDialog.close('submitted');
 
-          clearJobFilters(true);
-          clearMosqueFilters(true);
-          switchTab(mosqueService ? 'mosques' : 'jobs');
-          renderAllViews();
-          translateLoadedRecordsForLang(state.lang);
+            clearJobFilters(true);
+            clearMosqueFilters(true);
+            switchTab(mosqueService ? 'mosques' : 'jobs');
+            renderAllViews();
+            translateLoadedRecordsForLang(state.lang);
 
-          showToast(t('toast.jobPublished'));
+            showToast(t('toast.jobPublished'));
+          });
         });
 
         // Submit Form 2: Register Teacher / Imam Profile
@@ -9742,59 +9825,61 @@
           e.preventDefault();
           if (!validateForm(dom.registerTeacherForm)) return;
 
-          const formData = new FormData(dom.registerTeacherForm);
-          const department = String(formData.get('department') || '').trim();
-          const profileType = String(formData.get('profileType') || 'teacher');
-          const imamProfile = profileType === 'imam' || isMosqueDepartment(department);
-          const country = String(formData.get('country') || state.activeCountry || 'IN').toUpperCase();
-          const currency = String(formData.get('currency') || getCountryMeta(country).currency || 'INR').toUpperCase();
-          const rawDesiredSalary = String(formData.get('desiredSalary') || '').trim();
+          await withFormSubmitLock(dom.registerTeacherForm, async () => {
+            const formData = new FormData(dom.registerTeacherForm);
+            const department = String(formData.get('department') || '').trim();
+            const profileType = String(formData.get('profileType') || 'teacher');
+            const imamProfile = profileType === 'imam' || isMosqueDepartment(department);
+            const country = String(formData.get('country') || state.activeCountry || 'IN').toUpperCase();
+            const currency = String(formData.get('currency') || getCountryMeta(country).currency || 'INR').toUpperCase();
+            const rawDesiredSalary = String(formData.get('desiredSalary') || '').trim();
 
-          const subjectsRaw = String(formData.get('subjects') || '');
-          const subjects = subjectsRaw.split(/[،,]+/).map((s) => s.trim()).filter(Boolean);
+            const subjectsRaw = String(formData.get('subjects') || '');
+            const subjects = subjectsRaw.split(/[،,]+/).map((s) => s.trim()).filter(Boolean);
 
-          const payload = {
-            isImamProfile: imamProfile,
-            country,
-            currency,
-            name: String(formData.get('name') || '').trim(),
-            phone: normalizePhone(formData.get('phone'), country),
-            qualCategory: String(formData.get('qualCategory') || '').trim(),
-            degree: String(formData.get('degree') || '').trim(),
-            experienceYears: Number(String(formData.get('experienceYears') || '0').trim()),
-            department,
-            city: String(formData.get('city') || '').trim(),
-            desiredSalary: rawDesiredSalary ? formatSalaryWithCurrency(rawDesiredSalary, currency) : 'باہمی مشورے سے',
-            secret_pin: String(formData.get('secret_pin') || '').trim(),
-            tajweedLevel: imamProfile ? String(formData.get('tajweedLevel') || '').trim() : '',
-            darsLevel: imamProfile ? String(formData.get('darsLevel') || '').trim() : '',
-            preferredLocation: imamProfile ? String(formData.get('preferredLocation') || '').trim() : '',
-            subjects: subjects.length ? subjects : [imamProfile ? 'امامت و مکتب تدریس' : 'دینی و عصری تدریس'],
-            educationHistory: String(formData.get('degree') || '').trim(),
-            bio: String(formData.get('bio') || '').trim() || 'اخلاص و محنت کے ساتھ خدمت کے لیے دستیاب۔',
-            references: 'براہِ راست رابطہ پر فراہم کیے جائیں گے۔'
-          };
+            const payload = {
+              isImamProfile: imamProfile,
+              country,
+              currency,
+              name: String(formData.get('name') || '').trim(),
+              phone: normalizePhone(formData.get('phone'), country),
+              qualCategory: String(formData.get('qualCategory') || '').trim(),
+              degree: String(formData.get('degree') || '').trim(),
+              experienceYears: Number(String(formData.get('experienceYears') || '0').trim()),
+              department,
+              city: String(formData.get('city') || '').trim(),
+              desiredSalary: rawDesiredSalary ? formatSalaryWithCurrency(rawDesiredSalary, currency) : 'باہمی مشورے سے',
+              secret_pin: String(formData.get('secret_pin') || '').trim(),
+              tajweedLevel: imamProfile ? String(formData.get('tajweedLevel') || '').trim() : '',
+              darsLevel: imamProfile ? String(formData.get('darsLevel') || '').trim() : '',
+              preferredLocation: imamProfile ? String(formData.get('preferredLocation') || '').trim() : '',
+              subjects: subjects.length ? subjects : [imamProfile ? 'امامت و مکتب تدریس' : 'دینی و عصری تدریس'],
+              educationHistory: String(formData.get('degree') || '').trim(),
+              bio: String(formData.get('bio') || '').trim() || 'اخلاص و محنت کے ساتھ خدمت کے لیے دستیاب۔',
+              references: 'براہِ راست رابطہ پر فراہم کیے جائیں گے۔'
+            };
 
-          const { record, list } = await dbInsert('profiles', payload);
-          state.profiles = list;
-          state.recentHighlightId = record.id;
+            const { record, list } = await dbInsert('profiles', payload);
+            state.profiles = list;
+            state.recentHighlightId = record.id;
 
-          if (!matchesGeoScope(record, state.geoScope, state.activeCountry)) {
-            state.geoScope = (isCorridorCountry(record.country) && isCorridorCountry(state.activeCountry)) ? 'corridor' : 'global';
-            state.hasUserChosenScope = true;
-            saveGeoStateToStorage();
-          }
+            if (!matchesGeoScope(record, state.geoScope, state.activeCountry)) {
+              state.geoScope = (isCorridorCountry(record.country) && isCorridorCountry(state.activeCountry)) ? 'corridor' : 'global';
+              state.hasUserChosenScope = true;
+              saveGeoStateToStorage();
+            }
 
-          dom.registerTeacherForm.reset();
-          dom.registerTeacherDialog.close('submitted');
+            dom.registerTeacherForm.reset();
+            dom.registerTeacherDialog.close('submitted');
 
-          clearTeacherFilters(true);
-          clearMosqueFilters(true);
-          switchTab(imamProfile ? 'mosques' : 'teachers');
-          renderAllViews();
-          translateLoadedRecordsForLang(state.lang);
+            clearTeacherFilters(true);
+            clearMosqueFilters(true);
+            switchTab(imamProfile ? 'mosques' : 'teachers');
+            renderAllViews();
+            translateLoadedRecordsForLang(state.lang);
 
-          showToast(t('toast.profilePublished'));
+            showToast(t('toast.profilePublished'));
+          });
         });
 
         // Self-Service PIN Verification & Management Actions
@@ -10163,8 +10248,8 @@
 
   <!-- ================= VISITOR TRACKING + ADMIN VISITOR STATS ================= -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="js/portal-analytics.js?v=20261206_visitors_v2"></script>
-  <script src="js/visitor-analytics.js?v=20261206_visitors_v2"></script>
+  <script src="js/portal-analytics.js?v=20261206_visitors_v3"></script>
+  <script src="js/visitor-analytics.js?v=20261206_visitors_v3"></script>
   <script>
   /* Live Visitor Tracker admin stats backed by Supabase `site_collections.visitorAnalytics`. */
   (function () {
@@ -10183,6 +10268,23 @@
       return { uniqueVisitors: 0, totalVisits: 0, totalPageViews: 0, daily: {}, devices: {}, activeSessions: {}, recentVisits: [] };
     }
 
+    var TABLE_I18N = {
+      ur: { loading: 'تازہ ترین ڈیٹا لایا جا رہا ہے...', empty: 'ابھی تک کوئی وزٹ ریکارڈ نہیں ہوا۔', liveNow: '● لائیو ابھی', opens: '{n} بار کھولا', mobile: '📱 موبائل', tablet: '📱 ٹیبلٹ', desktop: '💻 کمپیوٹر', unknown: 'نامعلوم', home: 'ہوم پیج', errPrefix: 'ڈیٹا لوڈ کرنے میں خرابی: ' },
+      ar: { loading: 'جارٍ تحميل أحدث البيانات...', empty: 'لم يتم تسجيل أي زيارة بعد.', liveNow: '● متصل الآن', opens: '{n} مرات فتح', mobile: '📱 جوال', tablet: '📱 لوحي', desktop: '💻 حاسوب', unknown: 'غير معروف', home: 'الرئيسية', errPrefix: 'خطأ في التحميل: ' },
+      en: { loading: 'Loading latest visitor data...', empty: 'No visitor logs recorded yet.', liveNow: '● Live Now', opens: '{n} opens', mobile: '📱 Mobile', tablet: '📱 Tablet', desktop: '💻 Desktop', unknown: 'Unknown', home: 'Home', errPrefix: 'Failed to load data: ' },
+      hi: { loading: 'नवीनतम डेटा लोड हो रहा है...', empty: 'अभी तक कोई विज़िट रिकॉर्ड नहीं हुआ।', liveNow: '● अभी लाइव', opens: '{n} बार खुला', mobile: '📱 मोबाइल', tablet: '📱 टैबलेट', desktop: '💻 कंप्यूटर', unknown: 'अज्ञात', home: 'होम पेज', errPrefix: 'डेटा लोड करने में त्रुटि: ' }
+    };
+
+    function vt(key, vars) {
+      var l = String(document.documentElement.lang || 'ur').toLowerCase();
+      var dict = TABLE_I18N[l] || TABLE_I18N.ur;
+      var s = dict[key] || TABLE_I18N.ur[key] || '';
+      if (vars) {
+        Object.keys(vars).forEach(function (k) { s = s.replace('{' + k + '}', String(vars[k])); });
+      }
+      return s;
+    }
+
     let modalAutoRefreshTimer = null;
 
     async function loadAdminVisitorStats() {
@@ -10190,7 +10292,7 @@
       if (!tableBody) return;
 
       if (!tableBody.dataset.loadedOnce) {
-        tableBody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:16px; color:#64748b;">تازہ ترین ڈیٹا لایا جا رہا ہے...</td></tr>';
+        tableBody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:16px; color:#64748b;">' + esc(vt('loading')) + '</td></tr>';
       }
 
       var state = emptyState();
@@ -10219,7 +10321,7 @@
         tableBody.dataset.loadedOnce = '1';
 
         if (!recent.length) {
-          tableBody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px; color:#94a3b8;">ابھی تک کوئی وزٹ ریکارڈ نہیں ہوا۔</td></tr>';
+          tableBody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px; color:#94a3b8;">' + esc(vt('empty')) + '</td></tr>';
           return;
         }
 
@@ -10239,23 +10341,23 @@
           var device = v.device || v.device_type || 'Desktop';
           var os = v.os ? ' • ' + v.os : '';
           var deviceBadge = device === 'Mobile'
-            ? '<span style="background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 700;">📱 موبائل' + esc(os) + '</span>'
+            ? '<span style="background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 700;">' + esc(vt('mobile') + os) + '</span>'
             : (device === 'Tablet'
-              ? '<span style="background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 700;">📱 ٹیبلٹ' + esc(os) + '</span>'
-              : '<span style="background: #f3e8ff; color: #7e22ce; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 700;">💻 کمپیوٹر' + esc(os) + '</span>');
+              ? '<span style="background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 700;">' + esc(vt('tablet') + os) + '</span>'
+              : '<span style="background: #f3e8ff; color: #7e22ce; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 700;">' + esc(vt('desktop') + os) + '</span>');
 
           var langBadge = '<span style="background: #fef9c3; color: #854d0e; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 600;">' + esc(langLabels[v.lang] || v.lang || 'اردو') + '</span>';
-          var region = v.region || 'نامعلوم';
-          var page = v.page || v.visited_page || 'ہوم پیج';
+          var region = v.region || vt('unknown');
+          var page = v.page || v.visited_page || vt('home');
           var source = v.source || 'Direct';
 
           return (
             '<tr style="border-bottom: 1px solid #f1f5f9;">' +
               '<td style="padding: 10px 12px; color: #475569; white-space: nowrap;">' +
                 (isLive
-                  ? '<span style="display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;font-size:11px;font-weight:700;">● لائیو ابھی</span>'
+                  ? '<span style="display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;font-size:11px;font-weight:700;">' + esc(vt('liveNow')) + '</span>'
                   : '<div style="font-weight: 600; color: #1e293b;">' + esc(formattedDate) + ' • ' + esc(formattedTime) + '</div>') +
-                '<div style="font-size: 11px; color: #64748b; margin-top: 2px;">' + esc(relText) + (opens > 1 ? ' • ' + opens + ' بار کھولا' : '') + '</div>' +
+                '<div style="font-size: 11px; color: #64748b; margin-top: 2px;">' + esc(relText) + (opens > 1 ? ' • ' + esc(vt('opens', { n: opens })) : '') + '</div>' +
               '</td>' +
               '<td style="padding: 10px 12px;">' +
                 '<span style="font-weight: 600; color: #0f172a;">📍 ' + esc(region) + '</span>' +
@@ -10273,7 +10375,7 @@
 
       } catch (err) {
         console.error('Visitor data error:', err);
-        tableBody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:16px; color:#ef4444;">ڈیٹا لوڈ کرنے میں خرابی پیش آگئی: ' + esc(err && err.message ? err.message : err) + '</td></tr>';
+        tableBody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:16px; color:#ef4444;">' + esc(vt('errPrefix') + (err && err.message ? err.message : err)) + '</td></tr>';
       }
     }
 

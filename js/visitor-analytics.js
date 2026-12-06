@@ -27,6 +27,72 @@
   let bootDone = false;
   let syncQueuePromise = Promise.resolve();
 
+  function hasAnalyticsConsent() {
+    try {
+      if (window.MadarisCookieConsent && typeof window.MadarisCookieConsent.get === 'function') {
+        const pref = window.MadarisCookieConsent.get();
+        if (pref && pref.analytics === false) return false;
+      } else {
+        const raw = localStorage.getItem('madrasa_portal_cookie_consent_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.analytics === false) return false;
+        }
+      }
+    } catch (e) {}
+    return true;
+  }
+
+  function getUiLang() {
+    const l = String(document.documentElement.lang || 'ur').toLowerCase();
+    return ['ur', 'ar', 'en', 'hi'].includes(l) ? l : 'ur';
+  }
+
+  const VA_LABELS = {
+    ur: {
+      pageViews: '{n} پیج ویوز',
+      pageOpens: '{n} پیج اوپنز',
+      lastUpdated: 'آخری اپڈیٹ: {t}',
+      now: 'ابھی چند سیکنڈ قبل',
+      minAgo: '{n} منٹ قبل',
+      hrAgo: '{n} گھنٹے قبل',
+      justNow: 'ابھی'
+    },
+    ar: {
+      pageViews: '{n} مشاهدات',
+      pageOpens: '{n} مرات فتح',
+      lastUpdated: 'آخر تحديث: {t}',
+      now: 'قبل ثوانٍ',
+      minAgo: 'منذ {n} دقيقة',
+      hrAgo: 'منذ {n} ساعة',
+      justNow: 'الآن'
+    },
+    en: {
+      pageViews: '{n} Page Views',
+      pageOpens: '{n} Page Opens',
+      lastUpdated: 'Last updated: {t}',
+      now: 'Just now',
+      minAgo: '{n} min ago',
+      hrAgo: '{n} hr ago',
+      justNow: 'Just now'
+    },
+    hi: {
+      pageViews: '{n} पेज व्यूज़',
+      pageOpens: '{n} बार खुला',
+      lastUpdated: 'अंतिम अपडेट: {t}',
+      now: 'अभी कुछ सेकंड पहले',
+      minAgo: '{n} मिनट पहले',
+      hrAgo: '{n} घंटे पहले',
+      justNow: 'अभी'
+    }
+  };
+
+  function vaMsg(key, vars = {}) {
+    const lang = getUiLang();
+    const tpl = (VA_LABELS[lang] && VA_LABELS[lang][key]) || VA_LABELS.ur[key] || '';
+    return tpl.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : ''));
+  }
+
   function escapeHtml(str) {
     return String(str == null ? '' : str)
       .replace(/&/g, '&amp;')
@@ -406,7 +472,7 @@
   }
 
   function syncSessionUpdate(opts = {}) {
-    if (isNonProductionOrBot()) return Promise.resolve(null);
+    if (isNonProductionOrBot() || !hasAnalyticsConsent()) return Promise.resolve(null);
     const cloud = window.MIB_SUPABASE;
     if (!cloud || typeof cloud.isInitialized !== 'function' || !cloud.isInitialized()) {
       return Promise.resolve(null);
@@ -460,15 +526,17 @@
 
   function formatRelativeTimeUrdu(isoOrMs) {
     const ms = typeof isoOrMs === 'number' ? isoOrMs : Date.parse(isoOrMs || '');
-    if (!ms || Number.isNaN(ms)) return 'ابھی';
+    if (!ms || Number.isNaN(ms)) return vaMsg('justNow');
     const diffSec = Math.max(0, Math.floor((Date.now() - ms) / 1000));
-    if (diffSec < 60) return 'ابھی چند سیکنڈ قبل';
+    if (diffSec < 60) return vaMsg('now');
     const diffMin = Math.floor(diffSec / 60);
-    if (diffMin < 60) return `${diffMin} منٹ قبل`;
+    if (diffMin < 60) return vaMsg('minAgo', { n: diffMin });
     const diffHr = Math.floor(diffMin / 60);
-    if (diffHr < 24) return `${diffHr} گھنٹے قبل`;
+    if (diffHr < 24) return vaMsg('hrAgo', { n: diffHr });
+    const lang = getUiLang();
+    const locale = lang === 'en' ? 'en-US' : (lang === 'hi' ? 'hi-IN' : (lang === 'ar' ? 'ar-EG-u-nu-latn' : 'ur-IN'));
     try {
-      return new Date(ms).toLocaleDateString('ur-PK', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      return new Date(ms).toLocaleDateString(locale, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
     } catch (e) {
       return new Date(ms).toLocaleTimeString();
     }
@@ -511,9 +579,9 @@
     if (liveEl) liveEl.textContent = String(liveCount);
     if (uniqueEl) uniqueEl.textContent = String(state.uniqueVisitors);
     if (totalEl) totalEl.textContent = String(state.totalVisits);
-    if (viewsEl) viewsEl.textContent = `${state.totalPageViews} پیج اوپنز`;
+    if (viewsEl) viewsEl.textContent = vaMsg('pageOpens', { n: state.totalPageViews });
     if (todayEl) todayEl.textContent = String(Number(todayStats.visits) || 0);
-    if (todayViewsEl) todayViewsEl.textContent = `${Number(todayStats.views) || 0} پیج ویوز`;
+    if (todayViewsEl) todayViewsEl.textContent = vaMsg('pageViews', { n: Number(todayStats.views) || 0 });
     if (yesterdayEl) yesterdayEl.textContent = String(Number(yesterdayStats.visits) || 0);
     if (mobileEl) mobileEl.textContent = String((Number(state.devices.Mobile) || 0) + (Number(state.devices.Tablet) || 0));
     if (desktopEl) desktopEl.textContent = String(Number(state.devices.Desktop) || 0);
@@ -539,7 +607,7 @@
     const updatedEl = document.getElementById('visitorsLastUpdatedMeta');
     if (updatedEl) {
       updatedEl.textContent = state.updatedAt
-        ? `آخری اپڈیٹ: ${new Date(state.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`
+        ? vaMsg('lastUpdated', { t: new Date(state.updatedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) })
         : '';
     }
   }
@@ -601,6 +669,15 @@
 
     renderVisitorAnalyticsUI(loadCachedAnalytics());
     if (isNonProductionOrBot()) return;
+
+    window.addEventListener('cookie-consent', function (e) {
+      if (e && e.detail && e.detail.analytics && !heartbeatTimer) {
+        syncSessionUpdate({ autoTrack: true });
+        startHeartbeatLoop();
+      }
+    });
+
+    if (!hasAnalyticsConsent()) return;
 
     let attempts = 0;
     const tryInit = () => {

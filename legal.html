@@ -6,9 +6,9 @@
   <title>MadarisJob.com — رازداری و قانونی پالیسیاں</title>
   <meta name="description" content="MadarisJob.com Privacy Policy, Terms of Use, Cookie Storage Notice, and Official Support Contact (madarisjob@gmail.com).">
   <link rel="icon" type="image/jpeg" href="assets/madarisjob-logo.jpg">
-  <link rel="canonical" href="https://madarisjob.com/legal.html">
+  <link rel="canonical" href="https://madarisjob-gif.github.io/legal.html">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://madarisjob.com/legal.html">
+  <meta property="og:url" content="https://madarisjob-gif.github.io/legal.html">
   <meta property="og:title" content="MadarisJob.com — Legal & Privacy Policies">
 
   <link rel="preload" href="assets/fonts/Jameel-Noori-Nastaleeq.woff2" as="font" type="font/woff2" fetchpriority="high" crossorigin>
@@ -30,18 +30,6 @@
         try {
           var saved = (localStorage.getItem('portal_lang') || '').trim().toLowerCase();
           if (saved === 'ur' || saved === 'ar' || saved === 'en' || saved === 'hi') detected = saved;
-        } catch (e) {}
-      }
-      if (!detected) {
-        try {
-          var langs = Array.isArray(navigator.languages) ? navigator.languages : [navigator.language];
-          for (var i = 0; i < langs.length; i++) {
-            var base = String(langs[i] || '').toLowerCase().split(/[-_]/)[0];
-            if (base === 'ar' || base === 'ur' || base === 'en' || base === 'hi') {
-              detected = base;
-              break;
-            }
-          }
         } catch (e) {}
       }
       if (!detected) detected = 'ur';

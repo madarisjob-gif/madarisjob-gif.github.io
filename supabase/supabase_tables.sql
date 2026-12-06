@@ -33,7 +33,8 @@ create table if not exists public.listings (
   secret_pin text default '',
   status text default 'active',
   created_at timestamptz default now(),
-  requirements text default ''
+  requirements text default '',
+  institution_logo_url text default ''
 );
 
 create table if not exists public.profiles (
@@ -60,5 +61,6 @@ create table if not exists public.profiles (
   subjects jsonb default '[]'::jsonb,
   educationhistory jsonb default '[]'::jsonb,
   "references" jsonb default '[]'::jsonb,
-  bio text default ''
+  bio text default '',
+  profile_photo_url text default ''
 );
