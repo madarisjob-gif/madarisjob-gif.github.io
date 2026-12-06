@@ -2098,6 +2098,57 @@
         <p id="job-requirements-error" class="text-xs font-semibold text-red-600 mt-1 min-h-[1rem]"></p>
       </div>
 
+      <!-- Optional Madrasa Logo / Mosque Photo Uploader -->
+      <div class="border border-emerald-200 rounded-xl p-3.5 bg-emerald-50/50 space-y-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <label id="job-logo-heading" for="job-logo-file" class="block text-sm font-bold text-slate-800">
+              مدرسہ کا لوگو یا تصویر (اختیاری)
+            </label>
+            <p data-i18n="jobForm.logoHint" class="text-[11px] text-slate-600 font-semibold mt-0.5">
+              لوگو یا مدرسہ/مسجد کی تصویر منتخب کریں (خودکار ہلکی WebP کمپریشن، نہ لگانے پر نام کا پہلا حرف دکھایا جائے گا)
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="relative w-16 h-16 rounded-2xl border border-emerald-200 bg-white overflow-hidden shrink-0 flex items-center justify-center shadow-xs">
+            <img id="job-logo-preview" src="" alt="" class="w-full h-full object-cover hidden">
+            <span id="job-logo-placeholder" class="text-emerald-700/70 flex items-center justify-center w-full h-full" aria-hidden="true">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 15-4.5-4.5a1.5 1.5 0 0 0-2.1 0L7 18"/>
+              </svg>
+            </span>
+          </div>
+          <div class="flex-1 min-w-[200px] space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="file" id="job-logo-file" accept="image/*" class="sr-only">
+              <label for="job-logo-file" id="job-logo-file-label" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs min-h-[40px] transition">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                </svg>
+                <span id="job-logo-btn-text" data-i18n="mediaForm.chooseBtn">تصویر منتخب کریں</span>
+              </label>
+              <button type="button" id="job-logo-remove" hidden class="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-red-200 bg-white hover:bg-red-50 text-red-700 text-xs font-bold min-h-[40px]">
+                <span data-i18n="mediaForm.removeBtn">ہٹائیں</span>
+              </button>
+            </div>
+            <input
+              type="url"
+              id="job-logo-url"
+              name="institutionLogoUrl"
+              dir="ltr"
+              autocomplete="off"
+              aria-describedby="job-logo-url-error"
+              data-i18n-placeholder="mediaForm.urlPlaceholder"
+              placeholder="یا تصویر کا لنک (https://...) پیسٹ کریں (اختیاری)"
+              class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white focus:border-emerald-700 text-xs"
+            >
+            <p id="job-logo-status" class="text-[11px] font-semibold text-emerald-800 hidden"></p>
+            <p id="job-logo-url-error" class="text-xs font-semibold text-red-600 min-h-[1rem]"></p>
+          </div>
+        </div>
+      </div>
+
       <div class="pt-2 border-t border-slate-200 flex flex-col-reverse sm:flex-row gap-2.5 justify-end">
         <button type="button" data-close-dialog="post-job-dialog" data-i18n="common.cancel" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold min-h-[48px]">
           منسوخ کریں
@@ -2447,6 +2498,55 @@
             placeholder="سابقہ مدارس یا مساجد میں خدمات کی تفصیل اور حوالہ تحریر کریں..."
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-emerald-700"
           ></textarea>
+        </div>
+
+        <!-- Optional Teacher / Imam Profile Photo Uploader -->
+        <div class="sm:col-span-2 border border-amber-200 rounded-xl p-3.5 bg-amber-50/40 space-y-2.5">
+          <div>
+            <label id="teacher-photo-heading" for="teacher-photo-file" class="block text-sm font-bold text-slate-800">
+              مدرس / استاد کی تصویر (اختیاری)
+            </label>
+            <p data-i18n="teacherForm.photoHint" class="text-[11px] text-slate-600 font-semibold mt-0.5">
+              چاہیں تو اپنی صاف تصویر لگائیں (یہ مکمل طور پر اختیاری ہے؛ خودکار چھوٹی فائل میں محفوظ ہو گی)
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="relative w-16 h-16 rounded-2xl border border-amber-300 bg-white overflow-hidden shrink-0 flex items-center justify-center shadow-xs">
+              <img id="teacher-photo-preview" src="" alt="" class="w-full h-full object-cover hidden">
+              <span id="teacher-photo-placeholder" class="text-amber-700/70 flex items-center justify-center w-full h-full" aria-hidden="true">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>
+                </svg>
+              </span>
+            </div>
+            <div class="flex-1 min-w-[200px] space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <input type="file" id="teacher-photo-file" accept="image/*" class="sr-only">
+                <label for="teacher-photo-file" id="teacher-photo-file-label" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow-xs min-h-[40px] transition">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                  </svg>
+                  <span id="teacher-photo-btn-text" data-i18n="mediaForm.chooseBtn">تصویر منتخب کریں</span>
+                </label>
+                <button type="button" id="teacher-photo-remove" hidden class="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-red-200 bg-white hover:bg-red-50 text-red-700 text-xs font-bold min-h-[40px]">
+                  <span data-i18n="mediaForm.removeBtn">ہٹائیں</span>
+                </button>
+              </div>
+              <input
+                type="url"
+                id="teacher-photo-url"
+                name="profilePhotoUrl"
+                dir="ltr"
+                autocomplete="off"
+                aria-describedby="teacher-photo-url-error"
+                data-i18n-placeholder="mediaForm.urlPlaceholder"
+                placeholder="یا تصویر کا لنک (https://...) پیسٹ کریں (اختیاری)"
+                class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white focus:border-emerald-700 text-xs"
+              >
+              <p id="teacher-photo-status" class="text-[11px] font-semibold text-emerald-800 hidden"></p>
+              <p id="teacher-photo-url-error" class="text-xs font-semibold text-red-600 min-h-[1rem]"></p>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -3174,6 +3274,7 @@
         geoSamplesSeeded: 'madrasa_portal_geo_samples_seeded_v1',
         customCountries: 'madrasa_portal_custom_countries_v1',
         recordTranslations: 'madarisjob_dynamic_translations_v1',
+        recordMedia: 'madrasa_portal_media_v1',
         welcomeNoticeSeen: 'madarisjob_welcome_notice_seen_v1'
       };
 
@@ -4180,6 +4281,9 @@
             responsibilitiesLegend: 'مسجد کی بنیادی ذمہ داریاں',
             requirementsLabel: 'تفصیلی شرائط، مکمل پتہ اور ذمہ داریاں',
             requirementsPlaceholder: 'سند، کم از کم تجربہ، مدرسہ/مسجد کا پتہ اور دیگر اہم شرائط درج کریں...',
+            logoLabelMadrasa: 'مدرسہ کا لوگو یا تصویر (اختیاری)',
+            logoLabelMosque: 'مسجد کی تصویر یا لوگو (اختیاری)',
+            logoHint: 'لوگو یا مدرسہ/مسجد کی تصویر منتخب کریں (خودکار ہلکی WebP کمپریشن، نہ لگانے پر نام کا پہلا حرف دکھایا جائے گا)',
             submitBtn: 'اشتہار شائع کریں (30 روزہ میعاد)'
           },
           teacherForm: {
@@ -4217,7 +4321,22 @@
             subjectsPlaceholderImam: 'مثلاً: خطابتِ جمعہ، امامت، تراویح، مکتب تدریس',
             bioLabel: 'تجربہ و تعارف (اختیاری)',
             bioPlaceholder: 'اپنے سابقہ مدارس، مساجد اور اہم خدمات کا مختصر تعارف درج کریں...',
+            photoLabelTeacher: 'مدرس / استاد کی تصویر (اختیاری)',
+            photoLabelImam: 'امام و خطیب کی تصویر (اختیاری)',
+            photoHint: 'چاہیں تو اپنی صاف تصویر لگائیں (یہ مکمل طور پر اختیاری ہے؛ خودکار چھوٹی فائل میں محفوظ ہو گی)',
             submitBtn: 'کوائف شائع کریں (30 روزہ میعاد)'
+          },
+          mediaForm: {
+            chooseBtn: 'تصویر منتخب کریں',
+            changeBtn: 'تصویر بدلیں',
+            removeBtn: 'ہٹائیں',
+            urlPlaceholder: 'یا تصویر کا لنک (https://...) پیسٹ کریں (اختیاری)',
+            processing: 'تصویر تیار کی جا رہی ہے...',
+            ready: 'تصویر شامل کر لی گئی',
+            invalidType: 'براہِ کرم صرف درست تصویر (JPG, PNG, WebP) منتخب کریں',
+            invalidUrl: 'تصویر کا لنک صرف https:// یا http:// سے شروع ہونا چاہیے',
+            tooLarge: 'تصویر کی فائل 15 MB سے کم ہونی چاہیے',
+            readError: 'تصویر پڑھنے میں مسئلہ پیش آیا، دوبارہ کوشش کریں'
           },
           validation: {
             required: 'یہ خانہ پُر کرنا ضروری ہے۔',
@@ -4665,6 +4784,9 @@
             responsibilitiesLegend: 'مهام المسجد الأساسية',
             requirementsLabel: 'الشروط التفصيلية والعنوان الكامل',
             requirementsPlaceholder: 'أدخل الشهادة المطلوبة وسنوات الخبرة والعنوان والشروط...',
+            logoLabelMadrasa: 'شعار المدرسة أو صورتها (اختياري)',
+            logoLabelMosque: 'صورة المسجد أو شعاره (اختياري)',
+            logoHint: 'اختر شعاراً أو صورة واضحة (يتم ضغطها تلقائياً؛ عند الترك يظهر الحرف الأول للاسم)',
             submitBtn: 'نشر الإعلان (صلاحية 30 يوماً)'
           },
           teacherForm: {
@@ -4702,7 +4824,22 @@
             subjectsPlaceholderImam: 'مثال: خطبة الجمعة، الإمامة، التراويح، تدريس المكتب',
             bioLabel: 'الخبرة والتعريف الشخصي (اختياري)',
             bioPlaceholder: 'اكتب نبذة مختصرة عن المدارس والمساجد التي عملت بها سابقاً...',
+            photoLabelTeacher: 'صورة المعلم / الأستاذ (اختياري)',
+            photoLabelImam: 'صورة الإمام والخطيب (اختياري)',
+            photoHint: 'يمكنك إرفاق صورة شخصية واضحة اختيارياً (يتم ضغطها تلقائياً وتبقى اختيارية تماماً)',
             submitBtn: 'نشر الملف الشخصي (صلاحية 30 يوماً)'
+          },
+          mediaForm: {
+            chooseBtn: 'اختر صورة',
+            changeBtn: 'تغيير الصورة',
+            removeBtn: 'إزالة',
+            urlPlaceholder: 'أو الصق رابط الصورة (https://...) اختيارياً',
+            processing: 'جارٍ تجهيز الصورة وضغطها...',
+            ready: 'تم إرفاق الصورة بنجاح',
+            invalidType: 'يرجى اختيار ملف صورة صالح فقط (JPG أو PNG أو WebP)',
+            invalidUrl: 'يجب أن يبدأ رابط الصورة بـ https:// أو http://',
+            tooLarge: 'يجب أن يكون حجم ملف الصورة أقل من 15 ميغابايت',
+            readError: 'تعذر قراءة الصورة، يرجى المحاولة مرة أخرى'
           },
           validation: {
             required: 'هذا الحقل مطلوب.',
@@ -5150,6 +5287,9 @@
             responsibilitiesLegend: 'Core Mosque Duties',
             requirementsLabel: 'Requirements, Full Address & Terms',
             requirementsPlaceholder: 'Enter qualification, minimum experience, address, and terms...',
+            logoLabelMadrasa: 'Madrasa Logo or Photo (Optional)',
+            logoLabelMosque: 'Mosque Photo or Logo (Optional)',
+            logoHint: 'Upload a clear logo or photo (auto-compressed to WebP; optional — initials show if skipped)',
             submitBtn: 'Publish Listing (30-Day Validity)'
           },
           teacherForm: {
@@ -5187,7 +5327,22 @@
             subjectsPlaceholderImam: 'e.g., Jumuah Khutbah, Imamat, Taraweeh, Maktab Teaching',
             bioLabel: 'Experience & Bio (Optional)',
             bioPlaceholder: 'Briefly describe your past madrasa/mosque service and strengths...',
+            photoLabelTeacher: 'Teacher Photo (Optional)',
+            photoLabelImam: 'Imam / Khateeb Photo (Optional)',
+            photoHint: 'Optionally attach a clear profile photo (auto-compressed; completely optional)',
             submitBtn: 'Publish Profile (30-Day Validity)'
+          },
+          mediaForm: {
+            chooseBtn: 'Choose Photo',
+            changeBtn: 'Change Photo',
+            removeBtn: 'Remove',
+            urlPlaceholder: 'Or paste an image URL (https://...) — optional',
+            processing: 'Optimizing image...',
+            ready: 'Image attached',
+            invalidType: 'Please select a valid image file (JPG, PNG, WebP).',
+            invalidUrl: 'Image URL must start with https:// or http://',
+            tooLarge: 'Image file must be under 15 MB.',
+            readError: 'Could not read image, please try another file.'
           },
           validation: {
             required: 'This field is required.',
@@ -5635,6 +5790,9 @@
             responsibilitiesLegend: 'मस्जिद के मुख्य कर्तव्य',
             requirementsLabel: 'आवश्यकताएँ, पूरा पता और शर्तें',
             requirementsPlaceholder: 'योग्यता, न्यूनतम अनुभव, पता और शर्तें दर्ज करें...',
+            logoLabelMadrasa: 'मदरसा लोगो या फ़ोटो (वैकल्पिक)',
+            logoLabelMosque: 'मस्जिद की फ़ोटो या लोगो (वैकल्पिक)',
+            logoHint: 'स्पष्ट लोगो या फ़ोटो चुनें (स्वतः कंप्रेस हो जाएगी; खाली छोड़ने पर नाम का पहला अक्षर दिखेगा)',
             submitBtn: 'सूची प्रकाशित करें (30-दिन वैधता)'
           },
           teacherForm: {
@@ -5672,7 +5830,22 @@
             subjectsPlaceholderImam: 'उदा., जुमुआ खुत्बा, इमामत, तरावीह, मकतब शिक्षण',
             bioLabel: 'अनुभव और परिचय (वैकल्पिक)',
             bioPlaceholder: 'अपनी पिछली मदरसा/मस्जिद सेवा और विशेषताओं का संक्षेप में वर्णन करें...',
+            photoLabelTeacher: 'शिक्षक / मुदर्रिस की फ़ोटो (वैकल्पिक)',
+            photoLabelImam: 'इमाम व खतीब की फ़ोटो (वैकल्पिक)',
+            photoHint: 'चाहें तो अपनी स्पष्ट फ़ोटो लगाएँ (पूरी तरह वैकल्पिक है; स्वतः छोटे आकार में सेव होगी)',
             submitBtn: 'प्रोफ़ाइल प्रकाशित करें (30-दिन वैधता)'
+          },
+          mediaForm: {
+            chooseBtn: 'फ़ोटो चुनें',
+            changeBtn: 'फ़ोटो बदलें',
+            removeBtn: 'हटाएँ',
+            urlPlaceholder: 'या फ़ोटो लिंक (https://...) पेस्ट करें (वैकल्पिक)',
+            processing: 'फ़ोटो तैयार की जा रही है...',
+            ready: 'फ़ोटो जुड़ गई',
+            invalidType: 'कृपया केवल मान्य फ़ोटो फ़ाइल (JPG, PNG, WebP) चुनें।',
+            invalidUrl: 'फ़ोटो लिंक https:// या http:// से शुरू होना चाहिए',
+            tooLarge: 'फ़ोटो फ़ाइल 15 MB से कम होनी चाहिए।',
+            readError: 'फ़ोटो पढ़ने में समस्या हुई, कृपया दूसरी फ़ोटो चुनें।'
           },
           validation: {
             required: 'यह फ़ील्ड आवश्यक है।',
@@ -6583,7 +6756,9 @@
         tajweedlevel: 'tajweedLevel',
         darslevel: 'darsLevel',
         preferredlocation: 'preferredLocation',
-        educationhistory: 'educationHistory'
+        educationhistory: 'educationHistory',
+        institution_logo_url: 'institutionLogoUrl',
+        profile_photo_url: 'profilePhotoUrl'
       };
       const DB_RECORD_TO_FIELD = Object.fromEntries(
         Object.entries(DB_FIELD_TO_RECORD).map(([column, key]) => [key, column])
@@ -6609,6 +6784,201 @@
           }
         });
         return record;
+      }
+
+      /* ----------------------------------------------------------------------
+       * Optional Logo / Photo Helpers (Sanitized URL + Client WebP Compression +
+       * Cross-Device Cloud Sync via site_collections keys `media_<recordId>`)
+       * -------------------------------------------------------------------- */
+      function sanitizeImageUrl(raw) {
+        const val = String(raw || '').trim();
+        if (!val) return '';
+        if (/^data:image\/(?:webp|jpeg|jpg|png|gif);base64,[A-Za-z0-9+/=]+$/i.test(val)) {
+          return val.length <= 140000 ? val : '';
+        }
+        try {
+          const parsed = new URL(val);
+          if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return parsed.href;
+          }
+        } catch (err) {}
+        return '';
+      }
+
+      function readLocalMediaMap() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.recordMedia) || '{}');
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function writeLocalMediaMap(map) {
+        try {
+          const entries = Object.entries(map || {});
+          const trimmed = entries.length > 80 ? Object.fromEntries(entries.slice(-80)) : (map || {});
+          localStorage.setItem(STORAGE_KEYS.recordMedia, JSON.stringify(trimmed));
+        } catch (err) {
+          try {
+            const entries = Object.entries(map || {}).slice(-30);
+            localStorage.setItem(STORAGE_KEYS.recordMedia, JSON.stringify(Object.fromEntries(entries)));
+          } catch (innerErr) {}
+        }
+      }
+
+      function getMediaFieldForTable(table) {
+        return table === 'listings' ? 'institutionLogoUrl' : 'profilePhotoUrl';
+      }
+
+      function attachMediaToRecord(table, record, mediaMap = null) {
+        if (!record || typeof record !== 'object') return record;
+        const field = getMediaFieldForTable(table);
+        const map = mediaMap || readLocalMediaMap();
+        const entry = map && record.id ? map[record.id] : null;
+        const fromMap = sanitizeImageUrl(entry && typeof entry === 'object' ? entry.url : entry);
+        const fromRecord = sanitizeImageUrl(record[field] || record.institution_logo_url || record.profile_photo_url || '');
+        const resolved = fromMap || fromRecord;
+        if (resolved) {
+          return { ...record, [field]: resolved };
+        }
+        return record;
+      }
+
+      function attachMediaToCollection(table, list, mediaMap = null) {
+        const map = mediaMap || readLocalMediaMap();
+        return (list || []).map((item) => attachMediaToRecord(table, item, map));
+      }
+
+      async function saveRecordMedia(recordId, imageUrl) {
+        if (!recordId) return false;
+        const cleanUrl = sanitizeImageUrl(imageUrl);
+        const map = readLocalMediaMap();
+        if (!cleanUrl) {
+          delete map[recordId];
+          writeLocalMediaMap(map);
+          return true;
+        }
+        map[recordId] = { url: cleanUrl, pending: true, updatedAt: Date.now() };
+        writeLocalMediaMap(map);
+
+        if (!isSupabaseConfigured() || navigator.onLine === false) return false;
+        try {
+          const res = await supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/site_collections`, {
+            method: 'POST',
+            headers: {
+              apikey: SUPABASE_KEY,
+              Authorization: `Bearer ${SUPABASE_KEY}`,
+              'Content-Type': 'application/json',
+              Prefer: 'resolution=merge-duplicates,return=minimal'
+            },
+            body: JSON.stringify({
+              key: `media_${recordId}`,
+              data: { url: cleanUrl },
+              updated_at: new Date().toISOString()
+            })
+          }, { retries: 1, timeoutMs: 8000 });
+          if (res.ok) {
+            map[recordId] = { url: cleanUrl, pending: false, updatedAt: Date.now() };
+            writeLocalMediaMap(map);
+            return true;
+          }
+        } catch (err) {
+          console.warn('Media cloud sync queued locally:', err);
+        }
+        return false;
+      }
+
+      async function clearRecordMedia(recordId) {
+        if (!recordId) return;
+        const map = readLocalMediaMap();
+        const hadEntry = Boolean(map[recordId]);
+        delete map[recordId];
+        writeLocalMediaMap(map);
+        if (!hadEntry && !isSupabaseConfigured()) return;
+        if (!isSupabaseConfigured() || navigator.onLine === false) return;
+        try {
+          await supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/site_collections`, {
+            method: 'POST',
+            headers: {
+              apikey: SUPABASE_KEY,
+              Authorization: `Bearer ${SUPABASE_KEY}`,
+              'Content-Type': 'application/json',
+              Prefer: 'resolution=merge-duplicates,return=minimal'
+            },
+            body: JSON.stringify({
+              key: `media_${recordId}`,
+              data: { url: '' },
+              updated_at: new Date().toISOString()
+            })
+          }, { retries: 0, timeoutMs: 5000 });
+        } catch (err) {}
+      }
+
+      async function pushPendingMediaToCloud() {
+        if (!isSupabaseConfigured() || navigator.onLine === false) return;
+        const map = readLocalMediaMap();
+        const pendingEntries = Object.entries(map).filter(([, entry]) => entry && typeof entry === 'object' && entry.pending && sanitizeImageUrl(entry.url));
+        if (!pendingEntries.length) return;
+        for (const [recordId, entry] of pendingEntries.slice(0, 15)) {
+          await saveRecordMedia(recordId, entry.url);
+        }
+      }
+
+      function compressImageFileToDataUrl(file) {
+        return new Promise((resolve, reject) => {
+          if (!file || !/^image\//i.test(file.type || '')) {
+            reject(new Error('invalidType'));
+            return;
+          }
+          if (file.size > 15 * 1024 * 1024) {
+            reject(new Error('tooLarge'));
+            return;
+          }
+          const objectUrl = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const encodeAt = (maxDim, quality) => {
+                const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || maxDim, img.naturalHeight || maxDim));
+                const w = Math.max(1, Math.round((img.naturalWidth || maxDim) * scale));
+                const h = Math.max(1, Math.round((img.naturalHeight || maxDim) * scale));
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return '';
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
+                ctx.drawImage(img, 0, 0, w, h);
+                let out = canvas.toDataURL('image/webp', quality);
+                if (!out || !out.startsWith('data:image/webp')) {
+                  out = canvas.toDataURL('image/jpeg', quality);
+                }
+                return out;
+              };
+              let result = encodeAt(320, 0.80);
+              if (result.length > 56000) {
+                result = encodeAt(220, 0.72);
+              }
+              const clean = sanitizeImageUrl(result);
+              if (!clean) {
+                reject(new Error('readError'));
+              } else {
+                resolve(clean);
+              }
+            } catch (err) {
+              reject(new Error('readError'));
+            } finally {
+              URL.revokeObjectURL(objectUrl);
+            }
+          };
+          img.onerror = () => {
+            URL.revokeObjectURL(objectUrl);
+            reject(new Error('readError'));
+          };
+          img.src = objectUrl;
+        });
       }
 
       function readDeletedRecordIds() {
@@ -6787,7 +7157,8 @@
           x.id, x.status || '', x.verified ? 1 : 0, x.created_at || '',
           x.title || x.name || '', x.madrasa || x.degree || '',
           x.location || x.city || '', x.salary || x.desiredSalary || '',
-          x.requirements || x.bio || ''
+          x.requirements || x.bio || '',
+          (x.institutionLogoUrl || x.profilePhotoUrl || '').length
         ].join('|')).join(';');
         return pack(listings) + '##' + pack(profiles);
       }
@@ -6972,23 +7343,44 @@
 
 
       function readLocalCollection(key, fallback) {
+        let items;
         try {
           const raw = localStorage.getItem(key);
           if (!raw) {
             localStorage.setItem(key, JSON.stringify(fallback));
-            return structuredClone(fallback);
+            items = structuredClone(fallback);
+          } else {
+            const parsed = JSON.parse(raw);
+            items = Array.isArray(parsed) ? parsed : structuredClone(fallback);
           }
-          const parsed = JSON.parse(raw);
-          return Array.isArray(parsed) ? parsed : structuredClone(fallback);
         } catch (err) {
           console.warn('LocalStorage read failed, falling back:', err);
-          return structuredClone(fallback);
+          items = structuredClone(fallback);
         }
+        if (key === STORAGE_KEYS.listings || key === STORAGE_KEYS.profiles) {
+          const table = key === STORAGE_KEYS.listings ? 'listings' : 'profiles';
+          return attachMediaToCollection(table, items, readLocalMediaMap());
+        }
+        return items;
       }
 
       function writeLocalCollection(key, list) {
         try {
-          localStorage.setItem(key, JSON.stringify(list));
+          let toStore = list;
+          if ((key === STORAGE_KEYS.listings || key === STORAGE_KEYS.profiles) && Array.isArray(list)) {
+            const mediaField = key === STORAGE_KEYS.listings ? 'institutionLogoUrl' : 'profilePhotoUrl';
+            toStore = list.map((item) => {
+              if (!item || typeof item !== 'object') return item;
+              const val = String(item[mediaField] || '');
+              if (val.startsWith('data:image/')) {
+                const copy = { ...item };
+                delete copy[mediaField];
+                return copy;
+              }
+              return item;
+            });
+          }
+          localStorage.setItem(key, JSON.stringify(toStore));
           return true;
         } catch (err) {
           console.warn('LocalStorage write failed:', err);
@@ -7024,13 +7416,15 @@
 
         let cloudListings = null;
         let cloudProfiles = null;
+        const mediaMap = readLocalMediaMap();
         if (isSupabaseConfigured()) {
           try {
             const headers = { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` };
-            const [resListings, resProfiles, resTranslations] = await Promise.all([
+            const [resListings, resProfiles, resTranslations, resMedia] = await Promise.all([
               supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/listings?select=*&order=created_at.desc`, { headers }),
               supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/profiles?select=*&order=created_at.desc`, { headers }),
-              supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/site_collections?key=eq.${encodeURIComponent(RECORD_TRANSLATION_COLLECTION_KEY)}&select=data`, { headers }, { retries: 1, timeoutMs: 6000 }).catch(() => null)
+              supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/site_collections?key=eq.${encodeURIComponent(RECORD_TRANSLATION_COLLECTION_KEY)}&select=data`, { headers }, { retries: 1, timeoutMs: 6000 }).catch(() => null),
+              supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/site_collections?key=like.media_%25&select=key,data`, { headers }, { retries: 1, timeoutMs: 6000 }).catch(() => null)
             ]);
             if (resListings.ok) {
               cloudListings = (await resListings.json()).map((row) => normalizeRecordGeo(dbRowToRecord('listings', row)));
@@ -7044,19 +7438,39 @@
                 mergeDynamicTranslations(transRows[0].data);
               }
             }
+            if (resMedia && resMedia.ok) {
+              const mediaRows = await resMedia.json();
+              if (Array.isArray(mediaRows)) {
+                let mediaChanged = false;
+                mediaRows.forEach((row) => {
+                  if (!row || typeof row.key !== 'string' || !row.key.startsWith('media_')) return;
+                  const recordId = row.key.slice('media_'.length);
+                  const cleanUrl = sanitizeImageUrl(row.data && typeof row.data === 'object' ? row.data.url : '');
+                  if (cleanUrl) {
+                    mediaMap[recordId] = { url: cleanUrl, pending: false, updatedAt: Date.now() };
+                    mediaChanged = true;
+                  } else if (mediaMap[recordId] && !mediaMap[recordId].pending) {
+                    delete mediaMap[recordId];
+                    mediaChanged = true;
+                  }
+                });
+                if (mediaChanged) writeLocalMediaMap(mediaMap);
+              }
+            }
           } catch (err) {
             console.warn('Supabase dbFetchAll fallback to localStorage:', err);
           }
         }
 
-        listings = mergeDbRecords(listings, cloudListings, cloudListings !== null);
-        profiles = mergeDbRecords(profiles, cloudProfiles, cloudProfiles !== null);
+        listings = attachMediaToCollection('listings', mergeDbRecords(listings, cloudListings, cloudListings !== null), mediaMap);
+        profiles = attachMediaToCollection('profiles', mergeDbRecords(profiles, cloudProfiles, cloudProfiles !== null), mediaMap);
         writeLocalCollection(STORAGE_KEYS.listings, listings);
         writeLocalCollection(STORAGE_KEYS.profiles, profiles);
 
-        // Best effort: push records that exist only locally up to Supabase.
+        // Best effort: push records and optional media that exist only locally up to Supabase.
         pushMissingRecordsToCloud('listings', listings, cloudListings);
         pushMissingRecordsToCloud('profiles', profiles, cloudProfiles);
+        pushPendingMediaToCloud();
 
         return { listings, profiles };
       }
@@ -7073,6 +7487,14 @@
           is_sample: false,
           ...recordPayload
         };
+
+        const mediaField = getMediaFieldForTable(table);
+        const mediaUrl = sanitizeImageUrl(record[mediaField] || '');
+        if (mediaUrl) {
+          record[mediaField] = mediaUrl;
+        } else {
+          delete record[mediaField];
+        }
 
         let syncedCloud = false;
         if (isSupabaseConfigured()) {
@@ -7101,6 +7523,10 @@
         }
         if (!syncedCloud) record._pendingSync = true;
 
+        if (mediaUrl) {
+          await saveRecordMedia(record.id, mediaUrl);
+        }
+
         const current = readLocalCollection(storageKey, fallback);
         const updated = [record, ...current];
         writeLocalCollection(storageKey, updated);
@@ -7120,6 +7546,7 @@
         // Remember the deletion locally first, so a failed cloud delete can
         // never resurrect the record on the next merge.
         markDeletedRecordId(id);
+        clearRecordMedia(id);
         if (isSupabaseConfigured()) {
           try {
             const res = await supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${encodeURIComponent(id)}`, {
@@ -7983,10 +8410,12 @@
         const salaryLabel = document.getElementById('job-salary-label');
         const headingEl = document.getElementById('post-job-heading');
         const subtitleEl = document.getElementById('post-job-subtitle');
+        const logoHeadingEl = document.getElementById('job-logo-heading');
 
         if (isMosque) {
           headingEl.textContent = t('jobForm.headingMosque');
           subtitleEl.textContent = t('jobForm.subtitleMosque');
+          if (logoHeadingEl) logoHeadingEl.textContent = t('jobForm.logoLabelMosque');
           madrasaLabel.innerHTML = `${escapeHtml(t('jobForm.madrasaLabelMosque'))} <span class="text-red-600" aria-hidden="true">*</span>`;
           madrasaInput.placeholder = t('jobForm.madrasaPlaceholderMosque');
           titleInput.placeholder = t('jobForm.titlePlaceholderMosque');
@@ -7997,6 +8426,7 @@
         } else {
           headingEl.textContent = t('jobForm.headingMadrasa');
           subtitleEl.textContent = t('jobForm.subtitleMadrasa');
+          if (logoHeadingEl) logoHeadingEl.textContent = t('jobForm.logoLabelMadrasa');
           madrasaLabel.innerHTML = `${escapeHtml(t('jobForm.madrasaLabel'))} <span class="text-red-600" aria-hidden="true">*</span>`;
           madrasaInput.placeholder = t('jobForm.madrasaPlaceholder');
           titleInput.placeholder = t('jobForm.titlePlaceholderMadrasa');
@@ -8030,10 +8460,12 @@
         const expLabel = document.getElementById('teacher-experience-label');
         const salaryLabel = document.getElementById('teacher-salary-label');
         const subjectsInput = document.getElementById('teacher-subjects');
+        const photoHeadingEl = document.getElementById('teacher-photo-heading');
 
         if (isImam) {
           headingEl.textContent = t('teacherForm.headingImam');
           subtitleEl.textContent = t('teacherForm.subtitleImam');
+          if (photoHeadingEl) photoHeadingEl.textContent = t('teacherForm.photoLabelImam');
           nameLabel.innerHTML = `${escapeHtml(t('teacherForm.nameLabelImam'))} <span class="text-red-600" aria-hidden="true">*</span>`;
           expLabel.innerHTML = `${escapeHtml(t('teacherForm.expLabelImam'))} <span class="text-red-600" aria-hidden="true">*</span>`;
           salaryLabel.textContent = t('teacherForm.salaryLabelImam');
@@ -8044,6 +8476,7 @@
         } else {
           headingEl.textContent = t('teacherForm.headingTeacher');
           subtitleEl.textContent = t('teacherForm.subtitleTeacher');
+          if (photoHeadingEl) photoHeadingEl.textContent = t('teacherForm.photoLabelTeacher');
           nameLabel.innerHTML = `${escapeHtml(t('teacherForm.nameLabelTeacher'))} <span class="text-red-600" aria-hidden="true">*</span>`;
           expLabel.innerHTML = `${escapeHtml(t('teacherForm.expLabelTeacher'))} <span class="text-red-600" aria-hidden="true">*</span>`;
           salaryLabel.textContent = t('teacherForm.salaryLabelTeacher');
@@ -8055,9 +8488,126 @@
         applyCountryDefaultsToTeacherForm((dom.teacherCountrySelect && dom.teacherCountrySelect.value) || state.activeCountry, { setSelect: false });
       }
 
+      function setupOptionalImageUploader(prefix) {
+        const fileInput = document.getElementById(`${prefix}-file`);
+        const previewImg = document.getElementById(`${prefix}-preview`);
+        const placeholderEl = document.getElementById(`${prefix}-placeholder`);
+        const removeBtn = document.getElementById(`${prefix}-remove`);
+        const urlInput = document.getElementById(`${prefix}-url`);
+        const statusEl = document.getElementById(`${prefix}-status`);
+        const btnTextEl = document.getElementById(`${prefix}-btn-text`);
+        let uploadedDataUrl = '';
+        let processing = false;
+
+        const setStatus = (msg, isError = false) => {
+          if (!statusEl) return;
+          if (!msg) {
+            statusEl.textContent = '';
+            statusEl.classList.add('hidden');
+            return;
+          }
+          statusEl.textContent = msg;
+          statusEl.className = `text-[11px] font-semibold ${isError ? 'text-red-600' : 'text-emerald-800'}`;
+        };
+
+        const renderPreview = () => {
+          const activeUrl = uploadedDataUrl || sanitizeImageUrl(urlInput ? urlInput.value : '');
+          if (activeUrl && previewImg && placeholderEl) {
+            previewImg.src = activeUrl;
+            previewImg.classList.remove('hidden');
+            placeholderEl.classList.add('hidden');
+          } else if (previewImg && placeholderEl) {
+            previewImg.removeAttribute('src');
+            previewImg.classList.add('hidden');
+            placeholderEl.classList.remove('hidden');
+          }
+          if (removeBtn) removeBtn.hidden = !(uploadedDataUrl || (urlInput && urlInput.value.trim()));
+          if (btnTextEl) btnTextEl.textContent = t(activeUrl ? 'mediaForm.changeBtn' : 'mediaForm.chooseBtn');
+        };
+
+        if (previewImg) {
+          previewImg.addEventListener('error', () => {
+            previewImg.classList.add('hidden');
+            if (placeholderEl) placeholderEl.classList.remove('hidden');
+          });
+        }
+
+        if (fileInput) {
+          fileInput.addEventListener('change', async () => {
+            const file = fileInput.files && fileInput.files[0];
+            if (!file) return;
+            processing = true;
+            setStatus(t('mediaForm.processing'));
+            try {
+              uploadedDataUrl = await compressImageFileToDataUrl(file);
+              if (urlInput) {
+                urlInput.value = '';
+                setFieldError(urlInput, '');
+              }
+              setStatus(t('mediaForm.ready'));
+              renderPreview();
+            } catch (err) {
+              fileInput.value = '';
+              uploadedDataUrl = '';
+              const errKey = err && ['invalidType', 'tooLarge', 'readError'].includes(err.message)
+                ? `mediaForm.${err.message}`
+                : 'mediaForm.readError';
+              setStatus(t(errKey), true);
+              renderPreview();
+            } finally {
+              processing = false;
+            }
+          });
+        }
+
+        if (urlInput) {
+          urlInput.addEventListener('input', () => {
+            if (urlInput.value.trim()) {
+              uploadedDataUrl = '';
+              if (fileInput) fileInput.value = '';
+              setStatus('');
+            }
+            renderPreview();
+          });
+        }
+
+        if (removeBtn) {
+          removeBtn.addEventListener('click', () => {
+            uploadedDataUrl = '';
+            if (fileInput) fileInput.value = '';
+            if (urlInput) {
+              urlInput.value = '';
+              setFieldError(urlInput, '');
+            }
+            setStatus('');
+            renderPreview();
+          });
+        }
+
+        return {
+          getValue: () => uploadedDataUrl || sanitizeImageUrl(urlInput ? urlInput.value : ''),
+          isProcessing: () => processing,
+          refreshLabels: () => renderPreview(),
+          reset: () => {
+            uploadedDataUrl = '';
+            if (fileInput) fileInput.value = '';
+            if (urlInput) {
+              urlInput.value = '';
+              setFieldError(urlInput, '');
+            }
+            setStatus('');
+            renderPreview();
+          }
+        };
+      }
+
+      let jobMediaUploader = null;
+      let teacherMediaUploader = null;
+
       function openPostJobModal(defaultMode) {
         const mode = defaultMode || (state.activeTab === 'mosques' ? 'mosque' : 'madrasa');
         clearFormValidation(dom.postJobForm);
+        if (jobMediaUploader) jobMediaUploader.reset();
         const salaryBox = document.getElementById('job-salary-negotiable');
         const salaryInput = document.getElementById('job-salary');
         if (salaryInput) {
@@ -8090,6 +8640,7 @@
       function openRegisterTeacherModal(defaultMode) {
         const mode = defaultMode || (state.activeTab === 'mosques' ? 'imam' : 'teacher');
         clearFormValidation(dom.registerTeacherForm);
+        if (teacherMediaUploader) teacherMediaUploader.reset();
         applyCountryDefaultsToTeacherForm(state.activeCountry, { setSelect: true });
         setTeacherModalMode(mode, { syncDepartment: true });
         dom.registerTeacherDialog.showModal();
@@ -8107,7 +8658,7 @@
       }
 
       function validateControl(control) {
-        if (control.disabled || control.type === 'radio' || control.type === 'checkbox') {
+        if (control.disabled || control.type === 'radio' || control.type === 'checkbox' || control.type === 'file' || control.type === 'hidden') {
           setFieldError(control, '');
           return true;
         }
@@ -8120,6 +8671,12 @@
           const minLen = Number(control.getAttribute('minlength'));
           if (value.length < minLen) {
             errorMsg = t('validation.minlength', { min: minLen });
+          }
+        }
+
+        if (!errorMsg && value && (control.name === 'institutionLogoUrl' || control.name === 'profilePhotoUrl')) {
+          if (!sanitizeImageUrl(value)) {
+            errorMsg = t('mediaForm.invalidUrl');
           }
         }
 
@@ -8242,9 +8799,11 @@
 
       function cardIdentityHtml(opts) {
         const name = (opts.name || '').trim() || '—';
-        const avatar = opts.imageUrl
-          ? `<img src="${escapeHtml(opts.imageUrl)}" alt="" class="h-16 w-16 shrink-0 rounded-2xl object-cover ring-2 ring-emerald-200 shadow-sm sm:h-20 sm:w-20" loading="lazy">`
-          : `<span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-800 to-emerald-600 font-nastaliq-title text-2xl font-extrabold text-amber-300 ring-2 ring-emerald-200 shadow-sm sm:h-20 sm:w-20 sm:text-3xl" aria-hidden="true">${escapeHtml(opts.fallback || name.slice(0,1))}</span>`;
+        const cleanImg = sanitizeImageUrl(opts.imageUrl);
+        const fallbackBadge = `<span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-800 to-emerald-600 font-nastaliq-title text-2xl font-extrabold text-amber-300 ring-2 ring-emerald-200 shadow-sm sm:h-20 sm:w-20 sm:text-3xl" style="${cleanImg ? 'display:none;' : ''}" aria-hidden="true">${escapeHtml(opts.fallback || name.slice(0,1))}</span>`;
+        const avatar = cleanImg
+          ? `<img src="${escapeHtml(cleanImg)}" alt="" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';" class="h-16 w-16 shrink-0 rounded-2xl object-cover bg-white ring-2 ring-emerald-200 shadow-sm sm:h-20 sm:w-20" loading="lazy">${fallbackBadge}`
+          : fallbackBadge;
         return `
           <div class="flex items-start gap-3 sm:gap-4">
             ${avatar}
@@ -8877,8 +9436,22 @@
           `
           : '';
 
+        const jobLogoUrl = sanitizeImageUrl(job.institutionLogoUrl || job.institution_logo_url || job.logoUrl || '');
+        const detailIdentityHtml = jobLogoUrl
+          ? `<div class="rounded-xl border border-emerald-200/80 bg-emerald-50/40 p-3">
+               ${cardIdentityHtml({
+                 name: tRecord(job, 'madrasa'),
+                 imageUrl: jobLogoUrl,
+                 fallback: (tRecord(job, 'madrasa') || 'م').trim().slice(0, 1).toUpperCase(),
+                 verified: job.verified === true || job.verified === 1 || job.verified === '1',
+                 subtitle: `<span class="font-bold text-emerald-900">${escapeHtml(tRecord(job, 'title'))}</span>`
+               })}
+             </div>`
+          : '';
+
         dom.jobDetailBody.innerHTML = `
           ${isFulfilled ? `<div class="rounded-xl bg-red-50 border border-red-300 px-4 py-3 text-sm font-bold text-red-900">${escapeHtml(t('jobDetail.fulfilledAlert'))}</div>` : ''}
+          ${detailIdentityHtml}
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
             <div>
               <span class="block text-xs font-bold text-slate-500">${escapeHtml(t(mosqueMode ? 'jobDetail.mosqueOrgLabel' : 'jobDetail.madrasaOrgLabel'))}</span>
@@ -8982,8 +9555,22 @@
           `
           : '';
 
+        const profilePhotoUrl = sanitizeImageUrl(profile.profilePhotoUrl || profile.photo || profile.photoUrl || profile.imageUrl || profile.avatarUrl || '');
+        const detailIdentityHtml = profilePhotoUrl
+          ? `<div class="rounded-xl border border-amber-200/80 bg-amber-50/40 p-3">
+               ${cardIdentityHtml({
+                 name: tRecord(profile, 'name'),
+                 imageUrl: profilePhotoUrl,
+                 fallback: getInitials(tRecord(profile, 'name')),
+                 verified: profile.verified === true || profile.verified === 1 || profile.verified === '1',
+                 subtitle: `<span class="font-bold text-amber-800">${escapeHtml(localizedDegree)}</span>`
+               })}
+             </div>`
+          : '';
+
         dom.teacherDetailBody.innerHTML = `
           ${isFulfilled ? `<div class="rounded-xl bg-red-50 border border-red-300 px-4 py-3 text-sm font-bold text-red-900">${escapeHtml(t('teacherDetail.fulfilledAlert'))}</div>` : ''}
+          ${detailIdentityHtml}
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
             <div>
               <span class="block text-xs font-bold text-slate-500">${escapeHtml(t('teacherDetail.degreeLabel'))}</span>
@@ -9375,6 +9962,8 @@
         populateCountryAndCurrencySelects();
         setJobModalMode(currentJobMode, { syncDepartment: false });
         setTeacherModalMode(currentTeacherMode, { syncDepartment: false });
+        if (jobMediaUploader) jobMediaUploader.refreshLabels();
+        if (teacherMediaUploader) teacherMediaUploader.refreshLabels();
 
         syncAdminHeaderUI();
         updateStorageBadge();
@@ -9568,6 +10157,8 @@
         attachLiveValidation(dom.postJobForm);
         attachLiveValidation(dom.registerTeacherForm);
         attachLiveValidation(dom.adminChangePasswordForm);
+        jobMediaUploader = setupOptionalImageUploader('job-logo');
+        teacherMediaUploader = setupOptionalImageUploader('teacher-photo');
 
         initAdminPasswordStorage();
         state.isAdmin = loadAdminSession();
@@ -9575,8 +10166,9 @@
         applyPortalLanguage(state.lang, { persist: false, skipFullRender: true, skipFontLoad: true });
 
         // Instant first paint from LocalStorage, immediately refreshed by Supabase Cloud + Realtime.
-        const localListings = readLocalCollection(STORAGE_KEYS.listings, INITIAL_LISTINGS).filter((i) => !i.is_sample).map(normalizeRecordGeo);
-        const localProfiles = readLocalCollection(STORAGE_KEYS.profiles, INITIAL_PROFILES).filter((i) => !i.is_sample).map(normalizeRecordGeo);
+        const initialMediaMap = readLocalMediaMap();
+        const localListings = attachMediaToCollection('listings', readLocalCollection(STORAGE_KEYS.listings, INITIAL_LISTINGS).filter((i) => !i.is_sample).map(normalizeRecordGeo), initialMediaMap);
+        const localProfiles = attachMediaToCollection('profiles', readLocalCollection(STORAGE_KEYS.profiles, INITIAL_PROFILES).filter((i) => !i.is_sample).map(normalizeRecordGeo), initialMediaMap);
         state.listings = localListings;
         state.profiles = localProfiles;
         lastLiveSignature = computeFeedSignature(localListings, localProfiles);
@@ -9777,6 +10369,10 @@
         }
         dom.postJobForm.addEventListener('submit', async (e) => {
           e.preventDefault();
+          if (jobMediaUploader && jobMediaUploader.isProcessing()) {
+            showToast(t('mediaForm.processing'));
+            return;
+          }
           if (!validateForm(dom.postJobForm)) return;
 
           await withFormSubmitLock(dom.postJobForm, async () => {
@@ -9786,6 +10382,7 @@
             const mosqueService = openingType === 'mosque' || isMosqueDepartment(department);
             const country = String(formData.get('country') || state.activeCountry || 'IN').toUpperCase();
             const currency = String(formData.get('currency') || getCountryMeta(country).currency || 'INR').toUpperCase();
+            const logoUrl = jobMediaUploader ? jobMediaUploader.getValue() : '';
 
             const payload = {
               isMosqueService: mosqueService,
@@ -9800,7 +10397,8 @@
               secret_pin: String(formData.get('secret_pin') || '').trim(),
               facilities: formData.getAll('facilities'),
               responsibilities: mosqueService ? formData.getAll('responsibilities') : [],
-              requirements: String(formData.get('requirements') || '').trim()
+              requirements: String(formData.get('requirements') || '').trim(),
+              institutionLogoUrl: logoUrl
             };
 
             const { record, list } = await dbInsert('listings', payload);
@@ -9814,6 +10412,7 @@
             }
 
             dom.postJobForm.reset();
+            if (jobMediaUploader) jobMediaUploader.reset();
             if (salaryInputEl) salaryInputEl.disabled = false;
             dom.postJobDialog.close('submitted');
 
@@ -9830,6 +10429,10 @@
         // Submit Form 2: Register Teacher / Imam Profile
         dom.registerTeacherForm.addEventListener('submit', async (e) => {
           e.preventDefault();
+          if (teacherMediaUploader && teacherMediaUploader.isProcessing()) {
+            showToast(t('mediaForm.processing'));
+            return;
+          }
           if (!validateForm(dom.registerTeacherForm)) return;
 
           await withFormSubmitLock(dom.registerTeacherForm, async () => {
@@ -9840,6 +10443,7 @@
             const country = String(formData.get('country') || state.activeCountry || 'IN').toUpperCase();
             const currency = String(formData.get('currency') || getCountryMeta(country).currency || 'INR').toUpperCase();
             const rawDesiredSalary = String(formData.get('desiredSalary') || '').trim();
+            const photoUrl = teacherMediaUploader ? teacherMediaUploader.getValue() : '';
 
             const subjectsRaw = String(formData.get('subjects') || '');
             const subjects = subjectsRaw.split(/[،,]+/).map((s) => s.trim()).filter(Boolean);
@@ -9863,7 +10467,8 @@
               subjects: subjects.length ? subjects : [imamProfile ? 'امامت و مکتب تدریس' : 'دینی و عصری تدریس'],
               educationHistory: String(formData.get('degree') || '').trim(),
               bio: String(formData.get('bio') || '').trim() || 'اخلاص و محنت کے ساتھ خدمت کے لیے دستیاب۔',
-              references: 'براہِ راست رابطہ پر فراہم کیے جائیں گے۔'
+              references: 'براہِ راست رابطہ پر فراہم کیے جائیں گے۔',
+              profilePhotoUrl: photoUrl
             };
 
             const { record, list } = await dbInsert('profiles', payload);
@@ -9877,6 +10482,7 @@
             }
 
             dom.registerTeacherForm.reset();
+            if (teacherMediaUploader) teacherMediaUploader.reset();
             dom.registerTeacherDialog.close('submitted');
 
             clearTeacherFilters(true);
