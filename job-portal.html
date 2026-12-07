@@ -8055,46 +8055,90 @@
 
         const lines = rawText.split('\n');
         const outLines = lines.slice();
-        const jobs = [];
+        const lineUnits = [];
         lines.forEach((line, lineIdx) => {
           const cleanLine = line.trim();
           if (!cleanLine || /^[\s•\-_=*—|─]+$/.test(cleanLine)) return;
+          if (dynamicTranslationsCache[targetLang] && dynamicTranslationsCache[targetLang][cleanLine]) {
+            outLines[lineIdx] = dynamicTranslationsCache[targetLang][cleanLine];
+            return;
+          }
           const lineSrc = detectRecordTextLang(cleanLine) || srcLang;
           if (!lineSrc || lineSrc === targetLang) return;
-          const subChunks = splitTextForTranslationChunks(cleanLine, 350);
-          jobs.push({ lineIdx, cleanLine, lineSrc, subChunks });
+          lineUnits.push({ lineIdx, cleanLine, lineSrc });
         });
 
-        if (!jobs.length) return rawText;
+        if (!lineUnits.length) return outLines.join('\n');
+
+        // Pack consecutive short lines into <= 420-char batches separated by newline for 5x faster translation
+        const batches = [];
+        let curBatch = [];
+        let curLen = 0;
+        for (const unit of lineUnits) {
+          if (unit.cleanLine.length > 380) {
+            if (curBatch.length) { batches.push(curBatch); curBatch = []; curLen = 0; }
+            batches.push([unit]);
+            continue;
+          }
+          const addLen = unit.cleanLine.length + (curBatch.length ? 1 : 0);
+          if (curBatch.length && (curLen + addLen > 420 || curBatch[0].lineSrc !== unit.lineSrc)) {
+            batches.push(curBatch);
+            curBatch = [unit];
+            curLen = unit.cleanLine.length;
+          } else {
+            curBatch.push(unit);
+            curLen += addLen;
+          }
+        }
+        if (curBatch.length) batches.push(curBatch);
 
         let changed = false;
         let ptr = 0;
-        const workerCount = Math.min(3, jobs.length);
+        const workerCount = Math.min(6, batches.length);
         async function runWorker() {
-          while (ptr < jobs.length) {
-            const job = jobs[ptr++];
-            if (dynamicTranslationsCache[targetLang] && dynamicTranslationsCache[targetLang][job.cleanLine]) {
-              outLines[job.lineIdx] = dynamicTranslationsCache[targetLang][job.cleanLine];
-              continue;
-            }
-            const translatedParts = [];
-            for (const ch of job.subChunks) {
-              const chSrc = detectRecordTextLang(ch) || job.lineSrc;
-              const res = (chSrc && chSrc !== targetLang)
-                ? await translateSingleTextViaApi(ch, chSrc, targetLang)
-                : ch;
-              if (res) {
-                translatedParts.push(res);
-                changed = true;
-              } else {
-                translatedParts.push(ch);
+          while (ptr < batches.length) {
+            const batch = batches[ptr++];
+            if (batch.length === 1) {
+              const unit = batch[0];
+              const subChunks = splitTextForTranslationChunks(unit.cleanLine, 380);
+              const translatedParts = await Promise.all(
+                subChunks.map(async (ch) => {
+                  const chSrc = detectRecordTextLang(ch) || unit.lineSrc;
+                  const res = (chSrc && chSrc !== targetLang) ? await translateSingleTextViaApi(ch, chSrc, targetLang) : ch;
+                  if (res) changed = true;
+                  return res || ch;
+                })
+              );
+              const joined = translatedParts.join(' ').trim();
+              if (joined) {
+                outLines[unit.lineIdx] = joined;
+                if (!dynamicTranslationsCache[targetLang]) dynamicTranslationsCache[targetLang] = {};
+                dynamicTranslationsCache[targetLang][unit.cleanLine] = joined;
               }
-            }
-            const joined = translatedParts.join(' ').trim();
-            if (joined) {
-              outLines[job.lineIdx] = joined;
-              if (!dynamicTranslationsCache[targetLang]) dynamicTranslationsCache[targetLang] = {};
-              dynamicTranslationsCache[targetLang][job.cleanLine] = joined;
+            } else {
+              const joinedQuery = batch.map((u) => u.cleanLine).join('\n');
+              const batchRes = await translateSingleTextViaApi(joinedQuery, batch[0].lineSrc, targetLang);
+              const splitRes = batchRes ? batchRes.split('\n') : [];
+              if (splitRes.length === batch.length) {
+                changed = true;
+                batch.forEach((unit, idx) => {
+                  const lineOut = (splitRes[idx] || '').trim() || unit.cleanLine;
+                  outLines[unit.lineIdx] = lineOut;
+                  if (!dynamicTranslationsCache[targetLang]) dynamicTranslationsCache[targetLang] = {};
+                  dynamicTranslationsCache[targetLang][unit.cleanLine] = lineOut;
+                });
+              } else {
+                // Fallback line-by-line in parallel if API merged lines
+                await Promise.all(batch.map(async (unit) => {
+                  const res = await translateSingleTextViaApi(unit.cleanLine, unit.lineSrc, targetLang);
+                  if (res) {
+                    changed = true;
+                    outLines[unit.lineIdx] = res;
+                    if (!dynamicTranslationsCache[targetLang]) dynamicTranslationsCache[targetLang] = {};
+                    dynamicTranslationsCache[targetLang][unit.cleanLine] = res;
+                  }
+                }));
+              }
             }
           }
         }
@@ -14065,7 +14109,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/portal-analytics.js?v=20261206_visitors_v3"></script>
   <script src="js/visitor-analytics.js?v=20261206_visitors_v3"></script>
-  <script src="js/edu-hub.js?v=20261207_edu_v4"></script>
+  <script src="js/edu-hub.js?v=20261207_edu_v5"></script>
   <script>
   /* Live Visitor Tracker admin stats backed by Supabase `site_collections.visitorAnalytics`. */
   (function () {

@@ -157,7 +157,30 @@
 - موٹے حروف (خص ضغط قظ) کی ادائیگی میں تفرقہ واضح کریں۔
 - سبق یاد کرانے سے قبل ایک مرتبہ خود بلند آواز سے صحیح مخارج کے ساتھ پڑھ کر سنائیں۔`,
       published: true,
-      created_at: '2026-12-01T08:00:00.000Z'
+      created_at: '2026-12-01T08:00:00.000Z',
+      translations: {
+        ar: {
+          title: 'مختصر أصول التجويد ومخارج الحروف',
+          description: 'ملخص شامل لمخارج الحروف والصفات اللازمة والعارضة وأحكام المد والغنة لمعلمي التحفيظ والناظرة.',
+          author: 'قسم التحفيظ والتجويد — MadarisJob',
+          metaInfo: 'مدة القراءة: 10 دقائق',
+          body: `بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ\n\n١. المواضع الخمسة الأساسية لمخارج الحروف:\n• الجوف (خلاء الفم والحلق): حروف المد (ا، و، ي الساكنة المفتوح أو المضموم أو المكسور ما قبلها)\n• الحلق:\n  - أقصى الحلق: ء، هـ\n  - وسط الحلق: ع، ح\n  - أدنى الحلق: غ، خ\n• اللسان: ق، ك، ج، ش، ي، ض، ل، ن، ر، ط، د، ت، ص، ز، س، ظ، ذ، ث\n• الشفتان: ف، ب، م، و\n• الخيشوم: جميع مواضع الغنة (النون والميم المشددتان، الإخفاء، الإدغام بغنة)\n\n٢. توجيهات تعليمية للمعلمين:\n- ابدأ بتدريب كل طالب على نطق الحروف المفردة من الألف إلى الياء.\n- وضّح الفارق في نطق حروف الاستعلاء (خص ضغط قظ).\n- اقرأ الدرس أولاً بصوت واضح وبمخارج صحيحة قبل تكليف الطالب بالحفظ.`
+        },
+        en: {
+          title: 'Concise Guide to Tajweed Rules & Makharij',
+          description: 'A practical summary of letter articulation points (Makharij), essential characteristics, Madd, and Ghunnah for Hifz & Nazra teachers.',
+          author: 'Tajweed & Hifz Wing — MadarisJob',
+          metaInfo: 'Reading time: 10 min',
+          body: `Bismillahir Rahmanir Rahim\n\n1. The Five Primary Articulation Regions (Makharij):\n• Al-Jawf (Oral & throat cavity): Madd letters (Alif, Waw, Ya with matching preceding vowels)\n• Al-Halq (Throat):\n  - Deepest throat: Hamza (ء), Ha (ه)\n  - Middle throat: Ayn (ع), Ha (ح)\n  - Upper throat: Ghayn (غ), Kha (خ)\n• Al-Lisan (Tongue): Qaf, Kaf, Jeem, Sheen, Ya, Dad, Lam, Nun, Ra, Ta, Dal, Ta, Sad, Zay, Seen, Zha, Dhal, Tha\n• Ash-Shafatan (Both Lips): Fa, Ba, Meem, Waw\n• Al-Khayshum (Nasal Passage): All Ghunnah positions (Mushaddad Nun/Meem, Ikhfa, Idgham with Ghunnah)\n\n2. Teaching Guidelines for Teachers:\n- Practice individual letters (Alif to Ya) clearly with each student at the start.\n- Emphasize distinction of heavy/elevated letters (خص ضغط قظ).\n- Recite each lesson aloud with accurate Makharij before asking students to memorize.`
+        },
+        hi: {
+          title: 'तजवीद और मख़ारिज-ए-हुरूफ़ की संक्षिप्त गाइड',
+          description: 'हिफ़्ज़, क़ारी और नाज़िरा शिक्षकों के लिए मख़ारिज-ए-हुरूफ़, सिफ़ात और मद्द व ग़ुन्ना के नियमों का सरल सारांश।',
+          author: 'तजवीद व हिफ़्ज़ विभाग — MadarisJob',
+          metaInfo: 'पढ़ने का समय: 10 मिनट',
+          body: `बिस्मिल्लाहिर रहमानिर रहीम\n\n1. मख़ारिज-ए-हुरूफ़ के पाँच मुख्य स्थान:\n• जौफ़-ए-दहन (मुँह का खाली भाग): हुरूफ़-ए-मद्दा (अलिफ़, वाव, या)\n• हल्क़ (गला):\n  - अक़्सा हल्क़ (निचला भाग): ء، ہ\n  - वस्त-ए-हल्क़ (मध्य भाग): ع، ح\n  - अदना हल्क़ (ऊपरी भाग): غ، خ\n• लिसान (ज़बान): ق، ك، ج، ش، ي، ض، ل، ن، ر، ط، د، ت، ص، ز، س، ظ، ذ، ث\n• शफ़तान (दोनों होंठ): ف، ب، م، و\n• ख़ैशूम (नाक का बाँसा): ग़ुन्ना के सभी स्थान (नून व मीम मुशद्दद, इख़्फ़ा, इदग़ाम)\n\n2. शिक्षकों के लिए निर्देश:\n- शुरुआत में प्रत्येक छात्र से अलग-अलग हुरूफ़ (अलिफ़ से या तक) का अभ्यास कराएँ।\n- मोटे हुरूफ़ (خص ضغط قظ) के उच्चारण का अंतर स्पष्ट करें।\n- सबक़ याद कराने से पहले स्वयं सही मख़ारिज के साथ ऊँची आवाज़ में पढ़कर सुनाएँ।`
+        }
+      }
     },
     {
       id: 'edu-seed-train-1',
@@ -187,7 +210,30 @@
 ۵۔ ہفتہ وار تکرار اور ماہانہ جائزہ:
 جمعرات کو گزشتہ پورے ہفتے کا اعادہ اور مہینے کے آخر میں مختصر زبانی/تحریری امتحان لازمی رکھیں۔`,
       published: true,
-      created_at: '2026-12-02T08:00:00.000Z'
+      created_at: '2026-12-02T08:00:00.000Z',
+      translations: {
+        ar: {
+          title: 'سبعة مبادئ عملية للمعلم الناجح في المدارس الدينية',
+          description: 'خطة عملية للمعلمين الجدد والقدامى في إدارة الصف وتربية الطلاب والسجل اليومي والتواصل مع أولياء الأمور.',
+          author: 'قسم تدريب المعلمين — MadarisJob',
+          metaInfo: 'الوحدة التدريبية #1',
+          body: `١. إخلاص النية والرفق:\nاتبع الأسلوب النبوي في التعليم؛ فاكسب قلوب الطلاب بالحكمة والدعاء والتشجيع بدلاً من القسوة.\n\n٢. التحضير المسبق (المطالعة قبل الدرس):\nطالع الكتاب أو الدرس لمدة ١٥ دقيقة على الأقل قبل الحصة وحدد الكلمات الصعبة.\n\n٣. تقسيم الطلاب حسب مستواهم:\nقسّم طلاب التحفيظ والناظرة إلى ثلاث فئات حسب قوة الحفظ وحدد لكل فئة أهداف الدرس الجديد والسبقي والمنزل.\n\n٤. سجل الحضور والتقدم اليومي:\nدوّن يومياً مقدار ما قرأه كل طالب وسبب الغياب كتابةً.\n\n٥. المراجعة الأسبوعية والاختبار الشهري:\nخصّص يوم الخميس لمراجعة الأسبوع كاملاً وأجرِ اختباراً شفهياً أو تحريرياً في نهاية كل شهر.`
+        },
+        en: {
+          title: '7 Practical Principles for Effective Madrasa & Maktab Teaching',
+          description: 'Actionable playbook for classroom management, student tarbiyat, daily progress logs, and parent communication.',
+          author: 'Teacher Training Wing — MadarisJob',
+          metaInfo: 'Training Module #1',
+          body: `1. Sincerity of Intention & Compassion:\nAdopt the Prophetic teaching style—win students’ hearts with wisdom, dua, and encouragement rather than harshness.\n\n2. Advance Preparation:\nReview every lesson for at least 15 minutes before class and note difficult vocabulary ahead of time.\n\n3. Grouping by Student Ability:\nDivide Hifz and Nazra learners into three ability tiers with tailored targets for Sabaq, Sabqi, and Manzil.\n\n4. Daily Attendance & Progress Register:\nRecord daily lines/Ruku recited by each student along with documented attendance notes.\n\n5. Weekly Revision & Monthly Assessment:\nDedicate Thursdays to full weekly revision and hold a brief oral or written test at month-end.`
+        },
+        hi: {
+          title: 'मदरसा व मकतब के सफल शिक्षक के 7 व्यावहारिक सिद्धांत',
+          description: 'नए और अनुभवी शिक्षकों के लिए कक्षा प्रबंधन, छात्रों की तरबियत, दैनिक डायरी और अभिभावकों से संवाद की कार्ययोजना।',
+          author: 'शिक्षक प्रशिक्षण विभाग — MadarisJob',
+          metaInfo: 'प्रशिक्षण मॉड्यूल #1',
+          body: `1. नेक नीयत और शफ़क़त (करुणा):\nनबवी शिक्षण शैली अपनाएँ; सख़्ती के बजाय हिकमत, दुआ और प्रोत्साहन से छात्रों का दिल जीतें।\n\n2. पूर्व तैयारी (पढ़ाने से पहले अध्ययन):\nहर घंटी से पहले कम से कम 15 मिनट किताब या सबक़ का अध्ययन करें और कठिन शब्दों को चिह्नित करें।\n\n3. छात्रों के स्तर के अनुसार विभाजन:\nहिफ़्ज़ व नाज़िरा के छात्रों को स्मरण क्षमता के अनुसार तीन स्तरों में बाँटकर सबक़, सबक़ी और मंज़िल का लक्ष्य तय करें।\n\n4. दैनिक उपस्थिति और प्रगति रजिस्टर:\nप्रतिदिन हर छात्र द्वारा सुनाई गई मात्रा (रुकू/पंक्तियाँ) और अनुपस्थिति का कारण लिखित में दर्ज करें।\n\n5. साप्ताहिक दोहराव और मासिक समीक्षा:\nगुरुवार को पूरे सप्ताह की दोहराई और महीने के अंत में संक्षिप्त मौखिक/लिखित परीक्षा अवश्य रखें।`
+        }
+      }
     },
     {
       id: 'edu-seed-lec-1',
@@ -208,7 +254,30 @@
 ۳۔ بیان کی مدت (عموماً 20 سے 25 منٹ) تاکہ ملازمین، طلبہ اور معذور حضرات کو آسانی رہے۔
 ۴۔ عربی خطبہ واضح، مسنون الفاظ اور درست اعراب کے ساتھ پڑھنا۔`,
       published: true,
-      created_at: '2026-12-03T08:00:00.000Z'
+      created_at: '2026-12-03T08:00:00.000Z',
+      translations: {
+        ar: {
+          title: 'منهج إعداد خطبة الجمعة المؤثرة وإصلاح المجتمع',
+          description: 'إرشادات للأئمة والخطباء حول اختيار الموضوع والاستدلال بالقرآن والسنة الصحيحة ومراعاة الوقت.',
+          author: 'قسم الخطابة والإمامة — MadarisJob',
+          metaInfo: 'دليل الخطابة والبيان',
+          body: `الركائز الأساسية لخطبة الجمعة الناجحة:\n١. موضوع موجز وجامع ومناسب للحال (مثل: بر الوالدين، الأمانة في المعاملات، تربية الأبناء، آداب وسائل التواصل).\n٢. الاستشهاد بآيات القرآن الكريم والأحاديث الصحيحة، والابتعاد التام عن الروايات الضعيفة.\n٣. الاعتدال في مدة البيان (عادة ٢٠ إلى ٢٥ دقيقة) تيسيراً للموظفين والطلاب وكبار السن.\n٤. قراءة الخطبة العربية بوضوح وألفاظ مسنونة وضبط سليم.`
+        },
+        en: {
+          title: 'Preparing Impactful Jumuah Khutbahs for Community Reform',
+          description: 'Guidance for Imams & Khateebs on topic selection, Quran & authentic Hadith citations, and time balance.',
+          author: 'Khutbah & Imamat Desk — MadarisJob',
+          metaInfo: 'Sermon Guide',
+          body: `Core Pillars of an Effective Jumuah Sermon:\n1. Concise, relevant topic (e.g., rights of parents, honesty in trade, children’s Islamic upbringing, social media etiquette).\n2. Grounded strictly in Quranic verses and authentic Hadith, completely avoiding weak or unverified stories.\n3. Balanced duration (typically 20–25 minutes) out of consideration for working attendees, students, and elders.\n4. Clear, sunnah-based Arabic Khutbah delivered with accurate pronunciation and pauses.`
+        },
+        hi: {
+          title: 'प्रभावशाली जुमुआ ख़ुत्बे की तैयारी और सामाजिक सुधार',
+          description: 'इमाम व ख़तीब हज़रात के लिए विषय चयन, क़ुरआन व सही हदीस के संदर्भ और समय प्रबंधन के मुख्य बिंदु।',
+          author: 'ख़िताबत व इमामत विभाग — MadarisJob',
+          metaInfo: 'बयान / ख़िताबत गाइड',
+          body: `सफल जुमुआ ख़ुत्बे के बुनियादी स्तंभ:\n1. संक्षिप्त, सारगर्भित और समय के अनुकूल विषय (जैसे: माता-पिता के अधिकार, लेन-देन की ईमानदारी, बच्चों की तरबियत, सोशल मीडिया के आदाब)।\n2. प्रमाणित क़ुरआनी आयतों और सही हदीसों का संदर्भ; कमज़ोर या अप्रमाणित क़िस्सों से पूर्ण परहेज़।\n3. बयान की संतुलित अवधि (आमतौर पर 20 से 25 मिनट) ताकि नौकरीपेशा लोगों, छात्रों और बुज़ुर्गों को आसानी रहे।\n4. अरबी ख़ुत्बा स्पष्ट, मसनून शब्दों और सही उच्चारण के साथ पढ़ना।`
+        }
+      }
     },
     {
       id: 'edu-seed-curr-1',
@@ -232,7 +301,30 @@
 
 نوٹ: Admin ڈیش بورڈ سے آپ اپنے مدرسے کا مکمل PDF نصاب یہاں اپلوڈ کر سکتے ہیں۔`,
       published: true,
-      created_at: '2026-12-04T08:00:00.000Z'
+      created_at: '2026-12-04T08:00:00.000Z',
+      translations: {
+        ar: {
+          title: 'المنهج السنوي والجدول اليومي لقسم التحفيظ والناظرة',
+          description: 'جدول يومي متوازن من الفجر إلى العشاء للمكاتب والمدارس الداخلية وخطة سنوية من الناظرة إلى إتمام الحفظ.',
+          author: 'مجلس المناهج التعليمية — MadarisJob',
+          metaInfo: 'المناهج والجدول',
+          body: `الجدول اليومي المثالي (لقسم التحفيظ الداخلي):\n• من الفجر إلى الفطور: حفظ الدرس الجديد وإتقانه (١.٥ ساعة)\n• من ٨:٠٠ إلى ١١:٣٠ صباحاً: تسميع الدرس الجديد والسبقي + الدروس الدينية والحساب واللغة\n• من ١١:٣٠ إلى الظهر: الغداء والقيلولة\n• بعد الظهر إلى العصر: مراجعة المنزل (المحفوظ القديم)\n• بعد المغرب إلى العشاء: تحضير درس الغد وأداء الصلوات والأذكار\n\nملاحظة: يمكن للمشرف رفع ملف المنهج PDF الكامل لمدرستكم من لوحة الإدارة.`
+        },
+        en: {
+          title: 'Annual Hifz & Nazra Curriculum and Daily Timetable',
+          description: 'Balanced Fajr-to-Isha daily schedule for residential madrasas & makatib with annual Hifz progression.',
+          author: 'Curriculum Council — MadarisJob',
+          metaInfo: 'Syllabus & Timetable',
+          body: `Model Daily Schedule (Residential Hifz Section):\n• Fajr to Breakfast: Memorizing and perfecting the new lesson (1.5 hrs)\n• 8:00 AM to 11:30 AM: Listening to Sabaq + Sabqi revision + Deeniyat / Urdu / Maths\n• 11:30 AM to Zuhr: Lunch and midday rest (Qaylulah)\n• After Zuhr to Asr: Manzil (long-term revision)\n• Maghrib to Isha: Previewing next day’s lesson, prayers, and Sunnah duas\n\nNote: Admins can upload their institution’s full syllabus PDF directly from the Admin Dashboard.`
+        },
+        hi: {
+          title: 'हिफ़्ज़ व नाज़िरा विभाग का वार्षिक पाठ्यक्रम व दैनिक समय-सारिणी',
+          description: 'फ़ज्र से इशा तक मकतबों और आवासीय मदरसों के लिए संतुलित दैनिक टाइम-टेबल और वार्षिक योजना।',
+          author: 'शैक्षणिक पाठ्यक्रम परिषद — MadarisJob',
+          metaInfo: 'पाठ्यक्रम व समय-सारिणी',
+          body: `आदर्श दैनिक समय-सारिणी (आवासीय हिफ़्ज़ विभाग):\n• फ़ज्र से नाश्ता: नए सबक़ की तैयारी और पक्का करना (1.5 घंटे)\n• सुबह 8:00 से 11:30: सबक़ सुनाना + सबक़ी दोहराव + दीनियात / उर्दू / गणित\n• दोपहर 11:30 से ज़ुहर: भोजन और क़ैलूला (दोपहर का आराम)\n• ज़ुहर से अस्र: मंज़िल (पुराना याद किया हुआ भाग) दोहराना\n• मग़रिब से इशा: अगले दिन के सबक़ की प्रारंभिक तैयारी और नमाज़ व दुआओं का अभ्यास\n\nनोट: एडमिन डैशबोर्ड से आप अपने मदरसे का पूरा PDF पाठ्यक्रम यहाँ अपलोड कर सकते हैं।`
+        }
+      }
     },
     {
       id: 'edu-seed-tpl-1',
@@ -262,7 +354,30 @@
 فون / واٹس ایپ: [آپ کا نمبر]
 پتہ: [شہر / ضلع و صوبہ]`,
       published: true,
-      created_at: '2026-12-05T08:00:00.000Z'
+      created_at: '2026-12-05T08:00:00.000Z',
+      translations: {
+        ar: {
+          title: 'نموذج طلب توظيف لمعلم أو إمام في مدرسة أو مسجد',
+          description: 'صيغة رسمية ومؤدبة موجّهة إلى مدير المدرسة أو رئيس لجنة المسجد للتقدم لوظيفة معلم أو إمام وخطيب.',
+          author: 'مكتب الصياغة — MadarisJob',
+          metaInfo: 'نموذج طلب تعيين',
+          body: `المكرم فضيلة مدير المدرسة / رئيس لجنة المسجد الموقر،\nالمدرسة / المسجد الجامع: [اكتب اسم المؤسسة والمدينة]\n\nالسلام عليكم ورحمة الله وبركاته،\nأفيدكم علماً بأني اطلعت عبر موقع MadarisJob.com على وجود شاغر لوظيفة [المسمى: معلم تحفيظ / أستاذ الدرس النظامي / إمام وخطيب] في مؤسستكم الموقرة.\n\nوقد أتممت دراسة [الحفظ والتجويد / العالمية والفضيلة] في [اسم المؤسسة]، ولدي خبرة لمدة [العدد] سنوات في مجال [التدريس / الإمامة والخطابة]. وأنا على أتم الاستعداد لأداء الخدمة بإخلاص وانضباط وفق أنظمة مؤسستكم.\n\nأرجو التكرم بمنحي فرصة المقابلة والخدمة لديكم. وجزاكم الله خيراً.\n\nوالسلام عليكم\nالاسم: [اسمك الكامل]\nالجوال / واتساب: [رقمك]\nالعنوان: [المدينة / المنطقة]`
+        },
+        en: {
+          title: 'Formal Job / Imamat Application Letter (Ready to Copy)',
+          description: 'Polite, standard application letter addressed to the Madrasa Principal or Mosque Committee for Teacher/Imam roles.',
+          author: 'Drafting Desk — MadarisJob',
+          metaInfo: 'Application Letter',
+          body: `To Respected Mohtamim / President of Mosque Committee,\nMadrasa / Jama Masjid: [Institution Name & City]\n\nAssalamu Alaikum wa Rahmatullahi wa Barakatuh,\nWith due respect, I learned through MadarisJob.com about an opening for [Role: Hifz Teacher / Alim / Imam & Khateeb] at your esteemed institution.\n\nI completed my [Hifz & Tajweed / Alimiyat & Fazilat] from [Institution Name] and possess [Number] years of experience in [Teaching / Imamat & Khutbah]. I am ready to serve with sincerity, punctuality, and full adherence to institutional rules.\n\nI kindly request an opportunity for an interview and service at your institution. Jazakumullahu Khayran.\n\nWassalam,\nName: [Your Full Name]\nPhone / WhatsApp: [Your Number]\nAddress: [City / District & State]`
+        },
+        hi: {
+          title: 'मदरसा या मस्जिद में नौकरी / इमामत का औपचारिक आवेदन पत्र',
+          description: 'मोहतमिम साहब या मस्जिद कमेटी के नाम मदरसा शिक्षक / इमाम व ख़तीब पद के लिए मानक आवेदन पत्र।',
+          author: 'ड्राफ़्टिंग डेस्क — MadarisJob',
+          metaInfo: 'नियुक्ति आवेदन पत्र',
+          body: `सेवा में, श्रीमान मोहतमिम साहब / माननीय अध्यक्ष मस्जिद कमेटी,\nमदरसा / जामा मस्जिद: [संस्था का नाम व शहर]\n\nअस्सलामु अलैकुम व रहमतुल्लाहि व बरकातुह,\nनिवेदन है कि मुझे MadarisJob.com के माध्यम से ज्ञात हुआ कि आपकी प्रतिष्ठित संस्था में [पद: हिफ़्ज़ शिक्षक / आलिम / इमाम व ख़तीब] का स्थान रिक्त है।\n\nमैंने [संस्था का नाम] से [हिफ़्ज़ व तजवीद / आलिमियत व फ़ज़ीलत] की शिक्षा पूरी की है और पिछले [संख्या] वर्षों से [शिक्षण / इमामत व ख़िताबत] की सेवा दे रहा हूँ। मैं निष्ठा, समय की पाबंदी और संस्था के नियमों के अनुसार सेवा करने के लिए तैयार हूँ।\n\nआशा है कि आप मुझे साक्षात्कार और सेवा का अवसर प्रदान करेंगे। जज़ाकुमुल्लाहु ख़ैरा।\n\nभवदीय,\nनाम: [आपका पूरा नाम]\nफ़ोन / व्हाट्सएप: [आपका नंबर]\nपता: [शहर / ज़िला व राज्य]`
+        }
+      }
     },
     {
       id: 'edu-seed-tpl-2',
@@ -299,7 +414,30 @@
 【 حوالہ جات (References) 】
 • [استادِ محترم / سابق مہتمم صاحب کا نام اور فون]`,
       published: true,
-      created_at: '2026-12-06T08:00:00.000Z'
+      created_at: '2026-12-06T08:00:00.000Z',
+      translations: {
+        ar: {
+          title: 'نموذج السيرة الذاتية للمعلمين والأئمة',
+          description: 'نموذج سيرة ذاتية احترافي لترتيب المؤهلات العلمية والخبرة التدريسية أو الإمامة والمهارات والمراجع.',
+          author: 'دليل المسار المهني — MadarisJob',
+          metaInfo: 'نموذج سيرة ذاتية',
+          body: `================ البيانات الشخصية والعلمية (CV) ================\n• الاسم الكامل: [الشيخ / الحافظ / القارئ ...]\n• تاريخ الميلاد / العمر: [سنة]\n• العنوان الدائم: [المدينة، المنطقة، الدولة]\n• الجوال والواتساب: [الرقم]\n\n【 المؤهلات العلمية 】\n١. حفظ القرآن مع التجويد: [اسم المدرسة والسنة]\n٢. دورة الحديث / الفضيلة: [اسم الجامعة والسنة]\n٣. التعليم العصري (إن وجد): [البكالوريوس / الماجستير / الحاسوب]\n\n【 الخبرة في التدريس / الإمامة 】\n• [اسم المدرسة / المسجد] — [المسمى] ([الفترة، مثال ٢٠٢١ إلى ٢٠٢٥])\n• أبرز الخدمات: [تحفيظ القرآن، تدريس الكتب النظامية، خطبة الجمعة، تعليم المكتب]\n\n【 المهارات الأساسية 】\n• إجادة التدريس والكتابة بالعربية والأردية و[الإنجليزية/الهندية]\n• تربية الطلاب الأخلاقية وإدارة السجلات المكتبية والحاسوب\n\n【 المعرّفون (References) 】\n• [اسم الأستاذ الفاضل / المدير السابق ورقم الهاتف]`
+        },
+        en: {
+          title: 'Standard Resume / CV Template for Madrasa Teachers & Imams',
+          description: 'Structured CV template to present your Islamic degrees, teaching or Imamat experience, key skills, and references.',
+          author: 'Career Guide — MadarisJob',
+          metaInfo: 'CV / Resume Template',
+          body: `================ PERSONAL & ACADEMIC PROFILE (CV) ================\n• Full Name: [Maulana / Hafiz / Qari ...]\n• Date of Birth / Age: [Years]\n• Permanent Address: [City, District, State, Country]\n• Phone & WhatsApp: [Number]\n\n[ ACADEMIC QUALIFICATIONS ]\n1. Hifz-ul-Quran with Tajweed: [Madrasa Name & Year]\n2. Dawrah-e-Hadith / Fazilat: [Darul Uloom Name & Year]\n3. Modern Education (if any): [B.A. / M.A. / Computer Diploma]\n\n[ TEACHING / IMAMAT EXPERIENCE ]\n• [Institution / Mosque Name] — [Role] ([Duration, e.g., 2021 to 2025])\n• Key Services: [Quran Hifz, Dars-e-Nizami Books, Jumuah Khutbah, Maktab Teaching]\n\n[ CORE SKILLS ]\n• Proficient in teaching & writing in Arabic, Urdu & [English/Hindi]\n• Student moral mentoring and office/computer record keeping\n\n[ REFERENCES ]\n• [Name & Phone of Respected Teacher / Former Mohtamim]`
+        },
+        hi: {
+          title: 'मदरसा शिक्षक / इमाम व ख़तीब के लिए मानक CV (बायोडाटा) प्रारूप',
+          description: 'अपनी शैक्षणिक डिग्री, शिक्षण या इमामत अनुभव, कौशल और संदर्भों को व्यवस्थित रूप से प्रस्तुत करने का तैयार CV नमूना।',
+          author: 'करियर गाइड — MadarisJob',
+          metaInfo: 'CV / बायोडाटा प्रारूप',
+          body: `================ व्यक्तिगत व शैक्षणिक विवरण (CV) ================\n• पूरा नाम: [मौलाना / हाफ़िज़ / क़ारी ...]\n• जन्मतिथि / आयु: [वर्ष]\n• स्थायी पता: [शहर, ज़िला, राज्य, देश]\n• संपर्क फ़ोन व व्हाट्सएप: [नंबर]\n\n【 शैक्षणिक योग्यताएँ 】\n1. हिफ़्ज़-ए-क़ुरआन (तजवीद सहित): [मदरसे का नाम व वर्ष]\n2. दौरा-ए-हदीस / फ़ज़ीलत: [दारुल उलूम का नाम व वर्ष]\n3. आधुनिक शिक्षा (यदि हो): [बी.ए. / एम.ए. / कंप्यूटर डिप्لوमा]\n\n【 शिक्षण / इमामत का अनुभव 】\n• [संस्था / मस्जिद का नाम] — [पद] ([अवधि, उदा. 2021 से 2025])\n• मुख्य सेवाएँ: [हिफ़्ज़-ए-क़ुरआन, दर्स-ए-निज़ामी पुस्तकें, जुमुआ ख़ुत्बा, मकतब शिक्षण]\n\n【 प्रमुख कौशल 】\n• अरबी, उर्दू और [अंग्रेज़ी/हिंदी] में पढ़ाने व लिखने की दक्षता\n• छात्रों का नैतिक प्रशिक्षण और कंप्यूटर/कार्यालय रिकॉर्ड प्रबंधन\n\n【 संदर्भ (References) 】\n• [सम्मानित उस्ताद / पूर्व मोहतमिम का नाम और फ़ोन नंबर]`
+        }
+      }
     },
     {
       id: 'edu-seed-guid-1',
@@ -322,7 +460,30 @@
 ۵۔ دارالاقامہ (ہاسٹل) میں حفظانِ صحت، صاف پانی، بجلی اور ہنگامی طبی سہولت
 ۶۔ اساتذہ و طلبہ کے لیے واضح ضابطۂ اخلاق اور شکایات کے ازالے کا شفاف نظام`,
       published: true,
-      created_at: '2026-12-07T08:00:00.000Z'
+      created_at: '2026-12-07T08:00:00.000Z',
+      translations: {
+        ar: {
+          title: 'قائمة التنظيم الإداري وحفظ السجلات للمدارس والمساجد',
+          description: 'قواعد أساسية لسجل القبول وحضور المعلمين والرواتب والشفافية المالية ووثائق الوقف وسلامة الطلاب.',
+          author: 'مجلس إدارة المدارس — MadarisJob',
+          metaInfo: 'دليل إداري',
+          body: `ستة أقسام إدارية أساسية لكل مدرسة ومسجد منظم:\n١. سجل قبول الطلاب وتخرجهم (مع بيانات ولي الأمر ورقم الهاتف)\n٢. خطابات تعيين المعلمين والموظفين وسجل الحضور والرواتب الشهري\n٣. دفتر الصندوق اليومي للإيرادات والمصروفات وتقرير المراجعة السنوي\n٤. الحفظ الآمن لوثائق الوقف وتسجيل الجمعية وسندات الأرض\n٥. النظافة والمياه النقية والكهرباء والإسعافات الأولية في السكن الداخلي\n٦. ميثاق سلوك واضح للمعلمين والطلاب ونظام شفاف لمعالجة الشكاوى`
+        },
+        en: {
+          title: 'Madrasa & Mosque Administration and Record-Keeping Checklist',
+          description: 'Essential governance checklist covering admission registers, staff attendance & payroll, financial audits, Waqf deeds & hostel care.',
+          author: 'Madrasa Governance Council — MadarisJob',
+          metaInfo: 'Administration Guide',
+          body: `6 Essential Administrative Departments for Every Organized Madrasa & Mosque:\n1. Student admission & withdrawal register (with guardian ID and phone number)\n2. Appointment letters for teachers/staff plus monthly attendance & salary register\n3. Daily cashbook for income and expenses along with an annual audit report\n4. Secure filing of Trust/Society registration, Waqf deeds, and land documents\n5. Hygiene, clean drinking water, electricity, and emergency medical kit in the hostel\n6. Clear code of conduct for teachers and students with a transparent grievance system`
+        },
+        hi: {
+          title: 'मदरसा व मस्जिद कमेटी के लिए प्रशासन व रिकॉर्ड प्रबंधन चेकलिस्ट',
+          description: 'दाखिला रजिस्टर, शिक्षक उपस्थिति व वेतन, आय-व्यय का पारदर्शी हिसाब, वक़्फ़/ट्रस्ट दस्तावेज़ और छात्र सुरक्षा के ज़रूरी नियम।',
+          author: 'मदरसा प्रशासन परिषद — MadarisJob',
+          metaInfo: 'प्रशासनिक मार्गदर्शन',
+          body: `प्रत्येक व्यवस्थित मदरसा व मस्जिद के लिए 6 अनिवार्य प्रशासनिक विभाग:\n1. छात्रों का प्रवेश व निकासी रजिस्टर (अभिभावक पहचान व फ़ोन नंबर सहित)\n2. शिक्षकों व कर्मचारियों के नियुक्ति पत्र तथा मासिक उपस्थिति व वेतन रजिस्टर\n3. आय-व्यय की दैनिक कैश बुक और वार्षिक ऑडिट रिपोर्ट\n4. ट्रस्ट/सोसाइटी पंजीकरण, वक़्फ़नामा और भूमि के काग़ज़ात की सुरक्षित फ़ाइलिंग\n5. छात्रावास (हॉस्टल) में स्वच्छता, शुद्ध पानी, बिजली और आपातकालीन चिकित्सा सुविधा\n6. शिक्षकों व छात्रों के लिए स्पष्ट आचार संहिता और शिकायत निवारण की पारदर्शी व्यवस्था`
+        }
+      }
     }
   ];
 
@@ -423,6 +584,9 @@
 
   function pickItemTitle(item, lang = getLang()) {
     if (!item) return '';
+    if (item.translations && item.translations[lang] && item.translations[lang].title) {
+      return item.translations[lang].title;
+    }
     if (lang === 'ar' && item.titleAr) return item.titleAr;
     if (lang === 'en' && item.titleEn) return item.titleEn;
     const primary = item.title || item.titleAr || item.titleEn || '';
@@ -431,6 +595,9 @@
 
   function pickItemDesc(item, lang = getLang()) {
     if (!item) return '';
+    if (item.translations && item.translations[lang] && item.translations[lang].description) {
+      return item.translations[lang].description;
+    }
     if (lang === 'ar' && item.descriptionAr) return item.descriptionAr;
     if (lang === 'en' && item.descriptionEn) return item.descriptionEn;
     const primary = item.description || item.descriptionAr || item.descriptionEn || '';
@@ -439,6 +606,9 @@
 
   function pickItemBody(item, lang = getLang()) {
     if (!item) return '';
+    if (item.translations && item.translations[lang] && item.translations[lang].body) {
+      return item.translations[lang].body;
+    }
     if (lang === 'ar' && item.bodyAr) return item.bodyAr;
     if (lang === 'en' && item.bodyEn) return item.bodyEn;
     const primary = item.body || item.bodyAr || item.bodyEn || '';
@@ -447,11 +617,17 @@
 
   function pickItemAuthor(item, lang = getLang()) {
     if (!item || !item.author) return '';
+    if (item.translations && item.translations[lang] && item.translations[lang].author) {
+      return item.translations[lang].author;
+    }
     return autoTranslateSync(item.author, lang);
   }
 
   function pickItemMeta(item, lang = getLang()) {
     if (!item || !item.metaInfo) return '';
+    if (item.translations && item.translations[lang] && item.translations[lang].metaInfo) {
+      return item.translations[lang].metaInfo;
+    }
     return autoTranslateSync(item.metaInfo, lang);
   }
 
@@ -463,64 +639,141 @@
     return rawText;
   }
 
+  function mergeBuiltInStarterTranslations(items) {
+    const starterMap = new Map(STARTER_ITEMS.map((s) => [s.id, s]));
+    return (items || []).map((item) => {
+      if (!item || !item.id) return item;
+      const starter = starterMap.get(item.id);
+      if (!starter || !starter.translations) return item;
+      const existingTx = item.translations && typeof item.translations === 'object' ? item.translations : {};
+      return {
+        ...item,
+        translations: { ...starter.translations, ...existingTx }
+      };
+    });
+  }
+
+  function setItemCachedTranslation(item, lang, field, val) {
+    if (!item || !lang || !field || !val) return;
+    if (!item.translations || typeof item.translations !== 'object') item.translations = {};
+    if (!item.translations[lang] || typeof item.translations[lang] !== 'object') item.translations[lang] = {};
+    item.translations[lang][field] = val;
+  }
+
+  async function pretranslateAdminItem(itemId) {
+    const item = eduState.items.find((i) => i.id === itemId);
+    if (!item || !window.MadarisEduBridge || typeof window.MadarisEduBridge.translateLongText !== 'function') return;
+    const langs = ['ur', 'ar', 'en', 'hi'];
+    let updated = false;
+    await Promise.all(langs.map(async (lang) => {
+      const fields = [
+        ['title', (lang === 'ar' && item.titleAr) || (lang === 'en' && item.titleEn) || item.title],
+        ['description', (lang === 'ar' && item.descriptionAr) || (lang === 'en' && item.descriptionEn) || item.description],
+        ['author', item.author],
+        ['metaInfo', item.metaInfo],
+        ['body', item.body]
+      ];
+      await Promise.all(fields.map(async ([f, src]) => {
+        if (!src || !String(src).trim()) return;
+        const det = detectTextLangSafe(src);
+        if (!det || det === lang) {
+          setItemCachedTranslation(item, lang, f, src);
+          return;
+        }
+        const out = await translateEduTextAsync(src, lang);
+        if (out && out !== src) {
+          setItemCachedTranslation(item, lang, f, out);
+          updated = true;
+        }
+      }));
+    }));
+    if (updated) {
+      await persistEduItems();
+    }
+  }
+
   let activeEduTranslatePromise = null;
   async function translateVisibleEduContent(targetLang = getLang()) {
     if (!['ur', 'ar', 'en', 'hi'].includes(targetLang)) return;
     if (!window.MadarisEduBridge || typeof window.MadarisEduBridge.translateLongText !== 'function') return;
 
-    const candidates = new Set();
-    const queueIfNeeded = (val) => {
-      if (typeof val !== 'string') return;
-      const s = val.trim();
+    const tasks = [];
+    const seenKeys = new Set();
+
+    const addTextTask = (rawText, onApply = null) => {
+      if (typeof rawText !== 'string') return;
+      const s = rawText.trim();
       if (!s || s.length < 2) return;
-      if (needsDynamicTranslation(s, targetLang)) candidates.add(s);
+      const det = detectTextLangSafe(s);
+      if (!det || det === targetLang) return;
+      const dedupeKey = `${targetLang}::${s.slice(0, 80)}::${s.length}`;
+      if (seenKeys.has(dedupeKey)) return;
+      seenKeys.add(dedupeKey);
+      tasks.push({ rawText, onApply });
     };
 
     eduState.config.pages.forEach((pg) => {
       const rawTitle = (pg.title && (pg.title[targetLang] || pg.title.ur || pg.title.ar || pg.title.en)) || '';
       const rawDesc = (pg.desc && (pg.desc[targetLang] || pg.desc.ur || pg.desc.ar || pg.desc.en)) || '';
-      if (rawTitle && detectTextLangSafe(rawTitle) !== targetLang) queueIfNeeded(rawTitle);
-      if (rawDesc && detectTextLangSafe(rawDesc) !== targetLang) queueIfNeeded(rawDesc);
+      if (rawTitle && needsDynamicTranslation(rawTitle, targetLang)) addTextTask(rawTitle);
+      if (rawDesc && needsDynamicTranslation(rawDesc, targetLang)) addTextTask(rawDesc);
     });
     eduState.config.categories.forEach((cat) => {
       const rawLbl = (cat.label && (cat.label[targetLang] || cat.label.ur || cat.label.ar || cat.label.en)) || '';
-      if (rawLbl && detectTextLangSafe(rawLbl) !== targetLang) queueIfNeeded(rawLbl);
+      if (rawLbl && needsDynamicTranslation(rawLbl, targetLang)) addTextTask(rawLbl);
     });
 
     const pubItems = eduState.items.filter((i) => i.published !== false);
     const activeFirst = pubItems.filter((i) => i.pageId === eduState.activePageId);
     const listToTranslate = activeFirst.length ? activeFirst : pubItems.slice(0, 12);
+
     listToTranslate.forEach((item) => {
-      if (!(targetLang === 'ar' && item.titleAr) && !(targetLang === 'en' && item.titleEn)) {
-        queueIfNeeded(item.title);
+      const cached = item.translations && item.translations[targetLang];
+      if (!cached || !cached.title) {
+        const srcTitle = (targetLang === 'ar' && item.titleAr) || (targetLang === 'en' && item.titleEn) || item.title;
+        if (srcTitle) addTextTask(srcTitle, (out) => setItemCachedTranslation(item, targetLang, 'title', out));
       }
-      if (!(targetLang === 'ar' && item.descriptionAr) && !(targetLang === 'en' && item.descriptionEn)) {
-        queueIfNeeded(item.description);
+      if (!cached || !cached.description) {
+        const srcDesc = (targetLang === 'ar' && item.descriptionAr) || (targetLang === 'en' && item.descriptionEn) || item.description;
+        if (srcDesc) addTextTask(srcDesc, (out) => setItemCachedTranslation(item, targetLang, 'description', out));
       }
-      queueIfNeeded(item.author);
-      queueIfNeeded(item.metaInfo);
+      if ((!cached || !cached.author) && item.author) {
+        addTextTask(item.author, (out) => setItemCachedTranslation(item, targetLang, 'author', out));
+      }
+      if ((!cached || !cached.metaInfo) && item.metaInfo) {
+        addTextTask(item.metaInfo, (out) => setItemCachedTranslation(item, targetLang, 'metaInfo', out));
+      }
+      // Pre-translate article bodies in background so clicking "Read" opens translated text instantly!
+      if ((!cached || !cached.body) && item.body) {
+        addTextTask(item.body, (out) => setItemCachedTranslation(item, targetLang, 'body', out));
+      }
     });
 
-    const list = Array.from(candidates);
-    if (!list.length) return;
+    if (!tasks.length) return;
 
     let ptr = 0;
     let updatedAny = false;
-    const workers = Math.min(2, list.length);
+    const workers = Math.min(4, tasks.length);
     const run = async () => {
-      while (ptr < list.length) {
+      while (ptr < tasks.length) {
         if (getLang() !== targetLang) return;
-        const txt = list[ptr++];
-        const out = await translateEduTextAsync(txt, targetLang);
-        if (out && out !== txt) updatedAny = true;
+        const job = tasks[ptr++];
+        const out = await translateEduTextAsync(job.rawText, targetLang);
+        if (out && out !== job.rawText) {
+          if (job.onApply) job.onApply(out);
+          updatedAny = true;
+        }
       }
     };
     activeEduTranslatePromise = Promise.all(Array.from({ length: workers }, () => run()));
     await activeEduTranslatePromise;
 
-    if (updatedAny && getLang() === targetLang) {
-      renderEduNavPills();
-      renderEduPublicView();
+    if (updatedAny) {
+      writeJsonCache(LOCAL_CACHE_ITEMS, { seeded: true, items: eduState.items });
+      if (getLang() === targetLang) {
+        renderEduNavPills();
+        renderEduPublicView();
+      }
     }
   }
 
@@ -1028,12 +1281,12 @@
 
     const cloudItems = normalizeItemsList(cloudItemsRaw);
     if (cloudItems !== null) {
-      eduState.items = cloudItems;
-      writeJsonCache(LOCAL_CACHE_ITEMS, { seeded: true, items: cloudItems });
+      eduState.items = mergeBuiltInStarterTranslations(cloudItems);
+      writeJsonCache(LOCAL_CACHE_ITEMS, { seeded: true, items: eduState.items });
     } else {
       const localItemsObj = readJsonCache(LOCAL_CACHE_ITEMS, null);
       if (localItemsObj && Array.isArray(localItemsObj.items)) {
-        eduState.items = localItemsObj.items;
+        eduState.items = mergeBuiltInStarterTranslations(localItemsObj.items);
       } else {
         eduState.items = STARTER_ITEMS.slice();
         writeJsonCache(LOCAL_CACHE_ITEMS, { seeded: true, items: eduState.items });
@@ -1455,9 +1708,12 @@
     const metaText = pickItemMeta(item, targetLang);
     let displayedBody = pickItemBody(item, targetLang);
 
-    const needsBodyTx = Boolean(item.body && !(targetLang === 'ar' && item.bodyAr) && !(targetLang === 'en' && item.bodyEn) && needsDynamicTranslation(item.body, targetLang));
-    const needsDescTx = Boolean(item.description && !(targetLang === 'ar' && item.descriptionAr) && !(targetLang === 'en' && item.descriptionEn) && needsDynamicTranslation(item.description, targetLang));
-    const needsTitleTx = Boolean(item.title && !(targetLang === 'ar' && item.titleAr) && !(targetLang === 'en' && item.titleEn) && needsDynamicTranslation(item.title, targetLang));
+    const cachedTx = (item.translations && item.translations[targetLang]) || {};
+    const needsBodyTx = Boolean(item.body && !cachedTx.body && !(targetLang === 'ar' && item.bodyAr) && !(targetLang === 'en' && item.bodyEn) && needsDynamicTranslation(item.body, targetLang));
+    const needsDescTx = Boolean(item.description && !cachedTx.description && !(targetLang === 'ar' && item.descriptionAr) && !(targetLang === 'en' && item.descriptionEn) && needsDynamicTranslation(item.description, targetLang));
+    const needsTitleTx = Boolean(item.title && !cachedTx.title && !(targetLang === 'ar' && item.titleAr) && !(targetLang === 'en' && item.titleEn) && needsDynamicTranslation(item.title, targetLang));
+    const needsAuthorTx = Boolean(item.author && !cachedTx.author && needsDynamicTranslation(item.author, targetLang));
+    const needsMetaTx = Boolean(item.metaInfo && !cachedTx.metaInfo && needsDynamicTranslation(item.metaInfo, targetLang));
 
     bodyEl.innerHTML = `
       <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3">
@@ -1520,14 +1776,19 @@
     const closeBtn = document.getElementById('edu-reader-close-btn');
     if (closeBtn) closeBtn.addEventListener('click', () => dlg.close('close'));
 
-    if (needsBodyTx || needsDescTx || needsTitleTx || (item.author && needsDynamicTranslation(item.author, targetLang)) || (item.metaInfo && needsDynamicTranslation(item.metaInfo, targetLang))) {
+    if (needsBodyTx || needsDescTx || needsTitleTx || needsAuthorTx || needsMetaTx) {
       const [txTitle, txDesc, txAuthor, txMeta, txBody] = await Promise.all([
         needsTitleTx ? translateEduTextAsync(item.title, targetLang) : Promise.resolve(null),
         needsDescTx ? translateEduTextAsync(item.description, targetLang) : Promise.resolve(null),
-        item.author && needsDynamicTranslation(item.author, targetLang) ? translateEduTextAsync(item.author, targetLang) : Promise.resolve(null),
-        item.metaInfo && needsDynamicTranslation(item.metaInfo, targetLang) ? translateEduTextAsync(item.metaInfo, targetLang) : Promise.resolve(null),
+        needsAuthorTx ? translateEduTextAsync(item.author, targetLang) : Promise.resolve(null),
+        needsMetaTx ? translateEduTextAsync(item.metaInfo, targetLang) : Promise.resolve(null),
         needsBodyTx ? translateEduTextAsync(item.body, targetLang) : Promise.resolve(null)
       ]);
+      if (txTitle) setItemCachedTranslation(item, targetLang, 'title', txTitle);
+      if (txDesc) setItemCachedTranslation(item, targetLang, 'description', txDesc);
+      if (txAuthor) setItemCachedTranslation(item, targetLang, 'author', txAuthor);
+      if (txMeta) setItemCachedTranslation(item, targetLang, 'metaInfo', txMeta);
+      if (txBody) setItemCachedTranslation(item, targetLang, 'body', txBody);
       if (dlg.open && eduState.activeReaderItemId === itemId && getLang() === targetLang) {
         if (txTitle && titleEl) titleEl.textContent = txTitle;
         const dEl = document.getElementById('edu-reader-desc');
@@ -2346,6 +2607,7 @@
         renderEduPublicView();
         renderEduAdminPane();
         toast(tEdu('edu.savedToast'));
+        pretranslateAdminItem(itemId);
       });
     }
 
@@ -2510,7 +2772,7 @@
       if (cachedCfg) eduState.config = normalizeConfig(cachedCfg);
       const cachedItemsObj = readJsonCache(LOCAL_CACHE_ITEMS, null);
       if (cachedItemsObj && Array.isArray(cachedItemsObj.items)) {
-        eduState.items = cachedItemsObj.items;
+        eduState.items = mergeBuiltInStarterTranslations(cachedItemsObj.items);
       } else {
         eduState.items = STARTER_ITEMS.slice();
       }
