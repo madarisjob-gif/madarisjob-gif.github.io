@@ -1519,8 +1519,8 @@
     <!-- ===== TAB A: JOB OPENINGS ===== -->
     <section id="panel-jobs" role="tabpanel" aria-labelledby="tab-jobs" class="space-y-6">
       <search data-i18n-aria-label="jobs.searchRegionLabel" aria-label="ملازمتیں تلاش کریں" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
-        <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-end justify-between">
-          <div class="flex-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+          <div class="sm:col-span-2 lg:col-span-5">
             <label for="job-search-input" data-i18n="jobs.searchLabel" class="block text-sm font-bold text-slate-700 mb-1.5">
               ملازمت، مدرسہ، مسجد یا ضلع تلاش کریں
             </label>
@@ -1544,14 +1544,54 @@
             </div>
           </div>
 
-          <div class="w-full md:w-56">
+          <div class="lg:col-span-2">
+            <label for="job-position-filter" data-i18n="jobs.positionFilterLabel" class="block text-sm font-bold text-slate-700 mb-1.5">
+              مطلوبہ عہدہ
+            </label>
+            <select
+              id="job-position-filter"
+              name="jobPositionFilter"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-700 text-slate-900 text-sm"
+            >
+              <option value="all" data-i18n="jobs.allPositions">تمام عہدے</option>
+              <option value="Ustad" data-pos-opt="Ustad">استاد / مدرس</option>
+              <option value="Imam" data-pos-opt="Imam">امام و خطیب</option>
+              <option value="Muazzin" data-pos-opt="Muazzin">مؤذن</option>
+              <option value="Hafiz" data-pos-opt="Hafiz">حافظِ قرآن</option>
+              <option value="Qari" data-pos-opt="Qari">قاری / تجوید</option>
+              <option value="Safeer" data-pos-opt="Safeer">سفیرِ مدرسہ</option>
+              <option value="Other" data-pos-opt="Other">دیگر ذمہ داری</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-3">
+            <label for="job-qual-filter" data-i18n="jobs.qualFilterLabel" class="block text-sm font-bold text-slate-700 mb-1.5">
+              مطلوبہ قابلیت
+            </label>
+            <select
+              id="job-qual-filter"
+              name="jobQualFilter"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-700 text-slate-900 text-sm"
+            >
+              <option value="all" data-i18n="jobs.allQuals">تمام قابلتیں</option>
+              <option value="حافظ و قاری" data-qual-opt="حافظ و قاری">حافظ و قاری</option>
+              <option value="امام و خطیب / عالمِ دین" data-qual-opt="امام و خطیب / عالمِ دین">امام و خطیب / عالمِ دین</option>
+              <option value="عالم و فاضل (درس نظامی)" data-qual-opt="عالم و فاضل (درس نظامی)">عالم و فاضل (درس نظامی)</option>
+              <option value="مفتی / تخصص" data-qual-opt="مفتی / تخصص">مفتی / تخصص</option>
+              <option value="عصری تعلیم (B.A / B.Ed / M.A)" data-qual-opt="عصری تعلیم (B.A / B.Ed / M.A)">عصری تعلیم (B.A / B.Ed / M.A)</option>
+              <option value="کمپیوٹر و اکاؤنٹس" data-qual-opt="کمپیوٹر و اکاؤنٹس">کمپیوٹر و اکاؤنٹس</option>
+              <option value="سفیرِ مدرسہ / رابطہ کار" data-qual-opt="سفیرِ مدرسہ / رابطہ کار">سفیرِ مدرسہ / رابطہ کار</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2 lg:col-span-2">
             <label for="job-facility-filter" data-i18n="jobs.facilityFilterLabel" class="block text-sm font-bold text-slate-700 mb-1.5">
               سہولت کے لحاظ سے فلٹر
             </label>
             <select
               id="job-facility-filter"
               name="facilityFilter"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-700 text-slate-900"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-700 text-slate-900 text-sm"
             >
               <option value="all" data-i18n="jobs.allFacilities">تمام سہولیات</option>
               <option value="رہائش" data-facility-opt="رہائش">رہائش شامل</option>
@@ -1560,6 +1600,7 @@
               <option value="بجلی و انورٹر" data-facility-opt="بجلی و انورٹر">بجلی و انورٹر</option>
               <option value="میڈیکل" data-facility-opt="میڈیکل">میڈیکل سہولت</option>
               <option value="فیملی کوارٹر" data-facility-opt="فیملی کوارٹر">فیملی کوارٹر</option>
+              <option value="سالانہ چھٹیاں" data-facility-opt="سالانہ چھٹیاں">سالانہ چھٹیاں</option>
             </select>
           </div>
         </div>
@@ -1589,7 +1630,7 @@
     <section id="panel-teachers" role="tabpanel" aria-labelledby="tab-teachers" hidden class="space-y-6">
       <search data-i18n-aria-label="teachers.searchRegionLabel" aria-label="اساتذہ تلاش کریں" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-          <div class="md:col-span-6">
+          <div class="md:col-span-4">
             <label for="teacher-search-input" data-i18n="teachers.searchLabel" class="block text-sm font-bold text-slate-700 mb-1.5">
               استاد یا امام کا نام، مضمون یا شہر تلاش کریں
             </label>
@@ -1614,13 +1655,33 @@
           </div>
 
           <div class="md:col-span-3">
+            <label for="teacher-position-filter" data-i18n="teachers.positionFilterLabel" class="block text-sm font-bold text-slate-700 mb-1.5">
+              مطلوبہ عہدہ
+            </label>
+            <select
+              id="teacher-position-filter"
+              name="teacherPosFilter"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-700 text-slate-900 text-sm"
+            >
+              <option value="all" data-i18n="teachers.allPositions">تمام عہدے</option>
+              <option value="Ustad" data-pos-opt="Ustad">استاد / مدرس</option>
+              <option value="Imam" data-pos-opt="Imam">امام و خطیب</option>
+              <option value="Muazzin" data-pos-opt="Muazzin">مؤذن</option>
+              <option value="Hafiz" data-pos-opt="Hafiz">حافظِ قرآن</option>
+              <option value="Qari" data-pos-opt="Qari">قاری / تجوید</option>
+              <option value="Safeer" data-pos-opt="Safeer">سفیرِ مدرسہ</option>
+              <option value="Other" data-pos-opt="Other">دیگر ذمہ داری</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-3">
             <label for="teacher-qual-filter" data-i18n="teachers.qualFilterLabel" class="block text-sm font-bold text-slate-700 mb-1.5">
               فراغت / تعلیمی قابلیت
             </label>
             <select
               id="teacher-qual-filter"
               name="qualFilter"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-700 text-slate-900"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-700 text-slate-900 text-sm"
             >
               <option value="all" data-i18n="teachers.allQuals">تمام قابلتیں</option>
               <option value="حافظ و قاری" data-qual-opt="حافظ و قاری">حافظ و قاری</option>
@@ -1633,7 +1694,7 @@
             </select>
           </div>
 
-          <div class="md:col-span-3">
+          <div class="md:col-span-2">
             <label for="teacher-exp-filter" data-i18n="teachers.expFilterLabel" class="block text-sm font-bold text-slate-700 mb-1.5">
               تدریسی / امامت تجربہ
             </label>
@@ -1975,6 +2036,26 @@
         </div>
 
         <div>
+          <label for="job-whatsapp" class="block text-sm font-bold text-slate-800 mb-1">
+            <span data-i18n="form.separateWhatsappLabel">الگ واٹس ایپ نمبر (اختیاری)</span>
+          </label>
+          <input
+            type="tel"
+            id="job-whatsapp"
+            name="whatsapp"
+            inputmode="tel"
+            autocomplete="tel"
+            dir="ltr"
+            aria-describedby="job-whatsapp-hint job-whatsapp-error"
+            data-i18n-placeholder="form.separateWhatsappPlaceholder"
+            placeholder="اگر الگ ہو تو واٹس ایپ نمبر لکھیں..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-emerald-700 text-end"
+          >
+          <span id="job-whatsapp-hint" data-i18n="form.separateWhatsappHint" class="block text-[11px] text-slate-500 mt-0.5">خالی چھوڑنے پر اوپر والا رابطہ نمبر ہی واٹس ایپ کے لیے استعمال ہو گا</span>
+          <p id="job-whatsapp-error" class="text-xs font-semibold text-red-600 mt-0.5 min-h-[1rem]"></p>
+        </div>
+
+        <div>
           <label for="job-location" class="block text-sm font-bold text-slate-800 mb-1">
             <span data-i18n="jobForm.locationLabel">ضلع و مقام (مع ریاست)</span> <span class="text-red-600" aria-hidden="true">*</span>
           </label>
@@ -2013,6 +2094,50 @@
             <option value="شعبۂ مؤذنی و خدماتِ مسجد" data-dept-opt="شعبۂ مؤذنی و خدماتِ مسجد">شعبۂ مؤذنی و خدماتِ مسجد</option>
           </select>
           <p id="job-department-error" class="text-xs font-semibold text-red-600 mt-1 min-h-[1rem]"></p>
+        </div>
+
+        <div>
+          <label for="job-position" class="block text-sm font-bold text-slate-800 mb-1">
+            <span data-i18n="form.positionLabel">مطلوبہ عہدہ / منصب</span>
+          </label>
+          <select
+            id="job-position"
+            name="position"
+            aria-describedby="job-position-error"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-emerald-700"
+          >
+            <option value="" data-i18n="form.selectPosition">عہدہ منتخب کریں (اختیاری)...</option>
+            <option value="Ustad" data-pos-opt="Ustad">استاد / مدرس</option>
+            <option value="Imam" data-pos-opt="Imam">امام و خطیب</option>
+            <option value="Muazzin" data-pos-opt="Muazzin">مؤذن</option>
+            <option value="Hafiz" data-pos-opt="Hafiz">حافظِ قرآن</option>
+            <option value="Qari" data-pos-opt="Qari">قاری / تجوید</option>
+            <option value="Safeer" data-pos-opt="Safeer">سفیرِ مدرسہ</option>
+            <option value="Other" data-pos-opt="Other">دیگر ذمہ داری</option>
+          </select>
+          <p id="job-position-error" class="text-xs font-semibold text-red-600 mt-1 min-h-[1rem]"></p>
+        </div>
+
+        <div>
+          <label for="job-required-qual" class="block text-sm font-bold text-slate-800 mb-1">
+            <span data-i18n="jobForm.requiredQualLabel">مطلوبہ تعلیمی قابلیت (اختیاری)</span>
+          </label>
+          <select
+            id="job-required-qual"
+            name="requiredQualification"
+            aria-describedby="job-required-qual-error"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-emerald-700"
+          >
+            <option value="" data-i18n="jobForm.requiredQualAny">کوئی خاص قید نہیں / ہر قابلیت</option>
+            <option value="حافظ و قاری" data-qual-opt="حافظ و قاری">حافظ و قاری</option>
+            <option value="امام و خطیب / عالمِ دین" data-qual-opt="امام و خطیب / عالمِ دین">امام و خطیب / عالمِ دین</option>
+            <option value="عالم و فاضل (درس نظامی)" data-qual-opt="عالم و فاضل (درس نظامی)">عالم و فاضل (درس نظامی)</option>
+            <option value="مفتی / تخصص" data-qual-opt="مفتی / تخصص">مفتی / تخصص</option>
+            <option value="عصری تعلیم (B.A / B.Ed / M.A)" data-qual-opt="عصری تعلیم (B.A / B.Ed / M.A)">عصری تعلیم (B.A / B.Ed / M.A)</option>
+            <option value="کمپیوٹر و اکاؤنٹس" data-qual-opt="کمپیوٹر و اکاؤنٹس">کمپیوٹر و اکاؤنٹس</option>
+            <option value="سفیرِ مدرسہ / رابطہ کار" data-qual-opt="سفیرِ مدرسہ / رابطہ کار">سفیرِ مدرسہ / رابطہ کار</option>
+          </select>
+          <p id="job-required-qual-error" class="text-xs font-semibold text-red-600 mt-1 min-h-[1rem]"></p>
         </div>
 
         <div>
@@ -2307,6 +2432,48 @@
         </div>
 
         <div>
+          <label for="teacher-whatsapp" class="block text-sm font-bold text-slate-800 mb-1">
+            <span data-i18n="form.separateWhatsappLabel">الگ واٹس ایپ نمبر (اختیاری)</span>
+          </label>
+          <input
+            type="tel"
+            id="teacher-whatsapp"
+            name="whatsapp"
+            inputmode="tel"
+            autocomplete="tel"
+            dir="ltr"
+            aria-describedby="teacher-whatsapp-hint teacher-whatsapp-error"
+            data-i18n-placeholder="form.separateWhatsappPlaceholder"
+            placeholder="اگر الگ ہو تو واٹس ایپ نمبر لکھیں..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-emerald-700 text-end"
+          >
+          <span id="teacher-whatsapp-hint" data-i18n="form.separateWhatsappHint" class="block text-[11px] text-slate-500 mt-0.5">خالی چھوڑنے پر اوپر والا رابطہ نمبر ہی واٹس ایپ کے لیے استعمال ہو گا</span>
+          <p id="teacher-whatsapp-error" class="text-xs font-semibold text-red-600 mt-0.5 min-h-[1rem]"></p>
+        </div>
+
+        <div>
+          <label for="teacher-position" class="block text-sm font-bold text-slate-800 mb-1">
+            <span data-i18n="teacherForm.desiredPositionLabel">مطلوبہ عہدہ / منصب</span>
+          </label>
+          <select
+            id="teacher-position"
+            name="desiredPosition"
+            aria-describedby="teacher-position-error"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-emerald-700"
+          >
+            <option value="" data-i18n="form.selectPosition">عہدہ منتخب کریں (اختیاری)...</option>
+            <option value="Ustad" data-pos-opt="Ustad">استاد / مدرس</option>
+            <option value="Imam" data-pos-opt="Imam">امام و خطیب</option>
+            <option value="Muazzin" data-pos-opt="Muazzin">مؤذن</option>
+            <option value="Hafiz" data-pos-opt="Hafiz">حافظِ قرآن</option>
+            <option value="Qari" data-pos-opt="Qari">قاری / تجوید</option>
+            <option value="Safeer" data-pos-opt="Safeer">سفیرِ مدرسہ</option>
+            <option value="Other" data-pos-opt="Other">دیگر ذمہ داری</option>
+          </select>
+          <p id="teacher-position-error" class="text-xs font-semibold text-red-600 mt-1 min-h-[1rem]"></p>
+        </div>
+
+        <div>
           <label for="teacher-qual-category" class="block text-sm font-bold text-slate-800 mb-1">
             <span data-i18n="teacherForm.qualCategoryLabel">تعلیمی قابلیت زمرہ</span> <span class="text-red-600" aria-hidden="true">*</span>
           </label>
@@ -2448,6 +2615,23 @@
           >
         </div>
 
+        <div class="sm:col-span-2">
+          <label id="teacher-preferred-location-label" for="imam-preferred-location" class="block text-sm font-bold text-slate-800 mb-1">
+            <span data-i18n="teacherForm.preferredLocationSharedLabel">ترجیحی مقامِ ملازمت / شہر (اختیاری)</span>
+          </label>
+          <input
+            type="text"
+            id="imam-preferred-location"
+            name="preferredLocation"
+            minlength="2"
+            aria-describedby="imam-preferred-location-error"
+            data-i18n-placeholder="teacherForm.preferredLocationPlaceholder"
+            placeholder="مثلاً: اتر پردیش، دہلی، بہار یا مہاراشٹر (شہری/دیہی)"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-emerald-700"
+          >
+          <p id="imam-preferred-location-error" class="text-xs font-semibold text-red-600 mt-1 min-h-[1rem]"></p>
+        </div>
+
         <!-- Mandatory 4-Digit Secret PIN -->
         <div class="sm:col-span-2">
           <label for="teacher-secret-pin" class="block text-sm font-bold text-slate-800 mb-1">
@@ -2521,24 +2705,6 @@
                 <option value="حفظ و ناظرہ مع ضروری مسائل" data-dars-opt="حفظ و ناظرہ مع ضروری مسائل">حفظ و ناظرہ مع ضروری مسائل</option>
               </select>
               <p id="imam-dars-level-error" class="text-xs font-semibold text-red-600 mt-1 min-h-[1rem]"></p>
-            </div>
-
-            <div class="sm:col-span-2">
-              <label for="imam-preferred-location" class="block text-sm font-bold text-slate-800 mb-1">
-                <span data-i18n="teacherForm.preferredLocationLabel">امامت کے لیے ترجیحی مقام / علاقہ</span> <span class="text-red-600" aria-hidden="true">*</span>
-              </label>
-              <input
-                type="text"
-                id="imam-preferred-location"
-                name="preferredLocation"
-                disabled
-                minlength="2"
-                aria-describedby="imam-preferred-location-error"
-                data-i18n-placeholder="teacherForm.preferredLocationPlaceholder"
-                placeholder="مثلاً: اتر پردیش، دہلی، بہار یا مہاراشٹر (شہری/دیہی مسجد)"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-emerald-700"
-              >
-              <p id="imam-preferred-location-error" class="text-xs font-semibold text-red-600 mt-1 min-h-[1rem]"></p>
             </div>
           </div>
         </fieldset>
@@ -2621,6 +2787,42 @@
               <p id="teacher-photo-url-error" class="text-xs font-semibold text-red-600 min-h-[1rem]"></p>
             </div>
           </div>
+        </div>
+
+        <!-- Optional CV / Resume Uploader or Link -->
+        <div class="sm:col-span-2 border border-emerald-200 rounded-xl p-3.5 bg-emerald-50/40 space-y-2">
+          <div>
+            <label for="teacher-cv-file" class="block text-sm font-bold text-slate-800" data-i18n="teacherForm.cvLabel">
+              سی وی / تعلیمی ریکارڈ (PDF یا تصویر — اختیاری)
+            </label>
+            <p data-i18n="teacherForm.cvHint" class="text-[11px] text-slate-600 font-semibold mt-0.5">
+              اگر سی وی (CV / Resume) موجود ہو تو اپلوڈ کریں یا گوگل ڈرائیو لنک پیسٹ کریں (مکمل اختیاری)
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input type="file" id="teacher-cv-file" accept=".pdf,application/pdf,image/*" class="sr-only">
+            <label for="teacher-cv-file" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs min-h-[40px] transition">
+              <span aria-hidden="true">📄</span>
+              <span id="teacher-cv-btn-text" data-i18n="teacherForm.cvChooseBtn">سی وی منتخب کریں</span>
+            </label>
+            <button type="button" id="teacher-cv-remove" hidden class="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-red-200 bg-white hover:bg-red-50 text-red-700 text-xs font-bold min-h-[40px]">
+              <span data-i18n="mediaForm.removeBtn">ہٹائیں</span>
+            </button>
+            <span id="teacher-cv-file-name" class="text-xs font-bold text-emerald-900 hidden"></span>
+          </div>
+          <input
+            type="url"
+            id="teacher-cv-url"
+            name="cvUrl"
+            dir="ltr"
+            autocomplete="off"
+            aria-describedby="teacher-cv-url-error"
+            data-i18n-placeholder="teacherForm.cvUrlPlaceholder"
+            placeholder="یا سی وی / گوگل ڈرائیو لنک (https://...) پیسٹ کریں (اختیاری)"
+            class="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white focus:border-emerald-700 text-xs"
+          >
+          <p id="teacher-cv-status" class="text-[11px] font-semibold text-emerald-800 hidden"></p>
+          <p id="teacher-cv-url-error" class="text-xs font-semibold text-red-600 min-h-[1rem]"></p>
         </div>
       </div>
 
@@ -3755,6 +3957,16 @@
         'کمپیوٹر و اکاؤنٹس': { ur: 'کمپیوٹر و اکاؤنٹس', ar: 'الحاسوب والمحاسبة', en: 'Computer & Accounts', hi: 'कंप्यूटर और लेखा' }
       };
 
+      const POS_I18N = {
+        'Ustad': { ur: 'استاد / مدرس', ar: 'أستاذ / معلم', en: 'Ustad / Teacher', hi: 'उस्ताद / शिक्षक' },
+        'Imam': { ur: 'امام و خطیب', ar: 'إمام وخطيب', en: 'Imam / Khateeb', hi: 'इमाम व खतीब' },
+        'Muazzin': { ur: 'مؤذن', ar: 'مؤذن', en: 'Muazzin', hi: 'मुअज़्ज़िन' },
+        'Hafiz': { ur: 'حافظِ قرآن', ar: 'حافظ للقرآن', en: 'Hafiz-ul-Quran', hi: 'हाफ़िज़-ए-क़ुरआन' },
+        'Qari': { ur: 'قاری / تجوید', ar: 'قارئ / مجوّد', en: 'Qari / Tajweed', hi: 'क़ारी / तजवीद' },
+        'Safeer': { ur: 'سفیرِ مدرسہ', ar: 'سفير المدرسة', en: 'Safeer (Outreach)', hi: 'सफ़ीर (मदरसा प्रतिनिधि)' },
+        'Other': { ur: 'دیگر ذمہ داری', ar: 'مهمة أخرى', en: 'Other Position', hi: 'अन्य पद' }
+      };
+
       const TAJWEED_I18N = {
         'مکمل تجوید و سبعہ قرأت': { ur: 'مکمل تجوید و سبعہ قرأت', ar: 'تجويد متكامل والقراءات السبع', en: 'Complete Tajweed & Qiraat Sab’ah', hi: 'पूर्ण तजवीद और क़िराअत सब्अा' },
         'سندِ تجوید مع خوش الحان لہجہ': { ur: 'سندِ تجوید مع خوش الحان لہجہ', ar: 'إجازة تجويد بصوت حسن', en: 'Certified Tajweed & Melodious Voice', hi: 'प्रमाणित तजवीद और सुरीली आवाज़' },
@@ -4149,6 +4361,10 @@
             searchPlaceholder: 'مثلاً: شعبہ حفظ، دیوبند، امام و خطیب...',
             facilityFilterLabel: 'سہولیات کی بنیاد پر فلٹر',
             allFacilities: 'تمام سہولیات',
+            positionFilterLabel: 'مطلوبہ عہدہ',
+            allPositions: 'تمام عہدے',
+            qualFilterLabel: 'مطلوبہ قابلیت',
+            allQuals: 'تمام قابلتیں',
             selectDeptLabel: 'شعبہ منتخب کریں:',
             deptPillsAriaLabel: 'شعبہ جات کے مطابق فلٹر کریں',
             sectionHeading: 'دستیاب ملازمتیں',
@@ -4163,6 +4379,8 @@
             searchPlaceholder: 'مثلاً: قاری، مفتی، مرادآباد، تجوید...',
             qualFilterLabel: 'تعلیمی قابلیت',
             allQuals: 'تمام قابلیتیں',
+            positionFilterLabel: 'مطلوبہ عہدہ',
+            allPositions: 'تمام عہدے',
             expFilterLabel: 'کم از کم تجربہ',
             expAll: 'کوئی بھی تجربہ',
             exp1: '1+ سال',
@@ -4217,6 +4435,10 @@
             viewTeacherBtn: 'مکمل کوائف',
             manageBtn: 'اپنا اشتہار مینیج کریں / ختم کریں',
             freshGrad: 'تازہ فارغ التحصیل',
+            positionLabel: 'عہدہ:',
+            requiredQualLabel: 'مطلوبہ قابلیت:',
+            prefLocationLabel: 'ترجیحی مقام:',
+            viewCvBtn: 'سی وی دیکھیں',
             imamExp: '{years} سالہ امامت تجربہ',
             teachingExp: '{years} سالہ تدریسی تجربہ',
             tajweedLabel: 'تجوید و قرأت:',
@@ -4342,6 +4564,11 @@
             currencyLabel: 'کرنسی (ملک کے مطابق خودکار)',
             whatsappNumber: 'واٹس ایپ / رابطہ نمبر',
             whatsappCallNumber: 'واٹس ایپ / کال نمبر',
+            separateWhatsappLabel: 'الگ واٹس ایپ نمبر (اختیاری)',
+            separateWhatsappPlaceholder: 'اگر الگ ہو تو واٹس ایپ نمبر لکھیں...',
+            separateWhatsappHint: 'خالی چھوڑنے پر اوپر والا رابطہ نمبر ہی واٹس ایپ کے لیے استعمال ہو گا',
+            positionLabel: 'مطلوبہ عہدہ / منصب',
+            selectPosition: 'عہدہ منتخب کریں (اختیاری)...',
             departmentLabel: 'مطلوبہ شعبہ',
             selectDepartment: 'شعبہ منتخب کریں',
             secretPinLabel: '4 ہندسوں کا خفیہ پن کوڈ',
@@ -4379,6 +4606,8 @@
             facilitiesLegend: 'میسر سہولیات (جو دستیاب ہوں منتخب کریں)',
             responsibilitiesLegend: 'مسجد کی بنیادی ذمہ داریاں',
             requirementsLabel: 'تفصیلی شرائط، مکمل پتہ اور ذمہ داریاں',
+            requiredQualLabel: 'مطلوبہ تعلیمی قابلیت (اختیاری)',
+            requiredQualAny: 'کوئی خاص قید نہیں / ہر قابلیت',
             requirementsPlaceholder: 'سند، کم از کم تجربہ، مدرسہ/مسجد کا پتہ اور دیگر اہم شرائط درج کریں...',
             logoLabelMadrasa: 'مدرسہ کا لوگو یا تصویر (اختیاری)',
             logoLabelMosque: 'مسجد کی تصویر یا لوگو (اختیاری)',
@@ -4416,7 +4645,17 @@
             darsLevelLabel: 'درسِ نظامی / دینی تعلیم کی سطح',
             selectDarsLevel: 'منتخب کریں',
             preferredLocationLabel: 'امامت کے لیے ترجیحی مقام / علاقہ',
+            preferredLocationSharedLabel: 'ترجیحی مقامِ ملازمت / شہر (اختیاری)',
             preferredLocationPlaceholder: 'مثلاً: اتر پردیش، دہلی، یا ممبئی کی جامع مسجد',
+            desiredPositionLabel: 'مطلوبہ عہدہ / منصب',
+            cvLabel: 'سی وی / تعلیمی ریکارڈ (PDF یا تصویر — اختیاری)',
+            cvHint: 'اگر سی وی (CV / Resume) موجود ہو تو اپلوڈ کریں یا گوگل ڈرائیو لنک پیسٹ کریں (مکمل اختیاری)',
+            cvChooseBtn: 'سی وی منتخب کریں',
+            cvChangeBtn: 'سی وی بدلیں',
+            cvUrlPlaceholder: 'یا سی وی / گوگل ڈرائیو لنک (https://...) پیسٹ کریں (اختیاری)',
+            cvTooLarge: 'سی وی فائل 350 KB سے کم ہونی چاہیے یا لنک پیسٹ کریں',
+            cvInvalidType: 'براہِ کرم صرف PDF یا تصویر (JPG/PNG/WebP) منتخب کریں',
+            cvReady: 'سی وی شامل کر لی گئی',
             subjectsLabel: 'اہم مضامین / مہارتیں (کوما سے الگ کریں)',
             subjectsPlaceholderTeacher: 'مثلاً: حفظِ قرآن، تجوید و قراءت، نحو و صرف، اردو مضمون نویسی',
             subjectsPlaceholderImam: 'مثلاً: خطابتِ جمعہ، امامت، تراویح، مکتب تدریس',
@@ -4530,6 +4769,7 @@
             actionActivate: 'فعال کریں',
             actionClose: 'بند کریں',
             actionRenew: 'تجدید (30 دن)',
+            actionEdit: 'ترمیم / ایڈٹ',
             actionDelete: 'حذف کریں',
             addJobBtn: '➕ نیا اشتہار درج کریں',
             addProfileBtn: '➕ نیا پروفائل درج کریں',
@@ -4665,6 +4905,10 @@
             searchPlaceholder: 'مثال: تحفيظ، إمام وخطيب، الرياض...',
             facilityFilterLabel: 'التصفية حسب المزايا',
             allFacilities: 'جميع المزايا',
+            positionFilterLabel: 'الوظيفة المطلوبة',
+            allPositions: 'جميع الوظائف',
+            qualFilterLabel: 'المؤهل المطلوب',
+            allQuals: 'جميع المؤهلات',
             selectDeptLabel: 'اختر القسم:',
             deptPillsAriaLabel: 'التصفية حسب التخصص',
             sectionHeading: 'الشواغر والفرص المتاحة',
@@ -4679,6 +4923,8 @@
             searchPlaceholder: 'مثال: قارئ، مفتي، تجويد، عالم...',
             qualFilterLabel: 'المؤهل العلمي',
             allQuals: 'جميع المؤهلات',
+            positionFilterLabel: 'الوظيفة المطلوبة',
+            allPositions: 'جميع الوظائف',
             expFilterLabel: 'الخبرة الأدنى',
             expAll: 'أي خبرة',
             exp1: '1+ سنة',
@@ -4733,6 +4979,10 @@
             viewTeacherBtn: 'الملف الكامل',
             manageBtn: 'إدارة أو حذف إعلاني',
             freshGrad: 'خريج حديث',
+            positionLabel: 'الوظيفة:',
+            requiredQualLabel: 'المؤهل المطلوب:',
+            prefLocationLabel: 'مكان العمل المفضل:',
+            viewCvBtn: 'عرض السيرة الذاتية',
             imamExp: 'خبرة {years} سنوات في الإمامة',
             teachingExp: 'خبرة {years} سنوات في التدريس',
             tajweedLabel: 'التجويد والقراءة:',
@@ -4858,6 +5108,11 @@
             currencyLabel: 'العملة (تلقائية حسب الدولة)',
             whatsappNumber: 'رقم واتساب / التواصل',
             whatsappCallNumber: 'رقم واتساب / الاتصال',
+            separateWhatsappLabel: 'رقم واتساب منفصل (اختياري)',
+            separateWhatsappPlaceholder: 'أدخل رقم الواتساب إذا كان مختلفاً...',
+            separateWhatsappHint: 'عند الترك فارغاً يُستخدم رقم الاتصال أعلاه للواتساب تلقائياً',
+            positionLabel: 'المسمى / الوظيفة المطلوبة',
+            selectPosition: 'اختر الوظيفة (اختياري)...',
             departmentLabel: 'القسم المطلوب',
             selectDepartment: 'اختر القسم',
             secretPinLabel: 'رمز PIN السري من 4 أرقام',
@@ -4895,6 +5150,8 @@
             facilitiesLegend: 'المزايا المتوفرة (اختر ما ينطبق)',
             responsibilitiesLegend: 'مهام المسجد الأساسية',
             requirementsLabel: 'الشروط التفصيلية والعنوان الكامل',
+            requiredQualLabel: 'المؤهل العلمي المطلوب (اختياري)',
+            requiredQualAny: 'لا يوجد قيد محدد / جميع المؤهلات',
             requirementsPlaceholder: 'أدخل الشهادة المطلوبة وسنوات الخبرة والعنوان والشروط...',
             logoLabelMadrasa: 'شعار المدرسة أو صورتها (اختياري)',
             logoLabelMosque: 'صورة المسجد أو شعاره (اختياري)',
@@ -4932,7 +5189,17 @@
             darsLevelLabel: 'مستوى التعليم الشرعي',
             selectDarsLevel: 'اختر المستوى',
             preferredLocationLabel: 'المنطقة المفضلة للإمامة',
+            preferredLocationSharedLabel: 'مكان العمل المفضل / المدينة (اختياري)',
             preferredLocationPlaceholder: 'مثال: الرياض أو جدة أو المدينة',
+            desiredPositionLabel: 'الوظيفة / الدور المطلوب',
+            cvLabel: 'السيرة الذاتية CV (ملف PDF أو صورة — اختياري)',
+            cvHint: 'يمكنك رفع ملف السيرة الذاتية أو لصق رابط Google Drive (اختياري تماماً)',
+            cvChooseBtn: 'اختر السيرة الذاتية',
+            cvChangeBtn: 'تغيير السيرة الذاتية',
+            cvUrlPlaceholder: 'أو الصق رابط السيرة الذاتية (https://...) اختيارياً',
+            cvTooLarge: 'يجب أن يكون حجم السيرة الذاتية أقل من 350 كيلوبايت أو استخدم رابطاً',
+            cvInvalidType: 'يرجى اختيار ملف PDF أو صورة فقط',
+            cvReady: 'تم إرفاق السيرة الذاتية بنجاح',
             subjectsLabel: 'المواد / المهارات الرئيسية (مفصولة بفاصلة)',
             subjectsPlaceholderTeacher: 'مثال: تحفيظ القرآن، التجويد، النحو والصرف، الأدب العربي',
             subjectsPlaceholderImam: 'مثال: خطبة الجمعة، الإمامة، التراويح، تدريس المكتب',
@@ -5046,6 +5313,7 @@
             actionActivate: 'تفعيل',
             actionClose: 'إغلاق',
             actionRenew: 'تجديد (30 يوماً)',
+            actionEdit: 'تعديل',
             actionDelete: 'حذف',
             cardBarTitle: 'تحكم المشرف',
             cardBarConfirmDelete: 'تأكيد الحذف؟',
@@ -5181,6 +5449,10 @@
             searchPlaceholder: 'e.g., Hifz, Deoband, Imam & Khateeb...',
             facilityFilterLabel: 'Filter by Facilities',
             allFacilities: 'All Facilities',
+            positionFilterLabel: 'Required Position',
+            allPositions: 'All Positions',
+            qualFilterLabel: 'Qualification',
+            allQuals: 'All Qualifications',
             selectDeptLabel: 'Select Department:',
             deptPillsAriaLabel: 'Filter openings by department',
             sectionHeading: 'Available Openings',
@@ -5195,6 +5467,8 @@
             searchPlaceholder: 'e.g., Qari, Mufti, Moradabad, Tajweed...',
             qualFilterLabel: 'Qualification Category',
             allQuals: 'All Qualifications',
+            positionFilterLabel: 'Desired Position',
+            allPositions: 'All Positions',
             expFilterLabel: 'Minimum Experience',
             expAll: 'Any Experience',
             exp1: '1+ Year',
@@ -5249,6 +5523,10 @@
             viewTeacherBtn: 'Full Profile',
             manageBtn: 'Manage / Delete My Listing',
             freshGrad: 'Fresh Graduate',
+            positionLabel: 'Position:',
+            requiredQualLabel: 'Required Qualification:',
+            prefLocationLabel: 'Preferred Location:',
+            viewCvBtn: 'View CV / Resume',
             imamExp: '{years} Yrs Imamat Experience',
             teachingExp: '{years} Yrs Teaching Experience',
             tajweedLabel: 'Tajweed & Qiraat:',
@@ -5374,6 +5652,11 @@
             currencyLabel: 'Currency (Auto-matched)',
             whatsappNumber: 'WhatsApp / Contact Number',
             whatsappCallNumber: 'WhatsApp / Call Number',
+            separateWhatsappLabel: 'Separate WhatsApp Number (Optional)',
+            separateWhatsappPlaceholder: 'Enter WhatsApp if different from call phone...',
+            separateWhatsappHint: 'Leave blank to use the contact phone above for WhatsApp',
+            positionLabel: 'Required Position / Role',
+            selectPosition: 'Select position (optional)...',
             departmentLabel: 'Department / Role',
             selectDepartment: 'Choose Department',
             secretPinLabel: '4-Digit Secret PIN',
@@ -5411,6 +5694,8 @@
             facilitiesLegend: 'Provided Facilities (select all that apply)',
             responsibilitiesLegend: 'Core Mosque Duties',
             requirementsLabel: 'Requirements, Full Address & Terms',
+            requiredQualLabel: 'Required Educational Qualification (Optional)',
+            requiredQualAny: 'Any Qualification / No Specific Restriction',
             requirementsPlaceholder: 'Enter qualification, minimum experience, address, and terms...',
             logoLabelMadrasa: 'Madrasa Logo or Photo (Optional)',
             logoLabelMosque: 'Mosque Photo or Logo (Optional)',
@@ -5448,7 +5733,17 @@
             darsLevelLabel: 'Dars-e-Nizami / Islamic Education Level',
             selectDarsLevel: 'Select Level',
             preferredLocationLabel: 'Preferred Area for Imamat',
+            preferredLocationSharedLabel: 'Preferred Job Location / City (Optional)',
             preferredLocationPlaceholder: 'e.g., Riyadh, London, or UP/Delhi',
+            desiredPositionLabel: 'Desired Position / Role',
+            cvLabel: 'CV / Resume (PDF or Image — Optional)',
+            cvHint: 'Optionally upload your CV (PDF/Image) or paste a Google Drive link',
+            cvChooseBtn: 'Choose CV File',
+            cvChangeBtn: 'Change CV File',
+            cvUrlPlaceholder: 'Or paste CV / Google Drive URL (https://...) — optional',
+            cvTooLarge: 'CV file must be under 350 KB, or paste a Drive link',
+            cvInvalidType: 'Please choose a PDF or image file (JPG, PNG, WebP)',
+            cvReady: 'CV attached',
             subjectsLabel: 'Key Subjects / Skills (comma separated)',
             subjectsPlaceholderTeacher: 'e.g., Hifz-ul-Quran, Tajweed, Nahw & Sarf, English',
             subjectsPlaceholderImam: 'e.g., Jumuah Khutbah, Imamat, Taraweeh, Maktab Teaching',
@@ -5562,6 +5857,7 @@
             actionActivate: 'Activate',
             actionClose: 'Close',
             actionRenew: 'Renew (30d)',
+            actionEdit: 'Edit',
             actionDelete: 'Delete',
             cardBarTitle: 'Admin Control',
             cardBarConfirmDelete: 'Confirm delete?',
@@ -5697,6 +5993,10 @@
             searchPlaceholder: 'उदा., हिफ़्ज़, देवबंद, इमाम और खतीब...',
             facilityFilterLabel: 'सुविधाओं के अनुसार फ़िल्टर करें',
             allFacilities: 'सभी सुविधाएँ',
+            positionFilterLabel: 'आवश्यक पद',
+            allPositions: 'सभी पद',
+            qualFilterLabel: 'योग्यता',
+            allQuals: 'सभी योग्यताएँ',
             selectDeptLabel: 'विभाग चुनें:',
             deptPillsAriaLabel: 'विभाग के अनुसार रिक्तियाँ फ़िल्टर करें',
             sectionHeading: 'उपलब्ध रिक्तियाँ',
@@ -5711,6 +6011,8 @@
             searchPlaceholder: 'उदा., क़ारी, मुफ़्ती, मुरादाबाद, तजवीद...',
             qualFilterLabel: 'योग्यता श्रेणी',
             allQuals: 'सभी योग्यताएँ',
+            positionFilterLabel: 'वांछित पद',
+            allPositions: 'सभी पद',
             expFilterLabel: 'न्यूनतम अनुभव',
             expAll: 'कोई भी अनुभव',
             exp1: '1+ वर्ष',
@@ -5765,6 +6067,10 @@
             viewTeacherBtn: 'पूरी प्रोफ़ाइल',
             manageBtn: 'मेरी सूची प्रबंधित / हटाएँ',
             freshGrad: 'नया स्नातक',
+            positionLabel: 'पद:',
+            requiredQualLabel: 'आवश्यक योग्यता:',
+            prefLocationLabel: 'पसंदीदा कार्य स्थान:',
+            viewCvBtn: 'CV / बायोडाटा देखें',
             imamExp: '{years} वर्ष इमामत अनुभव',
             teachingExp: '{years} वर्ष शिक्षण अनुभव',
             tajweedLabel: 'तजवीद और क़िराअत:',
@@ -5890,6 +6196,11 @@
             currencyLabel: 'मुद्रा (स्वतः मिलान)',
             whatsappNumber: 'व्हाट्सएप / संपर्क नंबर',
             whatsappCallNumber: 'व्हाट्सएप / कॉल नंबर',
+            separateWhatsappLabel: 'अलग व्हाट्सएप नंबर (वैकल्पिक)',
+            separateWhatsappPlaceholder: 'यदि कॉल नंबर से अलग हो तो व्हाट्सएप लिखें...',
+            separateWhatsappHint: 'खाली छोड़ने पर ऊपर वाला संपर्क नंबर ही व्हाट्सएप के लिए उपयोग होगा',
+            positionLabel: 'आवश्यक पद / भूमिका',
+            selectPosition: 'पद चुनें (वैकल्पिक)...',
             departmentLabel: 'विभाग / भूमिका',
             selectDepartment: 'विभाग चुनें',
             secretPinLabel: '4-अंकों का गुप्त पिन',
@@ -5927,6 +6238,8 @@
             facilitiesLegend: 'उपलब्ध सुविधाएँ (सभी लागू चुनें)',
             responsibilitiesLegend: 'मस्जिद के मुख्य कर्तव्य',
             requirementsLabel: 'आवश्यकताएँ, पूरा पता और शर्तें',
+            requiredQualLabel: 'आवश्यक शैक्षणिक योग्यता (वैकल्पिक)',
+            requiredQualAny: 'कोई विशेष बंधन नहीं / सभी योग्यताएँ',
             requirementsPlaceholder: 'योग्यता, न्यूनतम अनुभव, पता और शर्तें दर्ज करें...',
             logoLabelMadrasa: 'मदरसा लोगो या फ़ोटो (वैकल्पिक)',
             logoLabelMosque: 'मस्जिद की फ़ोटो या लोगो (वैकल्पिक)',
@@ -5964,7 +6277,17 @@
             darsLevelLabel: 'दर्स-ए-निज़ामी / इस्लामी शिक्षा स्तर',
             selectDarsLevel: 'स्तर चुनें',
             preferredLocationLabel: 'इमामत के लिए पसंदीदा क्षेत्र',
+            preferredLocationSharedLabel: 'पसंदीदा कार्य स्थान / शहर (वैकल्पिक)',
             preferredLocationPlaceholder: 'उदा., रियाद, लंदन, या यूपी/दिल्ली',
+            desiredPositionLabel: 'वांछित पद / भूमिका',
+            cvLabel: 'CV / बायोडाटा (PDF या छवि — वैकल्पिक)',
+            cvHint: 'चाहें तो अपना CV अपलोड करें या Google Drive लिंक पेस्ट करें (पूरी तरह वैकल्पिक)',
+            cvChooseBtn: 'CV चुनें',
+            cvChangeBtn: 'CV बदलें',
+            cvUrlPlaceholder: 'या CV / Google Drive लिंक (https://...) पेस्ट करें (वैकल्पिक)',
+            cvTooLarge: 'CV फ़ाइल 350 KB से कम होनी चाहिए या लिंक पेस्ट करें',
+            cvInvalidType: 'कृपया केवल PDF या छवि फ़ाइल (JPG, PNG, WebP) चुनें',
+            cvReady: 'CV जुड़ गया',
             subjectsLabel: 'मुख्य विषय / कौशल (कॉमा से अलग करें)',
             subjectsPlaceholderTeacher: 'उदा., हिफ़्ज़-उल-क़ुरआन, तजवीद, नहव और सर्फ़, अंग्रेज़ी',
             subjectsPlaceholderImam: 'उदा., जुमुआ खुत्बा, इमामत, तरावीह, मकतब शिक्षण',
@@ -6078,6 +6401,7 @@
             actionActivate: 'सक्रिय करें',
             actionClose: 'बंद करें',
             actionRenew: 'नवीनीकृत करें (30 दिन)',
+            actionEdit: 'संपादित करें',
             actionDelete: 'हटाएँ',
             cardBarTitle: 'एडमिन नियंत्रण',
             cardBarConfirmDelete: 'हटाने की पुष्टि करें?',
@@ -6208,6 +6532,7 @@
       const tDept = (val) => tMapValue(DEPT_I18N, val);
       const tResp = (val) => tMapValue(RESP_I18N, val);
       const tQual = (val) => tMapValue(QUAL_I18N, val);
+      const tPosition = (val) => tMapValue(POS_I18N, val);
       const tTajweed = (val) => tMapValue(TAJWEED_I18N, val);
       const tDars = (val) => tMapValue(DARS_I18N, val);
       function tFacility(val, isSelectOption = false) {
@@ -6863,7 +7188,7 @@
       }
 
       function buildJobWhatsAppUrl(job) {
-        const phone = normalizePhone(job.phone, job.country || 'IN');
+        const phone = normalizePhone((job && (job.whatsapp || job.phone)) || '', (job && job.country) || 'IN');
         const msg = t(isMosqueJob(job) ? 'whatsapp.mosqueJob' : 'whatsapp.madrasaJob', {
           madrasa: tRecord(job, 'madrasa'),
           location: tRecord(job, 'location'),
@@ -6874,7 +7199,7 @@
       }
 
       function buildTeacherWhatsAppUrl(profile) {
-        const phone = normalizePhone(profile.phone, profile.country || 'IN');
+        const phone = normalizePhone((profile && (profile.whatsapp || profile.phone)) || '', (profile && profile.country) || 'IN');
         const msg = t(isImamProfile(profile) ? 'whatsapp.imamProfile' : 'whatsapp.teacherProfile', {
           name: tRecord(profile, 'name'),
           tajweed: profile.tajweedLevel ? tTajweed(profile.tajweedLevel) : t('teacherDetail.tajweedDefault'),
@@ -6963,6 +7288,44 @@
         return '';
       }
 
+      function sanitizeCvUrl(raw) {
+        const val = String(raw || '').trim();
+        if (!val) return '';
+        if (/^data:application\/pdf;base64,[A-Za-z0-9+/=]+$/i.test(val) ||
+            /^data:image\/(?:webp|jpeg|jpg|png|gif);base64,[A-Za-z0-9+/=]+$/i.test(val)) {
+          return val.length <= 520000 ? val : '';
+        }
+        try {
+          const parsed = new URL(val);
+          if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+            return parsed.href;
+          }
+        } catch (err) {}
+        return '';
+      }
+
+      function sanitizeMetaExtras(extras = {}) {
+        const src = extras && typeof extras === 'object' ? extras : {};
+        return {
+          whatsapp: String(src.whatsapp || '').trim().slice(0, 40),
+          position: String(src.position || src.desiredPosition || '').trim().slice(0, 60),
+          requiredQualification: String(src.requiredQualification || '').trim().slice(0, 120),
+          cvUrl: sanitizeCvUrl(src.cvUrl || ''),
+          cvName: String(src.cvName || '').trim().slice(0, 120)
+        };
+      }
+
+      function hasAnyRecordMeta(imageUrl, extras = {}) {
+        return Boolean(
+          imageUrl ||
+          extras.whatsapp ||
+          extras.position ||
+          extras.requiredQualification ||
+          extras.cvUrl ||
+          extras.cvName
+        );
+      }
+
       function readLocalMediaMap() {
         try {
           const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.recordMedia) || '{}');
@@ -6994,13 +7357,26 @@
         const field = getMediaFieldForTable(table);
         const map = mediaMap || readLocalMediaMap();
         const entry = map && record.id ? map[record.id] : null;
-        const fromMap = sanitizeImageUrl(entry && typeof entry === 'object' ? entry.url : entry);
+        const entryObj = entry && typeof entry === 'object' ? entry : { url: entry };
+        const fromMap = sanitizeImageUrl(entryObj.url);
         const fromRecord = sanitizeImageUrl(record[field] || record.institution_logo_url || record.profile_photo_url || '');
         const resolved = fromMap || fromRecord;
-        if (resolved) {
-          return { ...record, [field]: resolved };
+        const next = { ...record };
+        if (resolved) next[field] = resolved;
+        if (entryObj.whatsapp && !next.whatsapp) next.whatsapp = String(entryObj.whatsapp).trim();
+        if (entryObj.position) {
+          if (table === 'listings' && !next.position) next.position = entryObj.position;
+          if (table === 'profiles' && !next.desiredPosition) next.desiredPosition = entryObj.position;
         }
-        return record;
+        if (table === 'listings' && entryObj.requiredQualification && !next.requiredQualification) {
+          next.requiredQualification = entryObj.requiredQualification;
+        }
+        if (table === 'profiles') {
+          const resolvedCv = sanitizeCvUrl(entryObj.cvUrl || next.cvUrl || '');
+          if (resolvedCv) next.cvUrl = resolvedCv;
+          if (entryObj.cvName && !next.cvName) next.cvName = entryObj.cvName;
+        }
+        return next;
       }
 
       function attachMediaToCollection(table, list, mediaMap = null) {
@@ -7008,16 +7384,17 @@
         return (list || []).map((item) => attachMediaToRecord(table, item, map));
       }
 
-      async function saveRecordMedia(recordId, imageUrl) {
+      async function saveRecordMedia(recordId, imageUrl, extras = {}) {
         if (!recordId) return false;
         const cleanUrl = sanitizeImageUrl(imageUrl);
-        const map = readLocalMediaMap();
-        if (!cleanUrl) {
-          delete map[recordId];
-          writeLocalMediaMap(map);
+        const cleanExtras = sanitizeMetaExtras(extras);
+        if (!hasAnyRecordMeta(cleanUrl, cleanExtras)) {
+          await clearRecordMedia(recordId);
           return true;
         }
-        map[recordId] = { url: cleanUrl, pending: true, updatedAt: Date.now() };
+        const map = readLocalMediaMap();
+        const payloadData = { url: cleanUrl, ...cleanExtras };
+        map[recordId] = { ...payloadData, pending: true, updatedAt: Date.now() };
         writeLocalMediaMap(map);
 
         if (!isSupabaseConfigured() || navigator.onLine === false) return false;
@@ -7032,12 +7409,12 @@
             },
             body: JSON.stringify({
               key: `media_${recordId}`,
-              data: { url: cleanUrl },
+              data: payloadData,
               updated_at: new Date().toISOString()
             })
           }, { retries: 1, timeoutMs: 8000 });
           if (res.ok) {
-            map[recordId] = { url: cleanUrl, pending: false, updatedAt: Date.now() };
+            map[recordId] = { ...payloadData, pending: false, updatedAt: Date.now() };
             writeLocalMediaMap(map);
             return true;
           }
@@ -7076,10 +7453,15 @@
       async function pushPendingMediaToCloud() {
         if (!isSupabaseConfigured() || navigator.onLine === false) return;
         const map = readLocalMediaMap();
-        const pendingEntries = Object.entries(map).filter(([, entry]) => entry && typeof entry === 'object' && entry.pending && sanitizeImageUrl(entry.url));
+        const pendingEntries = Object.entries(map).filter(([, entry]) => {
+          if (!entry || typeof entry !== 'object' || !entry.pending) return false;
+          const cleanUrl = sanitizeImageUrl(entry.url);
+          const cleanExtras = sanitizeMetaExtras(entry);
+          return hasAnyRecordMeta(cleanUrl, cleanExtras);
+        });
         if (!pendingEntries.length) return;
         for (const [recordId, entry] of pendingEntries.slice(0, 15)) {
-          await saveRecordMedia(recordId, entry.url);
+          await saveRecordMedia(recordId, entry.url, entry);
         }
       }
 
@@ -7315,8 +7697,10 @@
           x.id, x.status || '', x.verified ? 1 : 0, x.created_at || '',
           x.title || x.name || '', x.madrasa || x.degree || '',
           x.location || x.city || '', x.salary || x.desiredSalary || '',
-          x.requirements || x.bio || '',
-          (x.institutionLogoUrl || x.profilePhotoUrl || '').length
+          x.requirements || x.bio || '', x.whatsapp || '',
+          x.position || x.desiredPosition || '', x.requiredQualification || '',
+          (x.institutionLogoUrl || x.profilePhotoUrl || '').length,
+          (x.cvUrl || '').length
         ].join('|')).join(';');
         const now = new Date();
         const dayKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
@@ -7531,10 +7915,12 @@
             const mediaField = key === STORAGE_KEYS.listings ? 'institutionLogoUrl' : 'profilePhotoUrl';
             toStore = list.map((item) => {
               if (!item || typeof item !== 'object') return item;
-              const val = String(item[mediaField] || '');
-              if (val.startsWith('data:image/')) {
+              const imgVal = String(item[mediaField] || '');
+              const cvVal = String(item.cvUrl || '');
+              if (imgVal.startsWith('data:image/') || cvVal.startsWith('data:')) {
                 const copy = { ...item };
-                delete copy[mediaField];
+                if (imgVal.startsWith('data:image/')) delete copy[mediaField];
+                if (cvVal.startsWith('data:')) delete copy.cvUrl;
                 return copy;
               }
               return item;
@@ -7606,9 +7992,11 @@
                 mediaRows.forEach((row) => {
                   if (!row || typeof row.key !== 'string' || !row.key.startsWith('media_')) return;
                   const recordId = row.key.slice('media_'.length);
-                  const cleanUrl = sanitizeImageUrl(row.data && typeof row.data === 'object' ? row.data.url : '');
-                  if (cleanUrl) {
-                    mediaMap[recordId] = { url: cleanUrl, pending: false, updatedAt: Date.now() };
+                  const rowObj = row.data && typeof row.data === 'object' ? row.data : {};
+                  const cleanUrl = sanitizeImageUrl(rowObj.url || '');
+                  const cleanExtras = sanitizeMetaExtras(rowObj);
+                  if (hasAnyRecordMeta(cleanUrl, cleanExtras)) {
+                    mediaMap[recordId] = { url: cleanUrl, ...cleanExtras, pending: false, updatedAt: Date.now() };
                     mediaChanged = true;
                   } else if (mediaMap[recordId] && !mediaMap[recordId].pending) {
                     delete mediaMap[recordId];
@@ -7667,6 +8055,7 @@
         } else {
           delete record[mediaField];
         }
+        const metaExtras = sanitizeMetaExtras(record);
 
         let syncedCloud = false;
         if (isSupabaseConfigured()) {
@@ -7695,8 +8084,8 @@
         }
         if (!syncedCloud) record._pendingSync = true;
 
-        if (mediaUrl) {
-          await saveRecordMedia(record.id, mediaUrl);
+        if (hasAnyRecordMeta(mediaUrl, metaExtras)) {
+          await saveRecordMedia(record.id, mediaUrl, metaExtras);
         }
 
         const current = readLocalCollection(storageKey, fallback);
@@ -7755,9 +8144,14 @@
         const fallback = isListings ? INITIAL_LISTINGS : INITIAL_PROFILES;
         const mediaField = getMediaFieldForTable(table);
         const mediaUrl = sanitizeImageUrl(recordPayload && recordPayload[mediaField] ? recordPayload[mediaField] : '');
+        const metaExtras = sanitizeMetaExtras(recordPayload || {});
         const patch = { ...(recordPayload || {}) };
         if (mediaUrl) patch[mediaField] = mediaUrl;
         else delete patch[mediaField];
+        if (!metaExtras.whatsapp) delete patch.whatsapp;
+        if (!metaExtras.position) { delete patch.position; delete patch.desiredPosition; }
+        if (!metaExtras.requiredQualification) delete patch.requiredQualification;
+        if (!metaExtras.cvUrl) { delete patch.cvUrl; delete patch.cvName; }
 
         let cloudSaved = false;
         if (isSupabaseConfigured()) {
@@ -7781,8 +8175,8 @@
           }
         }
 
-        if (mediaUrl) {
-          await saveRecordMedia(id, mediaUrl);
+        if (hasAnyRecordMeta(mediaUrl, metaExtras)) {
+          await saveRecordMedia(id, mediaUrl, metaExtras);
         } else {
           await clearRecordMedia(id);
         }
@@ -7793,6 +8187,10 @@
           if (item.id !== id) return item;
           const next = { ...item, ...patch, _pendingSync: !cloudSaved };
           if (!mediaUrl) delete next[mediaField];
+          if (!metaExtras.whatsapp) delete next.whatsapp;
+          if (!metaExtras.position) { delete next.position; delete next.desiredPosition; }
+          if (!metaExtras.requiredQualification) delete next.requiredQualification;
+          if (!metaExtras.cvUrl) { delete next.cvUrl; delete next.cvName; }
           updatedRecord = next;
           return next;
         });
@@ -7852,9 +8250,14 @@
         const fallback = isListings ? INITIAL_LISTINGS : INITIAL_PROFILES;
         const mediaField = getMediaFieldForTable(table);
         const mediaUrl = sanitizeImageUrl(recordPayload && recordPayload[mediaField] ? recordPayload[mediaField] : '');
+        const metaExtras = sanitizeMetaExtras(recordPayload || {});
         const patch = { ...(recordPayload || {}) };
         if (mediaUrl) patch[mediaField] = mediaUrl;
         else delete patch[mediaField];
+        if (!metaExtras.whatsapp) delete patch.whatsapp;
+        if (!metaExtras.position) { delete patch.position; delete patch.desiredPosition; }
+        if (!metaExtras.requiredQualification) delete patch.requiredQualification;
+        if (!metaExtras.cvUrl) { delete patch.cvUrl; delete patch.cvName; }
 
         let cloudSaved = false;
         if (isSupabaseConfigured()) {
@@ -7878,8 +8281,8 @@
           }
         }
 
-        if (mediaUrl) {
-          await saveRecordMedia(id, mediaUrl);
+        if (hasAnyRecordMeta(mediaUrl, metaExtras)) {
+          await saveRecordMedia(id, mediaUrl, metaExtras);
         } else {
           await clearRecordMedia(id);
         }
@@ -7890,6 +8293,10 @@
           if (item.id !== id) return item;
           const next = { ...item, ...patch, _pendingSync: !cloudSaved };
           if (!mediaUrl) delete next[mediaField];
+          if (!metaExtras.whatsapp) delete next.whatsapp;
+          if (!metaExtras.position) { delete next.position; delete next.desiredPosition; }
+          if (!metaExtras.requiredQualification) delete next.requiredQualification;
+          if (!metaExtras.cvUrl) { delete next.cvUrl; delete next.cvName; }
           updatedRecord = next;
           return next;
         });
@@ -8036,8 +8443,8 @@
         activeTeacherDetailId: null,
         cloudConnected: true,
         realtimeConnected: false,
-        jobFilters: { query: '', department: 'سبھی', facility: 'all' },
-        teacherFilters: { query: '', qualification: 'all', minExperience: 0 },
+        jobFilters: { query: '', department: 'سبھی', position: 'all', qualification: 'all', facility: 'all' },
+        teacherFilters: { query: '', position: 'all', qualification: 'all', minExperience: 0 },
         mosqueFilters: { query: '', category: 'all', view: 'both' },
         adminFilters: { section: 'all', query: '', status: 'all' }
       };
@@ -8107,12 +8514,15 @@
         panelTeachers: document.getElementById('panel-teachers'),
         panelMosques: document.getElementById('panel-mosques'),
         jobSearchInput: document.getElementById('job-search-input'),
+        jobPositionFilter: document.getElementById('job-position-filter'),
+        jobQualFilter: document.getElementById('job-qual-filter'),
         jobFacilityFilter: document.getElementById('job-facility-filter'),
         jobDeptPills: document.getElementById('job-dept-pills'),
         resetJobFiltersBtn: document.getElementById('reset-job-filters-btn'),
         jobsResultsMeta: document.getElementById('jobs-results-meta'),
         jobsGrid: document.getElementById('jobs-grid'),
         teacherSearchInput: document.getElementById('teacher-search-input'),
+        teacherPositionFilter: document.getElementById('teacher-position-filter'),
         teacherQualFilter: document.getElementById('teacher-qual-filter'),
         teacherExpFilter: document.getElementById('teacher-exp-filter'),
         resetTeacherFiltersBtn: document.getElementById('reset-teacher-filters-btn'),
@@ -8148,18 +8558,23 @@
         jobCountrySelect: document.getElementById('job-country'),
         jobCurrencySelect: document.getElementById('job-currency'),
         jobPhoneInput: document.getElementById('job-phone'),
+        jobWhatsappInput: document.getElementById('job-whatsapp'),
         jobPhoneHint: document.getElementById('job-phone-hint'),
         jobLocationInput: document.getElementById('job-location'),
         jobDepartmentSelect: document.getElementById('job-department'),
+        jobPositionSelect: document.getElementById('job-position'),
+        jobRequiredQualSelect: document.getElementById('job-required-qual'),
         mosqueResponsibilitiesGroup: document.getElementById('mosque-responsibilities-group'),
         registerTeacherDialog: document.getElementById('register-teacher-dialog'),
         registerTeacherForm: document.getElementById('register-teacher-form'),
         teacherCountrySelect: document.getElementById('teacher-country'),
         teacherCurrencySelect: document.getElementById('teacher-currency'),
         teacherPhoneInput: document.getElementById('teacher-phone'),
+        teacherWhatsappInput: document.getElementById('teacher-whatsapp'),
         teacherPhoneHint: document.getElementById('teacher-phone-hint'),
         teacherCityInput: document.getElementById('teacher-city'),
         teacherDepartmentSelect: document.getElementById('teacher-department'),
+        teacherPositionSelect: document.getElementById('teacher-position'),
         imamSpecificFieldset: document.getElementById('imam-specific-fieldset'),
         imamTajweed: document.getElementById('imam-tajweed'),
         imamDarsLevel: document.getElementById('imam-dars-level'),
@@ -8776,7 +9191,7 @@
         if (radio) radio.checked = true;
 
         dom.imamSpecificFieldset.hidden = !isImam;
-        [dom.imamTajweed, dom.imamDarsLevel, dom.imamPreferredLocation].forEach((ctrl) => {
+        [dom.imamTajweed, dom.imamDarsLevel].forEach((ctrl) => {
           ctrl.disabled = !isImam;
           if (isImam) {
             ctrl.setAttribute('required', '');
@@ -8785,6 +9200,21 @@
             setFieldError(ctrl, '');
           }
         });
+        if (dom.imamPreferredLocation) {
+          dom.imamPreferredLocation.disabled = false;
+          if (isImam) {
+            dom.imamPreferredLocation.setAttribute('required', '');
+          } else {
+            dom.imamPreferredLocation.removeAttribute('required');
+            setFieldError(dom.imamPreferredLocation, '');
+          }
+        }
+        const prefLocLabelEl = document.getElementById('teacher-preferred-location-label');
+        if (prefLocLabelEl) {
+          prefLocLabelEl.innerHTML = isImam
+            ? `${escapeHtml(t('teacherForm.preferredLocationLabel'))} <span class="text-red-600" aria-hidden="true">*</span>`
+            : `${escapeHtml(t('teacherForm.preferredLocationSharedLabel'))}`;
+        }
 
         const headingEl = document.getElementById('register-teacher-heading');
         const subtitleEl = document.getElementById('register-teacher-subtitle');
@@ -8968,8 +9398,180 @@
         };
       }
 
+      function setupOptionalCvUploader(prefix) {
+        const fileInput = document.getElementById(`${prefix}-file`);
+        const urlInput = document.getElementById(`${prefix}-url`);
+        const removeBtn = document.getElementById(`${prefix}-remove`);
+        const fileNameEl = document.getElementById(`${prefix}-file-name`);
+        const statusEl = document.getElementById(`${prefix}-status`);
+        const btnTextEl = document.getElementById(`${prefix}-btn-text`);
+        let uploadedDataUrl = '';
+        let uploadedFileName = '';
+        let processing = false;
+
+        const setStatus = (msg, isError = false) => {
+          if (!statusEl) return;
+          if (!msg) {
+            statusEl.textContent = '';
+            statusEl.classList.add('hidden');
+            return;
+          }
+          statusEl.textContent = msg;
+          statusEl.className = `text-[11px] font-semibold ${isError ? 'text-red-600' : 'text-emerald-800'}`;
+        };
+
+        const renderState = () => {
+          const current = uploadedDataUrl || sanitizeCvUrl(urlInput ? urlInput.value : '');
+          const hasValue = Boolean(current);
+          if (removeBtn) removeBtn.hidden = !hasValue;
+          if (fileNameEl) {
+            if (uploadedDataUrl && uploadedFileName) {
+              fileNameEl.textContent = uploadedFileName;
+              fileNameEl.classList.remove('hidden');
+            } else {
+              fileNameEl.textContent = '';
+              fileNameEl.classList.add('hidden');
+            }
+          }
+          if (btnTextEl) {
+            btnTextEl.textContent = t(hasValue ? 'mediaForm.changeBtn' : 'teacherForm.cvChooseBtn');
+          }
+        };
+
+        if (fileInput) {
+          fileInput.addEventListener('change', async () => {
+            const file = fileInput.files && fileInput.files[0];
+            if (!file) return;
+            const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+            const isImg = /^image\//i.test(file.type || '');
+            if (!isPdf && !isImg) {
+              fileInput.value = '';
+              setStatus(t('teacherForm.cvInvalidType'), true);
+              renderState();
+              return;
+            }
+            processing = true;
+            setStatus(t('mediaForm.processing'));
+            try {
+              if (isImg) {
+                uploadedDataUrl = await compressImageFileToDataUrl(file);
+              } else {
+                if (file.size > 360 * 1024) {
+                  throw new Error('tooLarge');
+                }
+                uploadedDataUrl = await new Promise((resolve, reject) => {
+                  const reader = new FileReader();
+                  reader.onload = () => resolve(sanitizeCvUrl(reader.result));
+                  reader.onerror = () => reject(new Error('readError'));
+                  reader.readAsDataURL(file);
+                });
+                if (!uploadedDataUrl) throw new Error('cvTooLarge');
+              }
+              uploadedFileName = String(file.name || 'CV').slice(0, 80);
+              if (urlInput) {
+                urlInput.value = '';
+                setFieldError(urlInput, '');
+              }
+              setStatus(t('teacherForm.cvReady'));
+              renderState();
+            } catch (err) {
+              fileInput.value = '';
+              uploadedDataUrl = '';
+              uploadedFileName = '';
+              const key = err && (err.message === 'tooLarge' || err.message === 'cvTooLarge')
+                ? 'teacherForm.cvTooLarge'
+                : 'teacherForm.cvInvalidType';
+              setStatus(t(key), true);
+              renderState();
+            } finally {
+              processing = false;
+            }
+          });
+        }
+
+        if (urlInput) {
+          urlInput.addEventListener('input', () => {
+            if (urlInput.value.trim()) {
+              uploadedDataUrl = '';
+              uploadedFileName = '';
+              if (fileInput) fileInput.value = '';
+              setStatus('');
+            }
+            renderState();
+          });
+        }
+
+        if (removeBtn) {
+          removeBtn.addEventListener('click', () => {
+            uploadedDataUrl = '';
+            uploadedFileName = '';
+            if (fileInput) fileInput.value = '';
+            if (urlInput) {
+              urlInput.value = '';
+              setFieldError(urlInput, '');
+            }
+            setStatus('');
+            renderState();
+          });
+        }
+
+        return {
+          getValue: () => uploadedDataUrl || sanitizeCvUrl(urlInput ? urlInput.value : ''),
+          getFileName: () => uploadedDataUrl ? uploadedFileName : '',
+          setValue: (url, fileName = '') => {
+            const clean = sanitizeCvUrl(url);
+            if (!clean) {
+              uploadedDataUrl = '';
+              uploadedFileName = '';
+              if (fileInput) fileInput.value = '';
+              if (urlInput) {
+                urlInput.value = '';
+                setFieldError(urlInput, '');
+              }
+              setStatus('');
+              renderState();
+              return;
+            }
+            if (clean.startsWith('data:')) {
+              uploadedDataUrl = clean;
+              uploadedFileName = String(fileName || 'CV').slice(0, 80);
+              if (fileInput) fileInput.value = '';
+              if (urlInput) {
+                urlInput.value = '';
+                setFieldError(urlInput, '');
+              }
+              setStatus(t('teacherForm.cvReady'));
+            } else {
+              uploadedDataUrl = '';
+              uploadedFileName = '';
+              if (fileInput) fileInput.value = '';
+              if (urlInput) {
+                urlInput.value = clean;
+                setFieldError(urlInput, '');
+              }
+              setStatus('');
+            }
+            renderState();
+          },
+          isProcessing: () => processing,
+          refreshLabels: () => renderState(),
+          reset: () => {
+            uploadedDataUrl = '';
+            uploadedFileName = '';
+            if (fileInput) fileInput.value = '';
+            if (urlInput) {
+              urlInput.value = '';
+              setFieldError(urlInput, '');
+            }
+            setStatus('');
+            renderState();
+          }
+        };
+      }
+
       let jobMediaUploader = null;
       let teacherMediaUploader = null;
+      let teacherCvUploader = null;
 
       function formatPhoneForEdit(rawPhone, countryCode = 'IN') {
         const digits = String(rawPhone || '').replace(/\D/g, '');
@@ -9013,8 +9615,13 @@
         }
         document.getElementById('job-madrasa').value = job.madrasa || '';
         dom.jobPhoneInput.value = formatPhoneForEdit(job.phone, countryCode);
+        if (dom.jobWhatsappInput) {
+          dom.jobWhatsappInput.value = job.whatsapp ? formatPhoneForEdit(job.whatsapp, countryCode) : '';
+        }
         dom.jobLocationInput.value = job.location || '';
         dom.jobDepartmentSelect.value = job.department || '';
+        if (dom.jobPositionSelect) dom.jobPositionSelect.value = job.position || '';
+        if (dom.jobRequiredQualSelect) dom.jobRequiredQualSelect.value = job.requiredQualification || '';
         document.getElementById('job-title').value = job.title || '';
 
         const salaryBox = document.getElementById('job-salary-negotiable');
@@ -9071,6 +9678,7 @@
         dom.registerTeacherForm.reset();
         clearFormValidation(dom.registerTeacherForm);
         if (teacherMediaUploader) teacherMediaUploader.reset();
+        if (teacherCvUploader) teacherCvUploader.reset();
         applyCountryDefaultsToTeacherForm(state.activeCountry, { setSelect: true });
         setTeacherModalMode(mode, { syncDepartment: true });
         dom.registerTeacherDialog.showModal();
@@ -9092,11 +9700,20 @@
         }
         document.getElementById('teacher-name').value = profile.name || '';
         dom.teacherPhoneInput.value = formatPhoneForEdit(profile.phone, countryCode);
+        if (dom.teacherWhatsappInput) {
+          dom.teacherWhatsappInput.value = profile.whatsapp ? formatPhoneForEdit(profile.whatsapp, countryCode) : '';
+        }
+        if (dom.teacherPositionSelect) {
+          dom.teacherPositionSelect.value = profile.desiredPosition || profile.position || '';
+        }
         document.getElementById('teacher-qual-category').value = profile.qualCategory || '';
         document.getElementById('teacher-degree').value = profile.degree || '';
         document.getElementById('teacher-experience').value = String(profile.experienceYears ?? 0);
         dom.teacherDepartmentSelect.value = profile.department || '';
         dom.teacherCityInput.value = profile.city || '';
+        if (dom.imamPreferredLocation) {
+          dom.imamPreferredLocation.value = profile.preferredLocation || '';
+        }
 
         const rawSal = String(profile.desiredSalary || '').trim();
         const isMutual = !rawSal || KNOWN_MUTUAL_CONSULTATION_SET.has(rawSal) || KNOWN_MUTUAL_CONSULTATION_SET.has(rawSal.toLowerCase());
@@ -9106,7 +9723,6 @@
         if (mode === 'imam') {
           dom.imamTajweed.value = profile.tajweedLevel || '';
           dom.imamDarsLevel.value = profile.darsLevel || '';
-          dom.imamPreferredLocation.value = profile.preferredLocation || '';
         }
 
         const subjectsArr = Array.isArray(profile.subjects) ? profile.subjects : (profile.subjects ? [profile.subjects] : []);
@@ -9117,6 +9733,9 @@
 
         if (teacherMediaUploader) {
           teacherMediaUploader.setValue(profile.profilePhotoUrl || profile.photo || profile.photoUrl || profile.imageUrl || profile.avatarUrl || '');
+        }
+        if (teacherCvUploader) {
+          teacherCvUploader.setValue(profile.cvUrl || '', profile.cvName || '');
         }
         dom.registerTeacherDialog.showModal();
       }
@@ -9155,7 +9774,13 @@
           }
         }
 
-        if (!errorMsg && value && control.name === 'phone') {
+        if (!errorMsg && value && control.name === 'cvUrl') {
+          if (!sanitizeCvUrl(value)) {
+            errorMsg = t('teacherForm.cvInvalidType');
+          }
+        }
+
+        if (!errorMsg && value && (control.name === 'phone' || control.name === 'whatsapp')) {
           const form = control.closest('form');
           const formCountry = (form && form.querySelector('[name="country"]')?.value) || state.activeCountry;
           if (!isValidPhone(value, formCountry)) {
@@ -9311,9 +9936,10 @@
         }
 
         return `
-          <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-red-50/80 border border-red-200 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-red-50/80 border border-red-200 text-xs">
             <span class="font-bold text-red-900">${escapeHtml(t('adminDash.cardBarTitle'))}</span>
-            <div class="flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-admin-action="edit" data-table="${table}" data-id="${escapeHtml(item.id)}" class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold">${escapeHtml(t('adminDash.actionEdit'))}</button>
               <button type="button" data-admin-action="toggle-status" data-table="${table}" data-id="${escapeHtml(item.id)}" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold" title="${escapeHtml(t('adminDash.cardBarToggleTitle'))}">
                 ${escapeHtml(isFulfilled ? t('adminDash.actionActivate') : t('adminDash.actionClose'))}
               </button>
@@ -9354,10 +9980,56 @@
         `;
       }
 
+      function inferJobPosition(job) {
+        if (!job) return 'Other';
+        if (job.position) return job.position;
+        const dept = String(job.department || '').trim();
+        const text = `${job.title || ''} ${dept} ${(job.responsibilities || []).join(' ')}`;
+        if (dept === 'شعبۂ امامت و خطابت' || /امام|خطیب|imam|khateeb|إمام/i.test(text)) return 'Imam';
+        if (dept === 'شعبۂ مؤذنی و خدماتِ مسجد' || /مؤذن|اذان|muazzin/i.test(text)) return 'Muazzin';
+        if (dept === 'سفیرِ مدرسہ (سفارت و رابطہ)' || /سفیر|safeer|सफ़ीर/i.test(text)) return 'Safeer';
+        if (dept === 'ناظرہ مع تجوید' || /قاری|تجوید|qari|tajweed/i.test(text)) return 'Qari';
+        if (dept === 'شعبہ حفظ' || /حافظ|حفظ|hafiz|hifz/i.test(text)) return 'Hafiz';
+        if (dept === 'کتبِ درس نظامی' || dept === 'عصری تعلیم / انگلش و حساب' || /استاد|مدرس|ustad|teacher|aalim|معلم/i.test(text)) return 'Ustad';
+        return 'Other';
+      }
+
+      function inferProfilePosition(profile) {
+        if (!profile) return 'Ustad';
+        if (profile.desiredPosition || profile.position) return profile.desiredPosition || profile.position;
+        const dept = String(profile.department || '').trim();
+        const text = `${profile.degree || ''} ${profile.qualCategory || ''} ${dept}`;
+        if (isImamProfile(profile) || dept === 'شعبۂ امامت و خطابت' || /امام|imam|إمام/i.test(text)) return 'Imam';
+        if (dept === 'شعبۂ مؤذنی و خدماتِ مسجد' || /مؤذن|muazzin/i.test(text)) return 'Muazzin';
+        if (dept === 'سفیرِ مدرسہ (سفارت و رابطہ)' || /سفیر|safeer/i.test(text)) return 'Safeer';
+        if (dept === 'ناظرہ مع تجوید' || /قاری|qari/i.test(text)) return 'Qari';
+        if (dept === 'شعبہ حفظ' || /حافظ|hafiz/i.test(text)) return 'Hafiz';
+        return 'Ustad';
+      }
+
+      function jobMatchesQualFilter(job, qualKey) {
+        if (!qualKey || qualKey === 'all') return true;
+        if (job.requiredQualification) return job.requiredQualification === qualKey;
+        const haystack = `${job.title || ''} ${job.requirements || ''} ${job.department || ''}`.toLowerCase();
+        const patterns = {
+          'حافظ و قاری': /حافظ|قاری|حفظ|تجوید|hafiz|qari|hifz|tajweed/,
+          'امام و خطیب / عالمِ دین': /امام|خطیب|عالم|imam|khateeb|aalim|alim/,
+          'عالم و فاضل (درس نظامی)': /عالم|فاضل|درس نظامی|aalim|fazil|dars|nizami/,
+          'مفتی / تخصص': /مفتی|تخصص|mufti|takhassus|fiqh/,
+          'عصری تعلیم (B.A / B.Ed / M.A)': /عصری|b\.a|b\.ed|m\.a|english|math|science|computer/,
+          'کمپیوٹر و اکاؤنٹس': /کمپیوٹر|اکاؤنٹ|computer|account|office/,
+          'سفیرِ مدرسہ / رابطہ کار': /سفیر|سفارت|safeer|fundrais|representative/
+        };
+        const rx = patterns[qualKey];
+        return rx ? rx.test(haystack) : false;
+      }
+
       function renderJobCardHtml(job) {
         const isNew = job.id === state.recentHighlightId;
         const mosqueMode = isMosqueJob(job);
         const isFulfilled = job.status === 'fulfilled';
+        const jobPos = job.position || '';
+        const reqQual = job.requiredQualification || '';
 
         const facilitiesHtml = (job.facilities && job.facilities.length)
           ? job.facilities.map((fac) => `
@@ -9381,14 +10053,19 @@
           : '';
 
         const contactActionHtml = isFulfilled
-          ? `<button type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-200 text-slate-500 font-bold text-xs cursor-not-allowed min-h-[48px]">
+          ? `<button type="button" disabled class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-200 text-slate-500 font-bold text-xs cursor-not-allowed min-h-[48px]">
                <span>${escapeHtml(t('cards.contactClosed'))}</span>
              </button>`
-          : `<a href="${escapeHtml(buildJobWhatsAppUrl(job))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm shadow-sm transition min-h-[48px]">
+          : `<a href="${escapeHtml(buildJobWhatsAppUrl(job))}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm shadow-sm transition min-h-[48px]">
                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                  <path d="M12.03 2a9.97 9.97 0 0 0-8.44 15.27L2 22l4.87-1.56A9.97 9.97 0 1 0 12.03 2Zm5.82 14.12c-.25.7-1.43 1.34-1.97 1.41-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.3-5.06-4.5-.15-.2-1.21-1.61-1.21-3.07s.76-2.18 1.03-2.48c.27-.3.59-.38.79-.38h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.02 2.12 1.34 2.42 1.49.3.15.48.12.66-.07.18-.2.76-.88.96-1.18.2-.3.41-.25.68-.15.27.1 1.75.82 2.05.97.3.15.5.22.57.35.07.13.07.75-.18 1.45Z"/>
                </svg>
                <span>${escapeHtml(t('cards.whatsappBtn'))}</span>
+             </a>
+             <a href="tel:+${escapeHtml(normalizePhone(job.phone, job.country || 'IN'))}" aria-label="${escapeHtml(t('cards.callBtnAria'))}" title="${escapeHtml(t('cards.callBtnAria'))}" class="inline-flex items-center justify-center px-3 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-bold text-sm transition min-h-[48px]">
+               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+               </svg>
              </a>`;
 
         return `
@@ -9406,6 +10083,7 @@
                   }">
                     ${escapeHtml(tDept(job.department))}
                   </span>
+                  ${jobPos ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-800 border border-slate-200">${escapeHtml(tPosition(jobPos))}</span>` : ''}
                   ${isNew ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-700 text-white">${escapeHtml(t('cards.newPost'))}</span>` : ''}
                 </div>
                 <span class="text-xs font-semibold text-slate-500">${formatUrduDate(job.created_at)}</span>
@@ -9439,6 +10117,14 @@
                   </svg>
                   <span><strong class="text-slate-900">${escapeHtml(t(mosqueMode ? 'cards.mosqueSalaryLabel' : 'cards.madrasaSalaryLabel'))}</strong> <span class="font-bold text-emerald-800">${escapeHtml(tRecord(job, 'salary'))}</span></span>
                 </div>
+                ${reqQual ? `
+                  <div class="flex items-start gap-2 text-slate-700">
+                    <svg class="w-4 h-4 text-emerald-700 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                    </svg>
+                    <span><strong class="text-slate-900">${escapeHtml(t('cards.requiredQualLabel'))}</strong> ${escapeHtml(tQual(reqQual))}</span>
+                  </div>
+                ` : ''}
               </div>
 
               <div class="flex flex-wrap gap-1.5" aria-label="${escapeHtml(t('cards.facilitiesAria'))}">
@@ -9448,12 +10134,12 @@
             </div>
 
             <div class="space-y-2 pt-3 border-t border-slate-100">
-              <div class="grid grid-cols-2 gap-2">
+              <div class="flex items-stretch gap-2">
                 <button
                   type="button"
                   data-action="view-job"
                   data-id="${escapeHtml(job.id)}"
-                  class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-emerald-700/30 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold text-sm transition min-h-[48px]"
+                  class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-emerald-700/30 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold text-sm transition min-h-[48px]"
                 >
                   <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
@@ -9498,6 +10184,8 @@
           : t(imamMode ? 'cards.imamExp' : 'cards.teachingExp', { years: expNum });
 
         const prefLoc = tRecord(profile, 'preferredLocation');
+        const seekerPos = profile.desiredPosition || profile.position || '';
+        const cvUrl = sanitizeCvUrl(profile.cvUrl || '');
         const imamMetaHtml = imamMode
           ? `
             <div class="bg-amber-50/70 rounded-xl p-2.5 border border-amber-200/80 space-y-1 text-xs text-slate-800">
@@ -9559,6 +10247,8 @@
                 <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200">
                   ${escapeHtml(tDept(profile.department))}
                 </span>
+                ${seekerPos ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-800 border border-slate-200">${escapeHtml(tPosition(seekerPos))}</span>` : ''}
+                ${cvUrl ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-200">📄 ${escapeHtml(t('cards.viewCvBtn'))}</span>` : ''}
               </div>
 
               <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70 space-y-1.5 text-sm">
@@ -9574,6 +10264,14 @@
                   </svg>
                   <span><strong class="text-slate-900">${escapeHtml(t(imamMode ? 'cards.desiredHadiyaLabel' : 'cards.desiredSalaryLabel'))}</strong> <span class="font-bold text-emerald-800">${escapeHtml(displaySalary)}</span></span>
                 </div>
+                ${(prefLoc && !imamMode) ? `
+                  <div class="flex items-start gap-2 text-slate-700">
+                    <svg class="w-4 h-4 text-emerald-700 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    <span><strong class="text-slate-900">${escapeHtml(t('cards.prefLocationLabel'))}</strong> ${escapeHtml(prefLoc)}</span>
+                  </div>
+                ` : ''}
               </div>
 
               ${imamMetaHtml}
@@ -9734,15 +10432,20 @@
 
         const q = state.jobFilters.query.trim().toLowerCase();
         const dept = state.jobFilters.department;
+        const pos = state.jobFilters.position || 'all';
+        const qual = state.jobFilters.qualification || 'all';
         const facility = state.jobFilters.facility;
 
         const filtered = publicJobs.filter((job) => {
           if (dept !== 'سبھی' && job.department !== dept) return false;
+          if (pos !== 'all' && inferJobPosition(job) !== pos) return false;
+          if (qual !== 'all' && !jobMatchesQualFilter(job, qual)) return false;
           if (facility !== 'all' && !(Array.isArray(job.facilities) && job.facilities.includes(facility))) return false;
           if (q) {
             const cMeta = getCountryMeta(job.country);
             const haystack = [
               job.title, job.madrasa, job.location, job.department, job.salary, job.requirements,
+              job.position, tPosition(job.position), job.requiredQualification, tQual(job.requiredQualification),
               tRecord(job, 'title'), tRecord(job, 'madrasa'), tRecord(job, 'location'),
               tRecord(job, 'salary'), tRecord(job, 'requirements'), tDept(job.department),
               cMeta.nameUr, cMeta.nameAr, cMeta.nameEn, cMeta.code, job.currency
@@ -9752,7 +10455,7 @@
           return true;
         });
 
-        const hasActiveFilter = Boolean(q || dept !== 'سبھی' || facility !== 'all');
+        const hasActiveFilter = Boolean(q || dept !== 'سبھی' || pos !== 'all' || qual !== 'all' || facility !== 'all');
         dom.resetJobFiltersBtn.classList.toggle('hidden', !hasActiveFilter);
         dom.jobsResultsMeta.textContent = t('jobs.resultsMeta', { filtered: filtered.length, total: publicJobs.length });
 
@@ -9776,17 +10479,21 @@
       function renderTeachers() {
         const publicProfiles = getGeoFilteredProfiles();
         const q = state.teacherFilters.query.trim().toLowerCase();
+        const pos = state.teacherFilters.position || 'all';
         const qual = state.teacherFilters.qualification;
         const minExp = Number(state.teacherFilters.minExperience) || 0;
 
         const filtered = publicProfiles.filter((profile) => {
+          if (pos !== 'all' && inferProfilePosition(profile) !== pos) return false;
           if (qual !== 'all' && profile.qualCategory !== qual) return false;
           if (Number(profile.experienceYears) < minExp) return false;
           if (q) {
             const cMeta = getCountryMeta(profile.country);
             const haystack = [
               profile.name, profile.qualCategory, profile.degree, profile.department,
-              profile.city, profile.desiredSalary, (profile.subjects || []).join(' '), profile.bio,
+              profile.desiredPosition, tPosition(profile.desiredPosition),
+              profile.city, profile.preferredLocation, tRecord(profile, 'preferredLocation'),
+              profile.desiredSalary, (profile.subjects || []).join(' '), profile.bio,
               tRecord(profile, 'name'), tRecord(profile, 'degree'), tRecord(profile, 'city'),
               tRecord(profile, 'desiredSalary'), (tRecord(profile, 'subjects') || []).join(' '),
               tRecord(profile, 'bio'), tQual(profile.qualCategory), tDept(profile.department),
@@ -9797,7 +10504,7 @@
           return true;
         });
 
-        const hasActiveFilter = Boolean(q || qual !== 'all' || minExp > 0);
+        const hasActiveFilter = Boolean(q || pos !== 'all' || qual !== 'all' || minExp > 0);
         dom.resetTeacherFiltersBtn.classList.toggle('hidden', !hasActiveFilter);
         dom.teachersResultsMeta.textContent = t('teachers.resultsMeta', { filtered: filtered.length, total: publicProfiles.length });
 
@@ -9944,6 +10651,24 @@
               <span class="block text-xs font-bold text-slate-500">${escapeHtml(t('jobDetail.publishedExpiryLabel'))}</span>
               <p class="text-sm font-semibold text-slate-700 mt-0.5">${formatUrduDate(job.created_at)} • ${escapeHtml(t('common.remainingDaysLabel'))} <span class="font-latin-num">${getRemainingDays(job.created_at)}</span> ${escapeHtml(t('common.dayUnit'))}</p>
             </div>
+            ${job.position ? `
+              <div>
+                <span class="block text-xs font-bold text-slate-500">${escapeHtml(t('cards.positionLabel'))}</span>
+                <p class="text-sm font-bold text-slate-800 mt-0.5">${escapeHtml(tPosition(job.position))}</p>
+              </div>
+            ` : ''}
+            ${job.requiredQualification ? `
+              <div>
+                <span class="block text-xs font-bold text-slate-500">${escapeHtml(t('cards.requiredQualLabel'))}</span>
+                <p class="text-sm font-bold text-slate-800 mt-0.5">${escapeHtml(tQual(job.requiredQualification))}</p>
+              </div>
+            ` : ''}
+            ${(job.whatsapp && normalizePhone(job.whatsapp, job.country || 'IN') !== normalizePhone(job.phone, job.country || 'IN')) ? `
+              <div>
+                <span class="block text-xs font-bold text-slate-500">${escapeHtml(t('cards.whatsappBtn'))}</span>
+                <p class="text-sm font-bold text-emerald-800 mt-0.5" dir="ltr">${escapeHtml(formatDisplayPhone(job.whatsapp, job.country || 'IN'))}</p>
+              </div>
+            ` : ''}
           </div>
 
           <div>
@@ -10043,6 +10768,22 @@
              </div>`
           : '';
 
+        const seekerPos = profile.desiredPosition || profile.position || '';
+        const cvUrl = sanitizeCvUrl(profile.cvUrl || '');
+        const cvBlockHtml = cvUrl
+          ? `
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-bold text-emerald-950">
+                <span>📄 ${escapeHtml(t('cards.viewCvBtn'))}</span>
+                ${profile.cvName ? `<span class="text-slate-600 ms-1.5">(${escapeHtml(profile.cvName)})</span>` : ''}
+              </div>
+              <a href="${escapeHtml(cvUrl)}" target="_blank" rel="noopener noreferrer"${cvUrl.startsWith('data:') ? ` download="${escapeHtml(profile.cvName || 'CV')}"` : ''} class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-xs min-h-[38px]">
+                <span>${escapeHtml(t('cards.viewCvBtn'))}</span>
+              </a>
+            </div>
+          `
+          : '';
+
         dom.teacherDetailBody.innerHTML = `
           ${isFulfilled ? `<div class="rounded-xl bg-red-50 border border-red-300 px-4 py-3 text-sm font-bold text-red-900">${escapeHtml(t('teacherDetail.fulfilledAlert'))}</div>` : ''}
           ${detailIdentityHtml}
@@ -10055,17 +10796,36 @@
               <span class="block text-xs font-bold text-slate-500">${escapeHtml(t(imamMode ? 'teacherDetail.imamDeptExpLabel' : 'teacherDetail.teacherDeptExpLabel'))}</span>
               <p class="text-sm font-semibold text-slate-800 mt-0.5">${escapeHtml(tDept(profile.department))} • <span class="font-latin-num">${expNum}</span> ${escapeHtml(t('common.yearUnit'))}</p>
             </div>
+            ${seekerPos ? `
+              <div>
+                <span class="block text-xs font-bold text-slate-500">${escapeHtml(t('cards.positionLabel'))}</span>
+                <p class="text-sm font-bold text-slate-800 mt-0.5">${escapeHtml(tPosition(seekerPos))}</p>
+              </div>
+            ` : ''}
             <div>
               <span class="block text-xs font-bold text-slate-500">${escapeHtml(t('teacherDetail.countryCityLabel'))}</span>
               <p class="text-sm font-semibold text-slate-800 mt-0.5 flex flex-wrap items-center gap-1.5">${formatCountryBadgeHtml(profile.country, true)} <span>${escapeHtml(localizedCity)}</span></p>
             </div>
+            ${(localizedPrefLoc && !imamMode) ? `
+              <div>
+                <span class="block text-xs font-bold text-slate-500">${escapeHtml(t('cards.prefLocationLabel'))}</span>
+                <p class="text-sm font-semibold text-slate-800 mt-0.5">${escapeHtml(localizedPrefLoc)}</p>
+              </div>
+            ` : ''}
             <div>
               <span class="block text-xs font-bold text-slate-500">${escapeHtml(t(imamMode ? 'teacherDetail.desiredHadiyaExpiry' : 'teacherDetail.desiredSalaryExpiry', { currency: profile.currency || countryMeta.currency }))}</span>
               <p class="text-sm font-bold text-emerald-800 mt-0.5">${escapeHtml(displaySalary)} • ${escapeHtml(t('common.remainingDaysLabel'))} <span class="font-latin-num">${getRemainingDays(profile.created_at)}</span> ${escapeHtml(t('common.dayUnit'))}</p>
             </div>
+            ${(profile.whatsapp && normalizePhone(profile.whatsapp, profile.country || 'IN') !== normalizePhone(profile.phone, profile.country || 'IN')) ? `
+              <div>
+                <span class="block text-xs font-bold text-slate-500">${escapeHtml(t('cards.whatsappBtn'))}</span>
+                <p class="text-sm font-bold text-emerald-800 mt-0.5" dir="ltr">${escapeHtml(formatDisplayPhone(profile.whatsapp, profile.country || 'IN'))}</p>
+              </div>
+            ` : ''}
           </div>
 
           ${imamDetailHtml}
+          ${cvBlockHtml}
 
           <div>
             <h2 class="text-sm font-bold text-slate-900 mb-2">${escapeHtml(t('teacherDetail.subjectsTitle'))}</h2>
@@ -10326,6 +11086,9 @@
               <td class="px-3.5 py-3 align-top whitespace-nowrap">${statusBadge}</td>
               <td class="px-3.5 py-3 align-top whitespace-nowrap">
                 <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" data-admin-row-action="edit" data-table="${row.table}" data-id="${escapeHtml(row.id)}" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs min-h-[36px]">
+                    ${escapeHtml(t('adminDash.actionEdit'))}
+                  </button>
                   <button type="button" data-admin-row-action="toggle" data-table="${row.table}" data-id="${escapeHtml(row.id)}" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs min-h-[36px]">
                     ${escapeHtml(row.status === 'fulfilled' ? t('adminDash.actionActivate') : t('adminDash.actionClose'))}
                   </button>
@@ -10391,6 +11154,9 @@
         document.querySelectorAll('[data-dept-opt]').forEach((el) => {
           el.textContent = tDept(el.getAttribute('data-dept-opt'));
         });
+        document.querySelectorAll('[data-pos-opt]').forEach((el) => {
+          el.textContent = tPosition(el.getAttribute('data-pos-opt'));
+        });
         document.querySelectorAll('[data-facility-opt]').forEach((el) => {
           el.textContent = tFacility(el.getAttribute('data-facility-opt'), el.tagName === 'OPTION');
         });
@@ -10449,6 +11215,7 @@
         setTeacherModalMode(currentTeacherMode, { syncDepartment: false });
         if (jobMediaUploader) jobMediaUploader.refreshLabels();
         if (teacherMediaUploader) teacherMediaUploader.refreshLabels();
+        if (teacherCvUploader) teacherCvUploader.refreshLabels();
 
         syncAdminHeaderUI();
         updateStorageBadge();
@@ -10698,6 +11465,13 @@
             else state.profiles = updated;
             renderAllViews();
             showToast(t('toast.listingDeletedAdmin'), 'danger');
+          } else if (action === 'edit') {
+            const arr = table === 'listings' ? state.listings : state.profiles;
+            const found = arr.find((item) => item.id === id);
+            if (found) {
+              if (table === 'listings') openEditJobModal(found);
+              else openEditTeacherModal(found);
+            }
           } else if (action === 'toggle-verified') {
             const arr = table === 'listings' ? state.listings : state.profiles;
             const found = arr.find((item) => item.id === id);
@@ -10802,6 +11576,7 @@
         attachLiveValidation(dom.adminChangePasswordForm);
         jobMediaUploader = setupOptionalImageUploader('job-logo');
         teacherMediaUploader = setupOptionalImageUploader('teacher-photo');
+        teacherCvUploader = setupOptionalCvUploader('teacher-cv');
 
         initAdminPasswordStorage();
         state.hijriOffset = loadHijriOffsetLocal();
@@ -10955,12 +11730,20 @@
 
         // Filters
         const clearJobFilters = (skipRender = false) => {
-          state.jobFilters = { query: '', department: 'سبھی', facility: 'all' };
+          state.jobFilters = { query: '', department: 'سبھی', position: 'all', qualification: 'all', facility: 'all' };
           dom.jobSearchInput.value = '';
+          if (dom.jobPositionFilter) dom.jobPositionFilter.value = 'all';
+          if (dom.jobQualFilter) dom.jobQualFilter.value = 'all';
           dom.jobFacilityFilter.value = 'all';
           if (!skipRender) renderJobs();
         };
         dom.jobSearchInput.addEventListener('input', (e) => { state.jobFilters.query = e.target.value; renderJobs(); });
+        if (dom.jobPositionFilter) {
+          dom.jobPositionFilter.addEventListener('change', (e) => { state.jobFilters.position = e.target.value; renderJobs(); });
+        }
+        if (dom.jobQualFilter) {
+          dom.jobQualFilter.addEventListener('change', (e) => { state.jobFilters.qualification = e.target.value; renderJobs(); });
+        }
         dom.jobFacilityFilter.addEventListener('change', (e) => { state.jobFilters.facility = e.target.value; renderJobs(); });
         dom.jobDeptPills.addEventListener('click', (e) => {
           const pill = e.target.closest('[data-dept]');
@@ -10971,13 +11754,17 @@
         dom.resetJobFiltersBtn.addEventListener('click', () => clearJobFilters(false));
 
         const clearTeacherFilters = (skipRender = false) => {
-          state.teacherFilters = { query: '', qualification: 'all', minExperience: 0 };
+          state.teacherFilters = { query: '', position: 'all', qualification: 'all', minExperience: 0 };
           dom.teacherSearchInput.value = '';
+          if (dom.teacherPositionFilter) dom.teacherPositionFilter.value = 'all';
           dom.teacherQualFilter.value = 'all';
           dom.teacherExpFilter.value = '0';
           if (!skipRender) renderTeachers();
         };
         dom.teacherSearchInput.addEventListener('input', (e) => { state.teacherFilters.query = e.target.value; renderTeachers(); });
+        if (dom.teacherPositionFilter) {
+          dom.teacherPositionFilter.addEventListener('change', (e) => { state.teacherFilters.position = e.target.value; renderTeachers(); });
+        }
         dom.teacherQualFilter.addEventListener('change', (e) => { state.teacherFilters.qualification = e.target.value; renderTeachers(); });
         dom.teacherExpFilter.addEventListener('change', (e) => { state.teacherFilters.minExperience = Number(e.target.value) || 0; renderTeachers(); });
         dom.resetTeacherFiltersBtn.addEventListener('click', () => clearTeacherFilters(false));
@@ -11027,6 +11814,7 @@
             const country = String(formData.get('country') || state.activeCountry || 'IN').toUpperCase();
             const currency = String(formData.get('currency') || getCountryMeta(country).currency || 'INR').toUpperCase();
             const logoUrl = jobMediaUploader ? jobMediaUploader.getValue() : '';
+            const rawWa = String(formData.get('whatsapp') || '').trim();
 
             const payload = {
               isMosqueService: mosqueService,
@@ -11034,8 +11822,11 @@
               currency,
               madrasa: String(formData.get('madrasa') || '').trim(),
               phone: normalizePhone(formData.get('phone'), country),
+              whatsapp: rawWa ? normalizePhone(rawWa, country) : '',
               location: String(formData.get('location') || '').trim(),
               department,
+              position: String(formData.get('position') || '').trim(),
+              requiredQualification: String(formData.get('requiredQualification') || '').trim(),
               title: String(formData.get('title') || '').trim(),
               salary: buildJobSalary(formData, currency),
               secret_pin: String(formData.get('secret_pin') || '').trim(),
@@ -11078,7 +11869,8 @@
         // Submit Form 2: Register Teacher / Imam Profile
         dom.registerTeacherForm.addEventListener('submit', async (e) => {
           e.preventDefault();
-          if (teacherMediaUploader && teacherMediaUploader.isProcessing()) {
+          if ((teacherMediaUploader && teacherMediaUploader.isProcessing()) ||
+              (teacherCvUploader && teacherCvUploader.isProcessing())) {
             showToast(t('mediaForm.processing'));
             return;
           }
@@ -11093,6 +11885,9 @@
             const currency = String(formData.get('currency') || getCountryMeta(country).currency || 'INR').toUpperCase();
             const rawDesiredSalary = String(formData.get('desiredSalary') || '').trim();
             const photoUrl = teacherMediaUploader ? teacherMediaUploader.getValue() : '';
+            const cvUrl = teacherCvUploader ? teacherCvUploader.getValue() : '';
+            const cvName = teacherCvUploader ? teacherCvUploader.getFileName() : '';
+            const rawWa = String(formData.get('whatsapp') || '').trim();
 
             const subjectsRaw = String(formData.get('subjects') || '');
             const subjects = subjectsRaw.split(/[،,]+/).map((s) => s.trim()).filter(Boolean);
@@ -11103,6 +11898,8 @@
               currency,
               name: String(formData.get('name') || '').trim(),
               phone: normalizePhone(formData.get('phone'), country),
+              whatsapp: rawWa ? normalizePhone(rawWa, country) : '',
+              desiredPosition: String(formData.get('desiredPosition') || '').trim(),
               qualCategory: String(formData.get('qualCategory') || '').trim(),
               degree: String(formData.get('degree') || '').trim(),
               experienceYears: Number(String(formData.get('experienceYears') || '0').trim()),
@@ -11112,12 +11909,14 @@
               secret_pin: String(formData.get('secret_pin') || '').trim(),
               tajweedLevel: imamProfile ? String(formData.get('tajweedLevel') || '').trim() : '',
               darsLevel: imamProfile ? String(formData.get('darsLevel') || '').trim() : '',
-              preferredLocation: imamProfile ? String(formData.get('preferredLocation') || '').trim() : '',
+              preferredLocation: String(formData.get('preferredLocation') || '').trim(),
               subjects: subjects.length ? subjects : [imamProfile ? 'امامت و مکتب تدریس' : 'دینی و عصری تدریس'],
               educationHistory: String(formData.get('degree') || '').trim(),
               bio: String(formData.get('bio') || '').trim() || 'اخلاص و محنت کے ساتھ خدمت کے لیے دستیاب۔',
               references: 'براہِ راست رابطہ پر فراہم کیے جائیں گے۔',
-              profilePhotoUrl: photoUrl
+              profilePhotoUrl: photoUrl,
+              cvUrl,
+              cvName
             };
 
             const isEditing = Boolean(state.editingProfileId);
@@ -11137,6 +11936,7 @@
             state.editingProfileId = null;
             dom.registerTeacherForm.reset();
             if (teacherMediaUploader) teacherMediaUploader.reset();
+            if (teacherCvUploader) teacherCvUploader.reset();
             dom.registerTeacherDialog.close('submitted');
 
             clearTeacherFilters(true);
@@ -11395,7 +12195,16 @@
           const table = btn.dataset.table;
           const id = btn.dataset.id;
 
-          if (action === 'toggle') {
+          if (action === 'edit') {
+            const arr = table === 'listings' ? state.listings : state.profiles;
+            const found = arr.find((i) => i.id === id);
+            if (!found) return;
+            if (dom.adminDashboardDialog && dom.adminDashboardDialog.open) {
+              dom.adminDashboardDialog.close();
+            }
+            if (table === 'listings') openEditJobModal(found);
+            else openEditTeacherModal(found);
+          } else if (action === 'toggle') {
             const arr = table === 'listings' ? state.listings : state.profiles;
             const found = arr.find((i) => i.id === id);
             if (!found) return;
