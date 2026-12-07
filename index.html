@@ -1343,6 +1343,18 @@
             <p class="font-urdu-body text-emerald-100/95 text-base sm:text-lg mt-1 max-w-2xl" data-i18n="hero.subtitle">
               مستند مدارس، مکاتب اور مساجد کمیٹیوں کے لیے اساتذہ، ائمہ و مؤذنین کی تلاش اور براہِ راست رابطے کا خودکار پورٹل۔
             </p>
+            <!-- Islamic Hijri & Gregorian Date Strip -->
+            <div id="hero-dates-bar" class="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-2.5 px-3 py-1.5 rounded-xl bg-emerald-950/60 border border-amber-400/35 text-xs sm:text-sm shadow-inner">
+              <span class="inline-flex items-center gap-1.5 font-bold text-amber-300">
+                <span aria-hidden="true">🌙</span>
+                <span id="portal-hijri-date"></span>
+              </span>
+              <span class="text-emerald-400/70 select-none" aria-hidden="true">•</span>
+              <span class="inline-flex items-center gap-1.5 font-semibold text-emerald-100">
+                <span aria-hidden="true">📅</span>
+                <span id="portal-gregorian-date"></span>
+              </span>
+            </div>
           </div>
         </div>
 
@@ -2889,6 +2901,25 @@
         </div>
 
         <div class="dialog-scroll-body p-4 sm:p-6 space-y-5 flex-1">
+          <!-- Hijri Date Adjustment Control (Synced Globally via Supabase) -->
+          <div class="bg-white rounded-xl border border-amber-300/80 p-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-extrabold text-emerald-950" data-i18n="adminDash.hijriTitle">🌙 عربی (ہجری) تاریخ کی ترتیب</span>
+                <span id="admin-hijri-offset-badge" class="font-latin-num px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">0</span>
+              </div>
+              <p class="text-xs text-slate-600 mt-0.5">
+                <span data-i18n="adminDash.hijriPreviewLabel">موجودہ ہجری تاریخ:</span>
+                <strong id="admin-hijri-preview" class="text-emerald-900"></strong>
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <button type="button" id="admin-hijri-minus-btn" data-i18n="adminDash.hijriMinusBtn" class="px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-bold min-h-[38px]">-1 دن (کم کریں)</button>
+              <button type="button" id="admin-hijri-reset-btn" data-i18n="adminDash.hijriResetBtn" class="px-3 py-2 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-xs font-bold min-h-[38px]">0 (خودکار)</button>
+              <button type="button" id="admin-hijri-plus-btn" data-i18n="adminDash.hijriPlusBtn" class="px-3 py-2 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold min-h-[38px]">+1 دن (بڑھائیں)</button>
+            </div>
+          </div>
+
           <!-- 4 Metric Summary Cards -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
             <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
@@ -3344,6 +3375,7 @@
         customCountries: 'madrasa_portal_custom_countries_v1',
         recordTranslations: 'madarisjob_dynamic_translations_v1',
         recordMedia: 'madrasa_portal_media_v1',
+        hijriOffset: 'madrasa_portal_hijri_offset_v1',
         welcomeNoticeSeen: 'madarisjob_welcome_notice_seen_v1'
       };
 
@@ -4512,7 +4544,12 @@
             cardBarToggleTitle: 'اسٹیٹس تبدیل کریں',
             cardBarDeleteAria: 'فوری حذف کریں',
             btnDashboard: 'ایڈمن ڈیش بورڈ',
-            btnPanel: 'ایڈمن پینل'
+            btnPanel: 'ایڈمن پینل',
+            hijriTitle: '🌙 عربی (ہجری) تاریخ کی ترتیب',
+            hijriPreviewLabel: 'موجودہ ہجری تاریخ:',
+            hijriMinusBtn: '-1 دن (کم کریں)',
+            hijriResetBtn: '0 (خودکار)',
+            hijriPlusBtn: '+1 دن (بڑھائیں)'
           },
           countryModal: {
             heading: 'ملک و لوکیشن منتخب کریں',
@@ -4561,7 +4598,8 @@
             countrySelected: 'فعال ملک {flag} {name} پر تبدیل کر دیا گیا ہے۔',
             countryRedetectedIp: 'خودکار IP شناخت کے مطابق ملک {flag} {name} منتخب کر دیا گیا۔',
             countryRedetectedFallback: 'IP سروس دستیاب نہ ہونے پر فال بیک ملک {flag} {name} فعال ہے۔',
-            langSwitched: 'زبان اردو پر تبدیل کر دی گئی۔'
+            langSwitched: 'زبان اردو پر تبدیل کر دی گئی۔',
+            hijriUpdated: 'عربی (ہجری) تاریخ {offset} دن کے حساب سے محفوظ کر دی گئی ہے۔'
           }
         },
         ar: {
@@ -5022,7 +5060,12 @@
             visitorStatsBtn: '📊 إحصاءات الزوار',
             visitorHeading: '📊 إحصاءات وتحليلات الزوار',
             visitorSubtitle: 'بيانات مباشرة لعدد الزوار والمناطق والأجهزة',
-            visitorRefresh: '🔄 تحديث'
+            visitorRefresh: '🔄 تحديث',
+            hijriTitle: '🌙 ضبط التاريخ الهجري',
+            hijriPreviewLabel: 'التاريخ الهجري الحالي:',
+            hijriMinusBtn: '-1 يوم (تقليل)',
+            hijriResetBtn: '0 (تلقائي)',
+            hijriPlusBtn: '+1 يوم (زيادة)'
           },
           countryModal: {
             heading: 'اختر الدولة والموقع',
@@ -5071,7 +5114,8 @@
             countrySelected: 'تم تغيير الدولة المفعّلة إلى {flag} {name}.',
             countryRedetectedIp: 'تم تحديد الدولة تلقائياً عبر IP: {flag} {name}.',
             countryRedetectedFallback: 'تعذر الوصول إلى خدمة IP؛ تم تفعيل الموقع الاحتياطي {flag} {name}.',
-            langSwitched: 'تم تحويل اللغة إلى العربية.'
+            langSwitched: 'تم تحويل اللغة إلى العربية.',
+            hijriUpdated: 'تم تحديث ضبط التاريخ الهجري ({offset} يوم) وحفظه.'
           }
         },
         en: {
@@ -5532,7 +5576,12 @@
             visitorStatsBtn: '📊 Visitor Analytics',
             visitorHeading: '📊 Visitor Tracker & Analytics',
             visitorSubtitle: 'Live breakdown of visitor regions, devices, and recent dates',
-            visitorRefresh: '🔄 Refresh'
+            visitorRefresh: '🔄 Refresh',
+            hijriTitle: '🌙 Hijri (Islamic) Date Adjustment',
+            hijriPreviewLabel: 'Current Hijri Date:',
+            hijriMinusBtn: '-1 Day',
+            hijriResetBtn: '0 (Auto)',
+            hijriPlusBtn: '+1 Day'
           },
           countryModal: {
             heading: 'Select Country & Region',
@@ -5581,7 +5630,8 @@
             countrySelected: 'Active country switched to {flag} {name}.',
             countryRedetectedIp: 'IP location detected: {flag} {name}.',
             countryRedetectedFallback: 'IP lookup unavailable; using fallback region {flag} {name}.',
-            langSwitched: 'Language switched to English.'
+            langSwitched: 'Language switched to English.',
+            hijriUpdated: 'Hijri date adjustment updated ({offset} day) and synced.'
           }
         },
         hi: {
@@ -6042,7 +6092,12 @@
             visitorStatsBtn: '📊 विज़िटर आंकड़े',
             visitorHeading: '📊 विज़िटर और एनालिटिक्स',
             visitorSubtitle: 'पोर्टल पर आने वाले उपयोगकर्ताओं के क्षेत्र, डिवाइस और तिथि का लाइव विवरण',
-            visitorRefresh: '🔄 ताज़ा करें'
+            visitorRefresh: '🔄 ताज़ा करें',
+            hijriTitle: '🌙 अरबी (हिजरी) तिथि समायोजन',
+            hijriPreviewLabel: 'वर्तमान हिजरी तिथि:',
+            hijriMinusBtn: '-1 दिन (कम करें)',
+            hijriResetBtn: '0 (स्वतः)',
+            hijriPlusBtn: '+1 दिन (बढ़ाएँ)'
           },
           countryModal: {
             heading: 'देश और क्षेत्र चुनें',
@@ -6091,7 +6146,8 @@
             countrySelected: 'सक्रिय देश {flag} {name} पर बदल दिया गया।',
             countryRedetectedIp: 'आईपी स्थान पहचाना गया: {flag} {name}।',
             countryRedetectedFallback: 'आईपी पता उपलब्ध नहीं; वैकल्पिक क्षेत्र {flag} {name} का उपयोग हो रहा है।',
-            langSwitched: 'भाषा हिंदी में बदल दी गई।'
+            langSwitched: 'भाषा हिंदी में बदल दी गई।',
+            hijriUpdated: 'हिजरी तिथि समायोजन ({offset} दिन) सफलतापूर्वक सहेजा गया।'
           }
         }
       };
@@ -7264,7 +7320,7 @@
         ].join('|')).join(';');
         const now = new Date();
         const dayKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
-        return dayKey + '##' + pack(listings) + '##' + pack(profiles);
+        return dayKey + '#' + (state.hijriOffset || 0) + '##' + pack(listings) + '##' + pack(profiles);
       }
 
       function getPortalSupabaseClient() {
@@ -7524,11 +7580,12 @@
         if (isSupabaseConfigured()) {
           try {
             const headers = { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` };
-            const [resListings, resProfiles, resTranslations, resMedia] = await Promise.all([
+            const [resListings, resProfiles, resTranslations, resMedia, resHijri] = await Promise.all([
               supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/listings?select=*&order=created_at.desc`, { headers }),
               supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/profiles?select=*&order=created_at.desc`, { headers }),
               supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/site_collections?key=eq.${encodeURIComponent(RECORD_TRANSLATION_COLLECTION_KEY)}&select=data`, { headers }, { retries: 1, timeoutMs: 6000 }).catch(() => null),
-              supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/site_collections?key=like.media_%25&select=key,data`, { headers }, { retries: 1, timeoutMs: 6000 }).catch(() => null)
+              supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/site_collections?key=like.media_%25&select=key,data`, { headers }, { retries: 1, timeoutMs: 6000 }).catch(() => null),
+              supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/site_collections?key=eq.hijri_date_config&select=data`, { headers }, { retries: 1, timeoutMs: 6000 }).catch(() => null)
             ]);
             if (resListings.ok) {
               cloudListings = (await resListings.json()).map((row) => normalizeRecordGeo(dbRowToRecord('listings', row)));
@@ -7559,6 +7616,17 @@
                   }
                 });
                 if (mediaChanged) writeLocalMediaMap(mediaMap);
+              }
+            }
+            if (resHijri && resHijri.ok) {
+              const hRows = await resHijri.json();
+              if (Array.isArray(hRows) && hRows[0] && hRows[0].data && hRows[0].data.offset !== undefined) {
+                const cloudOffset = clampHijriOffset(hRows[0].data.offset);
+                if (cloudOffset !== state.hijriOffset) {
+                  state.hijriOffset = cloudOffset;
+                  saveHijriOffsetLocal(cloudOffset);
+                  renderHeaderDates();
+                }
               }
             }
           } catch (err) {
@@ -7963,6 +8031,7 @@
         managingTarget: null, // { table: 'listings'|'profiles', id: string }
         editingJobId: null,
         editingProfileId: null,
+        hijriOffset: 0,
         activeJobDetailId: null,
         activeTeacherDetailId: null,
         cloudConnected: true,
@@ -8007,6 +8076,8 @@
         headerCountryName: document.getElementById('header-country-name'),
         headerAdminBtn: document.getElementById('header-admin-btn'),
         headerAdminBtnText: document.getElementById('header-admin-btn-text'),
+        portalHijriDate: document.getElementById('portal-hijri-date'),
+        portalGregorianDate: document.getElementById('portal-gregorian-date'),
         footerAdminBtn: document.getElementById('footer-admin-btn'),
         geoCorridorBar: document.getElementById('geo-corridor-bar'),
         geoActiveLocationLabel: document.getElementById('geo-active-location-label'),
@@ -8123,6 +8194,11 @@
         adminClearDummyYes: document.getElementById('admin-clear-dummy-yes'),
         adminClearDummyNo: document.getElementById('admin-clear-dummy-no'),
         adminRestoreDummyBtn: document.getElementById('admin-restore-dummy-btn'),
+        adminHijriOffsetBadge: document.getElementById('admin-hijri-offset-badge'),
+        adminHijriPreview: document.getElementById('admin-hijri-preview'),
+        adminHijriMinusBtn: document.getElementById('admin-hijri-minus-btn'),
+        adminHijriResetBtn: document.getElementById('admin-hijri-reset-btn'),
+        adminHijriPlusBtn: document.getElementById('admin-hijri-plus-btn'),
         adminLogoutBtn: document.getElementById('admin-logout-btn'),
         adminMobileLogoutBtn: document.getElementById('admin-mobile-logout-btn'),
         adminAddJobBtn: document.getElementById('admin-add-job-btn'),
@@ -10376,6 +10452,7 @@
 
         syncAdminHeaderUI();
         updateStorageBadge();
+        renderHeaderDates();
 
         if (!skipFullRender) {
           renderCountryOptionsGrid();
@@ -10385,6 +10462,150 @@
         if (!skipFontLoad) {
           ensurePortalFontsReady(nextLang);
         }
+      }
+
+      const HIJRI_MONTHS_BY_LANG = {
+        ur: ['محرم الحرام', 'صفر المظفر', 'ربیع الاول', 'ربیع الثانی', 'جمادی الاولیٰ', 'جمادی الثانی', 'رجب المرجب', 'شعبان المعظم', 'رمضان المبارک', 'شوال المکرم', 'ذوالقعدہ', 'ذوالحجہ'],
+        ar: ['محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'],
+        en: ['Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani', 'Jumada al-Ula', 'Jumada al-Akhirah', 'Rajab', 'Shaban', 'Ramadan', 'Shawwal', 'Dhu al-Qadah', 'Dhu al-Hijjah'],
+        hi: ['मुहर्रम', 'सफ़र', 'रबी-उल-अव्वल', 'रबी-उल-आख़िर', 'जुमादा-उल-अव्वल', 'जुमादा-उल-आख़िरा', 'रजब', 'शाबान', 'रमज़ान', 'शव्वाल', 'ज़ुल-क़ादा', 'ज़ुल-हिज्जा']
+      };
+      const GREG_WEEKDAYS_BY_LANG = {
+        ur: ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'],
+        ar: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+        en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        hi: ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार']
+      };
+      const GREG_MONTHS_BY_LANG = {
+        ur: ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'],
+        ar: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+        en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        hi: ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर']
+      };
+
+      function clampHijriOffset(val) {
+        const n = parseInt(val, 10);
+        if (Number.isNaN(n)) return 0;
+        return Math.max(-3, Math.min(3, n));
+      }
+
+      function loadHijriOffsetLocal() {
+        try {
+          return clampHijriOffset(localStorage.getItem(STORAGE_KEYS.hijriOffset) || '0');
+        } catch (err) {
+          return 0;
+        }
+      }
+
+      function saveHijriOffsetLocal(offset) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.hijriOffset, String(clampHijriOffset(offset)));
+        } catch (err) {}
+      }
+
+      async function saveHijriOffsetToCloud(offset) {
+        const clean = clampHijriOffset(offset);
+        state.hijriOffset = clean;
+        saveHijriOffsetLocal(clean);
+        renderHeaderDates();
+        if (dom.adminDashboardDialog && dom.adminDashboardDialog.open) {
+          renderAdminHijriControls();
+        }
+        if (isSupabaseConfigured() && navigator.onLine !== false) {
+          try {
+            const res = await supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/site_collections`, {
+              method: 'POST',
+              headers: {
+                apikey: SUPABASE_KEY,
+                Authorization: `Bearer ${SUPABASE_KEY}`,
+                'Content-Type': 'application/json',
+                Prefer: 'resolution=merge-duplicates,return=minimal'
+              },
+              body: JSON.stringify({
+                key: 'hijri_date_config',
+                data: { offset: clean },
+                updated_at: new Date().toISOString()
+              })
+            }, { retries: 1, timeoutMs: 7000 });
+            if (res.ok) notifyCrossDeviceChange('hijri', 'update', 'offset');
+          } catch (err) {
+            console.warn('Hijri offset cloud sync queued locally:', err);
+          }
+        }
+      }
+
+      function getHijriParts(date) {
+        for (const cal of ['islamic-umalqura', 'islamic-civil', 'islamic']) {
+          try {
+            const fmt = new Intl.DateTimeFormat(`en-u-ca-${cal}`, { year: 'numeric', month: 'numeric', day: 'numeric' });
+            const parts = fmt.formatToParts(date);
+            const day = parseInt(parts.find((p) => p.type === 'day')?.value || '', 10);
+            const month = parseInt(parts.find((p) => p.type === 'month')?.value || '', 10);
+            const year = parseInt(parts.find((p) => p.type === 'year')?.value || '', 10);
+            if (day >= 1 && day <= 30 && month >= 1 && month <= 12 && year >= 1300) {
+              return { day, month, year };
+            }
+          } catch (err) {}
+        }
+        // Arithmetic Kuwaithi fallback for legacy WebViews without ICU Islamic calendar
+        const gY = date.getFullYear(), gM = date.getMonth() + 1, gD = date.getDate();
+        const a = Math.floor((14 - gM) / 12);
+        const y = gY + 4800 - a;
+        const m = gM + 12 * a - 3;
+        const jd = gD + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+        let l = jd - 1948440 + 10632;
+        const n = Math.floor((l - 1) / 10631);
+        l = l - 10631 * n + 354;
+        const j = (Math.floor((10985 - l) / 5316)) * (Math.floor((50 * l) / 17719)) + (Math.floor(l / 5670)) * (Math.floor((43 * l) / 15238));
+        l = l - (Math.floor((30 - j) / 15)) * (Math.floor((17719 * j) / 50)) - (Math.floor(j / 16)) * (Math.floor((15238 * j) / 43)) + 29;
+        const hM = Math.floor((24 * l) / 709);
+        const hD = l - Math.floor((709 * hM) / 24);
+        const hY = 30 * n + j - 30;
+        return { day: hD, month: Math.max(1, Math.min(12, hM)), year: hY };
+      }
+
+      function formatPortalDates(offsetDays = state.hijriOffset, baseNow = new Date(), langOverride = null) {
+        const lang = langOverride || getActiveLang();
+        const offset = clampHijriOffset(offsetDays);
+        const shifted = new Date(baseNow.getFullYear(), baseNow.getMonth(), baseNow.getDate() + offset, 12, 0, 0);
+        const hijri = getHijriParts(shifted);
+        const hMonths = HIJRI_MONTHS_BY_LANG[lang] || HIJRI_MONTHS_BY_LANG.ur;
+        const hMonthName = hMonths[hijri.month - 1] || HIJRI_MONTHS_BY_LANG.ur[hijri.month - 1];
+        const eraH = lang === 'ar' ? 'هـ' : lang === 'en' ? 'AH' : lang === 'hi' ? 'हि.' : 'ھ';
+        const hijriText = `${hijri.day} ${hMonthName} ${hijri.year}${lang === 'ur' ? eraH : ' ' + eraH}`;
+
+        const wDays = GREG_WEEKDAYS_BY_LANG[lang] || GREG_WEEKDAYS_BY_LANG.ur;
+        const gMonths = GREG_MONTHS_BY_LANG[lang] || GREG_MONTHS_BY_LANG.ur;
+        const wName = wDays[baseNow.getDay()] || '';
+        const gMonth = gMonths[baseNow.getMonth()] || '';
+        const gDay = baseNow.getDate();
+        const gYear = baseNow.getFullYear();
+        const comma = (lang === 'ur' || lang === 'ar') ? '، ' : ', ';
+        const eraG = lang === 'ur' ? 'ء' : lang === 'ar' ? ' م' : lang === 'hi' ? ' ई.' : '';
+        const gregText = lang === 'en'
+          ? `${wName}${comma}${gMonth} ${gDay}, ${gYear}`
+          : `${wName}${comma}${gDay} ${gMonth} ${gYear}${eraG}`;
+
+        return { hijriText, gregText, hijri };
+      }
+
+      function renderHeaderDates() {
+        const { hijriText, gregText } = formatPortalDates(state.hijriOffset);
+        const formatHtmlWithNum = (text) => escapeHtml(text).replace(/(\d+)/g, '<span class="font-latin-num">$1</span>');
+        if (dom.portalHijriDate) dom.portalHijriDate.innerHTML = formatHtmlWithNum(hijriText);
+        if (dom.portalGregorianDate) dom.portalGregorianDate.innerHTML = formatHtmlWithNum(gregText);
+        renderAdminHijriControls();
+      }
+
+      function renderAdminHijriControls() {
+        const offset = clampHijriOffset(state.hijriOffset);
+        const { hijriText } = formatPortalDates(offset);
+        if (dom.adminHijriPreview) dom.adminHijriPreview.textContent = hijriText;
+        if (dom.adminHijriOffsetBadge) {
+          dom.adminHijriOffsetBadge.textContent = offset > 0 ? `+${offset}` : String(offset);
+        }
+        if (dom.adminHijriMinusBtn) dom.adminHijriMinusBtn.disabled = offset <= -3;
+        if (dom.adminHijriPlusBtn) dom.adminHijriPlusBtn.disabled = offset >= 3;
       }
 
       function updateCounters() {
@@ -10401,6 +10622,7 @@
       }
 
       function renderAllViews() {
+        renderHeaderDates();
         renderHeaderCountryBadge();
         renderGeoCorridorBar();
         updateCounters();
@@ -10582,6 +10804,7 @@
         teacherMediaUploader = setupOptionalImageUploader('teacher-photo');
 
         initAdminPasswordStorage();
+        state.hijriOffset = loadHijriOffsetLocal();
         state.isAdmin = loadAdminSession();
         initGeoBootstrapSync();
         applyPortalLanguage(state.lang, { persist: false, skipFullRender: true, skipFontLoad: true });
@@ -11226,6 +11449,22 @@
         };
         dom.adminRestoreDummyBtn.addEventListener('click', handleRestoreSample);
         dom.restoreSampleBtn.addEventListener('click', handleRestoreSample);
+
+        const adjustHijriOffset = async (nextOffset) => {
+          const clamped = clampHijriOffset(nextOffset);
+          await saveHijriOffsetToCloud(clamped);
+          const sign = clamped > 0 ? `+${clamped}` : String(clamped);
+          showToast(t('toast.hijriUpdated', { offset: sign }));
+        };
+        if (dom.adminHijriMinusBtn) {
+          dom.adminHijriMinusBtn.addEventListener('click', () => adjustHijriOffset(state.hijriOffset - 1));
+        }
+        if (dom.adminHijriPlusBtn) {
+          dom.adminHijriPlusBtn.addEventListener('click', () => adjustHijriOffset(state.hijriOffset + 1));
+        }
+        if (dom.adminHijriResetBtn) {
+          dom.adminHijriResetBtn.addEventListener('click', () => adjustHijriOffset(0));
+        }
 
         const handleAdminLogout = () => {
           setAdminSession(false);
