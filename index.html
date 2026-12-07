@@ -636,8 +636,63 @@
       gap: 0.5rem;
     }
     #admin-dashboard-dialog .admin-nav-btn {
-      padding-top: 0.5rem;
-      padding-bottom: 0.5rem;
+      padding-top: 0.45rem;
+      padding-bottom: 0.45rem;
+    }
+
+    /* WordPress-Style Dark Mode + Theme Presets + Smooth Animations */
+    @keyframes adminFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .admin-fade-in {
+      animation: adminFadeIn 0.22s ease-out both;
+    }
+    #admin-dashboard-dialog.admin-dark .admin-workspace-bg {
+      background-color: #0f172a !important;
+      color: #e2e8f0 !important;
+    }
+    #admin-dashboard-dialog.admin-dark .admin-card,
+    #admin-dashboard-dialog.admin-dark .admin-topbar,
+    #admin-dashboard-dialog.admin-dark #admin-hijri-control-card {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+      color: #f1f5f9 !important;
+    }
+    #admin-dashboard-dialog.admin-dark thead {
+      background-color: #0f172a !important;
+      color: #cbd5e1 !important;
+      border-color: #334155 !important;
+    }
+    #admin-dashboard-dialog.admin-dark tbody tr:hover {
+      background-color: rgba(51, 65, 85, 0.55) !important;
+    }
+    #admin-dashboard-dialog.admin-dark .text-slate-900,
+    #admin-dashboard-dialog.admin-dark .text-slate-800,
+    #admin-dashboard-dialog.admin-dark .text-emerald-950,
+    #admin-dashboard-dialog.admin-dark .text-emerald-900 {
+      color: #f1f5f9 !important;
+    }
+    #admin-dashboard-dialog.admin-dark .text-slate-700,
+    #admin-dashboard-dialog.admin-dark .text-slate-600,
+    #admin-dashboard-dialog.admin-dark .text-slate-500 {
+      color: #94a3b8 !important;
+    }
+    #admin-dashboard-dialog.admin-dark input:not([type="checkbox"]),
+    #admin-dashboard-dialog.admin-dark select,
+    #admin-dashboard-dialog.admin-dark textarea {
+      background-color: #0f172a !important;
+      border-color: #334155 !important;
+      color: #f8fafc !important;
+    }
+    #admin-dashboard-dialog.admin-dark .dark-chart-svg {
+      color: #34d399 !important;
+    }
+    html[data-madaris-theme="royal_green"] header.islamic-pattern {
+      background: linear-gradient(135deg, #052e16 0%, #14532d 60%, #065f46 100%) !important;
+    }
+    html[data-madaris-theme="madina_olive"] header.islamic-pattern {
+      background: linear-gradient(135deg, #1a2e05 0%, #365314 55%, #064e3b 100%) !important;
     }
 
     @keyframes dialogIn {
@@ -1279,6 +1334,16 @@
 
   <!-- Toast Container -->
   <div id="toast-region" class="toast-region" role="region" aria-label="اطلاعات"></div>
+
+  <!-- Admin-Controlled Site-Wide Announcement & Maintenance Banners -->
+  <div id="site-announcement-bar" hidden class="bg-amber-400 text-slate-950 px-4 py-2 text-center text-xs sm:text-sm font-extrabold border-b border-amber-500">
+    <span aria-hidden="true">📢</span>
+    <span id="site-announcement-text"></span>
+  </div>
+  <div id="site-maintenance-banner" hidden class="bg-red-900 text-white px-4 py-4 text-center text-sm font-bold border-b-4 border-amber-400">
+    <span aria-hidden="true">🛠️</span>
+    <span id="site-maintenance-text"></span>
+  </div>
 
   <!-- ================= HEADER & HERO ================= -->
   <header class="islamic-pattern text-white shadow-lg border-b-4 border-amber-500">
@@ -3171,22 +3236,65 @@
           </div>
 
           <nav data-i18n-aria-label="adminDash.navAria" aria-label="ایڈمن مینیو" class="p-2.5 flex md:flex-col gap-1 overflow-x-auto">
-            <button type="button" data-admin-section="all" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-white bg-emerald-700 shrink-0 text-start min-h-[44px]">
-              <span data-i18n="adminDash.navAll">ڈیش بورڈ (سبھی ریکارڈز)</span>
+            <span class="hidden md:block px-3 pt-1 text-[10px] font-extrabold uppercase tracking-wider text-emerald-400" data-i18n="cms.groupCore">مرکزی ڈیش بورڈ</span>
+            <button type="button" data-admin-section="overview" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-white bg-emerald-700 shrink-0 text-start min-h-[40px]">
+              <span data-i18n="cms.navOverview">📊 ڈیش بورڈ اوور ویو</span>
             </button>
-            <button type="button" data-admin-section="listings" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 shrink-0 text-start min-h-[44px]">
-              <span data-i18n="adminDash.navListings">ملازمتیں (مدارس و مساجد)</span>
+            <button type="button" data-admin-section="notifications" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 shrink-0 text-start min-h-[40px]">
+              <span data-i18n="cms.navNotifications">🔔 اطلاعات و الرٹس</span>
             </button>
-            <button type="button" data-admin-section="profiles" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 shrink-0 text-start min-h-[44px]">
-              <span data-i18n="adminDash.navProfiles">ائمہ و اساتذہ پروفائلز</span>
+
+            <span class="hidden md:block px-3 pt-2.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-300" data-i18n="cms.groupJobs">ملازمتیں و افراد</span>
+            <button type="button" data-admin-section="all" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 shrink-0 text-start min-h-[40px]">
+              <span data-i18n="adminDash.navAll">💼 تمام ریکارڈز</span>
             </button>
-            <button type="button" data-admin-section="closed_expired" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 shrink-0 text-start min-h-[44px]">
-              <span data-i18n="adminDash.navClosedExpired">بند / میعاد ختم شدہ</span>
+            <button type="button" data-admin-section="listings" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 shrink-0 text-start min-h-[40px]">
+              <span data-i18n="adminDash.navListings">🏫 ملازمتیں (مدارس و مساجد)</span>
             </button>
-            <button type="button" data-admin-section="edu_cms" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-amber-300 hover:bg-slate-800 shrink-0 text-start min-h-[44px] border border-amber-400/25">
+            <button type="button" data-admin-section="profiles" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 shrink-0 text-start min-h-[40px]">
+              <span data-i18n="adminDash.navProfiles">👨‍🏫 ائمہ و اساتذہ پروفائلز</span>
+            </button>
+            <button type="button" data-admin-section="closed_expired" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 shrink-0 text-start min-h-[40px]">
+              <span data-i18n="adminDash.navClosedExpired">⏳ بند / میعاد ختم شدہ</span>
+            </button>
+
+            <span class="hidden md:block px-3 pt-2.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300" data-i18n="cms.groupContent">مواد، کتب خانہ و میڈیا</span>
+            <button type="button" data-admin-section="edu_cms" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-amber-300 hover:bg-slate-800 shrink-0 text-start min-h-[40px] border border-amber-400/25">
               <span data-i18n="edu.adminNavTab">📚 تعلیمی مرکز (CMS)</span>
             </button>
             <div id="admin-edu-pages-nav" class="flex md:flex-col gap-1 shrink-0 md:ps-2 md:border-s md:border-slate-700/70"></div>
+            <button type="button" data-admin-section="categories" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 shrink-0 text-start min-h-[40px]">
+              <span data-i18n="cms.navCategories">🏷️ زمرے (Categories)</span>
+            </button>
+            <button type="button" data-admin-section="media_library" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 shrink-0 text-start min-h-[40px]">
+              <span data-i18n="cms.navMedia">🖼️ میڈیا لائبریری</span>
+            </button>
+            <button type="button" data-admin-section="comments" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 shrink-0 text-start min-h-[40px]">
+              <span data-i18n="cms.navComments">💬 تبصرے و رائے</span>
+            </button>
+
+            <span class="hidden md:block px-3 pt-2.5 text-[10px] font-extrabold uppercase tracking-wider text-sky-300" data-i18n="cms.groupSystem">SEO، سیٹنگز و سیکیورٹی</span>
+            <button type="button" data-admin-section="analytics" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 shrink-0 text-start min-h-[40px]">
+              <span data-i18n="cms.navAnalytics">📈 اینالیٹکس (Live)</span>
+            </button>
+            <button type="button" data-admin-section="seo" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 shrink-0 text-start min-h-[40px]">
+              <span data-i18n="cms.navSeo">🔍 SEO مینجمنٹ</span>
+            </button>
+            <button type="button" data-admin-section="settings" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 shrink-0 text-start min-h-[40px]">
+              <span data-i18n="cms.navSettings">⚙️ ویب سائٹ سیٹنگز</span>
+            </button>
+            <button type="button" data-admin-section="languages" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 shrink-0 text-start min-h-[40px]">
+              <span data-i18n="cms.navLanguages">🌐 زبانیں و ترجمہ</span>
+            </button>
+            <button type="button" data-admin-section="users_roles" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 shrink-0 text-start min-h-[40px]">
+              <span data-i18n="cms.navUsers">👤 صارفین و رولز</span>
+            </button>
+            <button type="button" data-admin-section="security" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 shrink-0 text-start min-h-[40px]">
+              <span data-i18n="cms.navSecurity">🛡️ سیکیورٹی و لاگز</span>
+            </button>
+            <button type="button" data-admin-section="backup" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 shrink-0 text-start min-h-[40px]">
+              <span data-i18n="cms.navBackup">💾 بیک اپ اور ریسٹور</span>
+            </button>
           </nav>
         </div>
 
@@ -3202,37 +3310,47 @@
         </div>
       </aside>
 
-      <!-- Light WP-Style Workspace -->
-      <div class="flex-1 min-w-0 flex flex-col bg-slate-50">
-        <!-- Top Toolbar -->
-        <div class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-900" data-i18n="adminDash.workspaceTitle">مرکزی ریکارڈ مینجمنٹ</h2>
+      <!-- Light/Dark WP-Style Executive Workspace -->
+      <div class="admin-workspace-bg flex-1 min-w-0 flex flex-col bg-slate-50">
+        <!-- Modern Top Utility & Quick-Actions Header Bar -->
+        <div class="admin-topbar bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 id="admin-topbar-section-title" class="text-base sm:text-lg font-extrabold text-slate-900" data-i18n="adminDash.workspaceTitle">مرکزی ریکارڈ مینجمنٹ</h2>
+              <span id="admin-role-badge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-200">Super Admin</span>
+            </div>
             <p class="text-xs text-slate-500" data-i18n="adminDash.workspaceSubtitle">اسٹیٹس تبدیلی، 30 روزہ میعاد کی تجدید، پن کوڈ معائنہ اور ریکارڈ حذف</p>
           </div>
+
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" id="admin-add-job-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm min-h-[40px]">
+            <input type="search" id="admin-global-search" data-i18n-placeholder="cms.quickSearchPlaceholder" placeholder="فوری تلاش..." class="hidden lg:block px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 text-xs w-44">
+            <button type="button" id="admin-add-job-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm min-h-[38px]">
               <span data-i18n="adminDash.addJobBtn">➕ نیا اشتہار درج کریں</span>
             </button>
-            <button type="button" id="admin-add-profile-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm min-h-[40px]">
+            <button type="button" id="admin-add-profile-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm min-h-[38px]">
               <span data-i18n="adminDash.addProfileBtn">➕ نیا پروفائل درج کریں</span>
             </button>
-            <button type="button" id="admin-open-change-password-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm min-h-[40px]">
-              <span data-i18n="adminDash.changePasswordBtn">🔒 پاس ورڈ تبدیل کریں</span>
+            <button type="button" id="admin-topbar-add-edu-btn" class="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-sm min-h-[38px]">
+              <span data-i18n="cms.addEduShortcut">➕ کتب/مضمون</span>
             </button>
-            <button type="button" id="admin-open-visitor-stats-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold shadow-sm min-h-[40px]">
-              <span data-i18n="adminDash.visitorStatsBtn">📊 وزٹرز اعداد و شمار</span>
+            <button type="button" id="admin-notif-btn" data-i18n-aria-label="cms.notifAria" aria-label="اطلاعات" class="relative px-2.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold min-h-[38px]">
+              <span>🔔</span>
+              <span id="admin-notif-badge" hidden class="font-latin-num absolute -top-1.5 -end-1.5 px-1.5 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-extrabold">0</span>
             </button>
-            <button type="button" id="admin-clear-dummy-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold min-h-[40px]">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
-              </svg>
-              <span data-i18n="adminDash.clearDummyBtn">تمام ڈمی ڈیٹا صاف کریں</span>
+            <button type="button" id="admin-theme-toggle-btn" aria-pressed="false" class="px-2.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold min-h-[38px]">🌙</button>
+            <button type="button" id="admin-open-change-password-btn" class="hidden sm:inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold shadow-sm min-h-[38px]">
+              <span data-i18n="adminDash.changePasswordBtn">🔒 پاس ورڈ</span>
             </button>
-            <button type="button" id="admin-restore-dummy-btn" hidden class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-bold min-h-[40px]">
+            <button type="button" id="admin-open-visitor-stats-btn" class="hidden sm:inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold shadow-sm min-h-[38px]">
+              <span data-i18n="adminDash.visitorStatsBtn">📊 وزٹرز</span>
+            </button>
+            <button type="button" id="admin-clear-dummy-btn" class="inline-flex items-center gap-1 px-3 py-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold min-h-[38px]">
+              <span data-i18n="adminDash.clearDummyBtn">ڈمی ڈیٹا صاف</span>
+            </button>
+            <button type="button" id="admin-restore-dummy-btn" hidden class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs font-bold min-h-[38px]">
               <span data-i18n="footer.restoreSample">نمونہ ڈیٹا بحال کریں</span>
             </button>
-            <button type="button" id="admin-mobile-logout-btn" data-i18n="adminDash.mobileLogoutBtn" class="md:hidden px-3 py-2 rounded-lg bg-red-700 text-white text-xs font-bold min-h-[40px]">
+            <button type="button" id="admin-mobile-logout-btn" data-i18n="adminDash.mobileLogoutBtn" class="md:hidden px-3 py-2 rounded-lg bg-red-700 text-white text-xs font-bold min-h-[38px]">
               لاگ آؤٹ
             </button>
           </div>
@@ -3262,7 +3380,7 @@
 
         <div class="dialog-scroll-body p-4 sm:p-6 space-y-5 flex-1">
           <!-- Hijri Date Adjustment Control (Synced Globally via Supabase) -->
-          <div class="bg-white rounded-xl border border-amber-300/80 p-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div id="admin-hijri-control-card" class="admin-card bg-white rounded-xl border border-amber-300/80 p-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-sm font-extrabold text-emerald-950" data-i18n="adminDash.hijriTitle">🌙 عربی (ہجری) تاریخ کی ترتیب</span>
@@ -3439,6 +3557,9 @@
               </div>
             </div>
           </div>
+
+          <!-- Ultra-Premium WordPress-Style Multi-Module CMS Workspace (Overview, Media, Comments, SEO, Settings, Languages, Analytics, Security, Backup, Users/Roles) -->
+          <div id="admin-pro-cms-pane" hidden class="space-y-5"></div>
         </div>
       </div>
     </div>
@@ -5615,6 +5736,111 @@
             pagesRestoredToast: 'بنیادی صفحات بحال کر دیے گئے۔',
             allPagesShort: '📚 تمام صفحات',
             allPagesWorkspaceDesc: 'ہر صفحہ الگ الگ کھولنے کے لیے اوپر یا سائیڈ بار سے کسی بھی صفحے پر کلک کریں، یا نیا صفحہ بنائیں۔'
+          },
+          cms: {
+            groupCore: 'مرکزی ڈیش بورڈ',
+            groupJobs: 'ملازمتیں و افراد',
+            groupContent: 'مواد، کتب خانہ و میڈیا',
+            groupSystem: 'SEO، سیٹنگز و سیکیورٹی',
+            navOverview: '📊 ڈیش بورڈ اوور ویو',
+            navCategories: '🏷️ زمرے (Categories)',
+            navMedia: '🖼️ میڈیا لائبریری',
+            navComments: '💬 تبصرے و رائے',
+            navSeo: '🔍 SEO مینجمنٹ',
+            navSettings: '⚙️ ویب سائٹ سیٹنگز',
+            navLanguages: '🌐 زبانیں و ترجمہ',
+            navAnalytics: '📈 اینالیٹکس (Live)',
+            navSecurity: '🛡️ سیکیورٹی و لاگز',
+            navBackup: '💾 بیک اپ اور ریسٹور',
+            navUsers: '👤 صارفین و رولز',
+            navNotifications: '🔔 اطلاعات و الرٹس',
+            quickSearchPlaceholder: 'فوری تلاش...',
+            addEduShortcut: '➕ کتب/مضمون',
+            notifAria: 'اطلاعات',
+            switchDark: 'ڈارک موڈ فعال کریں',
+            switchLight: 'لائٹ موڈ فعال کریں',
+            wpSuiteBadge: 'ورڈپریس معیار • ایگزیکٹو CMS',
+            overviewWelcomeTitle: 'MadarisJob.com — مکمل ایگزیکٹو ایڈمن کنٹرول سینٹر',
+            overviewWelcomeSub: 'ملازمتیں، ڈیجیٹل کتب خانہ، میڈیا، SEO، زبانیں، بیک اپ اور لائیو اینالیٹکس ایک ہی جگہ',
+            openLibraryBtn: 'ڈیجیٹل کتب خانہ کھولیں',
+            kpiComments: 'تبصرے و رائے',
+            kpiVisitors: 'کل وزٹرز (لائیو)',
+            chart7DayTitle: 'گزشتہ 7 دنوں کی وزٹر سرگرمی',
+            viewFullAnalytics: 'مکمل اینالیٹکس دیکھیں',
+            chartMixTitle: 'پورٹل ریکارڈز و مواد کی تقسیم',
+            quickDraftTitle: 'فوری تحریر / مضمون (Quick Draft)',
+            qdTitlePlaceholder: 'عنوان لکھیں...',
+            qdBodyPlaceholder: 'مضمون، اعلان یا ہدایت مختصراً لکھیں...',
+            saveDraftBtn: 'ڈرافٹ محفوظ کریں',
+            publishNowBtn: 'فوری شائع کریں',
+            recentActivityTitle: 'حالیہ ایڈمن سرگرمیاں',
+            viewAllLogs: 'مکمل لاگز دیکھیں',
+            noLogsYet: 'ابھی کوئی سرگرمی لاگ نہیں ہوئی۔',
+            selectAll: 'سب منتخب کریں',
+            bulkActionPlaceholder: 'بلک ایکشن منتخب کریں...',
+            bulkApplyBtn: 'لاگو کریں',
+            categoriesSub: 'تعلیمی مرکز اور مضامین کے تمام موضوعاتی زمرے منظم کریں',
+            itemCountCol: 'تعدادِ مواد',
+            mediaSub: 'ویب سائٹ پر اپلوڈ شدہ تمام تصاویر، لوگو، PDFs، آڈیو و CV فائلیں',
+            mediaFilter_all: 'سبھی فائلیں',
+            mediaFilter_image: 'تصاویر',
+            mediaFilter_doc: 'PDF / دستاویزات',
+            mediaFilter_av: 'آڈیو / ویڈیو',
+            copyLinkBtn: 'لنک کاپی',
+            commentsSub: 'کتب و مضامین پر آنے والے صارفین کے تبصروں کی منظوری اور جواب دیں',
+            commentStatus_all: 'سبھی',
+            commentStatus_approved: 'منظور شدہ',
+            commentStatus_pending: 'زیرِ غور',
+            commentStatus_hidden: 'مخفی',
+            replyPlaceholder: 'ایڈمن کا جواب لکھیں...',
+            replyBtn: 'جواب شائع کریں',
+            approveBtn: 'منظور کریں',
+            noCommentsYet: 'ابھی تک کوئی تبصرہ موجود نہیں۔',
+            seoSub: 'گوگل سرچ انجن کے لیے میٹا ٹائٹل، ڈسکرپشن اور اوپن گراف ٹیگز کنٹرول کریں',
+            seoTitleLabel: 'SEO میٹا ٹائٹل',
+            seoRobotsLabel: 'سرچ انجن انڈیکسنگ (Robots)',
+            seoDescLabel: 'SEO میٹا ڈسکرپشن',
+            seoKeywordsLabel: 'اہم کلیدی الفاظ (Keywords)',
+            settingsSub: 'اعلان پٹی، مینٹیننس موڈ، رابطہ ای میل اور ڈیزائن تھیم تبدیل کریں',
+            settingEmailLabel: 'آفیشل رابطہ ای میل',
+            settingThemeLabel: 'ویب سائٹ کلر تھیم',
+            settingAnnouncementToggle: 'ویب سائٹ کے اوپر اہم اعلان پٹی دکھائیں',
+            settingAnnouncementPlaceholder: 'اعلان کا پیغام لکھیں (مثلاً: نئے داخلے و ملازمتیں کھلی ہیں)...',
+            settingMaintToggle: 'مینٹیننس موڈ فعال کریں (صرف ایڈمن پورٹل دیکھ سکے گا)',
+            settingAllowJobs: 'عوام کو نئی ملازمت پوسٹ کرنے کی اجازت',
+            settingAllowProfiles: 'عوام کو نیا استاد/امام پروفائل پوسٹ کرنے کی اجازت',
+            settingModComments: 'تبصروں کی اشاعت سے قبل ایڈمن کی منظوری لازمی ہو',
+            languagesSub: 'ڈیفالٹ زبان اور ملٹی لینگویج ٹرانسلیشن کیش مینیج کریں',
+            defaultLangLabel: 'بنیادی (Default) زبان',
+            cachedTranslationsLabel: 'محفوظ شدہ خودکار تراجم',
+            clearTxCacheBtn: 'ترجمہ کیش صاف کریں',
+            securitySub: 'پاس ورڈ تبدیلی، سیکیورٹی اسٹیٹس اور مکمل آڈٹ لاگ',
+            clearAuditBtn: 'لاگز صاف کریں',
+            actorCol: 'صارف / رول',
+            actionCol: 'عمل (Action)',
+            detailCol: 'تفصیل',
+            backupSub: 'مکمل ویب سائٹ ڈیٹا JSON فائل میں ڈاؤن لوڈ کریں یا کلاؤڈ اسنیپ شاٹ محفوظ کریں',
+            downloadBackupBtn: 'مکمل JSON بیک اپ ڈاؤن لوڈ',
+            saveSnapshotBtn: 'کلاؤڈ اسنیپ شاٹ محفوظ کریں',
+            restoreLabel: 'پرانی JSON بیک اپ فائل سے ڈیٹا بحال کریں:',
+            confirmRestoreBtn: 'بحالی (Restore) لاگو کریں',
+            snapshotsListTitle: 'محفوظ شدہ کلاؤڈ اسنیپ شاٹس',
+            noSnapshotsYet: 'ابھی کوئی کلاؤڈ اسنیپ شاٹ موجود نہیں۔',
+            backupDoneToast: 'بیک اپ کامیابی سے تیار کر لیا گیا!',
+            usersSub: 'معاون ایڈمنز، ایڈیٹرز اور ماڈریٹرز کے اکاؤنٹس اور رول پرمیشنز بنائیں',
+            addStaffTitle: 'نیا اسٹاف / سب ایڈمن شامل کریں',
+            staffNamePlaceholder: 'پورا نام...',
+            staffPassPlaceholder: 'خفیہ پاس ورڈ (کم از کم 4 حروف)',
+            addStaffBtn: 'صارف شامل کریں',
+            noStaffYet: 'ابھی کوئی سب ایڈمن شامل نہیں کیا گیا (صرف سپر ایڈمن فعال ہے)۔',
+            noNotifications: 'اس وقت کوئی نئی اطلاع یا زیرِ التوا الرٹ نہیں۔',
+            noPermissionMsg: 'آپ کے رول کو اس حصے تک رسائی کا اختیار حاصل نہیں ہے۔',
+            readerCommentsTitle: 'صارفین کے تبصرے و تاثرات',
+            commentAuthorPlaceholder: 'آپ کا نام *',
+            commentTextPlaceholder: 'اپنی رائے یا سوال لکھیں *',
+            postCommentBtn: 'تبصرہ شائع کریں',
+            commentPendingToast: 'آپ کا تبصرہ موصول ہو گیا اور ایڈمن کی منظوری کے بعد ظاہر ہو گا۔',
+            commentPostedToast: 'آپ کا تبصرہ کامیابی سے شائع ہو گیا!'
           }
         },
         ar: {
@@ -6288,6 +6514,111 @@
             pagesRestoredToast: 'تمت استعادة الصفحات الأساسية.',
             allPagesShort: '📚 جميع الصفحات',
             allPagesWorkspaceDesc: 'اضغط على أي صفحة من الأعلى أو القائمة الجانبية لفتحها وإدارة منشوراتها بشكل مستقل.'
+          },
+          cms: {
+            groupCore: 'اللوحة الرئيسية',
+            groupJobs: 'الوظائف والأفراد',
+            groupContent: 'المحتوى والمكتبة والوسائط',
+            groupSystem: 'SEO والإعدادات والأمان',
+            navOverview: '📊 نظرة عامة',
+            navCategories: '🏷️ التصنيفات',
+            navMedia: '🖼️ مكتبة الوسائط',
+            navComments: '💬 التعليقات',
+            navSeo: '🔍 إدارة SEO',
+            navSettings: '⚙️ إعدادات الموقع',
+            navLanguages: '🌐 اللغات والترجمة',
+            navAnalytics: '📈 الإحصاءات المباشرة',
+            navSecurity: '🛡️ الأمان والسجلات',
+            navBackup: '💾 النسخ الاحتياطي والاستعادة',
+            navUsers: '👤 المستخدمون والصلاحيات',
+            navNotifications: '🔔 الإشعارات',
+            quickSearchPlaceholder: 'بحث سريع...',
+            addEduShortcut: '➕ إضافة محتوى',
+            notifAria: 'الإشعارات',
+            switchDark: 'تفعيل الوضع الداكن',
+            switchLight: 'تفعيل الوضع الفاتح',
+            wpSuiteBadge: 'معيار ووردبريس المتقدم • CMS تنفيذي',
+            overviewWelcomeTitle: 'MadarisJob.com — مركز التحكم الإداري المتكامل',
+            overviewWelcomeSub: 'إدارة الوظائف والمكتبة الرقمية والوسائط وSEO والنسخ الاحتياطي والتحليلات من مكان واحد',
+            openLibraryBtn: 'فتح المكتبة الرقمية',
+            kpiComments: 'التعليقات',
+            kpiVisitors: 'إجمالي الزوار',
+            chart7DayTitle: 'نشاط الزوار خلال آخر 7 أيام',
+            viewFullAnalytics: 'عرض الإحصاءات الكاملة',
+            chartMixTitle: 'توزيع السجلات والمحتوى',
+            quickDraftTitle: 'مسودة سريعة (Quick Draft)',
+            qdTitlePlaceholder: 'اكتب العنوان...',
+            qdBodyPlaceholder: 'اكتب ملخص المقال أو الإعلان...',
+            saveDraftBtn: 'حفظ كمسودة',
+            publishNowBtn: 'نشر فوراً',
+            recentActivityTitle: 'آخر النشاطات',
+            viewAllLogs: 'عرض كل السجلات',
+            noLogsYet: 'لا توجد سجلات نشاط بعد.',
+            selectAll: 'تحديد الكل',
+            bulkActionPlaceholder: 'إجراء جماعي...',
+            bulkApplyBtn: 'تطبيق',
+            categoriesSub: 'إدارة جميع التصنيفات الموضوعية للمركز التعليمي',
+            itemCountCol: 'عدد المواد',
+            mediaSub: 'جميع الصور والشعارات وملفات PDF والصوتيات والسير الذاتية المرفوعة',
+            mediaFilter_all: 'الكل',
+            mediaFilter_image: 'الصور',
+            mediaFilter_doc: 'PDF / مستندات',
+            mediaFilter_av: 'صوت / فيديو',
+            copyLinkBtn: 'نسخ الرابط',
+            commentsSub: 'مراجعة تعليقات الزوار والموافقة عليها أو الرد عليها',
+            commentStatus_all: 'الكل',
+            commentStatus_approved: 'معتمد',
+            commentStatus_pending: 'قيد المراجعة',
+            commentStatus_hidden: 'مخفي',
+            replyPlaceholder: 'اكتب رد المشرف...',
+            replyBtn: 'نشر الرد',
+            approveBtn: 'موافقة',
+            noCommentsYet: 'لا توجد تعليقات حتى الآن.',
+            seoSub: 'إدارة عنوان ووصف SEO ووسوم Open Graph لمحركات البحث',
+            seoTitleLabel: 'عنوان SEO',
+            seoRobotsLabel: 'فهرسة محركات البحث (Robots)',
+            seoDescLabel: 'وصف SEO',
+            seoKeywordsLabel: 'الكلمات المفتاحية (Keywords)',
+            settingsSub: 'إدارة شريط الإعلانات ووضع الصيانة والبريد الرسمي ومظهر الموقع',
+            settingEmailLabel: 'البريد الإلكتروني الرسمي',
+            settingThemeLabel: 'سمة ألوان الموقع',
+            settingAnnouncementToggle: 'إظهار شريط إعلان أعلى الموقع',
+            settingAnnouncementPlaceholder: 'اكتب نص الإعلان العام...',
+            settingMaintToggle: 'تفعيل وضع الصيانة (يظهر للمشرفين فقط)',
+            settingAllowJobs: 'السماح للزوار بنشر الشواغر',
+            settingAllowProfiles: 'السماح للزوار بنشر الملفات الشخصية',
+            settingModComments: 'يتطلب نشر التعليقات موافقة المشرف أولاً',
+            languagesSub: 'ضبط اللغة الافتراضية وذاكرة الترجمة التلقائية',
+            defaultLangLabel: 'اللغة الافتراضية',
+            cachedTranslationsLabel: 'الترجمات المحفوظة',
+            clearTxCacheBtn: 'مسح ذاكرة الترجمة',
+            securitySub: 'تغيير كلمة المرور وحالة الأمان وسجل التدقيق الكامل',
+            clearAuditBtn: 'مسح السجل',
+            actorCol: 'المستخدم / الدور',
+            actionCol: 'الإجراء',
+            detailCol: 'التفاصيل',
+            backupSub: 'تصدير نسخة احتياطية كاملة JSON أو حفظ لقطة سحابية',
+            downloadBackupBtn: 'تنزيل نسخة JSON كاملة',
+            saveSnapshotBtn: 'حفظ لقطة سحابية',
+            restoreLabel: 'استعادة البيانات من ملف JSON:',
+            confirmRestoreBtn: 'تطبيق الاستعادة',
+            snapshotsListTitle: 'اللقطات السحابية المحفوظة',
+            noSnapshotsYet: 'لا توجد لقطات سحابية بعد.',
+            backupDoneToast: 'تم إنشاء النسخة الاحتياطية بنجاح!',
+            usersSub: 'إنشاء حسابات المشرفين المساعدين والمحررين مع صلاحيات مخصصة',
+            addStaffTitle: 'إضافة عضو / مشرف مساعد',
+            staffNamePlaceholder: 'الاسم الكامل...',
+            staffPassPlaceholder: 'كلمة المرور (4 أحرف على الأقل)',
+            addStaffBtn: 'إضافة مستخدم',
+            noStaffYet: 'لم تتم إضافة مستخدمين فرعيين بعد.',
+            noNotifications: 'لا توجد إشعارات أو تنبيهات جديدة حالياً.',
+            noPermissionMsg: 'ليس لدى دورك صلاحية الوصول إلى هذا القسم.',
+            readerCommentsTitle: 'تعليقات الزوار وآراؤهم',
+            commentAuthorPlaceholder: 'اسمك *',
+            commentTextPlaceholder: 'اكتب تعليقك أو سؤالك *',
+            postCommentBtn: 'إرسال التعليق',
+            commentPendingToast: 'تم استلام تعليقك وسيظهر بعد موافقة المشرف.',
+            commentPostedToast: 'تم نشر تعليقك بنجاح!'
           }
         },
         en: {
@@ -6961,6 +7292,111 @@
             pagesRestoredToast: 'Default pages restored.',
             allPagesShort: '📚 All Pages',
             allPagesWorkspaceDesc: 'Click any page tab above or in the sidebar to open and manage posts for that specific page.'
+          },
+          cms: {
+            groupCore: 'Core Dashboard',
+            groupJobs: 'Jobs & Directory',
+            groupContent: 'Content, Library & Media',
+            groupSystem: 'SEO, Settings & System',
+            navOverview: '📊 Dashboard Overview',
+            navCategories: '🏷️ Categories',
+            navMedia: '🖼️ Media Library',
+            navComments: '💬 Comments',
+            navSeo: '🔍 SEO Management',
+            navSettings: '⚙️ Website Settings',
+            navLanguages: '🌐 Languages & i18n',
+            navAnalytics: '📈 Live Analytics',
+            navSecurity: '🛡️ Security & Logs',
+            navBackup: '💾 Backup & Restore',
+            navUsers: '👤 Users & Roles',
+            navNotifications: '🔔 Notifications',
+            quickSearchPlaceholder: 'Quick search...',
+            addEduShortcut: '➕ New Post',
+            notifAria: 'Notifications',
+            switchDark: 'Enable Dark Mode',
+            switchLight: 'Enable Light Mode',
+            wpSuiteBadge: 'Modern WordPress-Grade CMS',
+            overviewWelcomeTitle: 'MadarisJob.com — Executive CMS Control Center',
+            overviewWelcomeSub: 'Manage jobs, digital library, media, SEO, settings, backups & live analytics in one workspace',
+            openLibraryBtn: 'Open Digital Library',
+            kpiComments: 'Comments',
+            kpiVisitors: 'Total Visits (Live)',
+            chart7DayTitle: '7-Day Visitor Activity',
+            viewFullAnalytics: 'View Full Analytics',
+            chartMixTitle: 'Portal Content Distribution',
+            quickDraftTitle: 'Quick Draft / Instant Post',
+            qdTitlePlaceholder: 'Post title...',
+            qdBodyPlaceholder: 'Write article, announcement, or guide text...',
+            saveDraftBtn: 'Save Draft',
+            publishNowBtn: 'Publish Now',
+            recentActivityTitle: 'Recent Admin Activity',
+            viewAllLogs: 'View All Logs',
+            noLogsYet: 'No activity logged yet.',
+            selectAll: 'Select All',
+            bulkActionPlaceholder: 'Bulk action...',
+            bulkApplyBtn: 'Apply',
+            categoriesSub: 'Organize all educational & content hub categories',
+            itemCountCol: 'Items',
+            mediaSub: 'All uploaded images, logos, PDFs, audio & CVs across the portal',
+            mediaFilter_all: 'All Media',
+            mediaFilter_image: 'Images',
+            mediaFilter_doc: 'PDF / Docs',
+            mediaFilter_av: 'Audio / Video',
+            copyLinkBtn: 'Copy URL',
+            commentsSub: 'Moderate visitor feedback, approve, hide Spam, or post official Admin replies',
+            commentStatus_all: 'All',
+            commentStatus_approved: 'Approved',
+            commentStatus_pending: 'Pending',
+            commentStatus_hidden: 'Hidden',
+            replyPlaceholder: 'Write admin reply...',
+            replyBtn: 'Post Reply',
+            approveBtn: 'Approve',
+            noCommentsYet: 'No comments submitted yet.',
+            seoSub: 'Manage meta title, description, keywords, robots & Open Graph tags live',
+            seoTitleLabel: 'SEO Meta Title',
+            seoRobotsLabel: 'Search Indexing (Robots)',
+            seoDescLabel: 'SEO Meta Description',
+            seoKeywordsLabel: 'Meta Keywords',
+            settingsSub: 'Configure announcement bar, maintenance mode, official desk email & theme preset',
+            settingEmailLabel: 'Official Contact Email',
+            settingThemeLabel: 'Portal Accent Theme',
+            settingAnnouncementToggle: 'Show announcement bar across website top',
+            settingAnnouncementPlaceholder: 'Enter public announcement text...',
+            settingMaintToggle: 'Enable Maintenance Mode (public hidden, Admins allowed)',
+            settingAllowJobs: 'Allow public job ad submissions',
+            settingAllowProfiles: 'Allow public teacher/imam profile submissions',
+            settingModComments: 'Require admin approval before publishing comments',
+            languagesSub: 'Control default language & cached automatic translations',
+            defaultLangLabel: 'Default Portal Language',
+            cachedTranslationsLabel: 'Cached Auto-Translated Phrases',
+            clearTxCacheBtn: 'Clear Translation Cache',
+            securitySub: 'Password security, HTTPS/RLS status & live admin audit log',
+            clearAuditBtn: 'Clear Logs',
+            actorCol: 'Actor / Role',
+            actionCol: 'Action',
+            detailCol: 'Details',
+            backupSub: 'Export full portal JSON backup, save cloud snapshots, or restore from JSON',
+            downloadBackupBtn: 'Download Full JSON Backup',
+            saveSnapshotBtn: 'Save Cloud Snapshot',
+            restoreLabel: 'Restore portal collections from JSON backup file:',
+            confirmRestoreBtn: 'Apply Restore',
+            snapshotsListTitle: 'Saved Cloud Snapshots',
+            noSnapshotsYet: 'No cloud snapshots saved yet.',
+            backupDoneToast: 'Backup exported successfully!',
+            usersSub: 'Create staff/moderator/editor sub-admin accounts with granular role permissions',
+            addStaffTitle: 'Add Staff / Sub-Admin Account',
+            staffNamePlaceholder: 'Full name...',
+            staffPassPlaceholder: 'Passcode (min 4 chars)',
+            addStaffBtn: 'Create Account',
+            noStaffYet: 'No sub-admin accounts created yet (Super Admin active).',
+            noNotifications: 'No new alerts or pending notifications.',
+            noPermissionMsg: 'Your assigned role does not have permission to access this module.',
+            readerCommentsTitle: 'Visitor Comments & Questions',
+            commentAuthorPlaceholder: 'Your Name *',
+            commentTextPlaceholder: 'Write your comment or question *',
+            postCommentBtn: 'Post Comment',
+            commentPendingToast: 'Comment received and awaiting admin approval.',
+            commentPostedToast: 'Comment published successfully!'
           }
         },
         hi: {
@@ -7634,6 +8070,111 @@
             pagesRestoredToast: 'मूल पृष्ठ बहाल कर दिए गए।',
             allPagesShort: '📚 सभी पृष्ठ',
             allPagesWorkspaceDesc: 'किसी विशेष पृष्ठ को खोलने और उसमें पोस्ट करने के लिए ऊपर या साइडबार से उस पृष्ठ पर क्लिक करें।'
+          },
+          cms: {
+            groupCore: 'मुख्य डैशबोर्ड',
+            groupJobs: 'नौकरियाँ व प्रोफ़ाइल',
+            groupContent: 'सामग्री, पुस्तकालय व मीडिया',
+            groupSystem: 'SEO, सेटिंग्स व सुरक्षा',
+            navOverview: '📊 डैशबोर्ड ओवरव्यू',
+            navCategories: '🏷️ श्रेणियाँ',
+            navMedia: '🖼️ मीडिया लाइब्रेरी',
+            navComments: '💬 टिप्पणियाँ',
+            navSeo: '🔍 SEO प्रबंधन',
+            navSettings: '⚙️ वेबसाइट सेटिंग्स',
+            navLanguages: '🌐 भाषाएँ व अनुवाद',
+            navAnalytics: '📈 लाइव एनालिटिक्स',
+            navSecurity: '🛡️ सुरक्षा व लॉग्स',
+            navBackup: '💾 बैकअप व रीस्टोर',
+            navUsers: '👤 उपयोगकर्ता व भूमिकाएँ',
+            navNotifications: '🔔 सूचनाएँ',
+            quickSearchPlaceholder: 'त्वरित खोज...',
+            addEduShortcut: '➕ नई पोस्ट',
+            notifAria: 'सूचनाएँ',
+            switchDark: 'डार्क मोड चालू करें',
+            switchLight: 'लाइट मोड चालू करें',
+            wpSuiteBadge: 'मॉडर्न वर्डप्रेस-स्तरीय CMS',
+            overviewWelcomeTitle: 'MadarisJob.com — कार्यकारी एडमिन नियंत्रण केंद्र',
+            overviewWelcomeSub: 'नौकरियाँ, डिजिटल पुस्तकालय, मीडिया, SEO, बैकअप और लाइव एनालिटिक्स एक स्थान पर',
+            openLibraryBtn: 'डिजिटल पुस्तकालय खोलें',
+            kpiComments: 'टिप्पणियाँ',
+            kpiVisitors: 'कुल विज़िट (लाइव)',
+            chart7DayTitle: 'पिछले 7 दिनों की विज़िटर गतिविधि',
+            viewFullAnalytics: 'पूर्ण एनालिटिक्स देखें',
+            chartMixTitle: 'पोर्टल सामग्री वितरण',
+            quickDraftTitle: 'त्वरित ड्राफ़्ट / तुरंत पोस्ट',
+            qdTitlePlaceholder: 'शीर्षक लिखें...',
+            qdBodyPlaceholder: 'लेख, सूचना या मार्गदर्शन लिखें...',
+            saveDraftBtn: 'ड्राफ़्ट सहेजें',
+            publishNowBtn: 'तुरंत प्रकाशित करें',
+            recentActivityTitle: 'हाल की एडमिन गतिविधियाँ',
+            viewAllLogs: 'सभी लॉग देखें',
+            noLogsYet: 'अभी तक कोई गतिविधि दर्ज नहीं हुई।',
+            selectAll: 'सभी चुनें',
+            bulkActionPlaceholder: 'बल्क क्रिया चुनें...',
+            bulkApplyBtn: 'लागू करें',
+            categoriesSub: 'शैक्षणिक केंद्र की सभी विषय श्रेणियाँ प्रबंधित करें',
+            itemCountCol: 'सामग्री संख्या',
+            mediaSub: 'पोर्टल पर अपलोड सभी छवियाँ, लोगो, PDF, ऑडियो व CV फ़ाइलें',
+            mediaFilter_all: 'सभी फ़ाइलें',
+            mediaFilter_image: 'छवियाँ',
+            mediaFilter_doc: 'PDF / दस्तावेज़',
+            mediaFilter_av: 'ऑडियो / वीडियो',
+            copyLinkBtn: 'लिंक कॉपी',
+            commentsSub: 'विज़िटर टिप्पणियों की समीक्षा, स्वीकृति या उत्तर दें',
+            commentStatus_all: 'सभी',
+            commentStatus_approved: 'स्वीकृत',
+            commentStatus_pending: 'लंबित',
+            commentStatus_hidden: 'छिपी हुई',
+            replyPlaceholder: 'एडमिन उत्तर लिखें...',
+            replyBtn: 'उत्तर पोस्ट करें',
+            approveBtn: 'स्वीकृत करें',
+            noCommentsYet: 'अभी तक कोई टिप्पणी नहीं है।',
+            seoSub: 'खोज इंजन के लिए मेटा शीर्षक, विवरण और Open Graph टैग नियंत्रित करें',
+            seoTitleLabel: 'SEO मेटा शीर्षक',
+            seoRobotsLabel: 'सर्च इंडेक्सिंग (Robots)',
+            seoDescLabel: 'SEO मेटा विवरण',
+            seoKeywordsLabel: 'मुख्य कीवर्ड्स',
+            settingsSub: 'घोषणा पट्टी, मेंटेनेंस मोड, संपर्क ईमेल और रंग थीम बदलें',
+            settingEmailLabel: 'आधिकारिक संपर्क ईमेल',
+            settingThemeLabel: 'पोर्टल रंग थीम',
+            settingAnnouncementToggle: 'वेबसाइट के शीर्ष पर घोषणा पट्टी दिखाएँ',
+            settingAnnouncementPlaceholder: 'सार्वजनिक घोषणा संदेश लिखें...',
+            settingMaintToggle: 'मेंटेनेंस मोड चालू करें (केवल एडमिन देख सकेंगे)',
+            settingAllowJobs: 'सार्वजनिक नौकरी पोस्टिंग की अनुमति दें',
+            settingAllowProfiles: 'सार्वजनिक शिक्षक/इमाम प्रोफ़ाइल की अनुमति दें',
+            settingModComments: 'टिप्पणी प्रकाशन से पहले एडमिन की स्वीकृति आवश्यक हो',
+            languagesSub: 'डिफ़ॉल्ट भाषा व स्वचालित अनुवाद कैश प्रबंधित करें',
+            defaultLangLabel: 'मुख्य (Default) भाषा',
+            cachedTranslationsLabel: 'सहेजे गए स्वचालित अनुवाद',
+            clearTxCacheBtn: 'अनुवाद कैश साफ़ करें',
+            securitySub: 'पासवर्ड सुरक्षा, HTTPS/RLS स्थिति और एडमिन ऑडिट लॉग',
+            clearAuditBtn: 'लॉग साफ़ करें',
+            actorCol: 'उपयोगकर्ता / भूमिका',
+            actionCol: 'क्रिया',
+            detailCol: 'विवरण',
+            backupSub: 'पूर्ण वेबसाइट डेटा JSON में डाउनलोड करें या क्लाउड स्नैपशॉट सहेजें',
+            downloadBackupBtn: 'पूर्ण JSON बैकअप डाउनलोड करें',
+            saveSnapshotBtn: 'क्लाउड स्नैपशॉट सहेजें',
+            restoreLabel: 'JSON बैकअप फ़ाइल से डेटा पुनर्स्थापित करें:',
+            confirmRestoreBtn: 'रीस्टोर लागू करें',
+            snapshotsListTitle: 'सहेजे गए क्लाउड स्नैपशॉट',
+            noSnapshotsYet: 'अभी कोई क्लाउड स्नैपशॉट नहीं है।',
+            backupDoneToast: 'बैकअप सफलतापूर्वक तैयार हो गया!',
+            usersSub: 'विस्तृत अनुमतियों के साथ स्टाफ़/मॉडरेटर/एडिटर खाते बनाएँ',
+            addStaffTitle: 'नया स्टाफ़ / उप-एडमिन जोड़ें',
+            staffNamePlaceholder: 'पूरा नाम...',
+            staffPassPlaceholder: 'पासकोड (कम से कम 4 अक्षर)',
+            addStaffBtn: 'खाता बनाएँ',
+            noStaffYet: 'अभी कोई उप-एडमिन खाता नहीं बनाया गया।',
+            noNotifications: 'कोई नई सूचना या लंबित अलर्ट नहीं है।',
+            noPermissionMsg: 'आपकी भूमिका को इस अनुभाग की अनुमति नहीं है।',
+            readerCommentsTitle: 'पाठक टिप्पणियाँ व प्रश्न',
+            commentAuthorPlaceholder: 'आपका नाम *',
+            commentTextPlaceholder: 'अपनी टिप्पणी या प्रश्न लिखें *',
+            postCommentBtn: 'टिप्पणी भेजें',
+            commentPendingToast: 'आपकी टिप्पणी प्राप्त हुई और एडमिन स्वीकृति के बाद दिखेगी।',
+            commentPostedToast: 'आपकी टिप्पणी सफलतापूर्वक प्रकाशित हो गई!'
           }
         }
       };
@@ -9766,7 +10307,7 @@
         jobFilters: { query: '', department: 'سبھی', position: 'all', qualification: 'all', facility: 'all' },
         teacherFilters: { query: '', position: 'all', qualification: 'all', minExperience: 0 },
         mosqueFilters: { query: '', category: 'all', view: 'both' },
-        adminFilters: { section: 'all', query: '', status: 'all' }
+        adminFilters: { section: 'overview', query: '', status: 'all' }
       };
 
       function loadAdminSession() {
@@ -11955,6 +12496,9 @@
             </button>
           `;
         }).join('');
+        if (window.MadarisAdminCMS && typeof window.MadarisAdminCMS.onJobsTableRendered === 'function') {
+          window.MadarisAdminCMS.onJobsTableRendered();
+        }
       }
 
       function renderJobs() {
@@ -12563,6 +13107,9 @@
         if (window.MadarisEduHub && typeof window.MadarisEduHub.onAdminSectionChanged === 'function') {
           window.MadarisEduHub.onAdminSectionChanged(state.adminFilters.section);
         }
+        if (window.MadarisAdminCMS && typeof window.MadarisAdminCMS.onAdminSectionChanged === 'function') {
+          window.MadarisAdminCMS.onAdminSectionChanged(state.adminFilters.section);
+        }
 
         const q = state.adminFilters.query.trim().toLowerCase();
         const section = state.adminFilters.section;
@@ -12646,6 +13193,9 @@
             </tr>
           `;
         }).join('');
+        if (window.MadarisAdminCMS && typeof window.MadarisAdminCMS.onJobsTableRendered === 'function') {
+          window.MadarisAdminCMS.onJobsTableRendered();
+        }
       }
 
       /* ======================================================================
@@ -12772,6 +13322,9 @@
         }
         if (window.MadarisEduHub && typeof window.MadarisEduHub.onLanguageChanged === 'function') {
           window.MadarisEduHub.onLanguageChanged();
+        }
+        if (window.MadarisAdminCMS && typeof window.MadarisAdminCMS.onLanguageChanged === 'function') {
+          window.MadarisAdminCMS.onLanguageChanged();
         }
       }
 
@@ -13772,10 +14325,16 @@
         dom.adminLoginForm.addEventListener('submit', (e) => {
           e.preventDefault();
           const pass = dom.adminPasswordInput.value || '';
-          if (pass !== getStoredAdminPassword()) {
+          const isMainPass = pass === getStoredAdminPassword();
+          const isStaffPass = !isMainPass && Boolean(window.MadarisAdminCMS && typeof window.MadarisAdminCMS.verifyStaffPasscode === 'function' && window.MadarisAdminCMS.verifyStaffPasscode(pass));
+          if (!isMainPass && !isStaffPass) {
             setFieldError(dom.adminPasswordInput, t('validation.adminLoginWrong'));
             dom.adminPasswordInput.focus();
             return;
+          }
+          if (isMainPass && window.MadarisAdminCMS && typeof window.MadarisAdminCMS.clearSessionRole === 'function') {
+            window.MadarisAdminCMS.clearSessionRole();
+            window.MadarisAdminCMS.logEvent('Super Admin Login');
           }
           setFieldError(dom.adminPasswordInput, '');
           dom.adminLoginForm.reset();
@@ -13783,6 +14342,7 @@
           setAdminSession(true);
           dom.adminLoginDialog.close('authenticated');
           if (dom.adminPasswordSuccessBanner) dom.adminPasswordSuccessBanner.hidden = true;
+          state.adminFilters.section = 'overview';
           renderAllViews();
           renderAdminDashboard();
           dom.adminDashboardDialog.showModal();
@@ -14012,6 +14572,9 @@
         }
 
         const handleAdminLogout = () => {
+          if (window.MadarisAdminCMS && typeof window.MadarisAdminCMS.clearSessionRole === 'function') {
+            window.MadarisAdminCMS.clearSessionRole();
+          }
           setAdminSession(false);
           if (dom.adminDashboardDialog.open) dom.adminDashboardDialog.close('logout');
           renderAllViews();
@@ -14101,6 +14664,47 @@
         translateLongText: (text, lang) => translateLongText(text, lang || getActiveLang())
       };
 
+      window.MadarisAdminBridge = {
+        getPortalData: () => ({ listings: state.listings || [], profiles: state.profiles || [] }),
+        setAdminSection: (sec) => {
+          state.adminFilters.section = sec || 'overview';
+          renderAdminDashboard();
+        },
+        applySubmissionSettings: (s) => {
+          const pj = document.getElementById('open-post-job-btn');
+          const pjMob = document.getElementById('mobile-post-job-btn');
+          const pt = document.getElementById('open-register-teacher-btn');
+          const ptMob = document.getElementById('mobile-register-teacher-btn');
+          const allowJobs = s.allowNewJobs !== false;
+          const allowProf = s.allowNewProfiles !== false;
+          if (pj) pj.hidden = !allowJobs;
+          if (pjMob) pjMob.hidden = !allowJobs;
+          if (pt) pt.hidden = !allowProf;
+          if (ptMob) ptMob.hidden = !allowProf;
+        },
+        runBulkRecordAction: async (action, keys) => {
+          for (const key of keys) {
+            const [table, id] = String(key).split('::');
+            if (!table || !id) continue;
+            if (action === 'activate' || action === 'close') {
+              const updated = await dbUpdateStatus(table, id, action === 'activate' ? 'active' : 'fulfilled');
+              if (table === 'listings') state.listings = updated;
+              else state.profiles = updated;
+            } else if (action === 'renew') {
+              const updated = await dbUpdateStatus(table, id, 'active', { created_at: new Date().toISOString() });
+              if (table === 'listings') state.listings = updated;
+              else state.profiles = updated;
+            } else if (action === 'delete') {
+              const updated = await dbDelete(table, id);
+              if (table === 'listings') state.listings = updated;
+              else state.profiles = updated;
+            }
+          }
+          renderAllViews();
+          renderAdminDashboard();
+        }
+      };
+
       document.addEventListener('DOMContentLoaded', initApp);
     })();
   </script>
@@ -14110,6 +14714,7 @@
   <script src="js/portal-analytics.js?v=20261206_visitors_v3"></script>
   <script src="js/visitor-analytics.js?v=20261206_visitors_v3"></script>
   <script src="js/edu-hub.js?v=20261207_edu_v5"></script>
+  <script src="js/admin-pro-cms.js?v=20261207_cms_v1"></script>
   <script>
   /* Live Visitor Tracker admin stats backed by Supabase `site_collections.visitorAnalytics`. */
   (function () {

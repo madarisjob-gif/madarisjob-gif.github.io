@@ -2810,13 +2810,16 @@
       const jobsPane = document.getElementById('admin-jobs-workspace');
       const eduPane = document.getElementById('admin-edu-cms-pane');
       const showEdu = section === 'edu_cms' && isAdmin();
-      if (jobsPane) jobsPane.hidden = showEdu;
+      if (showEdu && jobsPane) jobsPane.hidden = true;
       if (eduPane) eduPane.hidden = !showEdu;
       renderEduAdminSidebarPages(showEdu);
       if (showEdu) renderEduAdminPane();
     },
     selectAdminPage: function (pageId) {
       eduState.adminFilters.pageId = pageId || 'all';
+    },
+    getActiveReaderItemId: function () {
+      return eduState.activeReaderItemId || '';
     },
     openPage: openEduPage,
     refreshFromCloud: syncEduFromCloud
