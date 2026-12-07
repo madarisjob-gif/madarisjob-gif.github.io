@@ -2055,21 +2055,56 @@
           <p id="job-whatsapp-error" class="text-xs font-semibold text-red-600 mt-0.5 min-h-[1rem]"></p>
         </div>
 
-        <div>
+        <div class="sm:col-span-2">
           <label for="job-location" class="block text-sm font-bold text-slate-800 mb-1">
             <span data-i18n="jobForm.locationLabel">ضلع و مقام (مع ریاست)</span> <span class="text-red-600" aria-hidden="true">*</span>
           </label>
-          <input
-            type="text"
-            id="job-location"
-            name="location"
-            required
-            minlength="3"
-            aria-describedby="job-location-error"
-            placeholder="مثلاً: دیوبند، سہارنپور (یوپی)"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-emerald-700"
-          >
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2">
+            <select
+              id="job-city-preset"
+              aria-label="ملک کے مشہور شہر منتخب کریں"
+              class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50/60 focus:border-emerald-700 text-xs font-semibold text-emerald-950"
+            ></select>
+            <input
+              type="text"
+              id="job-location"
+              name="location"
+              required
+              minlength="3"
+              aria-describedby="job-location-error"
+              placeholder="مثلاً: دیوبند، سہارنپور (یوپی)"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white focus:border-emerald-700"
+            >
+          </div>
+          <div id="job-city-pills" class="flex flex-wrap gap-1.5 mb-1" aria-label="مشہور شہروں کا فوری انتخاب"></div>
           <p id="job-location-error" class="text-xs font-semibold text-red-600 mt-1 min-h-[1rem]"></p>
+        </div>
+
+        <div class="sm:col-span-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2">
+          <label for="job-candidate-origin" class="block text-sm font-bold text-slate-800">
+            <span data-i18n="jobForm.candidateOriginLabel">استاد کہاں کا چاہیے؟ / ترجیحی علاقہ (اختیاری)</span>
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <select
+              id="job-candidate-country"
+              aria-label="ترجیحی ملک"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-emerald-700 text-xs font-semibold"
+            ></select>
+            <select
+              id="job-candidate-city-preset"
+              aria-label="ترجیحی ملک کے مشہور شہر"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-emerald-700 text-xs font-semibold"
+            ></select>
+            <input
+              type="text"
+              id="job-candidate-origin"
+              name="candidateOrigin"
+              data-i18n-placeholder="jobForm.candidateOriginPlaceholder"
+              placeholder="مثلاً: دیوبند، سہارنپور یا مقامی (اختیاری)"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-emerald-700 text-xs"
+            >
+          </div>
+          <span data-i18n="jobForm.candidateOriginHint" class="block text-[11px] text-slate-500">اگر آپ کسی خاص شہر یا علاقے کا استاد / امام چاہتے ہیں تو اوپر سے ملک و شہر منتخب کریں یا خود لکھیں</span>
         </div>
 
         <div>
@@ -2588,6 +2623,11 @@
           <label for="teacher-city" class="block text-sm font-bold text-slate-800 mb-1">
             <span data-i18n="teacherForm.cityLabel">موجودہ رہائش / ضلع</span> <span class="text-red-600" aria-hidden="true">*</span>
           </label>
+          <select
+            id="teacher-city-preset"
+            aria-label="ملک کے مشہور شہر منتخب کریں"
+            class="w-full px-3 py-2 mb-1.5 rounded-xl border border-emerald-300 bg-emerald-50/60 focus:border-emerald-700 text-xs font-semibold text-emerald-950"
+          ></select>
           <input
             type="text"
             id="teacher-city"
@@ -2615,10 +2655,29 @@
           >
         </div>
 
-        <div class="sm:col-span-2">
-          <label id="teacher-preferred-location-label" for="imam-preferred-location" class="block text-sm font-bold text-slate-800 mb-1">
-            <span data-i18n="teacherForm.preferredLocationSharedLabel">ترجیحی مقامِ ملازمت / شہر (اختیاری)</span>
+        <div class="sm:col-span-2 rounded-xl border border-emerald-200/80 bg-emerald-50/40 p-3 space-y-2">
+          <label id="teacher-preferred-location-label" for="imam-preferred-location" class="block text-sm font-bold text-slate-800">
+            <span data-i18n="teacherForm.preferredLocationSharedLabel">جگہ کہاں کی چاہیے؟ / ترجیحی مقامِ ملازمت (اختیاری)</span>
           </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <select
+              id="teacher-pref-country"
+              aria-label="ترجیحی ملک منتخب کریں"
+              class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white focus:border-emerald-700 text-xs font-semibold"
+            ></select>
+            <select
+              id="teacher-pref-city-preset"
+              aria-label="ترجیحی ملک کے مشہور شہر منتخب کریں"
+              class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white focus:border-emerald-700 text-xs font-semibold"
+            ></select>
+          </div>
+          <div id="teacher-pref-city-pills" class="flex flex-wrap gap-1.5" aria-label="مشہور شہر و علاقے"></div>
+          <div id="teacher-pref-area-chips" class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="font-bold text-slate-600" data-i18n="teacherForm.areaQuickTitle">علاقہ منتخب کریں:</span>
+            <button type="button" data-area-chip="urban" data-i18n="teacherForm.areaUrban" class="px-2.5 py-1 rounded-full bg-white border border-emerald-300 hover:bg-emerald-100 text-emerald-900 font-bold transition">شہری علاقہ</button>
+            <button type="button" data-area-chip="rural" data-i18n="teacherForm.areaRural" class="px-2.5 py-1 rounded-full bg-white border border-emerald-300 hover:bg-emerald-100 text-emerald-900 font-bold transition">دیہی / قصبہ</button>
+            <button type="button" data-area-chip="nearHome" data-i18n="teacherForm.areaNearHome" class="px-2.5 py-1 rounded-full bg-white border border-emerald-300 hover:bg-emerald-100 text-emerald-900 font-bold transition">گھر کے قریب علاقہ</button>
+          </div>
           <input
             type="text"
             id="imam-preferred-location"
@@ -2629,6 +2688,7 @@
             placeholder="مثلاً: اتر پردیش، دہلی، بہار یا مہاراشٹر (شہری/دیہی)"
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-emerald-700"
           >
+          <span data-i18n="teacherForm.preferredLocationHint" class="block text-[11px] text-slate-600">اوپر سے ملک اور مشہور شہر چنیں یا اپنے گھر کے قریبی علاقے / محلے کا نام خود لکھیں</span>
           <p id="imam-preferred-location-error" class="text-xs font-semibold text-red-600 mt-1 min-h-[1rem]"></p>
         </div>
 
@@ -3855,6 +3915,87 @@
         }
       ];
 
+      const COUNTRY_CITIES_BY_CODE = {
+        IN: {
+          ur: ['دیوبند / سہارنپور (یوپی)', 'لکھنؤ (یوپی)', 'مرادآباد / رامپور (یوپی)', 'دہلی / این سی آر', 'پٹنہ / دربھنگہ (بہار)', 'ارریہ / کشن گنج (بہار)', 'کلکتہ / مالدہ (بنگال)', 'ممبئی / پونے (مہاراشٹر)', 'حیدرآباد (تلنگانہ)', 'احمدآباد / سورت (گجرات)', 'بنگلورو (کرناٹک)', 'بھوپال / اندور (ایم پی)', 'رانچی (جھارکھنڈ)', 'میوات / جے پور (راجستھان)', 'چنئی (تمل ناڈو)', 'گوہاٹی / ہجائی (آسام)'],
+          ar: ['ديوبند / سهارنبور (أوتار براديش)', 'لكناو (أوتار براديش)', 'مراد آباد / رامبور', 'دلهي', 'باتنا / داربهانغا (بيهار)', 'كولكاتا / مالدا (البنغال)', 'مومباي / بونه (ماهاراشترا)', 'حيدر آباد', 'أحمد آباد / سورت (غوجارات)', 'بنغالور', 'بوبال / إندور', 'رانشي (جارخاند)', 'جايبور / ميوات', 'تشيناي', 'غواهاتي (آسام)'],
+          en: ['Deoband / Saharanpur (UP)', 'Lucknow (UP)', 'Moradabad / Rampur (UP)', 'Delhi / NCR', 'Patna / Darbhanga (Bihar)', 'Araria / Kishanganj (Bihar)', 'Kolkata / Malda (Bengal)', 'Mumbai / Pune (Maharashtra)', 'Hyderabad (Telangana)', 'Ahmedabad / Surat (Gujarat)', 'Bengaluru (Karnataka)', 'Bhopal / Indore (MP)', 'Ranchi (Jharkhand)', 'Jaipur / Mewat (Rajasthan)', 'Chennai (Tamil Nadu)', 'Guwahati / Hojai (Assam)'],
+          hi: ['देवबंद / सहारनपुर (यूपी)', 'लखनऊ (यूपी)', 'मुरादाबाद / रामपुर (यूपी)', 'दिल्ली / NCR', 'पटना / दरभंगा (बिहार)', 'अररिया / किशनगंज (बिहार)', 'कोलकाता / मालदा (बंगाल)', 'मुंबई / पुणे (महाराष्ट्र)', 'हैदराबाद (तेलंगाना)', 'अहमदाबाद / सूरत (गुजरात)', 'बेंगलुरु (कर्नाटक)', 'भोपाल / इंदौर (म.प्र.)', 'रांची (झारखंड)', 'जयपुर / मेवात (राजस्थान)', 'चेन्नई (तमिलनाडु)', 'गुवाहाटी / होजाई (असम)']
+        },
+        NP: {
+          ur: ['کاٹھمنڈو (باگمتی)', 'جنک پور / دھنوشا', 'روتاہٹ / گور', 'برسا / بیرگنج', 'سنسری / برات نگر', 'کپیل وستو / بھیرہوا', 'نیپال گنج / بانکے', 'بارا / کلیا', 'سرلاہی / ملنگوا', 'مہوتری / جلیشور', 'سیراہا / لاہان', 'سفتری / راج براج', 'جھاپا / مورنگ'],
+          ar: ['كاتماندو', 'جاناكبور / دهانوشا', 'روتاهات / غور', 'بيرغانج / بارسا', 'بيراتناغار / سونساري', 'كابيلافاستو / بهايراهاوا', 'نيبالغانج / بانكي', 'بارا / كالايا', 'سارلاهي', 'ماهوتاري', 'سيراها', 'سابتاري', 'جهابا'],
+          en: ['Kathmandu (Bagmati)', 'Janakpur / Dhanusha', 'Rautahat / Gaur', 'Birgunj / Parsa', 'Biratnagar / Sunsari', 'Kapilvastu / Bhairahawa', 'Nepalgunj / Banke', 'Bara / Kalaiya', 'Sarlahi / Malangwa', 'Mahottari / Jaleshwar', 'Siraha / Lahan', 'Saptari / Rajbiraj', 'Jhapa / Morang'],
+          hi: ['काठमांडू (बागमती)', 'जनकपुर / धनुषा', 'रौतहट / गौर', 'बीरगंज / परसा', 'बिराटनगर / सुनसरी', 'कपिलवस्तु / भैरहवा', 'नेपालगंज / बांके', 'बारा / कलैया', 'सर्लाही / मलंगवा', 'महोत्तरी / जलेश्वर', 'सिराहा / लाहान', 'सप्तरी / राजविराज', 'झापा / मोरंग']
+        },
+        SA: {
+          ur: ['مکہ مکرمہ', 'مدینہ منورہ', 'الریاض', 'جدہ', 'الدمام / الخبر', 'الطائف', 'ابہا / خمیس مشیط', 'بریدہ / القصیم', 'تبوک', 'نجران'],
+          ar: ['مكة المكرمة', 'المدينة المنورة', 'الرياض', 'جدة', 'الدمام / الخبر', 'الطائف', 'أبها / خميس مشيط', 'بريدة / القصيم', 'تبوك', 'نجران'],
+          en: ['Makkah', 'Madinah', 'Riyadh', 'Jeddah', 'Dammam / Khobar', 'Taif', 'Abha / Khamis Mushait', 'Buraydah / Al-Qassim', 'Tabuk', 'Najran'],
+          hi: ['मक्का मुकर्रमा', 'मदीना मुनव्वरा', 'रियाद', 'जेद्दाह', 'दम्माम / खोबर', 'ताइफ़', 'अभा', 'क़सीम', 'तबूक', 'नजरान']
+        },
+        AE: {
+          ur: ['دبئی', 'ابوظہبی', 'شارجہ', 'عجمان', 'العین', 'راس الخیمہ', 'فجیرہ'],
+          ar: ['دبي', 'أبوظبي', 'الشارقة', 'عجمان', 'العين', 'رأس الخيمة', 'الفجيرة'],
+          en: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Al Ain', 'Ras Al Khaimah', 'Fujairah'],
+          hi: ['दुबई', 'अबू धाबी', 'शारजाह', 'अजमान', 'अल ऐन', 'रास अल खैमाह', 'फुजैराह']
+        },
+        PK: {
+          ur: ['لاہور', 'کراچی', 'اسلام آباد / راولپنڈی', 'ملتان', 'فیصل آباد', 'پشاور', 'کوئٹہ', 'بہاولپور', 'گوجرانوالہ', 'سیالکوٹ', 'حیدرآباد (سندھ)', 'سکھر'],
+          ar: ['لاهور', 'كراتشي', 'إسلام آباد / روالبندي', 'ملتان', 'فيصل آباد', 'بيشاور', 'كويتا', 'بهاولبور', 'غوجرانوالا', 'سيالكوت', 'حيدر آباد'],
+          en: ['Lahore', 'Karachi', 'Islamabad / Rawalpindi', 'Multan', 'Faisalabad', 'Peshawar', 'Quetta', 'Bahawalpur', 'Gujranwala', 'Sialkot', 'Hyderabad (Sindh)', 'Sukkur'],
+          hi: ['लाहौर', 'कराची', 'इस्लामाबाद / रावलपिंडी', 'मुल्तान', 'फ़ैसलाबाद', 'पेशावर', 'क्वेटा', 'बहावलपुर', 'गुजरांवाला', 'सियालकोट', 'हैदराबाद']
+        },
+        GB: {
+          ur: ['لندن', 'برمنگھم', 'بریڈفورڈ', 'مانچسٹر', 'لیسٹر', 'بلیک برن', 'ڈیوزبری / بیٹلی', 'بولٹن', 'گلاسگو'],
+          ar: ['لندن', 'برمنغهام', 'برادفورد', 'مانشستر', 'ليستر', 'بلاكبيرن', 'ديوسبوري', 'بولتون', 'غلاسكو'],
+          en: ['London', 'Birmingham', 'Bradford', 'Manchester', 'Leicester', 'Blackburn', 'Dewsbury / Batley', 'Bolton', 'Glasgow'],
+          hi: ['लंदन', 'बर्मिंघम', 'ब्रैडफोर्ड', 'मैनचेस्टर', 'लीसेस्टर', 'ब्लैकबर्न', 'ड्यूज़बरी', 'बोल्टन', 'ग्लासगो']
+        },
+        QA: {
+          ur: ['دوحہ', 'الوکرہ', 'الریان', 'الخور', 'ام صلال'],
+          ar: ['الدوحة', 'الوكرة', 'الريان', 'الخور', 'أم صلال'],
+          en: ['Doha', 'Al Wakrah', 'Al Rayyan', 'Al Khor', 'Umm Salal'],
+          hi: ['दोहा', 'अल वकराह', 'अल रय्यान', 'अल खोर', 'उम्म सलाल']
+        },
+        KW: {
+          ur: ['کویت سٹی', 'حولی', 'الفروانیہ', 'الاحمدی', 'الجہراء'],
+          ar: ['مدينة الكويت', 'حولي', 'الفروانية', 'الأحمدي', 'الجهراء'],
+          en: ['Kuwait City', 'Hawalli', 'Farwaniya', 'Ahmadi', 'Jahra'],
+          hi: ['कुवैत सिटी', 'हवल्ली', 'फ़रवानिया', 'अहमदी', 'जहरा']
+        },
+        OM: {
+          ur: ['مسقط', 'صلالہ', 'صحار', 'نزوی', 'صور'],
+          ar: ['مسقط', 'صلالة', 'صحار', 'نزوى', 'صور'],
+          en: ['Muscat', 'Salalah', 'Sohar', 'Nizwa', 'Sur'],
+          hi: ['मस्कट', 'सलालाह', 'सोहार', 'निज़वा', 'सूर']
+        },
+        BD: {
+          ur: ['ڈھاکہ', 'چٹاگانگ (چٹوگرام)', 'سلہٹ', 'کومیلا', 'راجشاہی', 'کھلنا', 'بگوڑہ', 'میمن سنگھ'],
+          ar: ['دكا', 'شيتاغونغ', 'سيلهيت', 'كوميلا', 'راجشاهي', 'خولنا', 'بوغرا', 'ميمينسينغ'],
+          en: ['Dhaka', 'Chattogram', 'Sylhet', 'Cumilla', 'Rajshahi', 'Khulna', 'Bogura', 'Mymensingh'],
+          hi: ['ढाका', 'चटगाँव', 'सिलहट', 'कोमिल्ला', 'राजशाही', 'खुलना', 'बोगरा', 'मैमनसिंह']
+        },
+        US: {
+          ur: ['شکاگو', 'نیویارک / نیوجرسی', 'ڈیلس / ہیوسٹن (ٹیکساس)', 'ڈیٹرائٹ (مشی گن)', 'لوس اینجلس / کیلیفورنیا', 'اٹلانٹا', 'واشنگٹن ڈی سی'],
+          ar: ['شيكاغو', 'نيويورك / نيوجيرسي', 'دالاس / هيوستن', 'ديترويت', 'لوس أنجلوس / كاليفورنيا', 'أتلانتا', 'واشنطن'],
+          en: ['Chicago', 'New York / New Jersey', 'Dallas / Houston (TX)', 'Detroit (MI)', 'Los Angeles / Bay Area (CA)', 'Atlanta (GA)', 'Washington DC / VA'],
+          hi: ['शिकागो', 'न्यूयॉर्क / न्यू जर्सी', 'डैलस / ह्यूस्टन', 'डेट्रॉइट', 'लॉस एंजिल्स', 'अटलांटा', 'वाशिंगटन डीसी']
+        },
+        CA: {
+          ur: ['ٹورنٹو', 'مسی ساگا / برامپٹن', 'اوٹاوا', 'مانٹریال', 'کیلگری', 'ایڈمونٹن', 'وینکوور'],
+          ar: ['تورونتو', 'ميسيساغا', 'أوتاوا', 'مونتريال', 'كالغاري', 'إدمونتون', 'فانكوفر'],
+          en: ['Toronto', 'Mississauga / Brampton', 'Ottawa', 'Montreal', 'Calgary', 'Edmonton', 'Vancouver'],
+          hi: ['टोरंटो', 'मिसिसॉगा', 'ओटावा', 'मॉन्ट्रियल', 'कैलगरी', 'एडमंटन', 'वैंकूवर']
+        },
+        ZA: {
+          ur: ['جوہانسبرگ / لینیشیا', 'ڈربن', 'کیپ ٹاؤن', 'پریٹوریا', 'پورٹ الزبتھ'],
+          ar: ['جوهانسبرغ / ليناسيا', 'ديربان', 'كيب تاون', 'بريتوريا', 'بورت إليزابيث'],
+          en: ['Johannesburg / Lenasia', 'Durban', 'Cape Town', 'Pretoria', 'Gqeberha (PE)'],
+          hi: ['जोहान्सबर्ग / लेनासिया', 'डरबन', 'केप टाउन', 'प्रिटोरिया', 'पोर्ट एलिजाबेथ']
+        }
+      };
+
       const BASE_CURRENCIES = [
         { code: 'NPR', prefix: 'NPR ', labelUr: 'نیپالی روپیہ (NPR)', labelAr: 'روبية نيبالية (NPR)', labelEn: 'Nepalese Rupee (NPR)' },
         { code: 'INR', prefix: '₹', labelUr: 'بھارتی روپیہ (₹ INR)', labelAr: 'روبية هندية (₹ INR)', labelEn: 'Indian Rupee (₹ INR)' },
@@ -4438,6 +4579,7 @@
             positionLabel: 'عہدہ:',
             requiredQualLabel: 'مطلوبہ قابلیت:',
             prefLocationLabel: 'ترجیحی مقام:',
+            candidateOriginLabel: 'مطلوبہ استاد علاقہ:',
             viewCvBtn: 'سی وی دیکھیں',
             imamExp: '{years} سالہ امامت تجربہ',
             teachingExp: '{years} سالہ تدریسی تجربہ',
@@ -4608,6 +4750,11 @@
             requirementsLabel: 'تفصیلی شرائط، مکمل پتہ اور ذمہ داریاں',
             requiredQualLabel: 'مطلوبہ تعلیمی قابلیت (اختیاری)',
             requiredQualAny: 'کوئی خاص قید نہیں / ہر قابلیت',
+            cityPresetDefault: 'ملک کے مشہور شہر / ضلع منتخب کریں...',
+            candidateOriginLabel: 'استاد کہاں کا چاہیے؟ / ترجیحی علاقہ (اختیاری)',
+            candidateOriginAnyCountry: 'ہر ملک / کوئی قید نہیں',
+            candidateOriginPlaceholder: 'مثلاً: دیوبند، سہارنپور یا مقامی (اختیاری)',
+            candidateOriginHint: 'اگر آپ کسی خاص شہر یا علاقے کا استاد / امام چاہتے ہیں تو اوپر سے ملک و شہر منتخب کریں یا خود لکھیں',
             requirementsPlaceholder: 'سند، کم از کم تجربہ، مدرسہ/مسجد کا پتہ اور دیگر اہم شرائط درج کریں...',
             logoLabelMadrasa: 'مدرسہ کا لوگو یا تصویر (اختیاری)',
             logoLabelMosque: 'مسجد کی تصویر یا لوگو (اختیاری)',
@@ -4644,9 +4791,16 @@
             selectTajweed: 'منتخب کریں',
             darsLevelLabel: 'درسِ نظامی / دینی تعلیم کی سطح',
             selectDarsLevel: 'منتخب کریں',
-            preferredLocationLabel: 'امامت کے لیے ترجیحی مقام / علاقہ',
-            preferredLocationSharedLabel: 'ترجیحی مقامِ ملازمت / شہر (اختیاری)',
-            preferredLocationPlaceholder: 'مثلاً: اتر پردیش، دہلی، یا ممبئی کی جامع مسجد',
+            preferredLocationLabel: 'جگہ کہاں کی چاہیے؟ / امامت کے لیے ترجیحی مقام و علاقہ',
+            preferredLocationSharedLabel: 'جگہ کہاں کی چاہیے؟ / ترجیحی مقامِ ملازمت (اختیاری)',
+            preferredLocationPlaceholder: 'مثلاً: اتر پردیش، دہلی، یا ممبئی (گھر کے قریبی علاقے کا نام لکھیں)',
+            cityPresetDefault: 'ملک کا مشہور شہر / ضلع منتخب کریں...',
+            prefCityPresetDefault: 'ملازمت کا شہر / علاقہ منتخب کریں...',
+            preferredLocationHint: 'اوپر سے ملک اور مشہور شہر چنیں یا اپنے گھر کے قریبی علاقے / محلے کا نام خود لکھیں',
+            areaQuickTitle: 'علاقہ منتخب کریں:',
+            areaUrban: 'شہری علاقہ',
+            areaRural: 'دیہی / قصبہ',
+            areaNearHome: 'گھر کے قریب علاقہ',
             desiredPositionLabel: 'مطلوبہ عہدہ / منصب',
             cvLabel: 'سی وی / تعلیمی ریکارڈ (PDF یا تصویر — اختیاری)',
             cvHint: 'اگر سی وی (CV / Resume) موجود ہو تو اپلوڈ کریں یا گوگل ڈرائیو لنک پیسٹ کریں (مکمل اختیاری)',
@@ -4982,6 +5136,7 @@
             positionLabel: 'الوظيفة:',
             requiredQualLabel: 'المؤهل المطلوب:',
             prefLocationLabel: 'مكان العمل المفضل:',
+            candidateOriginLabel: 'موطن المرشح المفضل:',
             viewCvBtn: 'عرض السيرة الذاتية',
             imamExp: 'خبرة {years} سنوات في الإمامة',
             teachingExp: 'خبرة {years} سنوات في التدريس',
@@ -5152,6 +5307,11 @@
             requirementsLabel: 'الشروط التفصيلية والعنوان الكامل',
             requiredQualLabel: 'المؤهل العلمي المطلوب (اختياري)',
             requiredQualAny: 'لا يوجد قيد محدد / جميع المؤهلات',
+            cityPresetDefault: 'اختر مدينة أو منطقة مشهورة...',
+            candidateOriginLabel: 'من أين تفضل المعلم / الإمام؟ (اختياري)',
+            candidateOriginAnyCountry: 'أي دولة / لا يوجد قيد',
+            candidateOriginPlaceholder: 'مثال: الرياض أو ديوبند أو محلي (اختياري)',
+            candidateOriginHint: 'إذا كنت تفضل معلماً أو إماماً من مدينة أو منطقة معينة فاختر الدولة والمدينة أعلاه',
             requirementsPlaceholder: 'أدخل الشهادة المطلوبة وسنوات الخبرة والعنوان والشروط...',
             logoLabelMadrasa: 'شعار المدرسة أو صورتها (اختياري)',
             logoLabelMosque: 'صورة المسجد أو شعاره (اختياري)',
@@ -5188,9 +5348,16 @@
             selectTajweed: 'اختر المستوى',
             darsLevelLabel: 'مستوى التعليم الشرعي',
             selectDarsLevel: 'اختر المستوى',
-            preferredLocationLabel: 'المنطقة المفضلة للإمامة',
-            preferredLocationSharedLabel: 'مكان العمل المفضل / المدينة (اختياري)',
-            preferredLocationPlaceholder: 'مثال: الرياض أو جدة أو المدينة',
+            preferredLocationLabel: 'أين تفضل العمل؟ / المنطقة المفضلة للإمامة',
+            preferredLocationSharedLabel: 'أين تفضل العمل؟ / مكان العمل المفضل (اختياري)',
+            preferredLocationPlaceholder: 'مثال: الرياض، جدة أو الحي القريب من السكن',
+            cityPresetDefault: 'اختر المدينة المشهورة...',
+            prefCityPresetDefault: 'اختر مدينة العمل المفضلة...',
+            preferredLocationHint: 'اختر الدولة والمدينة المشهورة أعلاه أو اكتب اسم الحي القريب من سكنك',
+            areaQuickTitle: 'نوع المنطقة:',
+            areaUrban: 'منطقة حضرية / مدينة',
+            areaRural: 'قرية / ريف',
+            areaNearHome: 'قريب من السكن / المنزل',
             desiredPositionLabel: 'الوظيفة / الدور المطلوب',
             cvLabel: 'السيرة الذاتية CV (ملف PDF أو صورة — اختياري)',
             cvHint: 'يمكنك رفع ملف السيرة الذاتية أو لصق رابط Google Drive (اختياري تماماً)',
@@ -5526,6 +5693,7 @@
             positionLabel: 'Position:',
             requiredQualLabel: 'Required Qualification:',
             prefLocationLabel: 'Preferred Location:',
+            candidateOriginLabel: 'Preferred Candidate From:',
             viewCvBtn: 'View CV / Resume',
             imamExp: '{years} Yrs Imamat Experience',
             teachingExp: '{years} Yrs Teaching Experience',
@@ -5696,6 +5864,11 @@
             requirementsLabel: 'Requirements, Full Address & Terms',
             requiredQualLabel: 'Required Educational Qualification (Optional)',
             requiredQualAny: 'Any Qualification / No Specific Restriction',
+            cityPresetDefault: 'Select popular city / region...',
+            candidateOriginLabel: 'Preferred Candidate City / Region (Optional)',
+            candidateOriginAnyCountry: 'Any Country / Open',
+            candidateOriginPlaceholder: 'e.g., Deoband, Lucknow or local (Optional)',
+            candidateOriginHint: 'Select a country and famous city above if you prefer a candidate from a specific area',
             requirementsPlaceholder: 'Enter qualification, minimum experience, address, and terms...',
             logoLabelMadrasa: 'Madrasa Logo or Photo (Optional)',
             logoLabelMosque: 'Mosque Photo or Logo (Optional)',
@@ -5732,9 +5905,16 @@
             selectTajweed: 'Select Level',
             darsLevelLabel: 'Dars-e-Nizami / Islamic Education Level',
             selectDarsLevel: 'Select Level',
-            preferredLocationLabel: 'Preferred Area for Imamat',
-            preferredLocationSharedLabel: 'Preferred Job Location / City (Optional)',
-            preferredLocationPlaceholder: 'e.g., Riyadh, London, or UP/Delhi',
+            preferredLocationLabel: 'Where do you want the job? / Preferred Area for Imamat',
+            preferredLocationSharedLabel: 'Where do you want the job? / Preferred Location (Optional)',
+            preferredLocationPlaceholder: 'e.g., Riyadh, Lucknow, or neighborhood near home',
+            cityPresetDefault: 'Pick famous city / district...',
+            prefCityPresetDefault: 'Pick preferred work city / region...',
+            preferredLocationHint: 'Pick a country and famous city above, or type your exact area/locality near home',
+            areaQuickTitle: 'Area Type:',
+            areaUrban: 'Urban / City Area',
+            areaRural: 'Town / Rural Area',
+            areaNearHome: 'Near My Home',
             desiredPositionLabel: 'Desired Position / Role',
             cvLabel: 'CV / Resume (PDF or Image — Optional)',
             cvHint: 'Optionally upload your CV (PDF/Image) or paste a Google Drive link',
@@ -6070,6 +6250,7 @@
             positionLabel: 'पद:',
             requiredQualLabel: 'आवश्यक योग्यता:',
             prefLocationLabel: 'पसंदीदा कार्य स्थान:',
+            candidateOriginLabel: 'उम्मीदवार का पसंदीदा क्षेत्र:',
             viewCvBtn: 'CV / बायोडाटा देखें',
             imamExp: '{years} वर्ष इमामत अनुभव',
             teachingExp: '{years} वर्ष शिक्षण अनुभव',
@@ -6240,6 +6421,11 @@
             requirementsLabel: 'आवश्यकताएँ, पूरा पता और शर्तें',
             requiredQualLabel: 'आवश्यक शैक्षणिक योग्यता (वैकल्पिक)',
             requiredQualAny: 'कोई विशेष बंधन नहीं / सभी योग्यताएँ',
+            cityPresetDefault: 'देश का प्रसिद्ध शहर / ज़िला चुनें...',
+            candidateOriginLabel: 'उस्ताद / इमाम कहाँ का चाहिए? (वैकल्पिक)',
+            candidateOriginAnyCountry: 'कोई भी देश / खुला',
+            candidateOriginPlaceholder: 'उदा., देवबंद, लखनऊ या स्थानीय (वैकल्पिक)',
+            candidateOriginHint: 'यदि आपको किसी विशेष शहर या क्षेत्र से उस्ताद / इमाम चाहिए तो ऊपर देश व शहर चुनें या लिखें',
             requirementsPlaceholder: 'योग्यता, न्यूनतम अनुभव, पता और शर्तें दर्ज करें...',
             logoLabelMadrasa: 'मदरसा लोगो या फ़ोटो (वैकल्पिक)',
             logoLabelMosque: 'मस्जिद की फ़ोटो या लोगो (वैकल्पिक)',
@@ -6276,9 +6462,16 @@
             selectTajweed: 'स्तर चुनें',
             darsLevelLabel: 'दर्स-ए-निज़ामी / इस्लामी शिक्षा स्तर',
             selectDarsLevel: 'स्तर चुनें',
-            preferredLocationLabel: 'इमामत के लिए पसंदीदा क्षेत्र',
-            preferredLocationSharedLabel: 'पसंदीदा कार्य स्थान / शहर (वैकल्पिक)',
-            preferredLocationPlaceholder: 'उदा., रियाद, लंदन, या यूपी/दिल्ली',
+            preferredLocationLabel: 'नौकरी कहाँ चाहिए? / इमामत के लिए पसंदीदा क्षेत्र',
+            preferredLocationSharedLabel: 'नौकरी कहाँ चाहिए? / पसंदीदा कार्य स्थान (वैकल्पिक)',
+            preferredLocationPlaceholder: 'उदा., देवबंद, लखनऊ, या अपने घर के पास का क्षेत्र',
+            cityPresetDefault: 'अपना प्रसिद्ध शहर / ज़िला चुनें...',
+            prefCityPresetDefault: 'नौकरी का शहर / क्षेत्र चुनें...',
+            preferredLocationHint: 'ऊपर से देश और प्रसिद्ध शहर चुनें या अपने घर के पास के क्षेत्र / मोहल्ले का नाम लिखें',
+            areaQuickTitle: 'क्षेत्र प्रकार चुनें:',
+            areaUrban: 'शहरी क्षेत्र',
+            areaRural: 'ग्रामीण / क़स्बा',
+            areaNearHome: 'घर के पास का क्षेत्र',
             desiredPositionLabel: 'वांछित पद / भूमिका',
             cvLabel: 'CV / बायोडाटा (PDF या छवि — वैकल्पिक)',
             cvHint: 'चाहें तो अपना CV अपलोड करें या Google Drive लिंक पेस्ट करें (पूरी तरह वैकल्पिक)',
@@ -7310,6 +7503,7 @@
           whatsapp: String(src.whatsapp || '').trim().slice(0, 40),
           position: String(src.position || src.desiredPosition || '').trim().slice(0, 60),
           requiredQualification: String(src.requiredQualification || '').trim().slice(0, 120),
+          candidateOrigin: String(src.candidateOrigin || '').trim().slice(0, 120),
           cvUrl: sanitizeCvUrl(src.cvUrl || ''),
           cvName: String(src.cvName || '').trim().slice(0, 120)
         };
@@ -7321,6 +7515,7 @@
           extras.whatsapp ||
           extras.position ||
           extras.requiredQualification ||
+          extras.candidateOrigin ||
           extras.cvUrl ||
           extras.cvName
         );
@@ -7368,8 +7563,13 @@
           if (table === 'listings' && !next.position) next.position = entryObj.position;
           if (table === 'profiles' && !next.desiredPosition) next.desiredPosition = entryObj.position;
         }
-        if (table === 'listings' && entryObj.requiredQualification && !next.requiredQualification) {
-          next.requiredQualification = entryObj.requiredQualification;
+        if (table === 'listings') {
+          if (entryObj.requiredQualification && !next.requiredQualification) {
+            next.requiredQualification = entryObj.requiredQualification;
+          }
+          if (entryObj.candidateOrigin && !next.candidateOrigin) {
+            next.candidateOrigin = entryObj.candidateOrigin;
+          }
         }
         if (table === 'profiles') {
           const resolvedCv = sanitizeCvUrl(entryObj.cvUrl || next.cvUrl || '');
@@ -7699,6 +7899,7 @@
           x.location || x.city || '', x.salary || x.desiredSalary || '',
           x.requirements || x.bio || '', x.whatsapp || '',
           x.position || x.desiredPosition || '', x.requiredQualification || '',
+          x.candidateOrigin || '',
           (x.institutionLogoUrl || x.profilePhotoUrl || '').length,
           (x.cvUrl || '').length
         ].join('|')).join(';');
@@ -8151,6 +8352,7 @@
         if (!metaExtras.whatsapp) delete patch.whatsapp;
         if (!metaExtras.position) { delete patch.position; delete patch.desiredPosition; }
         if (!metaExtras.requiredQualification) delete patch.requiredQualification;
+        if (!metaExtras.candidateOrigin) delete patch.candidateOrigin;
         if (!metaExtras.cvUrl) { delete patch.cvUrl; delete patch.cvName; }
 
         let cloudSaved = false;
@@ -8190,6 +8392,7 @@
           if (!metaExtras.whatsapp) delete next.whatsapp;
           if (!metaExtras.position) { delete next.position; delete next.desiredPosition; }
           if (!metaExtras.requiredQualification) delete next.requiredQualification;
+          if (!metaExtras.candidateOrigin) delete next.candidateOrigin;
           if (!metaExtras.cvUrl) { delete next.cvUrl; delete next.cvName; }
           updatedRecord = next;
           return next;
@@ -8257,6 +8460,7 @@
         if (!metaExtras.whatsapp) delete patch.whatsapp;
         if (!metaExtras.position) { delete patch.position; delete patch.desiredPosition; }
         if (!metaExtras.requiredQualification) delete patch.requiredQualification;
+        if (!metaExtras.candidateOrigin) delete patch.candidateOrigin;
         if (!metaExtras.cvUrl) { delete patch.cvUrl; delete patch.cvName; }
 
         let cloudSaved = false;
@@ -8296,6 +8500,7 @@
           if (!metaExtras.whatsapp) delete next.whatsapp;
           if (!metaExtras.position) { delete next.position; delete next.desiredPosition; }
           if (!metaExtras.requiredQualification) delete next.requiredQualification;
+          if (!metaExtras.candidateOrigin) delete next.candidateOrigin;
           if (!metaExtras.cvUrl) { delete next.cvUrl; delete next.cvName; }
           updatedRecord = next;
           return next;
@@ -8560,7 +8765,12 @@
         jobPhoneInput: document.getElementById('job-phone'),
         jobWhatsappInput: document.getElementById('job-whatsapp'),
         jobPhoneHint: document.getElementById('job-phone-hint'),
+        jobCityPresetSelect: document.getElementById('job-city-preset'),
+        jobCityPills: document.getElementById('job-city-pills'),
         jobLocationInput: document.getElementById('job-location'),
+        jobCandidateCountrySelect: document.getElementById('job-candidate-country'),
+        jobCandidateCityPresetSelect: document.getElementById('job-candidate-city-preset'),
+        jobCandidateOriginInput: document.getElementById('job-candidate-origin'),
         jobDepartmentSelect: document.getElementById('job-department'),
         jobPositionSelect: document.getElementById('job-position'),
         jobRequiredQualSelect: document.getElementById('job-required-qual'),
@@ -8572,9 +8782,14 @@
         teacherPhoneInput: document.getElementById('teacher-phone'),
         teacherWhatsappInput: document.getElementById('teacher-whatsapp'),
         teacherPhoneHint: document.getElementById('teacher-phone-hint'),
+        teacherCityPresetSelect: document.getElementById('teacher-city-preset'),
         teacherCityInput: document.getElementById('teacher-city'),
         teacherDepartmentSelect: document.getElementById('teacher-department'),
         teacherPositionSelect: document.getElementById('teacher-position'),
+        teacherPrefCountrySelect: document.getElementById('teacher-pref-country'),
+        teacherPrefCityPresetSelect: document.getElementById('teacher-pref-city-preset'),
+        teacherPrefCityPills: document.getElementById('teacher-pref-city-pills'),
+        teacherPrefAreaChips: document.getElementById('teacher-pref-area-chips'),
         imamSpecificFieldset: document.getElementById('imam-specific-fieldset'),
         imamTajweed: document.getElementById('imam-tajweed'),
         imamDarsLevel: document.getElementById('imam-dars-level'),
@@ -8808,12 +9023,18 @@
           <option value="${escapeHtml(cur.code)}">${escapeHtml(tCurrencyLabel(cur))}</option>
         `).join('');
 
-        [dom.jobCountrySelect, dom.teacherCountrySelect].forEach((sel) => {
+        [dom.jobCountrySelect, dom.teacherCountrySelect, dom.teacherPrefCountrySelect].forEach((sel) => {
           if (!sel) return;
           const prev = sel.value;
           sel.innerHTML = countryOptionsHtml;
           if (prev && countries.some((c) => c.code === prev)) sel.value = prev;
         });
+
+        if (dom.jobCandidateCountrySelect) {
+          const prev = dom.jobCandidateCountrySelect.value;
+          dom.jobCandidateCountrySelect.innerHTML = `<option value="">${escapeHtml(t('jobForm.candidateOriginAnyCountry'))}</option>${countryOptionsHtml}`;
+          if (prev && countries.some((c) => c.code === prev)) dom.jobCandidateCountrySelect.value = prev;
+        }
 
         [dom.jobCurrencySelect, dom.teacherCurrencySelect].forEach((sel) => {
           if (!sel) return;
@@ -8823,10 +9044,42 @@
         });
       }
 
+      function getCountryCitiesList(countryCode, lang = getActiveLang()) {
+        const code = String(countryCode || 'IN').trim().toUpperCase();
+        const entry = COUNTRY_CITIES_BY_CODE[code];
+        if (!entry) {
+          const meta = getCountryMeta(code);
+          const samples = getLocalizedCountrySamples(meta, false);
+          return samples.city ? [samples.city] : [];
+        }
+        return entry[lang] || entry.en || entry.ur || [];
+      }
+
+      function populateCityPickerControls(countryCode, selectEl, pillsEl, defaultKey) {
+        const cities = getCountryCitiesList(countryCode);
+        if (selectEl) {
+          const prev = selectEl.value;
+          const optionsHtml = cities.map((city) => `<option value="${escapeHtml(city)}">${escapeHtml(city)}</option>`).join('');
+          selectEl.innerHTML = `<option value="">${escapeHtml(t(defaultKey))}</option>${optionsHtml}`;
+          if (prev && cities.includes(prev)) selectEl.value = prev;
+        }
+        if (pillsEl) {
+          pillsEl.innerHTML = cities.slice(0, 8).map((city) => `
+            <button type="button" data-pick-city="${escapeHtml(city)}" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white border border-emerald-200 hover:border-emerald-500 hover:bg-emerald-50 text-emerald-900 transition">
+              + ${escapeHtml(city)}
+            </button>
+          `).join('');
+        }
+      }
+
       function applyCountryDefaultsToJobForm(countryCode, { setSelect = true } = {}) {
         const meta = getCountryMeta(countryCode || state.activeCountry);
         if (setSelect && dom.jobCountrySelect) dom.jobCountrySelect.value = meta.code;
         if (dom.jobCurrencySelect) dom.jobCurrencySelect.value = meta.currency || 'INR';
+
+        populateCityPickerControls(meta.code, dom.jobCityPresetSelect, dom.jobCityPills, 'jobForm.cityPresetDefault');
+        const candCode = (dom.jobCandidateCountrySelect && dom.jobCandidateCountrySelect.value) || meta.code;
+        populateCityPickerControls(candCode, dom.jobCandidateCityPresetSelect, null, 'jobForm.cityPresetDefault');
 
         const isMosque = dom.postJobForm.querySelector('input[name="openingType"]:checked')?.value === 'mosque';
         const samples = getLocalizedCountrySamples(meta, isMosque);
@@ -8854,6 +9107,13 @@
         const meta = getCountryMeta(countryCode || state.activeCountry);
         if (setSelect && dom.teacherCountrySelect) dom.teacherCountrySelect.value = meta.code;
         if (dom.teacherCurrencySelect) dom.teacherCurrencySelect.value = meta.currency || 'INR';
+
+        populateCityPickerControls(meta.code, dom.teacherCityPresetSelect, null, 'teacherForm.cityPresetDefault');
+        if (dom.teacherPrefCountrySelect && !dom.teacherPrefCountrySelect.dataset.userTouched) {
+          dom.teacherPrefCountrySelect.value = meta.code;
+        }
+        const prefCode = (dom.teacherPrefCountrySelect && dom.teacherPrefCountrySelect.value) || meta.code;
+        populateCityPickerControls(prefCode, dom.teacherPrefCityPresetSelect, dom.teacherPrefCityPills, 'teacherForm.prefCityPresetDefault');
 
         const isImam = dom.registerTeacherForm.querySelector('input[name="profileType"]:checked')?.value === 'imam';
         const samples = getLocalizedCountrySamples(meta, isImam);
@@ -9619,6 +9879,9 @@
           dom.jobWhatsappInput.value = job.whatsapp ? formatPhoneForEdit(job.whatsapp, countryCode) : '';
         }
         dom.jobLocationInput.value = job.location || '';
+        if (dom.jobCandidateOriginInput) {
+          dom.jobCandidateOriginInput.value = job.candidateOrigin || '';
+        }
         dom.jobDepartmentSelect.value = job.department || '';
         if (dom.jobPositionSelect) dom.jobPositionSelect.value = job.position || '';
         if (dom.jobRequiredQualSelect) dom.jobRequiredQualSelect.value = job.requiredQualification || '';
@@ -9677,6 +9940,7 @@
         state.editingProfileId = null;
         dom.registerTeacherForm.reset();
         clearFormValidation(dom.registerTeacherForm);
+        if (dom.teacherPrefCountrySelect) dom.teacherPrefCountrySelect.dataset.userTouched = '';
         if (teacherMediaUploader) teacherMediaUploader.reset();
         if (teacherCvUploader) teacherCvUploader.reset();
         applyCountryDefaultsToTeacherForm(state.activeCountry, { setSelect: true });
@@ -9689,6 +9953,7 @@
         state.editingProfileId = profile.id;
         dom.registerTeacherForm.reset();
         clearFormValidation(dom.registerTeacherForm);
+        if (dom.teacherPrefCountrySelect) dom.teacherPrefCountrySelect.dataset.userTouched = '';
 
         const mode = isImamProfile(profile) ? 'imam' : 'teacher';
         const countryCode = (profile.country || state.activeCountry || 'IN').toUpperCase();
@@ -10125,6 +10390,14 @@
                     <span><strong class="text-slate-900">${escapeHtml(t('cards.requiredQualLabel'))}</strong> ${escapeHtml(tQual(reqQual))}</span>
                   </div>
                 ` : ''}
+                ${job.candidateOrigin ? `
+                  <div class="flex items-start gap-2 text-slate-700">
+                    <svg class="w-4 h-4 text-emerald-700 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    <span><strong class="text-slate-900">${escapeHtml(t('cards.candidateOriginLabel'))}</strong> ${escapeHtml(tRecord(job, 'candidateOrigin'))}</span>
+                  </div>
+                ` : ''}
               </div>
 
               <div class="flex flex-wrap gap-1.5" aria-label="${escapeHtml(t('cards.facilitiesAria'))}">
@@ -10446,6 +10719,7 @@
             const haystack = [
               job.title, job.madrasa, job.location, job.department, job.salary, job.requirements,
               job.position, tPosition(job.position), job.requiredQualification, tQual(job.requiredQualification),
+              job.candidateOrigin, tRecord(job, 'candidateOrigin'),
               tRecord(job, 'title'), tRecord(job, 'madrasa'), tRecord(job, 'location'),
               tRecord(job, 'salary'), tRecord(job, 'requirements'), tDept(job.department),
               cMeta.nameUr, cMeta.nameAr, cMeta.nameEn, cMeta.code, job.currency
@@ -10661,6 +10935,12 @@
               <div>
                 <span class="block text-xs font-bold text-slate-500">${escapeHtml(t('cards.requiredQualLabel'))}</span>
                 <p class="text-sm font-bold text-slate-800 mt-0.5">${escapeHtml(tQual(job.requiredQualification))}</p>
+              </div>
+            ` : ''}
+            ${job.candidateOrigin ? `
+              <div>
+                <span class="block text-xs font-bold text-slate-500">${escapeHtml(t('cards.candidateOriginLabel'))}</span>
+                <p class="text-sm font-bold text-slate-800 mt-0.5">${escapeHtml(tRecord(job, 'candidateOrigin'))}</p>
               </div>
             ` : ''}
             ${(job.whatsapp && normalizePhone(job.whatsapp, job.country || 'IN') !== normalizePhone(job.phone, job.country || 'IN')) ? `
@@ -11666,7 +11946,7 @@
           });
         });
 
-        // Form Country Auto-Sync Listeners
+        // Form Country Auto-Sync Listeners & Famous Cities Pickers
         dom.jobCountrySelect.addEventListener('change', (e) => {
           applyCountryDefaultsToJobForm(e.target.value, { setSelect: false });
           if (dom.jobPhoneInput.getAttribute('aria-invalid') === 'true') {
@@ -11674,12 +11954,115 @@
           }
         });
 
+        const applyPickedJobCity = (cityText) => {
+          const val = String(cityText || '').trim();
+          if (!val || !dom.jobLocationInput) return;
+          dom.jobLocationInput.value = val;
+          validateControl(dom.jobLocationInput);
+        };
+        if (dom.jobCityPresetSelect) {
+          dom.jobCityPresetSelect.addEventListener('change', (e) => applyPickedJobCity(e.target.value));
+        }
+        if (dom.jobCityPills) {
+          dom.jobCityPills.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-pick-city]');
+            if (!btn) return;
+            applyPickedJobCity(btn.dataset.pickCity);
+            if (dom.jobCityPresetSelect) dom.jobCityPresetSelect.value = btn.dataset.pickCity;
+          });
+        }
+        if (dom.jobCandidateCountrySelect) {
+          dom.jobCandidateCountrySelect.addEventListener('change', (e) => {
+            const code = e.target.value || (dom.jobCountrySelect && dom.jobCountrySelect.value) || state.activeCountry;
+            populateCityPickerControls(code, dom.jobCandidateCityPresetSelect, null, 'jobForm.cityPresetDefault');
+            if (!e.target.value && dom.jobCandidateOriginInput) {
+              dom.jobCandidateOriginInput.value = '';
+            }
+          });
+        }
+        if (dom.jobCandidateCityPresetSelect) {
+          dom.jobCandidateCityPresetSelect.addEventListener('change', (e) => {
+            const pickedCity = String(e.target.value || '').trim();
+            if (!pickedCity || !dom.jobCandidateOriginInput) return;
+            const cCode = (dom.jobCandidateCountrySelect && dom.jobCandidateCountrySelect.value) || '';
+            const cName = cCode ? tCountryName(getCountryMeta(cCode)) : '';
+            dom.jobCandidateOriginInput.value = cName ? `${cName} — ${pickedCity}` : pickedCity;
+          });
+        }
+
         dom.teacherCountrySelect.addEventListener('change', (e) => {
           applyCountryDefaultsToTeacherForm(e.target.value, { setSelect: false });
           if (dom.teacherPhoneInput.getAttribute('aria-invalid') === 'true') {
             validateControl(dom.teacherPhoneInput);
           }
         });
+
+        if (dom.teacherCityPresetSelect) {
+          dom.teacherCityPresetSelect.addEventListener('change', (e) => {
+            const pickedCity = String(e.target.value || '').trim();
+            if (!pickedCity || !dom.teacherCityInput) return;
+            dom.teacherCityInput.value = pickedCity;
+            validateControl(dom.teacherCityInput);
+          });
+        }
+
+        const applyPreferredLocationSelection = ({ city = '', areaTag = '' } = {}) => {
+          if (!dom.imamPreferredLocation) return;
+          const prefCode = (dom.teacherPrefCountrySelect && dom.teacherPrefCountrySelect.value) ||
+            (dom.teacherCountrySelect && dom.teacherCountrySelect.value) || state.activeCountry;
+          const prefCountryName = tCountryName(getCountryMeta(prefCode));
+          let current = dom.imamPreferredLocation.value.trim();
+
+          if (city) {
+            const baseCity = `${city} (${prefCountryName})`;
+            if (!current) {
+              current = baseCity;
+            } else if (!current.includes(city)) {
+              current = `${baseCity} — ${current}`;
+            }
+          }
+          if (areaTag) {
+            if (!current) {
+              const selectedPresetCity = (dom.teacherPrefCityPresetSelect && dom.teacherPrefCityPresetSelect.value) || '';
+              current = selectedPresetCity ? `${selectedPresetCity} (${prefCountryName}) — ${areaTag}` : `${prefCountryName} — ${areaTag}`;
+            } else if (!current.includes(areaTag)) {
+              current = `${current} — ${areaTag}`;
+            }
+          }
+          dom.imamPreferredLocation.value = current;
+          validateControl(dom.imamPreferredLocation);
+        };
+
+        if (dom.teacherPrefCountrySelect) {
+          dom.teacherPrefCountrySelect.addEventListener('change', (e) => {
+            e.target.dataset.userTouched = '1';
+            populateCityPickerControls(e.target.value, dom.teacherPrefCityPresetSelect, dom.teacherPrefCityPills, 'teacherForm.prefCityPresetDefault');
+          });
+        }
+        if (dom.teacherPrefCityPresetSelect) {
+          dom.teacherPrefCityPresetSelect.addEventListener('change', (e) => {
+            if (!e.target.value) return;
+            applyPreferredLocationSelection({ city: e.target.value });
+          });
+        }
+        if (dom.teacherPrefCityPills) {
+          dom.teacherPrefCityPills.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-pick-city]');
+            if (!btn) return;
+            if (dom.teacherPrefCityPresetSelect) dom.teacherPrefCityPresetSelect.value = btn.dataset.pickCity;
+            applyPreferredLocationSelection({ city: btn.dataset.pickCity });
+          });
+        }
+        if (dom.teacherPrefAreaChips) {
+          dom.teacherPrefAreaChips.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-area-chip]');
+            if (!btn) return;
+            const chipKey = btn.dataset.areaChip;
+            const labelMap = { urban: 'teacherForm.areaUrban', rural: 'teacherForm.areaRural', nearHome: 'teacherForm.areaNearHome' };
+            const label = t(labelMap[chipKey] || 'teacherForm.areaUrban');
+            applyPreferredLocationSelection({ areaTag: label });
+          });
+        }
 
         // Tab Switching + Direction-Aware Arrow/Home/End Keyboard Navigation
         const tabButtons = [dom.tabJobs, dom.tabTeachers, dom.tabMosques];
@@ -11824,6 +12207,7 @@
               phone: normalizePhone(formData.get('phone'), country),
               whatsapp: rawWa ? normalizePhone(rawWa, country) : '',
               location: String(formData.get('location') || '').trim(),
+              candidateOrigin: String(formData.get('candidateOrigin') || '').trim(),
               department,
               position: String(formData.get('position') || '').trim(),
               requiredQualification: String(formData.get('requiredQualification') || '').trim(),
