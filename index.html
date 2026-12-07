@@ -3906,7 +3906,7 @@
             <span id="edu-edit-file-status" class="text-[11px] font-bold text-emerald-900"></span>
             <button type="button" id="edu-edit-file-remove" hidden data-i18n="edu.removeFileBtn" class="text-[11px] font-bold text-red-700 underline">فائل ہٹائیں</button>
           </div>
-          <p class="text-[11px] text-slate-500 mt-1" data-i18n="edu.fieldFileHint">بڑی ویڈیو/PDF کے لیے Google Drive یا YouTube لنک دائیں خانے میں دیں۔</p>
+          <p class="text-[11px] text-slate-500 mt-1" data-i18n="edu.fieldFileHint">تصویر خودکار WebP اور PDF/فائلیں خودکار کمپریس (100% اوریجنل کوالٹی) ہو کر 25 MB تک اپلوڈ ہو جاتی ہیں۔</p>
         </div>
         <div>
           <label for="edu-edit-ext-url" class="block text-xs font-bold text-emerald-950 mb-1" data-i18n="edu.fieldExtUrl">یا بیرونی لنک (YouTube / Google Drive / PDF URL)</label>
@@ -5564,7 +5564,9 @@
             editorAddHeading: 'نیا تعلیمی مواد شامل کریں',
             editorEditHeading: 'تعلیمی مواد میں ترمیم کریں',
             editorSubtitle: 'کتاب، PDF، آڈیو/ویڈیو، مضمون، نصاب، نوٹس، درخواست یا CV',
-            fileTooLargeHint: 'فائل 1.8 MB سے بڑی ہے۔ براہِ کرم Google Drive یا بیرونی لنک استعمال کریں۔',
+            fileTooLargeHint: 'فائل کمپریشن کے بعد بھی 25 MB سے بڑی ہے۔ براہِ کرم Google Drive یا YouTube لنک استعمال کریں۔',
+            compressingFile: 'فائل اوریجنل کوالٹی میں خودکار کمپریس ہو رہی ہے...',
+            uploadFailedToast: 'فائل اپلوڈ کرنے میں مسئلہ پیش آیا، دوبارہ کوشش کریں۔',
             fieldPage: 'صفحہ',
             fieldCategory: 'زمرہ',
             newCatPlaceholder: 'نئے زمرے کا نام لکھیں...',
@@ -5578,7 +5580,7 @@
             fieldDesc: 'مختصر تعارف / خلاصہ',
             fieldBody: 'مکمل مضمون / متن / نمونہ درخواست یا CV',
             fieldFileUpload: 'فائل اپلوڈ (PDF، تصویر، آڈیو، ویڈیو، DOCX)',
-            fieldFileHint: 'بڑی ویڈیو/PDF کے لیے Google Drive یا YouTube لنک دائیں خانے میں دیں۔',
+            fieldFileHint: 'تصویر خودکار WebP اور PDF/فائلیں خودکار کمپریس (100% اوریجنل کوالٹی) ہو کر 25 MB تک اپلوڈ ہو جاتی ہیں۔',
             removeFileBtn: 'فائل ہٹائیں',
             fieldExtUrl: 'یا بیرونی لنک (YouTube / Google Drive / PDF URL)',
             fieldExtHint: 'زیادہ رفتار اور صفر اسٹوریج استعمال کے لیے اختیاری بیرونی لنک',
@@ -6234,7 +6236,9 @@
             editorAddHeading: 'إضافة محتوى تعليمي جديد',
             editorEditHeading: 'تعديل المحتوى التعليمي',
             editorSubtitle: 'كتاب، PDF، صوت، فيديو، مقال، منهج، مذكرة، طلب أو سيرة ذاتية',
-            fileTooLargeHint: 'حجم الملف أكبر من 1.8 MB. يرجى استخدام رابط خارجي (Google Drive أو YouTube).',
+            fileTooLargeHint: 'حجم الملف بعد الضغط لا يزال أكبر من 25 MB. يرجى استخدام رابط Google Drive أو YouTube.',
+            compressingFile: 'جارٍ ضغط الملف تلقائياً بالجودة الأصلية...',
+            uploadFailedToast: 'تعذر رفع الملف، يرجى المحاولة مرة أخرى.',
             fieldPage: 'الصفحة',
             fieldCategory: 'التصنيف',
             newCatPlaceholder: 'اكتب اسم التصنيف الجديد...',
@@ -6248,7 +6252,7 @@
             fieldDesc: 'ملخص أو وصف مختصر',
             fieldBody: 'النص الكامل أو المقال أو النموذج',
             fieldFileUpload: 'رفع ملف (PDF، صورة، صوت، فيديو، DOCX)',
-            fieldFileHint: 'للملفات الكبيرة استخدم رابط Google Drive أو YouTube في الحقل المجاور.',
+            fieldFileHint: 'يتم ضغط الصور إلى WebP والملفات/PDF تلقائياً بالجودة الأصلية حتى 25 MB.',
             removeFileBtn: 'إزالة الملف',
             fieldExtUrl: 'أو رابط خارجي (YouTube / Google Drive / PDF URL)',
             fieldExtHint: 'اختياري لتسريع التحميل وتوفير مساحة التخزين',
@@ -6904,7 +6908,9 @@
             editorAddHeading: 'Add New Educational Item',
             editorEditHeading: 'Edit Educational Item',
             editorSubtitle: 'Books, PDFs, articles, audio/video, syllabus, notes, applications & CVs',
-            fileTooLargeHint: 'File exceeds 1.8 MB. Please paste a Google Drive / YouTube external URL instead.',
+            fileTooLargeHint: 'File still exceeds 25 MB after compression. Please use a Google Drive or YouTube URL instead.',
+            compressingFile: 'Smart-compressing file with original quality...',
+            uploadFailedToast: 'Could not upload file chunks. Please try again.',
             fieldPage: 'Page',
             fieldCategory: 'Category',
             newCatPlaceholder: 'Enter new category name...',
@@ -6918,7 +6924,7 @@
             fieldDesc: 'Short Description',
             fieldBody: 'Full Text / Article / Application / CV Body',
             fieldFileUpload: 'Upload File (PDF, Image, Audio, Video, DOCX)',
-            fieldFileHint: 'For large videos/PDFs, paste a Google Drive or YouTube link on the right.',
+            fieldFileHint: 'Images auto-optimize to WebP and PDFs/files auto-compress losslessly (100% original quality) up to 25 MB.',
             removeFileBtn: 'Remove File',
             fieldExtUrl: 'Or External URL (YouTube / Google Drive / PDF URL)',
             fieldExtHint: 'Optional external link for fast loading & zero storage overhead',
@@ -7574,7 +7580,9 @@
             editorAddHeading: 'नई शैक्षणिक सामग्री जोड़ें',
             editorEditHeading: 'शैक्षणिक सामग्री संपादित करें',
             editorSubtitle: 'पुस्तक, PDF, लेख, ऑडियो/वीडियो, पाठ्यक्रम, नोट्स, आवेदन या CV',
-            fileTooLargeHint: 'फ़ाइल 1.8 MB से बड़ी है। कृपया Google Drive या YouTube बाहरी लिंक दर्ज करें।',
+            fileTooLargeHint: 'कम्प्रेशन के बाद भी फ़ाइल 25 MB से बड़ी है। कृपया Google Drive या YouTube लिंक उपयोग करें।',
+            compressingFile: 'मूल गुणवत्ता के साथ फ़ाइल स्वतः कंप्रेस हो रही है...',
+            uploadFailedToast: 'फ़ाइल अपलोड करने में समस्या हुई, कृपया पुनः प्रयास करें।',
             fieldPage: 'पृष्ठ',
             fieldCategory: 'श्रेणी',
             newCatPlaceholder: 'नई श्रेणी का नाम लिखें...',
@@ -7588,7 +7596,7 @@
             fieldDesc: 'संक्षिप्त परिचय',
             fieldBody: 'पूरा पाठ / लेख / आवेदन या CV टेक्स्ट',
             fieldFileUpload: 'फ़ाइल अपलोड (PDF, छवि, ऑडियो, वीडियो, DOCX)',
-            fieldFileHint: 'बड़े वीडियो/PDF के लिए दाएँ बॉक्स में Google Drive या YouTube लिंक दें।',
+            fieldFileHint: 'छवियाँ स्वतः WebP में और PDF/फ़ाइलें 100% मूल गुणवत्ता के साथ 25 MB तक स्वतः कंप्रेस व अपलोड होती हैं।',
             removeFileBtn: 'फ़ाइल हटाएँ',
             fieldExtUrl: 'या बाहरी लिंक (YouTube / Google Drive / PDF URL)',
             fieldExtHint: 'तेज़ लोडिंग और कम स्टोरेज के लिए वैकल्पिक लिंक',
@@ -8443,7 +8451,7 @@
         if (!val) return '';
         if (/^data:application\/pdf;base64,[A-Za-z0-9+/=]+$/i.test(val) ||
             /^data:image\/(?:webp|jpeg|jpg|png|gif);base64,[A-Za-z0-9+/=]+$/i.test(val)) {
-          return val.length <= 520000 ? val : '';
+          return val.length <= 2400000 ? val : '';
         }
         try {
           const parsed = new URL(val);
@@ -8659,10 +8667,10 @@
                 }
                 return out;
               };
-              let result = encodeAt(320, 0.80);
-              if (result.length > 56000) {
-                result = encodeAt(220, 0.72);
-              }
+              let result = encodeAt(900, 0.85);
+              if (result.length > 140000) result = encodeAt(640, 0.78);
+              if (result.length > 95000) result = encodeAt(420, 0.74);
+              if (result.length > 68000) result = encodeAt(260, 0.70);
               const clean = sanitizeImageUrl(result);
               if (!clean) {
                 reject(new Error('readError'));
@@ -10787,7 +10795,7 @@
               if (isImg) {
                 uploadedDataUrl = await compressImageFileToDataUrl(file);
               } else {
-                if (file.size > 360 * 1024) {
+                if (file.size > 1750 * 1024) {
                   throw new Error('tooLarge');
                 }
                 uploadedDataUrl = await new Promise((resolve, reject) => {
@@ -13957,7 +13965,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/portal-analytics.js?v=20261206_visitors_v3"></script>
   <script src="js/visitor-analytics.js?v=20261206_visitors_v3"></script>
-  <script src="js/edu-hub.js?v=20261207_edu_v2"></script>
+  <script src="js/edu-hub.js?v=20261207_edu_v3"></script>
   <script>
   /* Live Visitor Tracker admin stats backed by Supabase `site_collections.visitorAnalytics`. */
   (function () {

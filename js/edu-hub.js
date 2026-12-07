@@ -337,9 +337,11 @@
     filters: { query: '', category: 'all', type: 'all', lang: 'all' },
     adminFilters: { query: '', pageId: 'all', status: 'all' },
     editingItemId: null,
-    pendingFilePayload: null, // { dataUrl, fileName, fileType, fileSize }
+    pendingFilePayload: null, // { encoding, b64, dataUrl, fileName, fileType, fileSize, originalSize, storedSize }
     pendingThumbUrl: '',
-    uploadingFile: false
+    uploadingFile: false,
+    memoryFileCache: new Map(),
+    activePreviewBlobUrls: []
   };
 
   function getSupa() {
@@ -496,21 +498,63 @@
     }
   }
 
-  async function tryUploadToSupabaseStorage(itemId, file) {
-    const { url, key: apiKey } = getSupa();
-    if (!url || !apiKey || !file) return '';
+  const CHUNK_CHAR_SIZE = 550000;
+  const MAX_DB_FILE_BYTES = 25 * 1024 * 1024;
+  const EDU_CHUNK_PREFIX = '_p';
+
+  function uint8ArrayToBase64(bytes) {
+    const chunkSize = 0x8000;
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+    }
+    return btoa(bin);
+  }
+
+  function base64ToUint8Array(b64) {
+    const bin = atob(b64);
+    const len = bin.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) {
+      bytes[i] = bin.charCodeAt(i);
+    }
+    return bytes;
+  }
+
+  async function gzipCompressBytes(rawBytes) {
+    if (typeof CompressionStream !== 'function' || typeof Response !== 'function') return null;
     try {
-      const safeName = String(file.name || 'file').replace(/[^a-zA-Z0-9._-]/g, '_');
+      const stream = new Blob([rawBytes]).stream().pipeThrough(new CompressionStream('gzip'));
+      const buf = await new Response(stream).arrayBuffer();
+      return new Uint8Array(buf);
+    } catch (err) {
+      return null;
+    }
+  }
+
+  async function gzipDecompressBytes(gzBytes) {
+    if (typeof DecompressionStream !== 'function' || typeof Response !== 'function') return gzBytes;
+    const stream = new Blob([gzBytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    const buf = await new Response(stream).arrayBuffer();
+    return new Uint8Array(buf);
+  }
+
+  async function tryUploadToSupabaseStorage(itemId, fileOrBlob, overrideName = '', overrideType = '') {
+    const { url, key: apiKey } = getSupa();
+    if (!url || !apiKey || !fileOrBlob) return '';
+    try {
+      const rawName = overrideName || fileOrBlob.name || 'file';
+      const safeName = String(rawName).replace(/[^a-zA-Z0-9._-]/g, '_');
       const path = `${itemId}/${Date.now()}_${safeName}`;
       const res = await fetch(`${url}/storage/v1/object/${STORAGE_BUCKET}/${path}`, {
         method: 'POST',
         headers: {
           apikey: apiKey,
           Authorization: `Bearer ${apiKey}`,
-          'Content-Type': file.type || 'application/octet-stream',
+          'Content-Type': overrideType || fileOrBlob.type || 'application/octet-stream',
           'x-upsert': 'true'
         },
-        body: file
+        body: fileOrBlob
       });
       if (res.ok) {
         return `${url}/storage/v1/object/public/${STORAGE_BUCKET}/${path}`;
@@ -519,24 +563,73 @@
     return '';
   }
 
-  async function compressImageForEdu(file) {
+  async function compressImageSmart(file, { maxDim = 1800, targetBytes = 900 * 1024, qualities = [0.92, 0.86, 0.80, 0.74] } = {}) {
     return new Promise((resolve, reject) => {
       const objUrl = URL.createObjectURL(file);
       const img = new Image();
       img.onload = () => {
         try {
-          const maxDim = 720;
-          const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || maxDim, img.naturalHeight || maxDim));
-          const w = Math.max(1, Math.round((img.naturalWidth || maxDim) * scale));
-          const h = Math.max(1, Math.round((img.naturalHeight || maxDim) * scale));
-          const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          let out = canvas.toDataURL('image/webp', 0.8);
-          if (!out || !out.startsWith('data:image/webp')) out = canvas.toDataURL('image/jpeg', 0.8);
-          resolve(out);
+          const runEncode = (dim, q) => new Promise((resEncode) => {
+            const scale = Math.min(1, dim / Math.max(img.naturalWidth || dim, img.naturalHeight || dim));
+            const w = Math.max(1, Math.round((img.naturalWidth || dim) * scale));
+            const h = Math.max(1, Math.round((img.naturalHeight || dim) * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(img, 0, 0, w, h);
+            canvas.toBlob((webpBlob) => {
+              if (webpBlob && webpBlob.size > 0) {
+                resEncode({ blob: webpBlob, type: webpBlob.type || 'image/webp', ext: 'webp' });
+              } else {
+                canvas.toBlob((jpgBlob) => {
+                  resEncode(jpgBlob ? { blob: jpgBlob, type: 'image/jpeg', ext: 'jpg' } : null);
+                }, 'image/jpeg', q);
+              }
+            }, 'image/webp', q);
+          });
+
+          (async () => {
+            let best = null;
+            for (const q of qualities) {
+              const candidate = await runEncode(maxDim, q);
+              if (!candidate) continue;
+              best = candidate;
+              if (candidate.blob.size <= targetBytes) break;
+            }
+            if (!best && maxDim > 960) {
+              best = await runEncode(960, 0.74);
+            }
+            if (!best) {
+              reject(new Error('image_encode_error'));
+              return;
+            }
+            // Keep original if the compressed file ended up larger than original
+            if (file.size > 0 && best.blob.size >= file.size && file.size <= targetBytes) {
+              const rawBytes = new Uint8Array(await file.arrayBuffer());
+              resolve({
+                bytes: rawBytes,
+                blob: file,
+                mimeType: file.type || 'image/webp',
+                fileName: file.name || 'image.webp',
+                originalSize: file.size,
+                storedSize: rawBytes.length
+              });
+              return;
+            }
+            const outBytes = new Uint8Array(await best.blob.arrayBuffer());
+            const baseName = String(file.name || 'image').replace(/\.[^.]+$/, '');
+            resolve({
+              bytes: outBytes,
+              blob: best.blob,
+              mimeType: best.type,
+              fileName: `${baseName}.${best.ext}`,
+              originalSize: file.size || outBytes.length,
+              storedSize: outBytes.length
+            });
+          })().catch(reject);
         } catch (err) {
           reject(err);
         } finally {
@@ -551,45 +644,198 @@
     });
   }
 
-  function fileToDataUrl(file) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(String(reader.result || ''));
-      reader.onerror = () => reject(new Error('read_error'));
-      reader.readAsDataURL(file);
-    });
+  async function compressImageForEdu(file) {
+    const out = await compressImageSmart(file, { maxDim: 720, targetBytes: 180 * 1024, qualities: [0.86, 0.80, 0.72] });
+    return `data:${out.mimeType};base64,${uint8ArrayToBase64(out.bytes)}`;
+  }
+
+  async function prepareSmartCompressedFile(file) {
+    if (!file) throw new Error('no_file');
+    const isImage = /^image\//i.test(file.type || '') || /\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name || '');
+    if (isImage) {
+      const imgRes = await compressImageSmart(file, { maxDim: 1800, targetBytes: 950 * 1024, qualities: [0.92, 0.86, 0.80, 0.74] });
+      const b64 = uint8ArrayToBase64(imgRes.bytes);
+      return {
+        encoding: 'raw',
+        b64,
+        blob: imgRes.blob,
+        dataUrl: `data:${imgRes.mimeType};base64,${b64}`,
+        fileName: imgRes.fileName.slice(0, 120),
+        fileType: imgRes.mimeType,
+        originalSize: imgRes.originalSize,
+        storedSize: imgRes.storedSize,
+        fileSize: imgRes.storedSize
+      };
+    }
+
+    const rawBytes = new Uint8Array(await file.arrayBuffer());
+    let chosenBytes = rawBytes;
+    let encoding = 'raw';
+    const gzBytes = await gzipCompressBytes(rawBytes);
+    if (gzBytes && gzBytes.length > 0 && gzBytes.length < rawBytes.length * 0.98) {
+      chosenBytes = gzBytes;
+      encoding = 'gzip';
+    }
+    const b64 = uint8ArrayToBase64(chosenBytes);
+    const mimeType = file.type || 'application/octet-stream';
+    const dataUrl = (encoding === 'raw' && chosenBytes.length <= 1.2 * 1024 * 1024)
+      ? `data:${mimeType};base64,${b64}`
+      : '';
+    return {
+      encoding,
+      b64,
+      blob: file,
+      dataUrl,
+      fileName: String(file.name || 'resource').slice(0, 120),
+      fileType: mimeType,
+      originalSize: rawBytes.length,
+      storedSize: chosenBytes.length,
+      fileSize: rawBytes.length
+    };
+  }
+
+  function decodeFileRecordToObjectUrl(rawRecord) {
+    if (!rawRecord) return null;
+    return (async () => {
+      let bytes = null;
+      let fileType = rawRecord.fileType || 'application/octet-stream';
+      const fileName = rawRecord.fileName || 'resource';
+
+      if (rawRecord.b64) {
+        bytes = base64ToUint8Array(rawRecord.b64);
+      } else if (rawRecord.dataUrl) {
+        const commaIdx = String(rawRecord.dataUrl).indexOf(',');
+        if (commaIdx > -1) {
+          bytes = base64ToUint8Array(String(rawRecord.dataUrl).slice(commaIdx + 1));
+        }
+      }
+      if (!bytes) return null;
+      if (rawRecord.encoding === 'gzip') {
+        bytes = await gzipDecompressBytes(bytes);
+      }
+      const blob = new Blob([bytes], { type: fileType });
+      const blobUrl = URL.createObjectURL(blob);
+      const smallDataUrl = bytes.length <= 900 * 1024 ? `data:${fileType};base64,${uint8ArrayToBase64(bytes)}` : '';
+      return {
+        blobUrl,
+        dataUrl: smallDataUrl,
+        fileName,
+        fileType,
+        fileSize: bytes.length,
+        originalSize: rawRecord.originalSize || bytes.length,
+        storedSize: rawRecord.storedSize || bytes.length,
+        encoding: rawRecord.encoding || 'raw'
+      };
+    })();
   }
 
   async function loadEduFilePayload(itemId) {
+    if (!itemId) return null;
+    if (eduState.memoryFileCache.has(itemId)) {
+      return decodeFileRecordToObjectUrl(eduState.memoryFileCache.get(itemId));
+    }
     const cacheMap = readJsonCache(LOCAL_CACHE_FILES, {});
-    if (cacheMap[itemId] && cacheMap[itemId].dataUrl) return cacheMap[itemId];
-    const cloudData = await supaGetCollection(EDU_FILE_PREFIX + itemId);
-    if (cloudData && cloudData.dataUrl) {
-      cacheMap[itemId] = cloudData;
+    if (cacheMap[itemId] && (cacheMap[itemId].dataUrl || cacheMap[itemId].b64)) {
+      eduState.memoryFileCache.set(itemId, cacheMap[itemId]);
+      return decodeFileRecordToObjectUrl(cacheMap[itemId]);
+    }
+    const manifest = await supaGetCollection(EDU_FILE_PREFIX + itemId);
+    if (!manifest || manifest.deleted) return null;
+
+    let assembled = manifest;
+    if (manifest.chunked && Number(manifest.chunkCount) > 0) {
+      const parts = [];
+      const total = Number(manifest.chunkCount);
+      for (let i = 0; i < total; i += 3) {
+        const batch = [];
+        for (let j = i; j < Math.min(total, i + 3); j++) {
+          batch.push(supaGetCollection(`${EDU_FILE_PREFIX}${itemId}${EDU_CHUNK_PREFIX}${j}`));
+        }
+        const resBatch = await Promise.all(batch);
+        for (const p of resBatch) {
+          if (!p || typeof p.d !== 'string') return null;
+          parts.push(p.d);
+        }
+      }
+      assembled = {
+        ...manifest,
+        b64: parts.join('')
+      };
+    }
+
+    if (!assembled.b64 && !assembled.dataUrl) return null;
+    eduState.memoryFileCache.set(itemId, assembled);
+    if (!manifest.chunked && (assembled.storedSize || 0) <= 350 * 1024) {
+      cacheMap[itemId] = assembled;
       try {
-        const entries = Object.entries(cacheMap).slice(-12);
+        const entries = Object.entries(cacheMap).slice(-8);
         writeJsonCache(LOCAL_CACHE_FILES, Object.fromEntries(entries));
       } catch (err) {}
-      return cloudData;
     }
-    return null;
+    return decodeFileRecordToObjectUrl(assembled);
   }
 
-  async function saveEduFilePayload(itemId, payload) {
+  async function saveEduFilePayload(itemId, payload, onProgress = null) {
     if (!itemId) return false;
     const cacheMap = readJsonCache(LOCAL_CACHE_FILES, {});
-    if (!payload || !payload.dataUrl) {
+    if (!payload || (!payload.b64 && !payload.dataUrl)) {
+      eduState.memoryFileCache.delete(itemId);
       delete cacheMap[itemId];
       writeJsonCache(LOCAL_CACHE_FILES, cacheMap);
-      await supaSaveCollection(EDU_FILE_PREFIX + itemId, { dataUrl: '', deleted: true });
+      const existingManifest = await supaGetCollection(EDU_FILE_PREFIX + itemId);
+      if (existingManifest && existingManifest.chunked && Number(existingManifest.chunkCount) > 0) {
+        for (let i = 0; i < Number(existingManifest.chunkCount); i++) {
+          await supaSaveCollection(`${EDU_FILE_PREFIX}${itemId}${EDU_CHUNK_PREFIX}${i}`, { deleted: true });
+        }
+      }
+      await supaSaveCollection(EDU_FILE_PREFIX + itemId, { dataUrl: '', b64: '', deleted: true });
       return true;
     }
-    cacheMap[itemId] = payload;
-    try {
-      const entries = Object.entries(cacheMap).slice(-12);
-      writeJsonCache(LOCAL_CACHE_FILES, Object.fromEntries(entries));
-    } catch (err) {}
-    return supaSaveCollection(EDU_FILE_PREFIX + itemId, payload);
+
+    const b64Str = payload.b64 || (payload.dataUrl ? String(payload.dataUrl).split(',')[1] || '' : '');
+    const record = {
+      encoding: payload.encoding || 'raw',
+      fileName: payload.fileName,
+      fileType: payload.fileType,
+      originalSize: payload.originalSize || payload.fileSize || 0,
+      storedSize: payload.storedSize || payload.fileSize || 0
+    };
+
+    eduState.memoryFileCache.set(itemId, { ...record, b64: b64Str, dataUrl: payload.dataUrl || '' });
+
+    if (b64Str.length <= CHUNK_CHAR_SIZE) {
+      const single = { ...record, chunked: false, b64: b64Str, dataUrl: payload.dataUrl || '' };
+      if ((record.storedSize || 0) <= 350 * 1024) {
+        cacheMap[itemId] = single;
+        try {
+          const entries = Object.entries(cacheMap).slice(-8);
+          writeJsonCache(LOCAL_CACHE_FILES, Object.fromEntries(entries));
+        } catch (err) {}
+      }
+      if (onProgress) onProgress(1, 1);
+      return supaSaveCollection(EDU_FILE_PREFIX + itemId, single);
+    }
+
+    // Chunked multi-part upload so larger PDFs/Audio/Videos upload smoothly without DB row limit failures
+    delete cacheMap[itemId];
+    writeJsonCache(LOCAL_CACHE_FILES, cacheMap);
+    const totalChunks = Math.ceil(b64Str.length / CHUNK_CHAR_SIZE);
+    for (let i = 0; i < totalChunks; i += 2) {
+      const batch = [];
+      for (let j = i; j < Math.min(totalChunks, i + 2); j++) {
+        const slice = b64Str.slice(j * CHUNK_CHAR_SIZE, (j + 1) * CHUNK_CHAR_SIZE);
+        batch.push(supaSaveCollection(`${EDU_FILE_PREFIX}${itemId}${EDU_CHUNK_PREFIX}${j}`, { d: slice }));
+      }
+      const results = await Promise.all(batch);
+      if (results.some((ok) => !ok)) return false;
+      if (onProgress) onProgress(Math.min(totalChunks, i + 2), totalChunks);
+    }
+
+    return supaSaveCollection(EDU_FILE_PREFIX + itemId, {
+      ...record,
+      chunked: true,
+      chunkCount: totalChunks
+    });
   }
 
   function normalizeConfig(raw) {
@@ -1062,8 +1308,11 @@
 
     if (item.hasFile) {
       const filePayload = await loadEduFilePayload(item.id);
-      if (filePayload && filePayload.dataUrl) {
-        embeddedDataUrl = sanitizeHttpOrDataUrl(filePayload.dataUrl, true);
+      if (filePayload && (filePayload.blobUrl || filePayload.dataUrl)) {
+        if (filePayload.blobUrl) {
+          eduState.activePreviewBlobUrls.push(filePayload.blobUrl);
+        }
+        embeddedDataUrl = filePayload.blobUrl || sanitizeHttpOrDataUrl(filePayload.dataUrl, true);
         fileType = filePayload.fileType || fileType;
         fileName = filePayload.fileName || fileName;
       }
@@ -1081,7 +1330,7 @@
         <span class="ms-auto font-semibold">${esc(formatDisplayDate(item.created_at))}</span>
       </div>
 
-      ${thumb && !/^data:image\//i.test(embeddedDataUrl || '') ? `<img src="${esc(thumb)}" alt="" class="max-h-56 rounded-xl border border-emerald-200 object-contain mx-auto">` : ''}
+      ${thumb && !/^image\//i.test(fileType || '') ? `<img src="${esc(thumb)}" alt="" class="max-h-56 rounded-xl border border-emerald-200 object-contain mx-auto">` : ''}
       ${desc ? `<p class="font-urdu-body text-sm sm:text-base font-semibold text-slate-700 bg-emerald-50/50 border border-emerald-200/80 rounded-xl p-3.5">${esc(desc)}</p>` : ''}
       ${mediaHtml}
       ${item.body ? `
@@ -1134,13 +1383,17 @@
     const extUrl = sanitizeHttpOrDataUrl(item.externalUrl, false);
     if (item.hasFile) {
       const payload = await loadEduFilePayload(item.id);
-      if (payload && payload.dataUrl) {
+      const href = payload && (payload.blobUrl || payload.dataUrl);
+      if (href) {
         const a = document.createElement('a');
-        a.href = payload.dataUrl;
+        a.href = href;
         a.download = payload.fileName || item.fileName || 'madarisjob-document';
         document.body.appendChild(a);
         a.click();
         a.remove();
+        if (payload.blobUrl) {
+          setTimeout(() => { try { URL.revokeObjectURL(payload.blobUrl); } catch (err) {} }, 15000);
+        }
         return;
       }
     }
@@ -1750,32 +2003,35 @@
         const file = fileInput.files && fileInput.files[0];
         if (!file) return;
         eduState.uploadingFile = true;
-        if (fileStatus) fileStatus.textContent = tEdu('mediaForm.processing');
+        if (fileStatus) fileStatus.textContent = tEdu('edu.compressingFile');
         try {
           const tempId = eduState.editingItemId || ('edu-' + Date.now());
-          const storageUrl = await tryUploadToSupabaseStorage(tempId, file);
+          const compressed = await prepareSmartCompressedFile(file);
+          const ratioPct = compressed.originalSize > 0 && compressed.storedSize < compressed.originalSize
+            ? Math.round((1 - (compressed.storedSize / compressed.originalSize)) * 100)
+            : 0;
+          const summaryBadge = ratioPct > 1
+            ? `✓ ${compressed.fileName} • ${formatBytes(compressed.originalSize)} → ${formatBytes(compressed.storedSize)} (${ratioPct}% کمپریس • اوریجنل کوالٹی)`
+            : `✓ ${compressed.fileName} • ${formatBytes(compressed.storedSize)} (100% اوریجنل کوالٹی)`;
+
+          // Upload directly to Storage bucket if enabled (using compressed WebP for images, original file for binary media)
+          const bucketBlob = /^image\//i.test(compressed.fileType) ? compressed.blob : file;
+          const storageUrl = await tryUploadToSupabaseStorage(tempId, bucketBlob, compressed.fileName, compressed.fileType);
           if (storageUrl) {
             document.getElementById('edu-edit-ext-url').value = storageUrl;
-            eduState.pendingFilePayload = { cleared: true, fileName: file.name, fileType: file.type, fileSize: file.size };
-            if (fileStatus) fileStatus.textContent = `☁️ ${file.name} (Storage URL)`;
+            eduState.pendingFilePayload = { cleared: true, fileName: compressed.fileName, fileType: compressed.fileType, fileSize: compressed.storedSize };
+            if (fileStatus) fileStatus.textContent = `☁️ ${summaryBadge}`;
+            if (fileRemoveBtn) fileRemoveBtn.hidden = false;
           } else {
-            if (file.size > 1.8 * 1024 * 1024) {
+            if (compressed.storedSize > MAX_DB_FILE_BYTES) {
               fileInput.value = '';
               eduState.pendingFilePayload = null;
               if (fileStatus) fileStatus.textContent = tEdu('edu.fileTooLargeHint');
               toast(tEdu('edu.fileTooLargeHint'), 'danger');
               return;
             }
-            const dataUrl = /^image\//i.test(file.type || '')
-              ? await compressImageForEdu(file)
-              : await fileToDataUrl(file);
-            eduState.pendingFilePayload = {
-              dataUrl,
-              fileName: String(file.name || 'resource').slice(0, 120),
-              fileType: file.type || 'application/octet-stream',
-              fileSize: dataUrl.length
-            };
-            if (fileStatus) fileStatus.textContent = `✓ ${file.name} (${formatBytes(file.size)})`;
+            eduState.pendingFilePayload = compressed;
+            if (fileStatus) fileStatus.textContent = summaryBadge;
             if (fileRemoveBtn) fileRemoveBtn.hidden = false;
           }
         } catch (err) {
@@ -1862,12 +2118,19 @@
             fileName = eduState.pendingFilePayload.fileName || '';
             fileType = eduState.pendingFilePayload.fileType || '';
             fileSize = eduState.pendingFilePayload.fileSize || 0;
-          } else if (eduState.pendingFilePayload.dataUrl) {
-            await saveEduFilePayload(itemId, eduState.pendingFilePayload);
+          } else if (eduState.pendingFilePayload.b64 || eduState.pendingFilePayload.dataUrl) {
+            const stEl = document.getElementById('edu-edit-file-status');
+            const ok = await saveEduFilePayload(itemId, eduState.pendingFilePayload, (done, total) => {
+              if (stEl && total > 1) stEl.textContent = `☁️ اپلوڈ ہو رہا ہے (${done}/${total})...`;
+            });
+            if (!ok) {
+              toast(tEdu('edu.uploadFailedToast'), 'danger');
+              return;
+            }
             hasFile = true;
             fileName = eduState.pendingFilePayload.fileName;
             fileType = eduState.pendingFilePayload.fileType;
-            fileSize = eduState.pendingFilePayload.fileSize;
+            fileSize = eduState.pendingFilePayload.originalSize || eduState.pendingFilePayload.fileSize;
           }
         }
 
@@ -2040,6 +2303,16 @@
         renderPagesManagerList();
         renderEduPublicView();
         toast(tEdu('edu.deletedToast'), 'danger');
+      });
+    }
+
+    const readerDlg = document.getElementById('edu-reader-dialog');
+    if (readerDlg) {
+      readerDlg.addEventListener('close', () => {
+        while (eduState.activePreviewBlobUrls.length) {
+          const u = eduState.activePreviewBlobUrls.pop();
+          try { URL.revokeObjectURL(u); } catch (err) {}
+        }
       });
     }
 
