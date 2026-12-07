@@ -6673,19 +6673,27 @@
         return `${currMeta.prefix}${val}`;
       }
 
+      function getElapsedCalendarDays(createdAt, now = new Date()) {
+        if (!createdAt) return 0;
+        const created = new Date(createdAt);
+        if (Number.isNaN(created.getTime())) return 0;
+        const todayUtcMidnight = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        const createdUtcMidnight = Date.UTC(created.getFullYear(), created.getMonth(), created.getDate());
+        return Math.max(0, Math.round((todayUtcMidnight - createdUtcMidnight) / 86400000));
+      }
+
       function isExpired(createdAt) {
         if (!createdAt) return false;
         const createdMs = new Date(createdAt).getTime();
         if (Number.isNaN(createdMs)) return false;
-        return (Date.now() - createdMs) > EXPIRY_DURATION_MS;
+        return getElapsedCalendarDays(createdAt) >= EXPIRY_DAYS;
       }
 
       function getRemainingDays(createdAt) {
         if (!createdAt) return EXPIRY_DAYS;
         const createdMs = new Date(createdAt).getTime();
         if (Number.isNaN(createdMs)) return EXPIRY_DAYS;
-        const remainingMs = EXPIRY_DURATION_MS - (Date.now() - createdMs);
-        return Math.max(0, Math.ceil(remainingMs / (24 * 60 * 60 * 1000)));
+        return Math.max(0, EXPIRY_DAYS - getElapsedCalendarDays(createdAt));
       }
 
       function escapeHtml(str) {
@@ -6787,8 +6795,7 @@
         try {
           const d = new Date(isoDate);
           if (Number.isNaN(d.getTime())) return escapeHtml(isoDate);
-          const today = new Date();
-          const diffDays = Math.round((today.setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / 86400000);
+          const diffDays = getElapsedCalendarDays(isoDate);
           if (diffDays === 0) return t('common.today');
           if (diffDays === 1) return t('common.yesterday');
           const lang = getActiveLang();
@@ -7255,7 +7262,9 @@
           x.requirements || x.bio || '',
           (x.institutionLogoUrl || x.profilePhotoUrl || '').length
         ].join('|')).join(';');
-        return pack(listings) + '##' + pack(profiles);
+        const now = new Date();
+        const dayKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+        return dayKey + '##' + pack(listings) + '##' + pack(profiles);
       }
 
       function getPortalSupabaseClient() {
