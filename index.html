@@ -1453,6 +1453,18 @@
             <span id="tab-mosques-badge" class="font-latin-num px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-xs rounded-full bg-slate-200 text-slate-800 font-extrabold">0</span>
           </button>
         </div>
+
+        <!-- Educational & Islamic Content Hub Strip (6 Admin-Managed Pages) -->
+        <div id="edu-nav-bar" class="mt-2 pt-2 border-t border-emerald-100/90 flex items-center gap-2 overflow-x-auto pb-1">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-emerald-900 to-emerald-800 text-amber-300 text-[11px] sm:text-xs font-extrabold shrink-0 shadow-sm border border-amber-400/40">
+            <span aria-hidden="true">🕌</span>
+            <span data-i18n="edu.hubBadge">تعلیمی و علمی مرکز</span>
+          </span>
+          <div id="edu-page-tabs" role="tablist" data-i18n-aria-label="edu.hubTitle" aria-label="تعلیمی و علمی مرکز" class="flex items-center gap-1.5 shrink-0"></div>
+          <button type="button" id="edu-back-to-jobs-btn" hidden data-i18n="edu.backToJobsBtn" class="ms-auto inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-[11px] sm:text-xs font-extrabold shrink-0 min-h-[36px] transition">
+            ← جاب پورٹل پر واپس جائیں
+          </button>
+        </div>
       </div>
     </nav>
   </header>
@@ -1843,6 +1855,68 @@
         </div>
         <div id="mosque-imams-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
+    </section>
+
+    <!-- ===== PANEL 4: EDUCATIONAL & ISLAMIC CONTENT HUB ===== -->
+    <section id="panel-education" role="tabpanel" hidden class="space-y-6">
+      <!-- Emerald & Gold Islamic Hero Header -->
+      <div class="rounded-2xl bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 text-white p-5 sm:p-7 border border-amber-400/35 shadow-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3.5 min-w-0">
+            <div id="edu-hero-icon" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-400/15 border border-amber-300/40 text-amber-300 flex items-center justify-center text-2xl sm:text-3xl shrink-0">📖</div>
+            <div class="min-w-0">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-400 text-slate-950 mb-1.5" data-i18n="edu.hubTitle">تعلیمی و علمی مرکز</span>
+              <h2 id="edu-hero-title" class="font-nastaliq-title text-2xl sm:text-3xl font-bold text-white leading-snug">ڈیجیٹل کتب خانہ</h2>
+              <p id="edu-hero-desc" class="font-urdu-body text-xs sm:text-sm text-emerald-100/95 mt-1 leading-relaxed"></p>
+            </div>
+          </div>
+          <div class="shrink-0">
+            <span id="edu-hero-count" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-emerald-950/70 border border-amber-300/50 text-amber-200 text-xs sm:text-sm font-extrabold">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Toolbar -->
+      <div class="bg-white rounded-2xl border border-emerald-200/80 shadow-sm p-4 sm:p-5 space-y-3">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+          <div class="md:col-span-5">
+            <label for="edu-search-input" class="block text-xs font-bold text-slate-600 mb-1" data-i18n="edu.searchLabel">مواد تلاش کریں</label>
+            <input
+              type="search"
+              id="edu-search-input"
+              data-i18n-placeholder="edu.searchPlaceholder"
+              placeholder="عنوان، مصنف، موضوع یا کتاب تلاش کریں..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-700 text-sm"
+            >
+          </div>
+          <div class="md:col-span-3">
+            <label for="edu-category-filter" class="block text-xs font-bold text-slate-600 mb-1" data-i18n="edu.categoryLabel">زمرہ / موضوع</label>
+            <select id="edu-category-filter" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold text-slate-800"></select>
+          </div>
+          <div class="md:col-span-2">
+            <label for="edu-type-filter" class="block text-xs font-bold text-slate-600 mb-1" data-i18n="edu.typeLabel">قسم</label>
+            <select id="edu-type-filter" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold text-slate-800"></select>
+          </div>
+          <div class="md:col-span-2">
+            <label for="edu-lang-filter" class="block text-xs font-bold text-slate-600 mb-1" data-i18n="edu.langLabel">مواد کی زبان</label>
+            <select id="edu-lang-filter" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold text-slate-800">
+              <option value="all" data-i18n="edu.allLangs">تمام زبانیں</option>
+              <option value="ur" data-i18n="edu.langUr">اردو</option>
+              <option value="ar" data-i18n="edu.langAr">العربية</option>
+              <option value="en" data-i18n="edu.langEn">English</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
+          <span id="edu-results-meta" class="text-xs font-bold text-slate-600"></span>
+          <button type="button" id="edu-reset-filters-btn" hidden data-i18n="edu.resetBtn" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+            فلٹر صاف کریں
+          </button>
+        </div>
+      </div>
+
+      <!-- Educational Content Cards Grid -->
+      <div id="edu-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
   </main>
@@ -3109,6 +3183,9 @@
             <button type="button" data-admin-section="closed_expired" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 shrink-0 text-start min-h-[44px]">
               <span data-i18n="adminDash.navClosedExpired">بند / میعاد ختم شدہ</span>
             </button>
+            <button type="button" data-admin-section="edu_cms" class="admin-nav-btn flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-bold text-amber-300 hover:bg-slate-800 shrink-0 text-start min-h-[44px] border border-amber-400/25">
+              <span data-i18n="edu.adminNavTab">📚 تعلیمی مرکز (CMS)</span>
+            </button>
           </nav>
         </div>
 
@@ -3202,7 +3279,8 @@
             </div>
           </div>
 
-          <!-- 4 Metric Summary Cards -->
+          <!-- 4 Metric Summary Cards + Jobs/Profiles Workspace -->
+          <div id="admin-jobs-workspace" class="space-y-5">
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
             <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
               <span class="block text-xs font-bold text-slate-500" data-i18n="adminDash.metricJobs">کل ملازمتیں</span>
@@ -3262,6 +3340,74 @@
                 </thead>
                 <tbody id="admin-table-body" class="divide-y divide-slate-200"></tbody>
               </table>
+            </div>
+          </div>
+          </div>
+
+          <!-- Admin-Only Educational & Islamic Content CMS Pane -->
+          <div id="admin-edu-cms-pane" hidden class="space-y-5">
+            <div class="bg-gradient-to-r from-emerald-900 to-emerald-800 text-white rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 border border-amber-400/40 shadow-sm">
+              <div>
+                <h3 class="font-nastaliq-title text-lg sm:text-xl font-bold text-amber-300" data-i18n="edu.adminTitle">📚 تعلیمی و علمی مرکز مینجمنٹ (CMS)</h3>
+                <p class="text-xs text-emerald-100 mt-0.5" data-i18n="edu.adminSubtitle">تمام 6 صفحات، کتب، PDF، آڈیو/ویڈیو بیانات، نصاب، CV اور نئے صفحات کا مکمل کنٹرول</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="edu-admin-add-item-btn" data-i18n="edu.addItemBtn" class="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs min-h-[40px] shadow-sm">
+                  ➕ نیا مواد / کتاب / PDF اپلوڈ کریں
+                </button>
+                <button type="button" id="edu-admin-manage-pages-btn" data-i18n="edu.managePagesBtn" class="px-3.5 py-2 rounded-lg bg-emerald-950/80 hover:bg-emerald-950 text-white border border-amber-300/50 font-bold text-xs min-h-[40px]">
+                  📑 صفحات و زمرے مینیج کریں
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+                <span class="block text-xs font-bold text-slate-500" data-i18n="edu.adminMetricTotal">کل تعلیمی مواد</span>
+                <span id="edu-admin-metric-total" class="font-latin-num block text-2xl font-extrabold text-emerald-900 mt-1">0</span>
+              </div>
+              <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+                <span class="block text-xs font-bold text-slate-500" data-i18n="edu.adminMetricPub">شائع شدہ (پبلک)</span>
+                <span id="edu-admin-metric-pub" class="font-latin-num block text-2xl font-extrabold text-emerald-700 mt-1">0</span>
+              </div>
+              <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+                <span class="block text-xs font-bold text-slate-500" data-i18n="edu.adminMetricDraft">غیر فعال / ڈرافٹ</span>
+                <span id="edu-admin-metric-draft" class="font-latin-num block text-2xl font-extrabold text-amber-600 mt-1">0</span>
+              </div>
+              <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+                <span class="block text-xs font-bold text-slate-500" data-i18n="edu.adminMetricPages">کل صفحات</span>
+                <span id="edu-admin-metric-pages" class="font-latin-num block text-2xl font-extrabold text-slate-800 mt-1">6</span>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+              <input type="search" id="edu-admin-search-input" data-i18n-placeholder="edu.adminSearchPlaceholder" placeholder="عنوان، مصنف یا زمرہ تلاش کریں..." class="flex-1 px-3.5 py-2 rounded-lg border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-700 text-sm">
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="edu-admin-page-filter" class="px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 text-xs font-bold text-slate-800"></select>
+                <select id="edu-admin-status-filter" class="px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 text-xs font-bold text-slate-800">
+                  <option value="all" data-i18n="edu.allStatusOption">سبھی اسٹیٹس</option>
+                  <option value="published" data-i18n="edu.statusPublished">شائع شدہ</option>
+                  <option value="draft" data-i18n="edu.statusDraft">غیر فعال / ڈرافٹ</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-start border-collapse text-xs sm:text-sm">
+                  <thead class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                    <tr>
+                      <th scope="col" class="px-3.5 py-3 font-extrabold text-start" data-i18n="edu.colTitle">عنوان و تفصیل</th>
+                      <th scope="col" class="px-3.5 py-3 font-extrabold text-start" data-i18n="edu.colPage">صفحہ</th>
+                      <th scope="col" class="px-3.5 py-3 font-extrabold text-start" data-i18n="edu.colCategory">زمرہ</th>
+                      <th scope="col" class="px-3.5 py-3 font-extrabold text-start" data-i18n="edu.colStatus">اسٹیٹس</th>
+                      <th scope="col" class="px-3.5 py-3 font-extrabold text-start" data-i18n="edu.colDate">تاریخ</th>
+                      <th scope="col" class="px-3.5 py-3 font-extrabold text-start" data-i18n="edu.colActions">ایکشنز</th>
+                    </tr>
+                  </thead>
+                  <tbody id="edu-admin-items-body" class="divide-y divide-slate-200"></tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
@@ -3625,6 +3771,188 @@
         </button>
       </div>
     </form>
+  </dialog>
+
+  <!-- ================= DIALOG 10: PUBLIC EDUCATIONAL CONTENT READER ================= -->
+  <dialog id="edu-reader-dialog" class="portal-dialog" closedby="any" aria-labelledby="edu-reader-title" style="width:min(880px,96vw);max-width:96vw;">
+    <div class="flex items-center justify-between gap-3 px-5 py-4 bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-800 text-white border-b border-amber-400/35">
+      <div class="min-w-0">
+        <span id="edu-reader-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-400 text-slate-950 mb-1"></span>
+        <h1 id="edu-reader-title" class="font-nastaliq-title text-xl sm:text-2xl font-bold text-white leading-snug"></h1>
+      </div>
+      <form method="dialog">
+        <button type="submit" value="cancel" data-i18n-aria-label="common.close" aria-label="بند کریں" class="w-10 h-10 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-white flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+    <div id="edu-reader-body" class="dialog-scroll-body p-5 space-y-4"></div>
+    <div id="edu-reader-footer" class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2.5"></div>
+  </dialog>
+
+  <!-- ================= DIALOG 11: ADMIN EDUCATIONAL ITEM EDITOR ================= -->
+  <dialog id="edu-item-editor-dialog" class="portal-dialog" closedby="any" aria-labelledby="edu-editor-heading" style="width:min(820px,96vw);max-width:96vw;">
+    <div class="flex items-center justify-between gap-3 px-5 py-4 bg-slate-900 text-white border-b border-slate-800">
+      <div>
+        <h1 id="edu-editor-heading" class="font-nastaliq-title text-lg sm:text-xl font-bold text-amber-300" data-i18n="edu.editorAddHeading">نیا تعلیمی مواد شامل کریں</h1>
+        <p class="text-xs text-slate-300 mt-0.5" data-i18n="edu.editorSubtitle">کتاب، PDF، آڈیو/ویڈیو، مضمون، نصاب، نوٹس، درخواست یا CV</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" value="cancel" data-i18n-aria-label="common.close" aria-label="بند کریں" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+    <form id="edu-item-editor-form" class="dialog-scroll-body p-5 space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div>
+          <label for="edu-edit-page" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="edu.fieldPage">صفحہ</label>
+          <select id="edu-edit-page" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold"></select>
+        </div>
+        <div>
+          <label for="edu-edit-category" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="edu.fieldCategory">زمرہ</label>
+          <select id="edu-edit-category" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold"></select>
+          <input type="text" id="edu-edit-category-new" hidden data-i18n-placeholder="edu.newCatPlaceholder" placeholder="نئے زمرے کا نام لکھیں..." class="mt-2 w-full px-3 py-2 rounded-xl border border-emerald-400 bg-emerald-50 text-xs font-bold">
+        </div>
+        <div>
+          <label for="edu-edit-type" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="edu.fieldType">مواد کی قسم</label>
+          <select id="edu-edit-type" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold"></select>
+        </div>
+        <div>
+          <label for="edu-edit-lang" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="edu.fieldLang">زبان</label>
+          <select id="edu-edit-lang" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold">
+            <option value="ur" data-i18n="edu.langUr">اردو</option>
+            <option value="ar" data-i18n="edu.langAr">العربية</option>
+            <option value="en" data-i18n="edu.langEn">English</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label for="edu-edit-title" class="block text-xs font-bold text-slate-700 mb-1"><span data-i18n="edu.fieldTitleUr">عنوان (اردو / بنیادی)</span> <span class="text-red-600">*</span></label>
+          <input type="text" id="edu-edit-title" required class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm font-bold">
+        </div>
+        <div>
+          <label for="edu-edit-title-ar" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="edu.fieldTitleAr">عنوان (عربی — اختیاری)</label>
+          <input type="text" id="edu-edit-title-ar" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm">
+        </div>
+        <div>
+          <label for="edu-edit-title-en" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="edu.fieldTitleEn">عنوان (انگریزی — اختیاری)</label>
+          <input type="text" id="edu-edit-title-en" dir="ltr" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm">
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="edu-edit-author" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="edu.fieldAuthor">مصنف / مدرس / ادارہ (اختیاری)</label>
+          <input type="text" id="edu-edit-author" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm">
+        </div>
+        <div>
+          <label for="edu-edit-meta" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="edu.fieldMeta">مختصر معلومات (مثلاً صفحات، دورانیہ)</label>
+          <input type="text" id="edu-edit-meta" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm">
+        </div>
+      </div>
+
+      <div>
+        <label for="edu-edit-desc" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="edu.fieldDesc">مختصر تعارف / خلاصہ</label>
+        <textarea id="edu-edit-desc" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm"></textarea>
+      </div>
+
+      <div>
+        <label for="edu-edit-body" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="edu.fieldBody">مکمل مضمون / متن / نمونہ درخواست یا CV</label>
+        <textarea id="edu-edit-body" rows="6" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white text-sm leading-relaxed"></textarea>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl bg-emerald-50/70 border border-emerald-200 p-3.5">
+        <div>
+          <label for="edu-edit-file-input" class="block text-xs font-bold text-emerald-950 mb-1" data-i18n="edu.fieldFileUpload">فائل اپلوڈ (PDF، تصویر، آڈیو، ویڈیو، DOCX)</label>
+          <input type="file" id="edu-edit-file-input" accept=".pdf,.doc,.docx,.txt,image/*,audio/*,video/*" class="block w-full text-xs text-slate-700">
+          <div class="flex items-center justify-between gap-2 mt-1.5">
+            <span id="edu-edit-file-status" class="text-[11px] font-bold text-emerald-900"></span>
+            <button type="button" id="edu-edit-file-remove" hidden data-i18n="edu.removeFileBtn" class="text-[11px] font-bold text-red-700 underline">فائل ہٹائیں</button>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1" data-i18n="edu.fieldFileHint">بڑی ویڈیو/PDF کے لیے Google Drive یا YouTube لنک دائیں خانے میں دیں۔</p>
+        </div>
+        <div>
+          <label for="edu-edit-ext-url" class="block text-xs font-bold text-emerald-950 mb-1" data-i18n="edu.fieldExtUrl">یا بیرونی لنک (YouTube / Google Drive / PDF URL)</label>
+          <input type="url" id="edu-edit-ext-url" dir="ltr" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+          <p class="text-[11px] text-slate-500 mt-1" data-i18n="edu.fieldExtHint">زیادہ رفتار اور صفر اسٹوریج استعمال کے لیے اختیاری بیرونی لنک</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl bg-amber-50/60 border border-amber-200 p-3.5">
+        <div>
+          <label for="edu-edit-thumb-file" class="block text-xs font-bold text-amber-950 mb-1" data-i18n="edu.fieldThumb">سرورق تصویر (اختیاری — خودکار WebP)</label>
+          <input type="file" id="edu-edit-thumb-file" accept="image/*" class="block w-full text-xs text-slate-700">
+          <span id="edu-edit-thumb-status" class="block text-[11px] font-bold text-emerald-800 mt-1"></span>
+        </div>
+        <div>
+          <label for="edu-edit-thumb-url" class="block text-xs font-bold text-amber-950 mb-1" data-i18n="edu.fieldThumbUrl">یا سرورق تصویر کا لنک (https://...)</label>
+          <input type="url" id="edu-edit-thumb-url" dir="ltr" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+        </div>
+      </div>
+
+      <label for="edu-edit-published" class="flex items-center gap-2.5 text-sm font-bold text-slate-800 cursor-pointer">
+        <input type="checkbox" id="edu-edit-published" checked class="w-4 h-4 rounded border-slate-300 text-emerald-700">
+        <span data-i18n="edu.fieldPublished">فوری طور پر شائع کریں (تمام وزیٹرز کو نظر آئے)</span>
+      </label>
+
+      <div class="flex gap-2.5 justify-end pt-3 border-t border-slate-200">
+        <button type="button" data-close-dialog="edu-item-editor-dialog" data-i18n="common.cancel" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 font-bold text-sm min-h-[44px]">منسوخ کریں</button>
+        <button type="submit" data-i18n="edu.saveBtn" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-sm min-h-[44px]">محفوظ کریں</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ================= DIALOG 12: ADMIN PAGES & CATEGORIES MANAGER ================= -->
+  <dialog id="edu-pages-manager-dialog" class="portal-dialog" closedby="any" aria-labelledby="edu-pages-mgr-heading" style="width:min(780px,96vw);max-width:96vw;">
+    <div class="flex items-center justify-between gap-3 px-5 py-4 bg-slate-900 text-white border-b border-slate-800">
+      <div>
+        <h1 id="edu-pages-mgr-heading" class="font-nastaliq-title text-lg sm:text-xl font-bold text-amber-300" data-i18n="edu.pagesMgrHeading">صفحات و زمرے مینیجر</h1>
+        <p class="text-xs text-slate-300 mt-0.5" data-i18n="edu.pagesMgrSubtitle">نئے صفحات اور موضوعاتی زمرے بنائیں، عنوان بدلیں یا شائع/غیر فعال کریں</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" value="cancel" data-i18n-aria-label="common.close" aria-label="بند کریں" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+    <div class="dialog-scroll-body p-5 space-y-6">
+      <div class="space-y-3">
+        <h2 class="text-sm font-extrabold text-emerald-950" data-i18n="edu.existingPagesTitle">موجودہ صفحات</h2>
+        <div id="edu-pages-manager-list" class="space-y-3"></div>
+      </div>
+
+      <form id="edu-new-page-form" class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 space-y-3">
+        <h3 class="text-sm font-extrabold text-emerald-950" data-i18n="edu.addPageTitle">➕ نیا کسٹم صفحہ بنائیں</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+          <input type="text" id="edu-new-page-title-ur" required data-i18n-placeholder="edu.newPageUrPlaceholder" placeholder="صفحہ کا اردو نام *" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+          <input type="text" id="edu-new-page-title-ar" data-i18n-placeholder="edu.newPageArPlaceholder" placeholder="عربی نام (اختیاری)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+          <input type="text" id="edu-new-page-title-en" dir="ltr" data-i18n-placeholder="edu.newPageEnPlaceholder" placeholder="English Title (Optional)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+          <input type="text" id="edu-new-page-icon" maxlength="4" data-i18n-placeholder="edu.newPageIconPlaceholder" placeholder="آئیکون (مثلاً 📘)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-center">
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="text" id="edu-new-page-desc-ur" data-i18n-placeholder="edu.newPageDescPlaceholder" placeholder="صفحہ کا مختصر تعارف (اختیاری)" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+          <button type="submit" data-i18n="edu.addPageBtn" class="px-4 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-xs min-h-[40px] shrink-0">نیا صفحہ شامل کریں</button>
+        </div>
+      </form>
+
+      <div class="space-y-3 pt-2 border-t border-slate-200">
+        <h2 class="text-sm font-extrabold text-emerald-950" data-i18n="edu.categoriesMgrTitle">زمرے (Categories)</h2>
+        <div id="edu-categories-manager-list" class="flex flex-wrap gap-2"></div>
+        <form id="edu-new-cat-form" class="flex flex-wrap gap-2">
+          <input type="text" id="edu-new-cat-ur" required data-i18n-placeholder="edu.newCatUrPlaceholder" placeholder="نئے زمرے کا نام لکھیں..." class="flex-1 min-w-[200px] px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold">
+          <button type="submit" data-i18n="edu.newCatBtn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs min-h-[40px]">زمرہ شامل کریں</button>
+        </form>
+      </div>
+    </div>
   </dialog>
 
   <!-- ================= APPLICATION JAVASCRIPT ================= -->
@@ -5141,6 +5469,100 @@
             countryRedetectedFallback: 'IP سروس دستیاب نہ ہونے پر فال بیک ملک {flag} {name} فعال ہے۔',
             langSwitched: 'زبان اردو پر تبدیل کر دی گئی۔',
             hijriUpdated: 'عربی (ہجری) تاریخ {offset} دن کے حساب سے محفوظ کر دی گئی ہے۔'
+          },
+          edu: {
+            hubBadge: 'تعلیمی و علمی مرکز',
+            hubTitle: 'تعلیمی و اسلامی مرکز',
+            backToJobsBtn: '← جاب پورٹل پر واپس',
+            searchLabel: 'مواد تلاش کریں',
+            searchPlaceholder: 'عنوان، مصنف، موضوع یا کتاب تلاش کریں...',
+            categoryLabel: 'زمرہ / موضوع',
+            typeLabel: 'قسم',
+            langLabel: 'مواد کی زبان',
+            allCategories: 'تمام زمرے',
+            allTypes: 'تمام اقسام',
+            allLangs: 'تمام زبانیں',
+            langUr: 'اردو',
+            langAr: 'العربية',
+            langEn: 'English',
+            resetBtn: 'فلٹر صاف کریں',
+            resultsMeta: 'کل {total} میں سے {filtered} مواد دکھائے جا رہے ہیں',
+            emptyTitle: 'اس وقت کوئی مواد دستیاب نہیں',
+            emptySubtitle: 'براہِ کرم تلاش یا فلٹر تبدیل کر کے دوبارہ کوشش کریں۔',
+            clearFiltersBtn: 'فلٹر صاف کریں',
+            readViewBtn: 'پڑھیں / دیکھیں',
+            playViewBtn: 'سنیں / دیکھیں',
+            downloadBtn: 'PDF / فائل ڈاؤن لوڈ کریں',
+            downloadShortBtn: 'ڈاؤن لوڈ',
+            copyBtn: 'متن کاپی کریں',
+            copiedLabel: 'کاپی ہو گیا ✓',
+            audioPlayerLabel: 'آڈیو بیان چلائیں',
+            loadingContent: 'مواد لوڈ ہو رہا ہے...',
+            adminNavTab: '📚 تعلیمی مرکز (CMS)',
+            adminTitle: '📚 تعلیمی و علمی مرکز مینجمنٹ (CMS)',
+            adminSubtitle: 'تمام 6 صفحات، کتب، PDF، آڈیو/ویڈیو بیانات، نصاب، CV اور نئے صفحات کا مکمل کنٹرول',
+            addItemBtn: '➕ نیا مواد / کتاب / PDF اپلوڈ کریں',
+            managePagesBtn: '📑 صفحات و زمرے مینیج کریں',
+            adminMetricTotal: 'کل تعلیمی مواد',
+            adminMetricPub: 'شائع شدہ (پبلک)',
+            adminMetricDraft: 'غیر فعال / ڈرافٹ',
+            adminMetricPages: 'کل صفحات',
+            adminSearchPlaceholder: 'عنوان، مصنف یا زمرہ تلاش کریں...',
+            allPagesOption: 'تمام صفحات',
+            allStatusOption: 'سبھی اسٹیٹس',
+            colTitle: 'عنوان و تفصیل',
+            colPage: 'صفحہ',
+            colCategory: 'زمرہ',
+            colStatus: 'اسٹیٹس',
+            colDate: 'تاریخ',
+            colActions: 'ایکشنز',
+            adminEmptyTable: 'کوئی تعلیمی مواد نہیں ملا۔ اوپر بٹن سے نیا مواد شامل کریں۔',
+            statusPublished: 'شائع شدہ',
+            statusDraft: 'غیر فعال / ڈرافٹ',
+            actionHide: 'غیر فعال کریں',
+            actionPublish: 'شائع کریں',
+            saveBtn: 'محفوظ کریں',
+            savedToast: 'تبدیلیاں کامیابی سے محفوظ ہو گئیں۔',
+            deletedToast: 'تعلیمی مواد کامیابی سے حذف کر دیا گیا۔',
+            pageSavedToast: 'صفحات کی ترتیب محفوظ کر دی گئی۔',
+            newCategoryOption: '➕ نیا زمرہ بنائیں...',
+            editorAddHeading: 'نیا تعلیمی مواد شامل کریں',
+            editorEditHeading: 'تعلیمی مواد میں ترمیم کریں',
+            editorSubtitle: 'کتاب، PDF، آڈیو/ویڈیو، مضمون، نصاب، نوٹس، درخواست یا CV',
+            fileTooLargeHint: 'فائل 1.8 MB سے بڑی ہے۔ براہِ کرم Google Drive یا بیرونی لنک استعمال کریں۔',
+            fieldPage: 'صفحہ',
+            fieldCategory: 'زمرہ',
+            newCatPlaceholder: 'نئے زمرے کا نام لکھیں...',
+            fieldType: 'مواد کی قسم',
+            fieldLang: 'زبان',
+            fieldTitleUr: 'عنوان (اردو / بنیادی)',
+            fieldTitleAr: 'عنوان (عربی — اختیاری)',
+            fieldTitleEn: 'عنوان (انگریزی — اختیاری)',
+            fieldAuthor: 'مصنف / مدرس / ادارہ (اختیاری)',
+            fieldMeta: 'مختصر معلومات (مثلاً صفحات، دورانیہ)',
+            fieldDesc: 'مختصر تعارف / خلاصہ',
+            fieldBody: 'مکمل مضمون / متن / نمونہ درخواست یا CV',
+            fieldFileUpload: 'فائل اپلوڈ (PDF، تصویر، آڈیو، ویڈیو، DOCX)',
+            fieldFileHint: 'بڑی ویڈیو/PDF کے لیے Google Drive یا YouTube لنک دائیں خانے میں دیں۔',
+            removeFileBtn: 'فائل ہٹائیں',
+            fieldExtUrl: 'یا بیرونی لنک (YouTube / Google Drive / PDF URL)',
+            fieldExtHint: 'زیادہ رفتار اور صفر اسٹوریج استعمال کے لیے اختیاری بیرونی لنک',
+            fieldThumb: 'سرورق تصویر (اختیاری — خودکار WebP)',
+            fieldThumbUrl: 'یا سرورق تصویر کا لنک (https://...)',
+            fieldPublished: 'فوری طور پر شائع کریں (تمام وزیٹرز کو نظر آئے)',
+            pagesMgrHeading: 'صفحات و زمرے مینیجر',
+            pagesMgrSubtitle: 'نئے صفحات اور موضوعاتی زمرے بنائیں، عنوان بدلیں یا شائع/غیر فعال کریں',
+            existingPagesTitle: 'موجودہ صفحات',
+            addPageTitle: '➕ نیا کسٹم صفحہ بنائیں',
+            newPageUrPlaceholder: 'صفحہ کا اردو نام *',
+            newPageArPlaceholder: 'عربی نام (اختیاری)',
+            newPageEnPlaceholder: 'English Title (Optional)',
+            newPageIconPlaceholder: 'آئیکون (مثلاً 📘)',
+            newPageDescPlaceholder: 'صفحہ کا مختصر تعارف (اختیاری)',
+            addPageBtn: 'نیا صفحہ شامل کریں',
+            categoriesMgrTitle: 'زمرے (Categories)',
+            newCatBtn: 'زمرہ شامل کریں',
+            newCatUrPlaceholder: 'نئے زمرے کا نام لکھیں...'
           }
         },
         ar: {
@@ -5703,6 +6125,100 @@
             countryRedetectedFallback: 'تعذر الوصول إلى خدمة IP؛ تم تفعيل الموقع الاحتياطي {flag} {name}.',
             langSwitched: 'تم تحويل اللغة إلى العربية.',
             hijriUpdated: 'تم تحديث ضبط التاريخ الهجري ({offset} يوم) وحفظه.'
+          },
+          edu: {
+            hubBadge: 'المركز التعليمي والعلمي',
+            hubTitle: 'المركز التعليمي والإسلامي',
+            backToJobsBtn: '← العودة لبوابة الوظائف',
+            searchLabel: 'البحث في المحتوى',
+            searchPlaceholder: 'ابحث بالعنوان أو المؤلف أو الموضوع...',
+            categoryLabel: 'التصنيف',
+            typeLabel: 'النوع',
+            langLabel: 'لغة المحتوى',
+            allCategories: 'جميع التصنيفات',
+            allTypes: 'جميع الأنواع',
+            langUr: 'اردو',
+            langAr: 'العربية',
+            langEn: 'English',
+            allLangs: 'جميع اللغات',
+            resetBtn: 'مسح الفلاتر',
+            resultsMeta: 'عرض {filtered} من أصل {total} مادة',
+            emptyTitle: 'لا توجد مواد متاحة حالياً',
+            emptySubtitle: 'يرجى تغيير كلمات البحث أو الفلاتر والمحاولة مرة أخرى.',
+            clearFiltersBtn: 'مسح الفلاتر',
+            readViewBtn: 'قراءة / عرض',
+            playViewBtn: 'استماع / مشاهدة',
+            downloadBtn: 'تحميل PDF / الملف',
+            downloadShortBtn: 'تحميل',
+            copyBtn: 'نسخ النص',
+            copiedLabel: 'تم النسخ ✓',
+            audioPlayerLabel: 'تشغيل الصوت',
+            loadingContent: 'جارٍ تحميل المحتوى...',
+            adminNavTab: '📚 المركز التعليمي (CMS)',
+            adminTitle: '📚 إدارة المركز التعليمي والعلمي (CMS)',
+            adminSubtitle: 'تحكم كامل في الصفحات الست والكتب والملفات والصوتيات والمناهج والنماذج',
+            addItemBtn: '➕ إضافة كتاب / PDF / محتوى جديد',
+            managePagesBtn: '📑 إدارة الصفحات والتصنيفات',
+            adminMetricTotal: 'إجمالي المواد',
+            adminMetricPub: 'منشور للعامة',
+            adminMetricDraft: 'مخفي / مسودة',
+            adminMetricPages: 'إجمالي الصفحات',
+            adminSearchPlaceholder: 'ابحث بالعنوان أو المؤلف أو التصنيف...',
+            allPagesOption: 'جميع الصفحات',
+            allStatusOption: 'جميع الحالات',
+            colTitle: 'العنوان والتفاصيل',
+            colPage: 'الصفحة',
+            colCategory: 'التصنيف',
+            colStatus: 'الحالة',
+            colDate: 'التاريخ',
+            colActions: 'إجراءات',
+            adminEmptyTable: 'لا توجد مواد بعد. أضف أول مادة من الزر أعلاه.',
+            statusPublished: 'منشور',
+            statusDraft: 'مخفي / مسودة',
+            actionHide: 'إخفاء',
+            actionPublish: 'نشر',
+            saveBtn: 'حفظ',
+            savedToast: 'تم حفظ التعديلات بنجاح.',
+            deletedToast: 'تم حذف المحتوى بنجاح.',
+            pageSavedToast: 'تم تحديث إعدادات الصفحات.',
+            newCategoryOption: '➕ إنشاء تصنيف جديد...',
+            editorAddHeading: 'إضافة محتوى تعليمي جديد',
+            editorEditHeading: 'تعديل المحتوى التعليمي',
+            editorSubtitle: 'كتاب، PDF، صوت، فيديو، مقال، منهج، مذكرة، طلب أو سيرة ذاتية',
+            fileTooLargeHint: 'حجم الملف أكبر من 1.8 MB. يرجى استخدام رابط خارجي (Google Drive أو YouTube).',
+            fieldPage: 'الصفحة',
+            fieldCategory: 'التصنيف',
+            newCatPlaceholder: 'اكتب اسم التصنيف الجديد...',
+            fieldType: 'نوع المحتوى',
+            fieldLang: 'اللغة',
+            fieldTitleUr: 'العنوان (الأردية / الأساسي)',
+            fieldTitleAr: 'العنوان (العربية — اختياري)',
+            fieldTitleEn: 'العنوان (الإنجليزية — اختياري)',
+            fieldAuthor: 'المؤلف / المعلم / المؤسسة',
+            fieldMeta: 'معلومات مختصرة (الصفحات / المدة)',
+            fieldDesc: 'ملخص أو وصف مختصر',
+            fieldBody: 'النص الكامل أو المقال أو النموذج',
+            fieldFileUpload: 'رفع ملف (PDF، صورة، صوت، فيديو، DOCX)',
+            fieldFileHint: 'للملفات الكبيرة استخدم رابط Google Drive أو YouTube في الحقل المجاور.',
+            removeFileBtn: 'إزالة الملف',
+            fieldExtUrl: 'أو رابط خارجي (YouTube / Google Drive / PDF URL)',
+            fieldExtHint: 'اختياري لتسريع التحميل وتوفير مساحة التخزين',
+            fieldThumb: 'صورة الغلاف (اختياري — WebP تلقائي)',
+            fieldThumbUrl: 'أو رابط صورة الغلاف (https://...)',
+            fieldPublished: 'نشر مباشرة (يظهر لجميع الزوار)',
+            pagesMgrHeading: 'إدارة الصفحات والتصنيفات',
+            pagesMgrSubtitle: 'أنشئ صفحات وتصنيفات جديدة أو عدّل العناوين أو أخفِ صفحة',
+            existingPagesTitle: 'الصفحات الحالية',
+            addPageTitle: '➕ إنشاء صفحة مخصصة جديدة',
+            newPageUrPlaceholder: 'العنوان بالأردية *',
+            newPageArPlaceholder: 'العنوان بالعربية',
+            newPageEnPlaceholder: 'English Title',
+            newPageIconPlaceholder: 'الأيقونة (📘)',
+            newPageDescPlaceholder: 'وصف مختصر للصفحة (اختياري)',
+            addPageBtn: 'إضافة صفحة',
+            categoriesMgrTitle: 'التصنيفات (Categories)',
+            newCatBtn: 'إضافة تصنيف',
+            newCatUrPlaceholder: 'اكتب اسم التصنيف الجديد...'
           }
         },
         en: {
@@ -6265,6 +6781,100 @@
             countryRedetectedFallback: 'IP lookup unavailable; using fallback region {flag} {name}.',
             langSwitched: 'Language switched to English.',
             hijriUpdated: 'Hijri date adjustment updated ({offset} day) and synced.'
+          },
+          edu: {
+            hubBadge: 'Educational & Islamic Hub',
+            hubTitle: 'Educational & Islamic Content Hub',
+            backToJobsBtn: '← Back to Job Portal',
+            searchLabel: 'Search Content',
+            searchPlaceholder: 'Search by title, author, topic, or book...',
+            categoryLabel: 'Category',
+            typeLabel: 'Type',
+            langLabel: 'Content Language',
+            allCategories: 'All Categories',
+            allTypes: 'All Types',
+            allLangs: 'All Languages',
+            langUr: 'Urdu',
+            langAr: 'Arabic',
+            langEn: 'English',
+            resetBtn: 'Reset Filters',
+            resultsMeta: 'Showing {filtered} of {total} items',
+            emptyTitle: 'No Educational Content Found',
+            emptySubtitle: 'Try clearing or adjusting your search filters.',
+            clearFiltersBtn: 'Clear Filters',
+            readViewBtn: 'Read / View',
+            playViewBtn: 'Play / Watch',
+            downloadBtn: 'Download PDF / File',
+            downloadShortBtn: 'Download',
+            copyBtn: 'Copy Text',
+            copiedLabel: 'Copied ✓',
+            audioPlayerLabel: 'Play Audio Lecture',
+            loadingContent: 'Loading content...',
+            adminNavTab: '📚 Educational Hub (CMS)',
+            adminTitle: '📚 Educational & Islamic Hub CMS',
+            adminSubtitle: 'Full admin control over all 6 pages, books, PDFs, lectures, curriculum, sample CVs & custom pages',
+            addItemBtn: '➕ Upload Book / PDF / Content',
+            managePagesBtn: '📑 Manage Pages & Categories',
+            adminMetricTotal: 'Total Items',
+            adminMetricPub: 'Published',
+            adminMetricDraft: 'Hidden / Draft',
+            adminMetricPages: 'Total Pages',
+            adminSearchPlaceholder: 'Search title, author, or category...',
+            allPagesOption: 'All Pages',
+            allStatusOption: 'All Statuses',
+            colTitle: 'Title & Details',
+            colPage: 'Page',
+            colCategory: 'Category',
+            colStatus: 'Status',
+            colDate: 'Date',
+            colActions: 'Actions',
+            adminEmptyTable: 'No items found. Add your first educational item above.',
+            statusPublished: 'Published',
+            statusDraft: 'Hidden / Draft',
+            actionHide: 'Hide',
+            actionPublish: 'Publish',
+            saveBtn: 'Save',
+            savedToast: 'Saved successfully.',
+            deletedToast: 'Educational item deleted.',
+            pageSavedToast: 'Pages updated successfully.',
+            newCategoryOption: '➕ Create new category...',
+            editorAddHeading: 'Add New Educational Item',
+            editorEditHeading: 'Edit Educational Item',
+            editorSubtitle: 'Books, PDFs, articles, audio/video, syllabus, notes, applications & CVs',
+            fileTooLargeHint: 'File exceeds 1.8 MB. Please paste a Google Drive / YouTube external URL instead.',
+            fieldPage: 'Page',
+            fieldCategory: 'Category',
+            newCatPlaceholder: 'Enter new category name...',
+            fieldType: 'Content Type',
+            fieldLang: 'Language',
+            fieldTitleUr: 'Title (Primary / Urdu)',
+            fieldTitleAr: 'Title (Arabic — Optional)',
+            fieldTitleEn: 'Title (English — Optional)',
+            fieldAuthor: 'Author / Madrasa / Source',
+            fieldMeta: 'Meta Info (e.g., Pages / Duration)',
+            fieldDesc: 'Short Description',
+            fieldBody: 'Full Text / Article / Application / CV Body',
+            fieldFileUpload: 'Upload File (PDF, Image, Audio, Video, DOCX)',
+            fieldFileHint: 'For large videos/PDFs, paste a Google Drive or YouTube link on the right.',
+            removeFileBtn: 'Remove File',
+            fieldExtUrl: 'Or External URL (YouTube / Google Drive / PDF URL)',
+            fieldExtHint: 'Optional external link for fast loading & zero storage overhead',
+            fieldThumb: 'Cover Thumbnail (Optional — auto WebP)',
+            fieldThumbUrl: 'Or Cover Image URL (https://...)',
+            fieldPublished: 'Publish immediately (visible to public visitors)',
+            pagesMgrHeading: 'Pages & Categories Manager',
+            pagesMgrSubtitle: 'Create custom pages or categories, edit titles, or toggle visibility',
+            existingPagesTitle: 'Existing Pages',
+            addPageTitle: '➕ Create New Custom Page',
+            newPageUrPlaceholder: 'Page Title (Urdu / Primary) *',
+            newPageArPlaceholder: 'Arabic Title (Optional)',
+            newPageEnPlaceholder: 'English Title (Optional)',
+            newPageIconPlaceholder: 'Icon (e.g. 📘)',
+            newPageDescPlaceholder: 'Short page description (Optional)',
+            addPageBtn: 'Add Page',
+            categoriesMgrTitle: 'Categories',
+            newCatBtn: 'Add Category',
+            newCatUrPlaceholder: 'Enter new category name...'
           }
         },
         hi: {
@@ -6827,6 +7437,100 @@
             countryRedetectedFallback: 'आईपी पता उपलब्ध नहीं; वैकल्पिक क्षेत्र {flag} {name} का उपयोग हो रहा है।',
             langSwitched: 'भाषा हिंदी में बदल दी गई।',
             hijriUpdated: 'हिजरी तिथि समायोजन ({offset} दिन) सफलतापूर्वक सहेजा गया।'
+          },
+          edu: {
+            hubBadge: 'शैक्षणिक व इस्लामी केंद्र',
+            hubTitle: 'शैक्षणिक व इस्लामी सामग्री केंद्र',
+            backToJobsBtn: '← जॉब पोर्टल पर वापस',
+            searchLabel: 'सामग्री खोजें',
+            searchPlaceholder: 'शीर्षक, लेखक, विषय या पुस्तक खोजें...',
+            categoryLabel: 'श्रेणी / विषय',
+            typeLabel: 'प्रकार',
+            langLabel: 'सामग्री की भाषा',
+            allCategories: 'सभी श्रेणियाँ',
+            allTypes: 'सभी प्रकार',
+            allLangs: 'सभी भाषाएँ',
+            langUr: 'उर्दू',
+            langAr: 'अरबी',
+            langEn: 'अंग्रेज़ी',
+            resetBtn: 'फ़िल्टर साफ़ करें',
+            resultsMeta: 'कुल {total} में से {filtered} सामग्री दिखाई जा रही हैं',
+            emptyTitle: 'कोई सामग्री उपलब्ध नहीं है',
+            emptySubtitle: 'कृपया खोज शब्द या फ़िल्टर बदलकर पुनः प्रयास करें।',
+            clearFiltersBtn: 'फ़िल्टर साफ़ करें',
+            readViewBtn: 'पढ़ें / देखें',
+            playViewBtn: 'सुनें / देखें',
+            downloadBtn: 'PDF / फ़ाइल डाउनलोड करें',
+            downloadShortBtn: 'डाउनलोड',
+            copyBtn: 'टेक्स्ट कॉपी करें',
+            copiedLabel: 'कॉपी हो गया ✓',
+            audioPlayerLabel: 'ऑडियो बयान चलाएँ',
+            loadingContent: 'सामग्री लोड हो रही है...',
+            adminNavTab: '📚 शैक्षणिक केंद्र (CMS)',
+            adminTitle: '📚 शैक्षणिक केंद्र प्रबंधन (CMS)',
+            adminSubtitle: 'सभी 6 पृष्ठों, पुस्तकों, PDF, ऑडियो/वीडियो, पाठ्यक्रम और CV का पूर्ण एडमिन नियंत्रण',
+            addItemBtn: '➕ नई पुस्तक / PDF / सामग्री जोड़ें',
+            managePagesBtn: '📑 पृष्ठ व श्रेणियाँ प्रबंधित करें',
+            adminMetricTotal: 'कुल सामग्री',
+            adminMetricPub: 'प्रकाशित (पब्लिक)',
+            adminMetricDraft: 'छिपा हुआ / ड्राफ्ट',
+            adminMetricPages: 'कुल पृष्ठ',
+            adminSearchPlaceholder: 'शीर्षक, लेखक या श्रेणी खोजें...',
+            allPagesOption: 'सभी पृष्ठ',
+            allStatusOption: 'सभी स्थितियाँ',
+            colTitle: 'शीर्षक व विवरण',
+            colPage: 'पृष्ठ',
+            colCategory: 'श्रेणी',
+            colStatus: 'स्थिति',
+            colDate: 'दिनांक',
+            colActions: 'क्रियाएँ',
+            adminEmptyTable: 'कोई सामग्री नहीं मिली। ऊपर बटन से नई सामग्री जोड़ें।',
+            statusPublished: 'प्रकाशित',
+            statusDraft: 'छिपा हुआ / ड्राफ्ट',
+            actionHide: 'छिपाएँ',
+            actionPublish: 'प्रकाशित करें',
+            saveBtn: 'सहेजें',
+            savedToast: 'सफलतापूर्वक सहेजा गया।',
+            deletedToast: 'शैक्षणिक सामग्री हटाई गई।',
+            pageSavedToast: 'पृष्ठ सफलतापूर्वक अपडेट किए गए।',
+            newCategoryOption: '➕ नई श्रेणी बनाएँ...',
+            editorAddHeading: 'नई शैक्षणिक सामग्री जोड़ें',
+            editorEditHeading: 'शैक्षणिक सामग्री संपादित करें',
+            editorSubtitle: 'पुस्तक, PDF, लेख, ऑडियो/वीडियो, पाठ्यक्रम, नोट्स, आवेदन या CV',
+            fileTooLargeHint: 'फ़ाइल 1.8 MB से बड़ी है। कृपया Google Drive या YouTube बाहरी लिंक दर्ज करें।',
+            fieldPage: 'पृष्ठ',
+            fieldCategory: 'श्रेणी',
+            newCatPlaceholder: 'नई श्रेणी का नाम लिखें...',
+            fieldType: 'सामग्री का प्रकार',
+            fieldLang: 'भाषा',
+            fieldTitleUr: 'शीर्षक (उर्दू / मुख्य)',
+            fieldTitleAr: 'शीर्षक (अरबी — वैकल्पिक)',
+            fieldTitleEn: 'शीर्षक (अंग्रेज़ी — वैकल्पिक)',
+            fieldAuthor: 'लेखक / मदरसा / स्रोत',
+            fieldMeta: 'संक्षिप्त विवरण (पृष्ठ / अवधि)',
+            fieldDesc: 'संक्षिप्त परिचय',
+            fieldBody: 'पूरा पाठ / लेख / आवेदन या CV टेक्स्ट',
+            fieldFileUpload: 'फ़ाइल अपलोड (PDF, छवि, ऑडियो, वीडियो, DOCX)',
+            fieldFileHint: 'बड़े वीडियो/PDF के लिए दाएँ बॉक्स में Google Drive या YouTube लिंक दें।',
+            removeFileBtn: 'फ़ाइल हटाएँ',
+            fieldExtUrl: 'या बाहरी लिंक (YouTube / Google Drive / PDF URL)',
+            fieldExtHint: 'तेज़ लोडिंग और कम स्टोरेज के लिए वैकल्पिक लिंक',
+            fieldThumb: 'कवर छवि (वैकल्पिक — स्वतः WebP)',
+            fieldThumbUrl: 'या कवर छवि लिंक (https://...)',
+            fieldPublished: 'तुरंत प्रकाशित करें (सभी विज़िटर्स को दिखे)',
+            pagesMgrHeading: 'पृष्ठ व श्रेणियाँ प्रबंधक',
+            pagesMgrSubtitle: 'नए पृष्ठ और श्रेणियाँ बनाएँ, शीर्षक बदलें या दृश्यता नियंत्रित करें',
+            existingPagesTitle: 'मौजूदा पृष्ठ',
+            addPageTitle: '➕ नया कस्टम पृष्ठ बनाएँ',
+            newPageUrPlaceholder: 'पृष्ठ का नाम (उर्दू / मुख्य) *',
+            newPageArPlaceholder: 'अरबी शीर्षक (वैकल्पिक)',
+            newPageEnPlaceholder: 'अंग्रेज़ी शीर्षक (वैकल्पिक)',
+            newPageIconPlaceholder: 'आइकन (📘)',
+            newPageDescPlaceholder: 'संक्षिप्त विवरण (वैकल्पिक)',
+            addPageBtn: 'पृष्ठ जोड़ें',
+            categoriesMgrTitle: 'श्रेणियाँ',
+            newCatBtn: 'श्रेणी जोड़ें',
+            newCatUrPlaceholder: 'नई श्रेणी का नाम लिखें...'
           }
         }
       };
@@ -10419,6 +11123,13 @@
        * ====================================================================== */
       function switchTab(tabName) {
         state.activeTab = tabName;
+        const eduPanel = document.getElementById('panel-education');
+        const isEdu = tabName === 'education';
+        if (eduPanel) eduPanel.hidden = !isEdu;
+        if (dom.geoCorridorBar) dom.geoCorridorBar.hidden = isEdu;
+        if (!isEdu && window.MadarisEduHub && typeof window.MadarisEduHub.onJobTabSelected === 'function') {
+          window.MadarisEduHub.onJobTabSelected();
+        }
         const tabs = [
           { name: 'jobs', btn: dom.tabJobs, panel: dom.panelJobs, badge: dom.tabJobsBadge },
           { name: 'teachers', btn: dom.tabTeachers, panel: dom.panelTeachers, badge: dom.tabTeachersBadge },
@@ -11609,6 +12320,9 @@
             active ? 'text-white bg-emerald-700' : 'text-slate-300 hover:bg-slate-800'
           }`;
         });
+        if (window.MadarisEduHub && typeof window.MadarisEduHub.onAdminSectionChanged === 'function') {
+          window.MadarisEduHub.onAdminSectionChanged(state.adminFilters.section);
+        }
 
         const q = state.adminFilters.query.trim().toLowerCase();
         const section = state.adminFilters.section;
@@ -11815,6 +12529,9 @@
         }
         if (!skipFontLoad) {
           ensurePortalFontsReady(nextLang);
+        }
+        if (window.MadarisEduHub && typeof window.MadarisEduHub.onLanguageChanged === 'function') {
+          window.MadarisEduHub.onLanguageChanged();
         }
       }
 
@@ -13124,6 +13841,16 @@
         })();
       }
 
+      window.PORTAL_T = t;
+      window.MadarisEduBridge = {
+        getSupabaseConfig: () => ({ url: SUPABASE_URL, key: SUPABASE_KEY }),
+        getLang: () => getActiveLang(),
+        isAdmin: () => Boolean(state.isAdmin),
+        showToast: (msg, tone) => showToast(msg, tone),
+        activateEducationPanel: () => { switchTab('education'); },
+        switchToJobs: () => { switchTab('jobs'); }
+      };
+
       document.addEventListener('DOMContentLoaded', initApp);
     })();
   </script>
@@ -13132,6 +13859,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/portal-analytics.js?v=20261206_visitors_v3"></script>
   <script src="js/visitor-analytics.js?v=20261206_visitors_v3"></script>
+  <script src="js/edu-hub.js?v=20261207_edu_v1"></script>
   <script>
   /* Live Visitor Tracker admin stats backed by Supabase `site_collections.visitorAnalytics`. */
   (function () {

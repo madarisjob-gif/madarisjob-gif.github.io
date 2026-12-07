@@ -1,0 +1,1800 @@
+/* ============================================================================
+ * MadarisJob.com — Educational & Islamic Content Hub (Public Reader + Admin CMS)
+ * Storage: Supabase (`site_collections` + optional `edu-media` Storage bucket)
+ * Keep existing Job Portal features, fonts, and RTL/LTR untouched.
+ * ============================================================================ */
+(function () {
+  'use strict';
+
+  const EDU_CONFIG_KEY = 'edu_hub_config_v1';
+  const EDU_ITEMS_KEY = 'edu_hub_items_v1';
+  const EDU_FILE_PREFIX = 'edu_file_';
+  const STORAGE_BUCKET = 'edu-media';
+  const LOCAL_CACHE_CONFIG = 'madarisjob_edu_config_cache_v1';
+  const LOCAL_CACHE_ITEMS = 'madarisjob_edu_items_cache_v1';
+  const LOCAL_CACHE_FILES = 'madarisjob_edu_files_cache_v1';
+
+  const DEFAULT_PAGES = [
+    {
+      id: 'library',
+      icon: '📖',
+      core: true,
+      published: true,
+      order: 1,
+      title: { ur: 'ڈیجیٹل کتب خانہ', ar: 'المكتبة الرقمية', en: 'Digital Library', hi: 'डिजिटल पुस्तकालय' },
+      desc: {
+        ur: 'مستند دینی، درسی اور علمی کتب، رسائل اور پی ڈی ایف مطالعہ گاہ',
+        ar: 'كتب إسلامية ودراسية ومراجع علمية بصيغة PDF للقراءة والتحميل',
+        en: 'Authentic Islamic textbooks, scholarly treatises, and PDF study books',
+        hi: 'प्रामाणिक इस्लामी पुस्तकें, पाठ्यक्रम ग्रंथ और PDF पुस्तकालय'
+      }
+    },
+    {
+      id: 'training',
+      icon: '🎓',
+      core: true,
+      published: true,
+      order: 2,
+      title: { ur: 'تربیتی مرکز', ar: 'مركز التدريب والتطوير', en: 'Training Center', hi: 'प्रशिक्षण केंद्र' },
+      desc: {
+        ur: 'اساتذۂ مدارس، ائمہ کرام، مؤذنین اور سفرا کے لیے عملی تربیتی رہنمائی',
+        ar: 'دورات وبرامج تدريبية لمعلمي المدارس والأئمة والمؤذنين والمندوبين',
+        en: 'Practical training guides & workshops for Madrasa teachers, Imams & Safeers',
+        hi: 'मदरसा शिक्षकों, इमामों और मुअज़्ज़िनों के लिए व्यावहारिक प्रशिक्षण'
+      }
+    },
+    {
+      id: 'lectures',
+      icon: '🎙️',
+      core: true,
+      published: true,
+      order: 3,
+      title: { ur: 'دروس و بیانات', ar: 'الدروس والمحاضرات', en: 'Lectures & Bayanat', hi: 'दरस और बयान' },
+      desc: {
+        ur: 'اصلاحی بیانات، جمعہ کے خطبات، تدریسی دروس، آڈیو اور ویڈیو مواد',
+        ar: 'محاضرات تربوية وخطب جمعة ودروس علمية مسموعة ومرئية ومكتوبة',
+        en: 'Islamic lectures, Jumuah sermons, audio talks, video lessons & transcripts',
+        hi: 'इस्लामी बयान, जुमुआ खुत्बे, ऑडियो और वीडियो सबक़'
+      }
+    },
+    {
+      id: 'curriculum',
+      icon: '📝',
+      core: true,
+      published: true,
+      order: 4,
+      title: { ur: 'تعلیمی مواد', ar: 'المناهج والمواد التعليمية', en: 'Educational Materials', hi: 'शैक्षणिक सामग्री' },
+      desc: {
+        ur: 'مکاتب و مدارس کا نصابِ تعلیم، تقسیمِ اوقات، امتحانی پرچے اور نوٹس',
+        ar: 'مناهج التعليم وتوزيع الدروس وجداول الأوقات والاختبارات والمذكرات',
+        en: 'Madrasa & Maktab syllabi, daily timetables, exam papers & study notes',
+        hi: 'मदरसा और मकतब पाठ्यक्रम, समय-सारिणी, प्रश्नपत्र व नोट्स'
+      }
+    },
+    {
+      id: 'templates',
+      icon: '📄',
+      core: true,
+      published: true,
+      order: 5,
+      title: { ur: 'نمونہ درخواستیں و CV', ar: 'نماذج الطلبات والسير الذاتية', en: 'Sample Applications & CV', hi: 'आवेदन व CV नमूने' },
+      desc: {
+        ur: 'ملازمت، امامت و رخصت کی تیار درخواستیں اور اساتذہ کے لیے معیاری CV نمونے',
+        ar: 'نماذج جاهزة لطلبات التوظيف والإمامة والإجازة والسير الذاتية للمعلمين',
+        en: 'Ready-to-use job/Imamat applications, leave letters, and teacher CV formats',
+        hi: 'नौकरी/इमामत आवेदन पत्र, अवकाश पत्र और शिक्षक CV के तैयार प्रारूप'
+      }
+    },
+    {
+      id: 'guidance',
+      icon: '🕌',
+      core: true,
+      published: true,
+      order: 6,
+      title: { ur: 'مدارس کی رہنمائی', ar: 'دليل المدارس وإدارتها', en: 'Madrasa Guidance', hi: 'मदरसा मार्गदर्शन' },
+      desc: {
+        ur: 'انتظامِ مدرسہ، رجسٹریشن و ریکارڈ، اساتذہ و طلبہ کے ضوابط اور تعلیمی مشورے',
+        ar: 'إدارة المدارس والتنظيم الإداري ولوائح المعلمين والطلاب والاستشارات التربوية',
+        en: 'Madrasa administration, governance checklists, records, and institutional best practices',
+        hi: 'मदरसा प्रबंधन, प्रशासन नियम, रिकॉर्ड और शैक्षणिक मार्गदर्शन'
+      }
+    }
+  ];
+
+  const DEFAULT_CATEGORIES = [
+    { id: 'quran_tajweed', label: { ur: 'قرآن و تجوید', ar: 'القرآن والتجويد', en: 'Quran & Tajweed', hi: 'क़ुरआन व तजवीद' } },
+    { id: 'hadith_fiqh', label: { ur: 'حدیث و فقہ', ar: 'الحديث والفقه', en: 'Hadith & Fiqh', hi: 'हदीस व फ़िक़्ह' } },
+    { id: 'dars_nizami', label: { ur: 'درسِ نظامی و عربی', ar: 'الدرس النظامي والعربية', en: 'Dars-e-Nizami & Arabic', hi: 'दर्स-ए-निज़ामी व अरबी' } },
+    { id: 'teacher_training', label: { ur: 'تربیتِ اساتذہ و ائمہ', ar: 'تدريب المعلمين والأئمة', en: 'Teacher & Imam Training', hi: 'शिक्षक व इमाम प्रशिक्षण' } },
+    { id: 'khutbat', label: { ur: 'خطبات و اصلاحی دروس', ar: 'الخطب والدروس الوعظية', en: 'Khutbahs & Sermons', hi: 'खुत्बे व बयान' } },
+    { id: 'syllabus_notes', label: { ur: 'نصاب، پرچے و نوٹس', ar: 'المناهج والاختبارات', en: 'Syllabus, Exams & Notes', hi: 'पाठ्यक्रम व नोट्स' } },
+    { id: 'applications_cv', label: { ur: 'درخواستیں و CV نمونے', ar: 'الطلبات والسير الذاتية', en: 'Applications & CV', hi: 'आवेदन व CV' } },
+    { id: 'madrasa_admin', label: { ur: 'نظامت و رہنمائیِ مدارس', ar: 'إدارة المدارس والتوجيه', en: 'Madrasa Administration', hi: 'मदरसा प्रशासन' } }
+  ];
+
+  const CONTENT_TYPES = {
+    book: { icon: '📕', label: { ur: 'کتاب / PDF', ar: 'كتاب / PDF', en: 'Book / PDF', hi: 'पुस्तक / PDF' } },
+    article: { icon: '📰', label: { ur: 'مضمون / مقالہ', ar: 'مقال علمي', en: 'Article / Guide', hi: 'लेख / गाइड' } },
+    course: { icon: '🎓', label: { ur: 'تربیتی کورس / گائیڈ', ar: 'برنامج تدريبي', en: 'Training Module', hi: 'प्रशिक्षण मॉड्यूल' } },
+    audio: { icon: '🎧', label: { ur: 'آڈیو بیان', ar: 'ملف صوتي', en: 'Audio Lecture', hi: 'ऑडियो बयान' } },
+    video: { icon: '🎬', label: { ur: 'ویڈیو درس', ar: 'درس مرئي', en: 'Video Lesson', hi: 'वीडियो पाठ' } },
+    image: { icon: '🖼️', label: { ur: 'تصویر / تعلیمی چارٹ', ar: 'صورة / لوحة تعليمية', en: 'Image / Chart', hi: 'छवि / चार्ट' } },
+    syllabus: { icon: '📚', label: { ur: 'نصاب / سلیبس', ar: 'منهج دراسي', en: 'Syllabus', hi: 'पाठ्यक्रम' } },
+    notes: { icon: '📝', label: { ur: 'نوٹس / پرچہ جات', ar: 'مذكرات / اختبارات', en: 'Notes / Papers', hi: 'नोट्स / प्रश्नपत्र' } },
+    application: { icon: '✉️', label: { ur: 'نمونہ درخواست', ar: 'نموذج طلب', en: 'Sample Application', hi: 'आवेदन पत्र' } },
+    cv: { icon: '📋', label: { ur: 'نمونہ CV / بائیوڈیٹا', ar: 'نموذج سيرة ذاتية', en: 'Sample CV Format', hi: 'CV प्रारूप' } },
+    guidance: { icon: '🏛️', label: { ur: 'ادارہ جاتی رہنمائی', ar: 'دليل إداري', en: 'Admin Guidance', hi: 'प्रशासन गाइड' } }
+  };
+
+  const STARTER_ITEMS = [
+    {
+      id: 'edu-seed-lib-1',
+      pageId: 'library',
+      category: 'quran_tajweed',
+      type: 'book',
+      lang: 'ur',
+      title: 'اصولِ تجوید و مخارجِ حروف (مختصر رہنما کتابچہ)',
+      titleAr: 'مختصر أصول التجويد ومخارج الحروف',
+      titleEn: 'Concise Guide to Tajweed Rules & Makharij',
+      description: 'حفاظ، قراء اور ناظرہ کے اساتذہ کے لیے مخارجِ حروف، صفاتِ لازمہ و عارضہ اور قواعدِ مد و غنہ کا جامع خلاصہ۔',
+      author: 'ادارہ تحفیظ و تجوید — MadarisJob',
+      metaInfo: 'مطالعہ وقت: 10 منٹ',
+      tags: ['تجوید', 'مخارج', 'قراءت', 'حفظ'],
+      body: `بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ
+
+۱۔ مخارجِ حروف کے پانچ بنیادی مواضع:
+• جوفِ دہن (منہ کا خلا): حروفِ مدہ (ا، و، ی ساکن ما قبل مناسب حرکت)
+• حلق (گلا):
+  - اقصیٰ حلق: ء، ہ
+  - وسطِ حلق: ع، ح
+  - ادنیٰ حلق: غ، خ
+• لسان (زبان): ق، ک، ج، ش، ی، ض، ل، ن، ر، ط، د، ت، ص، ز، س، ظ، ذ، ث
+• شفتان (دونوں ہونٹ): ف، ب، م، و
+• خیشوم (ناک کا بانسہ): غنہ کے تمام مواضع (نون و میم مشدد، اخفاء، ادغام مع الغنہ)
+
+۲۔ اساتذہ کے لیے تدریسی ہدایات:
+- ابتدا میں ہر طالب علم سے حروفِ مفردہ (الف تا ی) کی الگ الگ مشق کروائیں۔
+- موٹے حروف (خص ضغط قظ) کی ادائیگی میں تفرقہ واضح کریں۔
+- سبق یاد کرانے سے قبل ایک مرتبہ خود بلند آواز سے صحیح مخارج کے ساتھ پڑھ کر سنائیں۔`,
+      published: true,
+      created_at: '2026-12-01T08:00:00.000Z'
+    },
+    {
+      id: 'edu-seed-train-1',
+      pageId: 'training',
+      category: 'teacher_training',
+      type: 'course',
+      lang: 'ur',
+      title: 'مدرسہ و مکتب کے کامیاب استاد کے 7 عملی اصول',
+      titleAr: 'سبعة مبادئ عملية للمعلم الناجح في المدارس الدينية',
+      titleEn: '7 Practical Principles for Effective Madrasa & Maktab Teaching',
+      description: 'نئے اور تجربہ کار اساتذہ کے لیے کلاس روم مینجمنٹ، طلبہ کی تربیت، یومیہ ڈائری اور والدین سے رابطے کا مکمل لائحۂ عمل۔',
+      author: 'شعبۂ تربیتِ معلمین — MadarisJob',
+      metaInfo: 'تربیتی ماڈول #1',
+      tags: ['تربیت اساتذہ', 'تدریس', 'نظم و ضبط'],
+      body: `۱۔ اخلاصِ نیت اور شفقت:
+طالب علم کے ساتھ نبوی اسلوبِ تعلیم اپنائیں؛ سختی کے بجائے حکمت، دعا اور حوصلہ افزائی سے دل جیتیں۔
+
+۲۔ پیشگی تیاری (مطالعہ قبل از درس):
+ہر گھنٹی سے پہلے متعلقہ کتاب یا سبق کا کم از کم 15 منٹ مطالعہ اور مشکل الفاظ کی نشاندہی کریں۔
+
+۳۔ طلبہ کی سطح کے مطابق تقسیم:
+حفظ و ناظرہ کے طلبہ کو یادداشت کی صلاحیت کے مطابق تین درجات میں تقسیم کر کے سبق، سبقی اور منزل کا ہدف طے کریں۔
+
+۴۔ یومیہ حاضری اور پیش رفت رجسٹر:
+ہر طالب علم کی روزانہ سنائی گئی مقدار (رکوع/سطور) اور غیر حاضری کی وجہ تحریری طور پر درج کریں۔
+
+۵۔ ہفتہ وار تکرار اور ماہانہ جائزہ:
+جمعرات کو گزشتہ پورے ہفتے کا اعادہ اور مہینے کے آخر میں مختصر زبانی/تحریری امتحان لازمی رکھیں۔`,
+      published: true,
+      created_at: '2026-12-02T08:00:00.000Z'
+    },
+    {
+      id: 'edu-seed-lec-1',
+      pageId: 'lectures',
+      category: 'khutbat',
+      type: 'article',
+      lang: 'ur',
+      title: 'خطبۂ جمعہ کی تیاری اور عوامی اصلاح کا مؤثر انداز',
+      titleAr: 'منهج إعداد خطبة الجمعة المؤثرة وإصلاح المجتمع',
+      titleEn: 'Preparing Impactful Jumuah Khutbahs for Community Reform',
+      description: 'ائمہ و خطباء کرام کے لیے موضوعات کے انتخاب، قرآنی آیات و احادیث کے استشہاد اور وقت کی رعایت کے رہنما نکات۔',
+      author: 'شعبۂ خطابت و امامت — MadarisJob',
+      metaInfo: 'بیان / خطابت گائیڈ',
+      tags: ['خطابت', 'جمعہ', 'امامت', 'بیان'],
+      body: `کامیاب خطبۂ جمعہ کے بنیادی ارکان:
+۱۔ مختصر، جامع اور موقع کی مناسبت سے موضوع (مثلاً: حقوقِ والدین، معاملات کی صفائی، اولاد کی دینی تربیت، سوشل میڈیا کے آداب)۔
+۲۔ مستند آیاتِ قرآنیہ اور صحیح احادیثِ مبارکہ کا حوالہ، ضعیف یا غیر مستند قصوں سے مکمل اجتناب۔
+۳۔ بیان کی مدت (عموماً 20 سے 25 منٹ) تاکہ ملازمین، طلبہ اور معذور حضرات کو آسانی رہے۔
+۴۔ عربی خطبہ واضح، مسنون الفاظ اور درست اعراب کے ساتھ پڑھنا۔`,
+      published: true,
+      created_at: '2026-12-03T08:00:00.000Z'
+    },
+    {
+      id: 'edu-seed-curr-1',
+      pageId: 'curriculum',
+      category: 'syllabus_notes',
+      type: 'syllabus',
+      lang: 'ur',
+      title: 'شعبۂ حفظ و ناظرہ کا سالانہ تقسیمِ نصاب اور یومیہ نظام الاوقات',
+      titleAr: 'المنهج السنوي والجدول اليومي لقسم التحفيظ والناظرة',
+      titleEn: 'Annual Hifz & Nazra Curriculum and Daily Timetable',
+      description: 'فجر سے عشاء تک مکاتب اور رہائشی مدارس کے لیے متوازن یومیہ ٹائم ٹیبل اور ناظرہ تا حفظِ مکمل کا سالانہ منصوبہ۔',
+      author: 'مجلسِ نصابِ تعلیم — MadarisJob',
+      metaInfo: 'نصاب و نظام الاوقات',
+      tags: ['نصاب', 'ٹائم ٹیبل', 'حفظ', 'ناظرہ'],
+      body: `مثالی یومیہ نظام الاوقات (رہائشی شعبۂ حفظ):
+• فجر تا ناشتہ: نیا سبق کی تیاری اور پختگی (1.5 گھنٹہ)
+• صبح 8:00 تا 11:30: سبق سنانا + سبقی دہرانا + دینیات / اردو / حساب
+• دوپہر 11:30 تا ظہر: کھانا اور قیلولہ
+• بعدِ ظہر تا عصر: منزل (آموختہ) دہرانا
+• بعدِ مغرب تا عشاء: اگلے دن کے سبق کا کچا مطالعہ اور نماز و دعاؤں کی مشق
+
+نوٹ: Admin ڈیش بورڈ سے آپ اپنے مدرسے کا مکمل PDF نصاب یہاں اپلوڈ کر سکتے ہیں۔`,
+      published: true,
+      created_at: '2026-12-04T08:00:00.000Z'
+    },
+    {
+      id: 'edu-seed-tpl-1',
+      pageId: 'templates',
+      category: 'applications_cv',
+      type: 'application',
+      lang: 'ur',
+      title: 'مدرسہ یا مسجد میں ملازمت / امامت کی رسمی درخواست (کاپی کے لیے تیار)',
+      titleAr: 'نموذج طلب توظيف لمعلم أو إمام في مدرسة أو مسجد',
+      titleEn: 'Formal Job / Imamat Application Letter (Ready to Copy)',
+      description: 'مہتمم صاحب یا مسجد کمیٹی کے نام باادب اور معیاری درخواست برائے تقرری استادِ مدرسہ / امام و خطیب۔',
+      author: 'ڈرافٹنگ ڈیسک — MadarisJob',
+      metaInfo: 'تقرری درخواست فارم',
+      tags: ['درخواست', 'ملازمت', 'امامت', 'نمونہ'],
+      body: `بخدمتِ جناب مہتمم صاحب / صدرِ محترم مسجد کمیٹی،
+مدرسہ / جامع مسجد: [ادارے کا نام و شہر لکھیں]
+
+السلام علیکم ورحمۃ اللہ وبرکاتہ،
+گزارش ہے کہ مجھے MadarisJob.com کے ذریعے معلوم ہوا کہ آپ کے موقر ادارے میں [عہدہ: استادِ حفظ / عالمِ درسِ نظامی / امام و خطیب] کی خدمت خالی ہے۔
+
+بندہ نے [ادارے کا نام] سے [حفظ و تجوید / عالمیت و فضیلت] کی تکمیل کی ہے اور گزشتہ [تعداد] سال سے [تدریس / امامت و خطابت] کی خدمت انجام دے رہا ہے۔ بندہ خوش الحانی، پابندیِ وقت اور اخلاص کے ساتھ ادارے کے جملہ ضوابط کے مطابق خدمت انجام دینے کے لیے تیار ہے۔
+
+امید ہے کہ بندہ کو ملاقات اور خدمت کا موقع عطا فرمائیں گے۔ جزاکم اللہ خیراً۔
+
+والسلام
+نام: [آپ کا مکمل نام]
+فون / واٹس ایپ: [آپ کا نمبر]
+پتہ: [شہر / ضلع و صوبہ]`,
+      published: true,
+      created_at: '2026-12-05T08:00:00.000Z'
+    },
+    {
+      id: 'edu-seed-tpl-2',
+      pageId: 'templates',
+      category: 'applications_cv',
+      type: 'cv',
+      lang: 'ur',
+      title: 'استادِ مدرسہ / امام و خطیب کا معیاری CV (بائیوڈیٹا) فارمیٹ',
+      titleAr: 'نموذج السيرة الذاتية للمعلمين والأئمة',
+      titleEn: 'Standard Resume / CV Template for Madrasa Teachers & Imams',
+      description: 'اپنی تعلیمی اسناد، تدریسی یا امامت کا تجربہ، مہارتیں اور حوالہ جات ترتیب سے پیش کرنے کا تیار اردو CV نمونہ۔',
+      author: 'کیریئر گائیڈ — MadarisJob',
+      metaInfo: 'CV / بائیوڈیٹا فارمیٹ',
+      tags: ['CV', 'بائیوڈیٹا', 'اساتذہ', 'ائمہ'],
+      body: `================ ذاتی و تعلیمی کوائف (CV) ================
+• مکمل نام: [مولانا / حافظ / قاری ...]
+• تاریخِ پیدائش / عمر: [سال]
+• مستقل پتہ: [شہر، ضلع، صوبہ، ملک]
+• رابطہ فون و واٹس ایپ: [نمبر]
+
+【 تعلیمی اسناد 】
+۱۔ حفظِ قرآن مع تجوید: [مدرسے کا نام و سن]
+۲۔ دورۂ حدیث / فضیلت: [دارالعلوم کا نام و سن]
+۳۔ عصری تعلیم (اگر ہو): [بی اے / ایم اے / کمپیوٹر ڈپلومہ]
+
+【 تدریسی / امامت کا تجربہ 】
+• [ادارے / مسجد کا نام] — [عہدہ] ([مدت، مثلاً 2021 تا 2025])
+• اہم خدمات: [حفظِ قرآن، کتبِ درسِ نظامی، خطابتِ جمعہ، مکتب تدریس]
+
+【 اہم مہارتیں 】
+• عربی، اردو اور [انگریزی/ہندی] میں درس و تحریر کی صلاحیت
+• طلبہ کی اخلاقی تربیت اور کمپیوٹر/دفتری ریکارڈ کا انتظام
+
+【 حوالہ جات (References) 】
+• [استادِ محترم / سابق مہتمم صاحب کا نام اور فون]`,
+      published: true,
+      created_at: '2026-12-06T08:00:00.000Z'
+    },
+    {
+      id: 'edu-seed-guid-1',
+      pageId: 'guidance',
+      category: 'madrasa_admin',
+      type: 'guidance',
+      lang: 'ur',
+      title: 'مدرسہ و مسجد کمیٹی کے لیے انتظامِ ادارہ اور ریکارڈ مینجمنٹ چیک لسٹ',
+      titleAr: 'قائمة التنظيم الإداري وحفظ السجلات للمدارس والمساجد',
+      titleEn: 'Madrasa & Mosque Administration and Record-Keeping Checklist',
+      description: 'داخلہ رجسٹر، اساتذہ کی حاضری و تنخواہ، آمد و خرچ کا شفاف حساب، اوقاف/ٹرسٹ دستاویزات اور طلبہ کی حفاظت کے ضروری اصول۔',
+      author: 'مجلسِ نظامتِ مدارس — MadarisJob',
+      metaInfo: 'انتظامی رہنمائی',
+      tags: ['انتظام مدرسہ', 'ریکارڈ', 'کمیٹی', 'حسابات'],
+      body: `ہر منظم مدرسہ و مسجد کے لیے 6 لازمی انتظامی شعبے:
+۱۔ طلبہ کا داخلہ و اخراج رجسٹر (مع سرپرست شناخت و فون نمبر)
+۲۔ اساتذہ و عملے کے تقرر نامے (Appointment Letter) اور ماہانہ حاضری و تنخواہ رجسٹر
+۳۔ آمد و خرچ (آمدنی و مصارف) کی یومیہ کیش بک اور سالانہ آڈٹ رپورٹ
+۴۔ ٹرسٹ / سوسائٹی رجسٹریشن، وقف نامہ اور زمین کے کاغذات کی محفوظ فائلنگ
+۵۔ دارالاقامہ (ہاسٹل) میں حفظانِ صحت، صاف پانی، بجلی اور ہنگامی طبی سہولت
+۶۔ اساتذہ و طلبہ کے لیے واضح ضابطۂ اخلاق اور شکایات کے ازالے کا شفاف نظام`,
+      published: true,
+      created_at: '2026-12-07T08:00:00.000Z'
+    }
+  ];
+
+  /* --------------------------------------------------------------------------
+   * Internal State & Helpers
+   * ------------------------------------------------------------------------ */
+  const eduState = {
+    initialized: false,
+    activePageId: 'library',
+    config: { pages: DEFAULT_PAGES.slice(), categories: DEFAULT_CATEGORIES.slice() },
+    items: [],
+    filters: { query: '', category: 'all', type: 'all', lang: 'all' },
+    adminFilters: { query: '', pageId: 'all', status: 'all' },
+    editingItemId: null,
+    pendingFilePayload: null, // { dataUrl, fileName, fileType, fileSize }
+    pendingThumbUrl: '',
+    uploadingFile: false
+  };
+
+  function getSupa() {
+    if (window.MadarisEduBridge && typeof window.MadarisEduBridge.getSupabaseConfig === 'function') {
+      return window.MadarisEduBridge.getSupabaseConfig();
+    }
+    return { url: '', key: '' };
+  }
+
+  function getLang() {
+    if (window.MadarisEduBridge && typeof window.MadarisEduBridge.getLang === 'function') {
+      return window.MadarisEduBridge.getLang();
+    }
+    return document.documentElement.lang || 'ur';
+  }
+
+  function isAdmin() {
+    if (window.MadarisEduBridge && typeof window.MadarisEduBridge.isAdmin === 'function') {
+      return window.MadarisEduBridge.isAdmin();
+    }
+    return false;
+  }
+
+  function tEdu(key, vars) {
+    if (typeof window.PORTAL_T === 'function') return window.PORTAL_T(key, vars);
+    return key;
+  }
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function pickLoc(objOrText, lang = getLang()) {
+    if (!objOrText) return '';
+    if (typeof objOrText === 'string') return objOrText;
+    return objOrText[lang] || objOrText.ur || objOrText.ar || objOrText.en || objOrText.hi || '';
+  }
+
+  function pickItemTitle(item, lang = getLang()) {
+    if (!item) return '';
+    if (lang === 'ar' && item.titleAr) return item.titleAr;
+    if ((lang === 'en' || lang === 'hi') && item.titleEn) return item.titleEn;
+    return item.title || item.titleAr || item.titleEn || '';
+  }
+
+  function pickItemDesc(item, lang = getLang()) {
+    if (!item) return '';
+    if (lang === 'ar' && item.descriptionAr) return item.descriptionAr;
+    if ((lang === 'en' || lang === 'hi') && item.descriptionEn) return item.descriptionEn;
+    return item.description || item.descriptionAr || item.descriptionEn || '';
+  }
+
+  function sanitizeHttpOrDataUrl(raw, allowData = true) {
+    const val = String(raw || '').trim();
+    if (!val) return '';
+    if (allowData && /^data:(?:application\/pdf|image\/(?:webp|jpeg|jpg|png|gif)|audio\/[a-z0-9.+-]+|video\/[a-z0-9.+-]+|text\/plain|application\/msword|application\/vnd\.[a-z0-9.-]+);base64,[A-Za-z0-9+/=]+$/i.test(val)) {
+      return val;
+    }
+    try {
+      const parsed = new URL(val);
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.href;
+    } catch (err) {}
+    return '';
+  }
+
+  function formatBytes(bytes) {
+    const n = Number(bytes) || 0;
+    if (!n) return '';
+    if (n < 1024) return `${n} B`;
+    if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+    return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+  }
+
+  function toast(msg, tone) {
+    if (window.MadarisEduBridge && typeof window.MadarisEduBridge.showToast === 'function') {
+      window.MadarisEduBridge.showToast(msg, tone);
+    }
+  }
+
+  function formatDisplayDate(iso) {
+    try {
+      const d = new Date(iso || Date.now());
+      const lang = getLang();
+      const loc = lang === 'ar' ? 'ar-SA' : lang === 'en' ? 'en-US' : lang === 'hi' ? 'hi-IN' : 'ur-PK';
+      return d.toLocaleDateString(loc, { year: 'numeric', month: 'short', day: 'numeric' });
+    } catch (err) {
+      return '';
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+   * Local Cache + Supabase Collection Sync + Optional Storage Bucket Upload
+   * ------------------------------------------------------------------------ */
+  function readJsonCache(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed || fallback;
+    } catch (err) {
+      return fallback;
+    }
+  }
+
+  function writeJsonCache(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+    } catch (err) {}
+  }
+
+  async function supaGetCollection(key) {
+    const { url, key: apiKey } = getSupa();
+    if (!url || !apiKey) return null;
+    try {
+      const res = await fetch(`${url}/rest/v1/site_collections?key=eq.${encodeURIComponent(key)}&select=data`, {
+        headers: { apikey: apiKey, Authorization: `Bearer ${apiKey}`, 'Cache-Control': 'no-cache, no-store' },
+        cache: 'no-store'
+      });
+      if (!res.ok) return null;
+      const rows = await res.json();
+      if (Array.isArray(rows) && rows[0] && rows[0].data !== undefined) {
+        return rows[0].data;
+      }
+    } catch (err) {}
+    return null;
+  }
+
+  async function supaSaveCollection(key, data) {
+    const { url, key: apiKey } = getSupa();
+    if (!url || !apiKey) return false;
+    try {
+      const res = await fetch(`${url}/rest/v1/site_collections`, {
+        method: 'POST',
+        headers: {
+          apikey: apiKey,
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+          Prefer: 'resolution=merge-duplicates,return=minimal'
+        },
+        body: JSON.stringify({
+          key,
+          data,
+          updated_at: new Date().toISOString()
+        })
+      });
+      return res.ok;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  async function tryUploadToSupabaseStorage(itemId, file) {
+    const { url, key: apiKey } = getSupa();
+    if (!url || !apiKey || !file) return '';
+    try {
+      const safeName = String(file.name || 'file').replace(/[^a-zA-Z0-9._-]/g, '_');
+      const path = `${itemId}/${Date.now()}_${safeName}`;
+      const res = await fetch(`${url}/storage/v1/object/${STORAGE_BUCKET}/${path}`, {
+        method: 'POST',
+        headers: {
+          apikey: apiKey,
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': file.type || 'application/octet-stream',
+          'x-upsert': 'true'
+        },
+        body: file
+      });
+      if (res.ok) {
+        return `${url}/storage/v1/object/public/${STORAGE_BUCKET}/${path}`;
+      }
+    } catch (err) {}
+    return '';
+  }
+
+  async function compressImageForEdu(file) {
+    return new Promise((resolve, reject) => {
+      const objUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const maxDim = 720;
+          const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || maxDim, img.naturalHeight || maxDim));
+          const w = Math.max(1, Math.round((img.naturalWidth || maxDim) * scale));
+          const h = Math.max(1, Math.round((img.naturalHeight || maxDim) * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          let out = canvas.toDataURL('image/webp', 0.8);
+          if (!out || !out.startsWith('data:image/webp')) out = canvas.toDataURL('image/jpeg', 0.8);
+          resolve(out);
+        } catch (err) {
+          reject(err);
+        } finally {
+          URL.revokeObjectURL(objUrl);
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objUrl);
+        reject(new Error('image_load_error'));
+      };
+      img.src = objUrl;
+    });
+  }
+
+  function fileToDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = () => reject(new Error('read_error'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function loadEduFilePayload(itemId) {
+    const cacheMap = readJsonCache(LOCAL_CACHE_FILES, {});
+    if (cacheMap[itemId] && cacheMap[itemId].dataUrl) return cacheMap[itemId];
+    const cloudData = await supaGetCollection(EDU_FILE_PREFIX + itemId);
+    if (cloudData && cloudData.dataUrl) {
+      cacheMap[itemId] = cloudData;
+      try {
+        const entries = Object.entries(cacheMap).slice(-12);
+        writeJsonCache(LOCAL_CACHE_FILES, Object.fromEntries(entries));
+      } catch (err) {}
+      return cloudData;
+    }
+    return null;
+  }
+
+  async function saveEduFilePayload(itemId, payload) {
+    if (!itemId) return false;
+    const cacheMap = readJsonCache(LOCAL_CACHE_FILES, {});
+    if (!payload || !payload.dataUrl) {
+      delete cacheMap[itemId];
+      writeJsonCache(LOCAL_CACHE_FILES, cacheMap);
+      await supaSaveCollection(EDU_FILE_PREFIX + itemId, { dataUrl: '', deleted: true });
+      return true;
+    }
+    cacheMap[itemId] = payload;
+    try {
+      const entries = Object.entries(cacheMap).slice(-12);
+      writeJsonCache(LOCAL_CACHE_FILES, Object.fromEntries(entries));
+    } catch (err) {}
+    return supaSaveCollection(EDU_FILE_PREFIX + itemId, payload);
+  }
+
+  function normalizeConfig(raw) {
+    const src = raw && typeof raw === 'object' ? raw : {};
+    const pagesMap = new Map();
+    DEFAULT_PAGES.forEach((p) => pagesMap.set(p.id, structuredClone(p)));
+    if (Array.isArray(src.pages)) {
+      src.pages.forEach((p) => {
+        if (!p || !p.id) return;
+        const base = pagesMap.get(p.id) || { icon: '📘', core: false, published: true, order: 99, title: {}, desc: {} };
+        pagesMap.set(p.id, {
+          ...base,
+          ...p,
+          core: base.core || Boolean(p.core),
+          title: { ...(base.title || {}), ...(p.title || {}) },
+          desc: { ...(base.desc || {}), ...(p.desc || {}) }
+        });
+      });
+    }
+    const deletedPageIds = new Set(Array.isArray(src.deletedPageIds) ? src.deletedPageIds : []);
+    const pages = Array.from(pagesMap.values())
+      .filter((p) => p.core || !deletedPageIds.has(p.id))
+      .sort((a, b) => (a.order || 99) - (b.order || 99));
+
+    const catsMap = new Map();
+    DEFAULT_CATEGORIES.forEach((c) => catsMap.set(c.id, structuredClone(c)));
+    if (Array.isArray(src.categories)) {
+      src.categories.forEach((c) => {
+        if (!c || !c.id) return;
+        catsMap.set(c.id, {
+          ...(catsMap.get(c.id) || {}),
+          ...c,
+          label: { ...((catsMap.get(c.id) || {}).label || {}), ...(c.label || {}) }
+        });
+      });
+    }
+    const deletedCatIds = new Set(Array.isArray(src.deletedCategoryIds) ? src.deletedCategoryIds : []);
+    const categories = Array.from(catsMap.values()).filter((c) => !deletedCatIds.has(c.id));
+
+    return {
+      pages,
+      categories,
+      deletedPageIds: Array.from(deletedPageIds),
+      deletedCategoryIds: Array.from(deletedCatIds)
+    };
+  }
+
+  function normalizeItemsList(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    if (Array.isArray(raw.items)) return raw.items;
+    if (Array.isArray(raw)) return raw;
+    return null;
+  }
+
+  async function syncEduFromCloud() {
+    const [cloudCfg, cloudItemsRaw] = await Promise.all([
+      supaGetCollection(EDU_CONFIG_KEY),
+      supaGetCollection(EDU_ITEMS_KEY)
+    ]);
+
+    if (cloudCfg) {
+      eduState.config = normalizeConfig(cloudCfg);
+      writeJsonCache(LOCAL_CACHE_CONFIG, eduState.config);
+    }
+
+    const cloudItems = normalizeItemsList(cloudItemsRaw);
+    if (cloudItems !== null) {
+      eduState.items = cloudItems;
+      writeJsonCache(LOCAL_CACHE_ITEMS, { seeded: true, items: cloudItems });
+    } else {
+      const localItemsObj = readJsonCache(LOCAL_CACHE_ITEMS, null);
+      if (localItemsObj && Array.isArray(localItemsObj.items)) {
+        eduState.items = localItemsObj.items;
+      } else {
+        eduState.items = STARTER_ITEMS.slice();
+        writeJsonCache(LOCAL_CACHE_ITEMS, { seeded: true, items: eduState.items });
+        // Seed initial authentic library items to Supabase once so Admin can edit/delete them everywhere.
+        supaSaveCollection(EDU_ITEMS_KEY, { seeded: true, items: eduState.items });
+      }
+    }
+
+    if (!cloudCfg && !readJsonCache(LOCAL_CACHE_CONFIG, null)) {
+      writeJsonCache(LOCAL_CACHE_CONFIG, eduState.config);
+      supaSaveCollection(EDU_CONFIG_KEY, eduState.config);
+    }
+
+    renderEduNavPills();
+    renderEduPublicView();
+    if (isAdmin()) renderEduAdminPane();
+  }
+
+  async function persistEduConfig() {
+    writeJsonCache(LOCAL_CACHE_CONFIG, eduState.config);
+    await supaSaveCollection(EDU_CONFIG_KEY, eduState.config);
+  }
+
+  async function persistEduItems() {
+    writeJsonCache(LOCAL_CACHE_ITEMS, { seeded: true, items: eduState.items });
+    await supaSaveCollection(EDU_ITEMS_KEY, { seeded: true, items: eduState.items });
+  }
+
+  /* --------------------------------------------------------------------------
+   * Navigation & Public Visitor Section Rendering
+   * ------------------------------------------------------------------------ */
+  function getPublishedPages() {
+    return eduState.config.pages.filter((p) => p.published !== false);
+  }
+
+  function getPageById(pageId) {
+    return eduState.config.pages.find((p) => p.id === pageId) || eduState.config.pages[0];
+  }
+
+  function getCategoryLabel(catId) {
+    const found = eduState.config.categories.find((c) => c.id === catId);
+    return found ? pickLoc(found.label) : (catId || '');
+  }
+
+  function getTypeMeta(typeKey) {
+    return CONTENT_TYPES[typeKey] || CONTENT_TYPES.article;
+  }
+
+  function isEduTabActive() {
+    const panel = document.getElementById('panel-education');
+    return Boolean(panel && !panel.hidden);
+  }
+
+  function openEduPage(pageId) {
+    const pubPages = getPublishedPages();
+    const target = pubPages.find((p) => p.id === pageId) || pubPages[0];
+    if (!target) return;
+    eduState.activePageId = target.id;
+    eduState.filters = { query: '', category: 'all', type: 'all', lang: 'all' };
+
+    const qInput = document.getElementById('edu-search-input');
+    const cSel = document.getElementById('edu-category-filter');
+    const tSel = document.getElementById('edu-type-filter');
+    const lSel = document.getElementById('edu-lang-filter');
+    if (qInput) qInput.value = '';
+    if (cSel) cSel.value = 'all';
+    if (tSel) tSel.value = 'all';
+    if (lSel) lSel.value = 'all';
+
+    if (window.MadarisEduBridge && typeof window.MadarisEduBridge.activateEducationPanel === 'function') {
+      window.MadarisEduBridge.activateEducationPanel();
+    }
+    const panel = document.getElementById('panel-education');
+    if (panel) panel.hidden = false;
+    const geoBar = document.getElementById('geo-corridor-bar');
+    if (geoBar) geoBar.hidden = true;
+
+    renderEduNavPills();
+    renderEduPublicView();
+    try {
+      if (window.history && typeof window.history.replaceState === 'function') {
+        window.history.replaceState(null, '', '#edu-' + encodeURIComponent(target.id));
+      }
+    } catch (err) {}
+    if (panel) {
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function renderEduNavPills() {
+    const container = document.getElementById('edu-page-tabs');
+    if (!container) return;
+    const active = isEduTabActive();
+    const pubPages = getPublishedPages();
+    const countByPage = {};
+    eduState.items.filter((i) => i.published !== false).forEach((i) => {
+      countByPage[i.pageId] = (countByPage[i.pageId] || 0) + 1;
+    });
+
+    container.innerHTML = pubPages.map((pg) => {
+      const isSelected = active && eduState.activePageId === pg.id;
+      const cnt = countByPage[pg.id] || 0;
+      return `
+        <button
+          type="button"
+          role="tab"
+          data-edu-page="${esc(pg.id)}"
+          aria-selected="${isSelected}"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 transition min-h-[38px] ${
+            isSelected
+              ? 'bg-emerald-800 text-white shadow-sm ring-1 ring-amber-400'
+              : 'bg-white text-emerald-950 border border-emerald-200/90 hover:bg-emerald-100/70 hover:border-emerald-400'
+          }"
+        >
+          <span aria-hidden="true">${esc(pg.icon || '📘')}</span>
+          <span>${esc(pickLoc(pg.title))}</span>
+          <span class="font-latin-num px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${
+            isSelected ? 'bg-amber-400 text-slate-950' : 'bg-emerald-100 text-emerald-900'
+          }">${cnt}</span>
+        </button>
+      `;
+    }).join('');
+
+    const backBtn = document.getElementById('edu-back-to-jobs-btn');
+    if (backBtn) backBtn.hidden = !active;
+  }
+
+  function renderEduPublicView() {
+    const panel = document.getElementById('panel-education');
+    if (!panel) return;
+    const page = getPageById(eduState.activePageId);
+    if (!page) return;
+
+    const heroIcon = document.getElementById('edu-hero-icon');
+    const heroTitle = document.getElementById('edu-hero-title');
+    const heroDesc = document.getElementById('edu-hero-desc');
+    const heroCount = document.getElementById('edu-hero-count');
+    if (heroIcon) heroIcon.textContent = page.icon || '📖';
+    if (heroTitle) heroTitle.textContent = pickLoc(page.title);
+    if (heroDesc) heroDesc.textContent = pickLoc(page.desc);
+
+    const catSel = document.getElementById('edu-category-filter');
+    if (catSel) {
+      const prev = eduState.filters.category;
+      const opts = eduState.config.categories.map((c) =>
+        `<option value="${esc(c.id)}">${esc(pickLoc(c.label))}</option>`
+      ).join('');
+      catSel.innerHTML = `<option value="all">${esc(tEdu('edu.allCategories'))}</option>${opts}`;
+      catSel.value = prev;
+    }
+
+    const typeSel = document.getElementById('edu-type-filter');
+    if (typeSel) {
+      const prev = eduState.filters.type;
+      const opts = Object.entries(CONTENT_TYPES).map(([k, v]) =>
+        `<option value="${esc(k)}">${esc(v.icon + ' ' + pickLoc(v.label))}</option>`
+      ).join('');
+      typeSel.innerHTML = `<option value="all">${esc(tEdu('edu.allTypes'))}</option>${opts}`;
+      typeSel.value = prev;
+    }
+
+    const pageItems = eduState.items
+      .filter((it) => it && it.published !== false && it.pageId === page.id)
+      .sort((a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime());
+
+    if (heroCount) heroCount.textContent = `${pageItems.length}`;
+
+    const q = eduState.filters.query.trim().toLowerCase();
+    const fCat = eduState.filters.category;
+    const fType = eduState.filters.type;
+    const fLang = eduState.filters.lang;
+
+    const filtered = pageItems.filter((item) => {
+      if (fCat !== 'all' && item.category !== fCat) return false;
+      if (fType !== 'all' && item.type !== fType) return false;
+      if (fLang !== 'all' && item.lang !== 'all' && item.lang !== fLang) return false;
+      if (q) {
+        const hay = [
+          item.title, item.titleAr, item.titleEn,
+          item.description, item.descriptionAr, item.descriptionEn,
+          item.author, item.body, item.metaInfo,
+          getCategoryLabel(item.category),
+          (item.tags || []).join(' ')
+        ].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const resetBtn = document.getElementById('edu-reset-filters-btn');
+    const hasFilter = Boolean(q || fCat !== 'all' || fType !== 'all' || fLang !== 'all');
+    if (resetBtn) resetBtn.classList.toggle('hidden', !hasFilter);
+
+    const metaEl = document.getElementById('edu-results-meta');
+    if (metaEl) {
+      metaEl.textContent = tEdu('edu.resultsMeta', { filtered: filtered.length, total: pageItems.length });
+    }
+
+    const grid = document.getElementById('edu-cards-grid');
+    if (!grid) return;
+
+    if (!filtered.length) {
+      grid.innerHTML = `
+        <div class="col-span-full bg-white rounded-2xl border border-dashed border-emerald-300 p-8 sm:p-12 text-center space-y-3">
+          <div class="text-4xl" aria-hidden="true">${esc(page.icon || '📖')}</div>
+          <h3 class="font-nastaliq-title text-xl font-bold text-emerald-950">${esc(tEdu('edu.emptyTitle'))}</h3>
+          <p class="font-urdu-body text-slate-600 max-w-md mx-auto">${esc(tEdu('edu.emptySubtitle'))}</p>
+          ${hasFilter ? `<button type="button" data-edu-clear-filters class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-sm min-h-[44px]">${esc(tEdu('edu.clearFiltersBtn'))}</button>` : ''}
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = filtered.map((item) => renderEduPublicCardHtml(item)).join('');
+  }
+
+  function renderEduPublicCardHtml(item) {
+    const tMeta = getTypeMeta(item.type);
+    const title = pickItemTitle(item);
+    const desc = pickItemDesc(item);
+    const catLabel = getCategoryLabel(item.category);
+    const thumb = sanitizeHttpOrDataUrl(item.thumbUrl, true);
+    const extUrl = sanitizeHttpOrDataUrl(item.externalUrl, false);
+    const hasDownload = Boolean(item.hasFile || extUrl);
+    const langTag = item.lang === 'ar' ? 'العربية' : item.lang === 'en' ? 'English' : item.lang === 'all' ? 'اردو / عربی / EN' : 'اردو';
+    const isCopyable = (item.type === 'application' || item.type === 'cv') && Boolean(item.body);
+
+    const headerVisual = thumb
+      ? `<img src="${esc(thumb)}" alt="" loading="lazy" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover ring-2 ring-amber-300/70 bg-white shrink-0">`
+      : `<span class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-gradient-to-br from-emerald-900 to-emerald-700 text-amber-300 ring-2 ring-amber-300/70 flex items-center justify-center text-2xl sm:text-3xl shrink-0 shadow-xs" aria-hidden="true">${esc(tMeta.icon)}</span>`;
+
+    return `
+      <article class="portal-card bg-white rounded-2xl border border-emerald-200/80 shadow-sm overflow-hidden flex flex-col justify-between">
+        <div>
+          <div class="h-1.5 bg-gradient-to-r from-emerald-800 via-amber-400 to-emerald-800" aria-hidden="true"></div>
+          <div class="p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-950 border border-emerald-200">
+                <span aria-hidden="true">${esc(tMeta.icon)}</span>
+                <span>${esc(pickLoc(tMeta.label))}</span>
+              </span>
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-950 border border-amber-200">${esc(langTag)}</span>
+                <span class="text-[11px] font-semibold text-slate-500">${esc(formatDisplayDate(item.created_at))}</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              ${headerVisual}
+              <div class="min-w-0 flex-1">
+                <h3 class="font-nastaliq-title text-lg sm:text-xl font-extrabold text-emerald-950 leading-snug break-words">${esc(title)}</h3>
+                ${item.author ? `<p class="text-xs font-bold text-emerald-800 mt-1">${esc(item.author)}</p>` : ''}
+                ${catLabel ? `<span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200">${esc(catLabel)}</span>` : ''}
+              </div>
+            </div>
+
+            ${desc ? `<p class="font-urdu-body text-sm text-slate-700 leading-relaxed line-clamp-3">${esc(desc)}</p>` : ''}
+
+            ${item.metaInfo || item.fileName ? `
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-600 bg-slate-50 rounded-lg px-3 py-1.5 border border-slate-200/70">
+                ${item.metaInfo ? `<span>⏱️ ${esc(item.metaInfo)}</span>` : ''}
+                ${item.fileName ? `<span class="truncate max-w-[180px]" title="${esc(item.fileName)}">📎 ${esc(item.fileName)} ${item.fileSize ? `(${esc(formatBytes(item.fileSize))})` : ''}</span>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+
+        <div class="px-5 pb-5 pt-2 border-t border-slate-100 flex flex-wrap items-stretch gap-2">
+          <button
+            type="button"
+            data-edu-read="${esc(item.id)}"
+            class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-xs transition min-h-[44px]"
+          >
+            <span aria-hidden="true">${item.type === 'audio' ? '🎧' : item.type === 'video' ? '▶️' : '👁️'}</span>
+            <span>${esc(tEdu(item.type === 'audio' || item.type === 'video' ? 'edu.playViewBtn' : 'edu.readViewBtn'))}</span>
+          </button>
+
+          ${hasDownload ? `
+            <button
+              type="button"
+              data-edu-download="${esc(item.id)}"
+              class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-bold text-xs transition min-h-[44px]"
+              title="${esc(tEdu('edu.downloadBtn'))}"
+            >
+              <span aria-hidden="true">⬇️</span>
+              <span>${esc(tEdu('edu.downloadShortBtn'))}</span>
+            </button>
+          ` : ''}
+
+          ${isCopyable ? `
+            <button
+              type="button"
+              data-edu-copy="${esc(item.id)}"
+              class="inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold text-xs transition min-h-[44px]"
+            >
+              <span aria-hidden="true">📋</span>
+              <span>${esc(tEdu('edu.copyBtn'))}</span>
+            </button>
+          ` : ''}
+        </div>
+      </article>
+    `;
+  }
+
+  /* --------------------------------------------------------------------------
+   * Visitor Reader / Media Viewer / File Download
+   * ------------------------------------------------------------------------ */
+  function extractEmbedMediaHtml(url, type, dataUrl = '', fileType = '', fileName = '') {
+    const src = dataUrl || url;
+    if (!src) return '';
+
+    const ytMatch = String(url || '').match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/);
+    if (ytMatch) {
+      return `
+        <div class="aspect-video w-full rounded-xl overflow-hidden border border-slate-200 bg-black">
+          <iframe src="https://www.youtube.com/embed/${esc(ytMatch[1])}" class="w-full h-full" allowfullscreen loading="lazy" title="Video player"></iframe>
+        </div>`;
+    }
+
+    const driveMatch = String(url || '').match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+    if (driveMatch && !dataUrl) {
+      return `
+        <div class="w-full h-[360px] sm:h-[440px] rounded-xl overflow-hidden border border-emerald-200 bg-slate-100">
+          <iframe src="https://drive.google.com/file/d/${esc(driveMatch[1])}/preview" class="w-full h-full" allow="autoplay" title="Document preview"></iframe>
+        </div>`;
+    }
+
+    if (type === 'audio' || /^data:audio\//i.test(src) || /^audio\//i.test(fileType) || /\.(mp3|wav|ogg|m4a)(\?|$)/i.test(src)) {
+      return `
+        <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 space-y-2">
+          <span class="block text-xs font-bold text-emerald-950">🎧 ${esc(fileName || tEdu('edu.audioPlayerLabel'))}</span>
+          <audio controls preload="metadata" src="${esc(src)}" class="w-full"></audio>
+        </div>`;
+    }
+
+    if (type === 'video' || /^data:video\//i.test(src) || /^video\//i.test(fileType) || /\.(mp4|webm)(\?|$)/i.test(src)) {
+      return `
+        <div class="rounded-xl overflow-hidden border border-slate-300 bg-black">
+          <video controls preload="metadata" src="${esc(src)}" class="w-full max-h-[380px]"></video>
+        </div>`;
+    }
+
+    if (type === 'image' || /^data:image\//i.test(src) || /^image\//i.test(fileType) || /\.(webp|png|jpe?g|gif)(\?|$)/i.test(src)) {
+      return `
+        <div class="rounded-xl overflow-hidden border border-emerald-200 bg-slate-50 text-center p-2">
+          <img src="${esc(src)}" alt="" class="max-h-[420px] mx-auto rounded-lg object-contain">
+        </div>`;
+    }
+
+    if (/^data:application\/pdf/i.test(src) || fileType === 'application/pdf' || /\.pdf(\?|$)/i.test(src)) {
+      return `
+        <div class="w-full h-[360px] sm:h-[460px] rounded-xl overflow-hidden border border-emerald-200 bg-slate-100">
+          <iframe src="${esc(src)}" class="w-full h-full" title="PDF Viewer"></iframe>
+        </div>`;
+    }
+
+    return '';
+  }
+
+  async function openEduReaderModal(itemId) {
+    const item = eduState.items.find((i) => i.id === itemId);
+    if (!item) return;
+
+    const dlg = document.getElementById('edu-reader-dialog');
+    const badgeEl = document.getElementById('edu-reader-badge');
+    const titleEl = document.getElementById('edu-reader-title');
+    const bodyEl = document.getElementById('edu-reader-body');
+    const footerEl = document.getElementById('edu-reader-footer');
+    if (!dlg || !bodyEl || !footerEl) return;
+
+    const tMeta = getTypeMeta(item.type);
+    const page = getPageById(item.pageId);
+    const catLabel = getCategoryLabel(item.category);
+    if (badgeEl) badgeEl.textContent = `${tMeta.icon} ${pickLoc(tMeta.label)} • ${page ? pickLoc(page.title) : ''}`;
+    if (titleEl) titleEl.textContent = pickItemTitle(item);
+
+    const extUrl = sanitizeHttpOrDataUrl(item.externalUrl, false);
+    const thumb = sanitizeHttpOrDataUrl(item.thumbUrl, true);
+    let embeddedDataUrl = '';
+    let fileType = item.fileType || '';
+    let fileName = item.fileName || '';
+
+    bodyEl.innerHTML = `<p class="text-sm font-bold text-emerald-800">${esc(tEdu('edu.loadingContent'))}</p>`;
+    footerEl.innerHTML = '';
+    if (!dlg.open) dlg.showModal();
+
+    if (item.hasFile) {
+      const filePayload = await loadEduFilePayload(item.id);
+      if (filePayload && filePayload.dataUrl) {
+        embeddedDataUrl = sanitizeHttpOrDataUrl(filePayload.dataUrl, true);
+        fileType = filePayload.fileType || fileType;
+        fileName = filePayload.fileName || fileName;
+      }
+    }
+
+    const mediaHtml = extractEmbedMediaHtml(extUrl, item.type, embeddedDataUrl, fileType, fileName);
+    const finalFileHref = embeddedDataUrl || extUrl;
+    const desc = pickItemDesc(item);
+
+    bodyEl.innerHTML = `
+      <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3">
+        ${item.author ? `<span class="font-bold text-emerald-950">✍️ ${esc(item.author)}</span>` : ''}
+        ${catLabel ? `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 font-bold">${esc(catLabel)}</span>` : ''}
+        ${item.metaInfo ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-950 font-bold">${esc(item.metaInfo)}</span>` : ''}
+        <span class="ms-auto font-semibold">${esc(formatDisplayDate(item.created_at))}</span>
+      </div>
+
+      ${thumb && !/^data:image\//i.test(embeddedDataUrl || '') ? `<img src="${esc(thumb)}" alt="" class="max-h-56 rounded-xl border border-emerald-200 object-contain mx-auto">` : ''}
+      ${desc ? `<p class="font-urdu-body text-sm sm:text-base font-semibold text-slate-700 bg-emerald-50/50 border border-emerald-200/80 rounded-xl p-3.5">${esc(desc)}</p>` : ''}
+      ${mediaHtml}
+      ${item.body ? `
+        <div class="bg-amber-50/40 border border-amber-200/80 rounded-xl p-4 sm:p-5">
+          <div class="font-urdu-body text-base sm:text-lg text-slate-900 whitespace-pre-wrap leading-relaxed select-all">${esc(item.body)}</div>
+        </div>
+      ` : ''}
+    `;
+
+    footerEl.innerHTML = `
+      <div class="flex flex-wrap items-center gap-2">
+        ${item.body ? `
+          <button type="button" id="edu-reader-copy-btn" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-950 border border-emerald-300 font-bold text-xs sm:text-sm min-h-[44px]">
+            <span>📋</span>
+            <span>${esc(tEdu('edu.copyBtn'))}</span>
+          </button>
+        ` : ''}
+        ${finalFileHref ? `
+          <a href="${esc(finalFileHref)}" target="_blank" rel="noopener noreferrer"${embeddedDataUrl ? ` download="${esc(fileName || 'madarisjob-resource')}"` : ''} class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm min-h-[44px]">
+            <span>⬇️</span>
+            <span>${esc(tEdu('edu.downloadBtn'))}</span>
+          </a>
+        ` : ''}
+      </div>
+      <button type="button" id="edu-reader-close-btn" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm min-h-[44px]">
+        ${esc(tEdu('common.close'))}
+      </button>
+    `;
+
+    const copyBtn = document.getElementById('edu-reader-copy-btn');
+    if (copyBtn && item.body) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(item.body);
+          copyBtn.querySelector('span:last-child').textContent = tEdu('edu.copiedLabel');
+          toast(tEdu('edu.copiedLabel'));
+          setTimeout(() => {
+            if (copyBtn.isConnected) copyBtn.querySelector('span:last-child').textContent = tEdu('edu.copyBtn');
+          }, 2200);
+        } catch (err) {}
+      });
+    }
+    const closeBtn = document.getElementById('edu-reader-close-btn');
+    if (closeBtn) closeBtn.addEventListener('click', () => dlg.close('close'));
+  }
+
+  async function triggerEduDownload(itemId) {
+    const item = eduState.items.find((i) => i.id === itemId);
+    if (!item) return;
+    const extUrl = sanitizeHttpOrDataUrl(item.externalUrl, false);
+    if (item.hasFile) {
+      const payload = await loadEduFilePayload(item.id);
+      if (payload && payload.dataUrl) {
+        const a = document.createElement('a');
+        a.href = payload.dataUrl;
+        a.download = payload.fileName || item.fileName || 'madarisjob-document';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        return;
+      }
+    }
+    if (extUrl) {
+      window.open(extUrl, '_blank', 'noopener,noreferrer');
+    } else {
+      openEduReaderModal(itemId);
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+   * Admin Dashboard CMS (Upload / Edit / Delete / Categories / Custom Pages)
+   * ------------------------------------------------------------------------ */
+  function renderEduAdminPane() {
+    if (!isAdmin()) return;
+    const allItems = eduState.items;
+    const pubCount = allItems.filter((i) => i.published !== false).length;
+    const draftCount = allItems.length - pubCount;
+    const pagesCount = eduState.config.pages.length;
+
+    const mTotal = document.getElementById('edu-admin-metric-total');
+    const mPub = document.getElementById('edu-admin-metric-pub');
+    const mDraft = document.getElementById('edu-admin-metric-draft');
+    const mPages = document.getElementById('edu-admin-metric-pages');
+    if (mTotal) mTotal.textContent = String(allItems.length);
+    if (mPub) mPub.textContent = String(pubCount);
+    if (mDraft) mDraft.textContent = String(draftCount);
+    if (mPages) mPages.textContent = String(pagesCount);
+
+    const pSel = document.getElementById('edu-admin-page-filter');
+    if (pSel) {
+      const prev = eduState.adminFilters.pageId;
+      const opts = eduState.config.pages.map((p) =>
+        `<option value="${esc(p.id)}">${esc((p.icon || '') + ' ' + pickLoc(p.title))}</option>`
+      ).join('');
+      pSel.innerHTML = `<option value="all">${esc(tEdu('edu.allPagesOption'))}</option>${opts}`;
+      pSel.value = prev;
+    }
+
+    const q = eduState.adminFilters.query.trim().toLowerCase();
+    const fPage = eduState.adminFilters.pageId;
+    const fStatus = eduState.adminFilters.status;
+
+    const filtered = allItems
+      .filter((item) => {
+        if (fPage !== 'all' && item.pageId !== fPage) return false;
+        const pub = item.published !== false;
+        if (fStatus === 'published' && !pub) return false;
+        if (fStatus === 'draft' && pub) return false;
+        if (q) {
+          const hay = [item.title, item.titleAr, item.titleEn, item.author, item.description, getCategoryLabel(item.category)].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      })
+      .sort((a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime());
+
+    const tbody = document.getElementById('edu-admin-items-body');
+    if (!tbody) return;
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-sm font-bold text-slate-500">${esc(tEdu('edu.adminEmptyTable'))}</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map((item) => {
+      const pg = getPageById(item.pageId);
+      const tMeta = getTypeMeta(item.type);
+      const pub = item.published !== false;
+      return `
+        <tr class="hover:bg-slate-50">
+          <td class="px-3.5 py-3 align-top">
+            <div class="font-bold text-slate-900">${esc(tMeta.icon)} ${esc(item.title)}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${esc(item.author || '')} ${item.fileName ? `• 📎 ${esc(item.fileName)}` : ''}</div>
+          </td>
+          <td class="px-3.5 py-3 align-top text-xs font-bold text-emerald-900">${esc(pg ? pickLoc(pg.title) : item.pageId)}</td>
+          <td class="px-3.5 py-3 align-top text-xs text-slate-700">${esc(getCategoryLabel(item.category))}</td>
+          <td class="px-3.5 py-3 align-top text-xs whitespace-nowrap">
+            <span class="px-2.5 py-0.5 rounded-full font-bold ${pub ? 'bg-emerald-100 text-emerald-900' : 'bg-slate-200 text-slate-700'}">
+              ${esc(tEdu(pub ? 'edu.statusPublished' : 'edu.statusDraft'))}
+            </span>
+          </td>
+          <td class="px-3.5 py-3 align-top text-xs text-slate-500 whitespace-nowrap">${esc(formatDisplayDate(item.created_at))}</td>
+          <td class="px-3.5 py-3 align-top whitespace-nowrap">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-edu-admin-action="edit" data-id="${esc(item.id)}" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs min-h-[34px]">${esc(tEdu('adminDash.actionEdit'))}</button>
+              <button type="button" data-edu-admin-action="toggle" data-id="${esc(item.id)}" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs min-h-[34px]">${esc(tEdu(pub ? 'edu.actionHide' : 'edu.actionPublish'))}</button>
+              <button type="button" data-edu-admin-action="delete" data-id="${esc(item.id)}" class="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold text-xs min-h-[34px]">${esc(tEdu('adminDash.actionDelete'))}</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function populateEditorSelects() {
+    const pageSel = document.getElementById('edu-edit-page');
+    const catSel = document.getElementById('edu-edit-category');
+    const typeSel = document.getElementById('edu-edit-type');
+
+    if (pageSel) {
+      const prev = pageSel.value;
+      pageSel.innerHTML = eduState.config.pages.map((p) =>
+        `<option value="${esc(p.id)}">${esc((p.icon || '') + ' ' + pickLoc(p.title))}</option>`
+      ).join('');
+      if (prev && eduState.config.pages.some((p) => p.id === prev)) pageSel.value = prev;
+    }
+
+    if (catSel) {
+      const prev = catSel.value;
+      catSel.innerHTML = eduState.config.categories.map((c) =>
+        `<option value="${esc(c.id)}">${esc(pickLoc(c.label))}</option>`
+      ).join('') + `<option value="__new__">${esc(tEdu('edu.newCategoryOption'))}</option>`;
+      if (prev && eduState.config.categories.some((c) => c.id === prev)) catSel.value = prev;
+    }
+
+    if (typeSel) {
+      const prev = typeSel.value;
+      typeSel.innerHTML = Object.entries(CONTENT_TYPES).map(([k, v]) =>
+        `<option value="${esc(k)}">${esc(v.icon + ' ' + pickLoc(v.label))}</option>`
+      ).join('');
+      if (prev && CONTENT_TYPES[prev]) typeSel.value = prev;
+    }
+  }
+
+  function openEduItemEditor(item = null) {
+    if (!isAdmin()) return;
+    const dlg = document.getElementById('edu-item-editor-dialog');
+    const form = document.getElementById('edu-item-editor-form');
+    if (!dlg || !form) return;
+
+    form.reset();
+    populateEditorSelects();
+    eduState.editingItemId = item ? item.id : null;
+    eduState.pendingFilePayload = null;
+    eduState.pendingThumbUrl = item ? (item.thumbUrl || '') : '';
+
+    const heading = document.getElementById('edu-editor-heading');
+    if (heading) heading.textContent = tEdu(item ? 'edu.editorEditHeading' : 'edu.editorAddHeading');
+
+    const newCatInput = document.getElementById('edu-edit-category-new');
+    if (newCatInput) { newCatInput.hidden = true; newCatInput.value = ''; }
+
+    const fileStatus = document.getElementById('edu-edit-file-status');
+    const fileRemoveBtn = document.getElementById('edu-edit-file-remove');
+    const thumbStatus = document.getElementById('edu-edit-thumb-status');
+
+    if (item) {
+      document.getElementById('edu-edit-page').value = item.pageId || 'library';
+      document.getElementById('edu-edit-category').value = item.category || eduState.config.categories[0]?.id || 'quran_tajweed';
+      document.getElementById('edu-edit-type').value = item.type || 'book';
+      document.getElementById('edu-edit-lang').value = item.lang || 'ur';
+      document.getElementById('edu-edit-title').value = item.title || '';
+      document.getElementById('edu-edit-title-ar').value = item.titleAr || '';
+      document.getElementById('edu-edit-title-en').value = item.titleEn || '';
+      document.getElementById('edu-edit-author').value = item.author || '';
+      document.getElementById('edu-edit-meta').value = item.metaInfo || '';
+      document.getElementById('edu-edit-desc').value = item.description || '';
+      document.getElementById('edu-edit-body').value = item.body || '';
+      document.getElementById('edu-edit-ext-url').value = item.externalUrl || '';
+      document.getElementById('edu-edit-thumb-url').value = (item.thumbUrl && !item.thumbUrl.startsWith('data:')) ? item.thumbUrl : '';
+      document.getElementById('edu-edit-published').checked = item.published !== false;
+      if (fileStatus) {
+        fileStatus.textContent = item.fileName ? `📎 ${item.fileName} (${formatBytes(item.fileSize)})` : '';
+      }
+      if (fileRemoveBtn) fileRemoveBtn.hidden = !item.hasFile;
+      if (thumbStatus) thumbStatus.textContent = (item.thumbUrl && item.thumbUrl.startsWith('data:')) ? '✓ تصویر محفوظ ہے' : '';
+    } else {
+      document.getElementById('edu-edit-published').checked = true;
+      if (fileStatus) fileStatus.textContent = '';
+      if (fileRemoveBtn) fileRemoveBtn.hidden = true;
+      if (thumbStatus) thumbStatus.textContent = '';
+    }
+
+    dlg.showModal();
+  }
+
+  function renderPagesManagerList() {
+    const listEl = document.getElementById('edu-pages-manager-list');
+    const catsEl = document.getElementById('edu-categories-manager-list');
+    if (listEl) {
+      listEl.innerHTML = eduState.config.pages.map((pg) => `
+        <div class="rounded-xl border border-slate-200 bg-white p-3 space-y-2" data-manage-page-id="${esc(pg.id)}">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 font-bold text-sm text-emerald-950">
+              <span>${esc(pg.icon || '📘')}</span>
+              <span>${esc(pickLoc(pg.title))}</span>
+              ${pg.core ? `<span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-100 text-emerald-900">بنیادی</span>` : ''}
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-page-action="toggle" data-page-id="${esc(pg.id)}" class="px-2.5 py-1 rounded-lg text-xs font-bold ${pg.published !== false ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 text-slate-700'}">
+                ${esc(tEdu(pg.published !== false ? 'edu.statusPublished' : 'edu.statusDraft'))}
+              </button>
+              ${!pg.core ? `<button type="button" data-page-action="delete" data-page-id="${esc(pg.id)}" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-xs font-bold">${esc(tEdu('adminDash.actionDelete'))}</button>` : ''}
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input type="text" data-page-field="titleUr" value="${esc(pg.title.ur || '')}" placeholder="اردو عنوان" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold">
+            <input type="text" data-page-field="titleAr" value="${esc(pg.title.ar || '')}" placeholder="العنوان بالعربية" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs">
+            <input type="text" data-page-field="titleEn" value="${esc(pg.title.en || '')}" placeholder="English Title" dir="ltr" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs">
+          </div>
+          <div class="flex justify-end">
+            <button type="button" data-page-action="save-title" data-page-id="${esc(pg.id)}" class="px-3 py-1 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold">${esc(tEdu('edu.saveBtn'))}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    if (catsEl) {
+      catsEl.innerHTML = eduState.config.categories.map((cat) => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-950">
+          <span>${esc(pickLoc(cat.label))}</span>
+          <button type="button" data-cat-delete="${esc(cat.id)}" class="text-red-600 hover:text-red-800 font-extrabold px-1" aria-label="Delete category">×</button>
+        </span>
+      `).join('');
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+   * Event Binding & Initialization
+   * ------------------------------------------------------------------------ */
+  function wireEduEvents() {
+    if (eduState.initialized) return;
+    eduState.initialized = true;
+
+    const navTabs = document.getElementById('edu-page-tabs');
+    if (navTabs) {
+      navTabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-edu-page]');
+        if (!btn) return;
+        openEduPage(btn.dataset.eduPage);
+      });
+    }
+
+    const backBtn = document.getElementById('edu-back-to-jobs-btn');
+    if (backBtn) {
+      backBtn.addEventListener('click', () => {
+        if (window.MadarisEduBridge && typeof window.MadarisEduBridge.switchToJobs === 'function') {
+          window.MadarisEduBridge.switchToJobs();
+        }
+      });
+    }
+
+    const qInput = document.getElementById('edu-search-input');
+    const cSel = document.getElementById('edu-category-filter');
+    const tSel = document.getElementById('edu-type-filter');
+    const lSel = document.getElementById('edu-lang-filter');
+    const resetBtn = document.getElementById('edu-reset-filters-btn');
+    const clearEduFilters = () => {
+      eduState.filters = { query: '', category: 'all', type: 'all', lang: 'all' };
+      if (qInput) qInput.value = '';
+      if (cSel) cSel.value = 'all';
+      if (tSel) tSel.value = 'all';
+      if (lSel) lSel.value = 'all';
+      renderEduPublicView();
+    };
+    if (qInput) qInput.addEventListener('input', (e) => { eduState.filters.query = e.target.value; renderEduPublicView(); });
+    if (cSel) cSel.addEventListener('change', (e) => { eduState.filters.category = e.target.value; renderEduPublicView(); });
+    if (tSel) tSel.addEventListener('change', (e) => { eduState.filters.type = e.target.value; renderEduPublicView(); });
+    if (lSel) lSel.addEventListener('change', (e) => { eduState.filters.lang = e.target.value; renderEduPublicView(); });
+    if (resetBtn) resetBtn.addEventListener('click', clearEduFilters);
+
+    const grid = document.getElementById('edu-cards-grid');
+    if (grid) {
+      grid.addEventListener('click', async (e) => {
+        const readBtn = e.target.closest('[data-edu-read]');
+        if (readBtn) {
+          openEduReaderModal(readBtn.dataset.eduRead);
+          return;
+        }
+        const dlBtn = e.target.closest('[data-edu-download]');
+        if (dlBtn) {
+          triggerEduDownload(dlBtn.dataset.eduDownload);
+          return;
+        }
+        const cpBtn = e.target.closest('[data-edu-copy]');
+        if (cpBtn) {
+          const item = eduState.items.find((i) => i.id === cpBtn.dataset.eduCopy);
+          if (item && item.body) {
+            try {
+              await navigator.clipboard.writeText(item.body);
+              toast(tEdu('edu.copiedLabel'));
+            } catch (err) {}
+          }
+          return;
+        }
+        if (e.target.closest('[data-edu-clear-filters]')) {
+          clearEduFilters();
+        }
+      });
+    }
+
+    // Admin CMS Filters & Controls
+    const admQ = document.getElementById('edu-admin-search-input');
+    const admP = document.getElementById('edu-admin-page-filter');
+    const admS = document.getElementById('edu-admin-status-filter');
+    if (admQ) admQ.addEventListener('input', (e) => { eduState.adminFilters.query = e.target.value; renderEduAdminPane(); });
+    if (admP) admP.addEventListener('change', (e) => { eduState.adminFilters.pageId = e.target.value; renderEduAdminPane(); });
+    if (admS) admS.addEventListener('change', (e) => { eduState.adminFilters.status = e.target.value; renderEduAdminPane(); });
+
+    const admAddBtn = document.getElementById('edu-admin-add-item-btn');
+    if (admAddBtn) admAddBtn.addEventListener('click', () => openEduItemEditor(null));
+
+    const admPagesBtn = document.getElementById('edu-admin-manage-pages-btn');
+    if (admPagesBtn) {
+      admPagesBtn.addEventListener('click', () => {
+        if (!isAdmin()) return;
+        renderPagesManagerList();
+        document.getElementById('edu-pages-manager-dialog')?.showModal();
+      });
+    }
+
+    const admBody = document.getElementById('edu-admin-items-body');
+    if (admBody) {
+      admBody.addEventListener('click', async (e) => {
+        if (!isAdmin()) return;
+        const btn = e.target.closest('[data-edu-admin-action]');
+        if (!btn) return;
+        const action = btn.dataset.eduAdminAction;
+        const id = btn.dataset.id;
+        const item = eduState.items.find((i) => i.id === id);
+        if (!item) return;
+
+        if (action === 'edit') {
+          openEduItemEditor(item);
+        } else if (action === 'toggle') {
+          item.published = !(item.published !== false);
+          item.updated_at = new Date().toISOString();
+          await persistEduItems();
+          renderEduNavPills();
+          renderEduPublicView();
+          renderEduAdminPane();
+          toast(tEdu('edu.savedToast'));
+        } else if (action === 'delete') {
+          eduState.items = eduState.items.filter((i) => i.id !== id);
+          if (item.hasFile) await saveEduFilePayload(id, null);
+          await persistEduItems();
+          renderEduNavPills();
+          renderEduPublicView();
+          renderEduAdminPane();
+          toast(tEdu('edu.deletedToast'), 'danger');
+        }
+      });
+    }
+
+    // Editor Modal Events
+    const catSelect = document.getElementById('edu-edit-category');
+    const newCatInput = document.getElementById('edu-edit-category-new');
+    if (catSelect && newCatInput) {
+      catSelect.addEventListener('change', () => {
+        const isNew = catSelect.value === '__new__';
+        newCatInput.hidden = !isNew;
+        if (isNew) newCatInput.focus();
+      });
+    }
+
+    const fileInput = document.getElementById('edu-edit-file-input');
+    const fileStatus = document.getElementById('edu-edit-file-status');
+    const fileRemoveBtn = document.getElementById('edu-edit-file-remove');
+    if (fileInput) {
+      fileInput.addEventListener('change', async () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        eduState.uploadingFile = true;
+        if (fileStatus) fileStatus.textContent = tEdu('mediaForm.processing');
+        try {
+          const tempId = eduState.editingItemId || ('edu-' + Date.now());
+          const storageUrl = await tryUploadToSupabaseStorage(tempId, file);
+          if (storageUrl) {
+            document.getElementById('edu-edit-ext-url').value = storageUrl;
+            eduState.pendingFilePayload = { cleared: true, fileName: file.name, fileType: file.type, fileSize: file.size };
+            if (fileStatus) fileStatus.textContent = `☁️ ${file.name} (Storage URL)`;
+          } else {
+            if (file.size > 1.8 * 1024 * 1024) {
+              fileInput.value = '';
+              eduState.pendingFilePayload = null;
+              if (fileStatus) fileStatus.textContent = tEdu('edu.fileTooLargeHint');
+              toast(tEdu('edu.fileTooLargeHint'), 'danger');
+              return;
+            }
+            const dataUrl = /^image\//i.test(file.type || '')
+              ? await compressImageForEdu(file)
+              : await fileToDataUrl(file);
+            eduState.pendingFilePayload = {
+              dataUrl,
+              fileName: String(file.name || 'resource').slice(0, 120),
+              fileType: file.type || 'application/octet-stream',
+              fileSize: dataUrl.length
+            };
+            if (fileStatus) fileStatus.textContent = `✓ ${file.name} (${formatBytes(file.size)})`;
+            if (fileRemoveBtn) fileRemoveBtn.hidden = false;
+          }
+        } catch (err) {
+          if (fileStatus) fileStatus.textContent = tEdu('mediaForm.readError');
+        } finally {
+          eduState.uploadingFile = false;
+        }
+      });
+    }
+    if (fileRemoveBtn) {
+      fileRemoveBtn.addEventListener('click', () => {
+        if (fileInput) fileInput.value = '';
+        eduState.pendingFilePayload = { removed: true };
+        if (fileStatus) fileStatus.textContent = '';
+        fileRemoveBtn.hidden = true;
+      });
+    }
+
+    const thumbFileInput = document.getElementById('edu-edit-thumb-file');
+    const thumbStatus = document.getElementById('edu-edit-thumb-status');
+    if (thumbFileInput) {
+      thumbFileInput.addEventListener('change', async () => {
+        const f = thumbFileInput.files && thumbFileInput.files[0];
+        if (!f || !/^image\//i.test(f.type || '')) return;
+        try {
+          eduState.pendingThumbUrl = await compressImageForEdu(f);
+          document.getElementById('edu-edit-thumb-url').value = '';
+          if (thumbStatus) thumbStatus.textContent = '✓ تصویر تیار ہے';
+        } catch (err) {}
+      });
+    }
+
+    const editorForm = document.getElementById('edu-item-editor-form');
+    if (editorForm) {
+      editorForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!isAdmin() || eduState.uploadingFile) return;
+
+        let categoryId = document.getElementById('edu-edit-category').value;
+        if (categoryId === '__new__') {
+          const customCatName = (document.getElementById('edu-edit-category-new').value || '').trim();
+          if (!customCatName) return;
+          categoryId = 'cat_' + Date.now();
+          eduState.config.categories.push({
+            id: categoryId,
+            label: { ur: customCatName, ar: customCatName, en: customCatName, hi: customCatName }
+          });
+          await persistEduConfig();
+        }
+
+        const existing = eduState.editingItemId ? eduState.items.find((i) => i.id === eduState.editingItemId) : null;
+        const itemId = existing ? existing.id : ('edu-' + Date.now());
+        const thumbUrlTyped = sanitizeHttpOrDataUrl(document.getElementById('edu-edit-thumb-url').value, false);
+        const resolvedThumb = thumbUrlTyped || eduState.pendingThumbUrl || '';
+        const extUrl = sanitizeHttpOrDataUrl(document.getElementById('edu-edit-ext-url').value, false);
+
+        let hasFile = existing ? Boolean(existing.hasFile) : false;
+        let fileName = existing ? (existing.fileName || '') : '';
+        let fileType = existing ? (existing.fileType || '') : '';
+        let fileSize = existing ? (existing.fileSize || 0) : 0;
+
+        if (eduState.pendingFilePayload) {
+          if (eduState.pendingFilePayload.removed) {
+            await saveEduFilePayload(itemId, null);
+            hasFile = false; fileName = ''; fileType = ''; fileSize = 0;
+          } else if (eduState.pendingFilePayload.cleared) {
+            hasFile = false;
+            fileName = eduState.pendingFilePayload.fileName || '';
+            fileType = eduState.pendingFilePayload.fileType || '';
+            fileSize = eduState.pendingFilePayload.fileSize || 0;
+          } else if (eduState.pendingFilePayload.dataUrl) {
+            await saveEduFilePayload(itemId, eduState.pendingFilePayload);
+            hasFile = true;
+            fileName = eduState.pendingFilePayload.fileName;
+            fileType = eduState.pendingFilePayload.fileType;
+            fileSize = eduState.pendingFilePayload.fileSize;
+          }
+        }
+
+        const nextItem = {
+          id: itemId,
+          pageId: document.getElementById('edu-edit-page').value || 'library',
+          category: categoryId,
+          type: document.getElementById('edu-edit-type').value || 'article',
+          lang: document.getElementById('edu-edit-lang').value || 'ur',
+          title: (document.getElementById('edu-edit-title').value || '').trim(),
+          titleAr: (document.getElementById('edu-edit-title-ar').value || '').trim(),
+          titleEn: (document.getElementById('edu-edit-title-en').value || '').trim(),
+          author: (document.getElementById('edu-edit-author').value || '').trim(),
+          metaInfo: (document.getElementById('edu-edit-meta').value || '').trim(),
+          description: (document.getElementById('edu-edit-desc').value || '').trim(),
+          body: (document.getElementById('edu-edit-body').value || '').trim(),
+          externalUrl: extUrl,
+          thumbUrl: resolvedThumb,
+          hasFile,
+          fileName,
+          fileType,
+          fileSize,
+          published: document.getElementById('edu-edit-published').checked,
+          created_at: existing ? existing.created_at : new Date().toISOString(),
+          updated_at: new Date().toISOString()
+        };
+
+        if (existing) {
+          eduState.items = eduState.items.map((i) => (i.id === itemId ? nextItem : i));
+        } else {
+          eduState.items = [nextItem, ...eduState.items];
+        }
+
+        await persistEduItems();
+        document.getElementById('edu-item-editor-dialog').close('saved');
+        renderEduNavPills();
+        renderEduPublicView();
+        renderEduAdminPane();
+        toast(tEdu('edu.savedToast'));
+      });
+    }
+
+    // Pages & Categories Manager
+    const newPageForm = document.getElementById('edu-new-page-form');
+    if (newPageForm) {
+      newPageForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!isAdmin()) return;
+        const titleUr = (document.getElementById('edu-new-page-title-ur').value || '').trim();
+        const titleAr = (document.getElementById('edu-new-page-title-ar').value || '').trim() || titleUr;
+        const titleEn = (document.getElementById('edu-new-page-title-en').value || '').trim() || titleUr;
+        const icon = (document.getElementById('edu-new-page-icon').value || '').trim() || '📘';
+        const descUr = (document.getElementById('edu-new-page-desc-ur').value || '').trim();
+        if (!titleUr) return;
+
+        const id = 'page_' + Date.now();
+        eduState.config.pages.push({
+          id,
+          icon,
+          core: false,
+          published: true,
+          order: eduState.config.pages.length + 1,
+          title: { ur: titleUr, ar: titleAr, en: titleEn, hi: titleUr },
+          desc: { ur: descUr, ar: descUr, en: descUr, hi: descUr }
+        });
+        await persistEduConfig();
+        newPageForm.reset();
+        renderPagesManagerList();
+        renderEduNavPills();
+        renderEduAdminPane();
+        toast(tEdu('edu.pageSavedToast'));
+      });
+    }
+
+    const newCatForm = document.getElementById('edu-new-cat-form');
+    if (newCatForm) {
+      newCatForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!isAdmin()) return;
+        const labelUr = (document.getElementById('edu-new-cat-ur').value || '').trim();
+        if (!labelUr) return;
+        eduState.config.categories.push({
+          id: 'cat_' + Date.now(),
+          label: { ur: labelUr, ar: labelUr, en: labelUr, hi: labelUr }
+        });
+        await persistEduConfig();
+        newCatForm.reset();
+        renderPagesManagerList();
+        renderEduPublicView();
+        toast(tEdu('edu.savedToast'));
+      });
+    }
+
+    const pagesMgrList = document.getElementById('edu-pages-manager-list');
+    if (pagesMgrList) {
+      pagesMgrList.addEventListener('click', async (e) => {
+        if (!isAdmin()) return;
+        const btn = e.target.closest('[data-page-action]');
+        if (!btn) return;
+        const pageId = btn.dataset.pageId;
+        const action = btn.dataset.pageAction;
+        const pg = eduState.config.pages.find((p) => p.id === pageId);
+        if (!pg) return;
+
+        if (action === 'toggle') {
+          pg.published = !(pg.published !== false);
+        } else if (action === 'save-title') {
+          const card = btn.closest('[data-manage-page-id]');
+          const u = (card.querySelector('[data-page-field="titleUr"]').value || '').trim();
+          const a = (card.querySelector('[data-page-field="titleAr"]').value || '').trim();
+          const en = (card.querySelector('[data-page-field="titleEn"]').value || '').trim();
+          if (u) pg.title.ur = u;
+          if (a) pg.title.ar = a;
+          if (en) pg.title.en = en;
+        } else if (action === 'delete' && !pg.core) {
+          eduState.config.pages = eduState.config.pages.filter((p) => p.id !== pageId);
+          eduState.config.deletedPageIds = [...new Set([...(eduState.config.deletedPageIds || []), pageId])];
+        }
+        await persistEduConfig();
+        renderPagesManagerList();
+        renderEduNavPills();
+        renderEduPublicView();
+        renderEduAdminPane();
+        toast(tEdu('edu.pageSavedToast'));
+      });
+    }
+
+    const catsMgrList = document.getElementById('edu-categories-manager-list');
+    if (catsMgrList) {
+      catsMgrList.addEventListener('click', async (e) => {
+        if (!isAdmin()) return;
+        const del = e.target.closest('[data-cat-delete]');
+        if (!del) return;
+        const catId = del.dataset.catDelete;
+        eduState.config.categories = eduState.config.categories.filter((c) => c.id !== catId);
+        eduState.config.deletedCategoryIds = [...new Set([...(eduState.config.deletedCategoryIds || []), catId])];
+        await persistEduConfig();
+        renderPagesManagerList();
+        renderEduPublicView();
+        toast(tEdu('edu.deletedToast'), 'danger');
+      });
+    }
+
+    // Check URL hash (#edu-library, etc.) on boot
+    try {
+      const h = decodeURIComponent(window.location.hash || '');
+      if (h.startsWith('#edu-')) {
+        const slug = h.slice(5);
+        setTimeout(() => openEduPage(slug), 120);
+      }
+    } catch (err) {}
+  }
+
+  window.MadarisEduHub = {
+    init: async function () {
+      wireEduEvents();
+      const cachedCfg = readJsonCache(LOCAL_CACHE_CONFIG, null);
+      if (cachedCfg) eduState.config = normalizeConfig(cachedCfg);
+      const cachedItemsObj = readJsonCache(LOCAL_CACHE_ITEMS, null);
+      if (cachedItemsObj && Array.isArray(cachedItemsObj.items)) {
+        eduState.items = cachedItemsObj.items;
+      } else {
+        eduState.items = STARTER_ITEMS.slice();
+      }
+      renderEduNavPills();
+      renderEduPublicView();
+      await syncEduFromCloud();
+    },
+    onJobTabSelected: function () {
+      const panel = document.getElementById('panel-education');
+      if (panel) panel.hidden = true;
+      const geoBar = document.getElementById('geo-corridor-bar');
+      if (geoBar) geoBar.hidden = false;
+      renderEduNavPills();
+      try {
+        if (window.location.hash && window.location.hash.startsWith('#edu-') && window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      } catch (err) {}
+    },
+    onLanguageChanged: function () {
+      renderEduNavPills();
+      renderEduPublicView();
+      if (isAdmin()) renderEduAdminPane();
+    },
+    onAdminSectionChanged: function (section) {
+      const jobsPane = document.getElementById('admin-jobs-workspace');
+      const eduPane = document.getElementById('admin-edu-cms-pane');
+      const showEdu = section === 'edu_cms' && isAdmin();
+      if (jobsPane) jobsPane.hidden = showEdu;
+      if (eduPane) eduPane.hidden = !showEdu;
+      if (showEdu) renderEduAdminPane();
+    },
+    openPage: openEduPage,
+    refreshFromCloud: syncEduFromCloud
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => { window.MadarisEduHub.init(); });
+  } else {
+    window.MadarisEduHub.init();
+  }
+})();
