@@ -611,7 +611,7 @@
     }
     const deletedPageIds = new Set(Array.isArray(src.deletedPageIds) ? src.deletedPageIds : []);
     const pages = Array.from(pagesMap.values())
-      .filter((p) => p.core || !deletedPageIds.has(p.id))
+      .filter((p) => !deletedPageIds.has(p.id))
       .sort((a, b) => (a.order || 99) - (b.order || 99));
 
     const catsMap = new Map();
@@ -678,7 +678,10 @@
 
     renderEduNavPills();
     renderEduPublicView();
-    if (isAdmin()) renderEduAdminPane();
+    if (isAdmin()) {
+      renderEduAdminSidebarPages();
+      renderEduAdminPane();
+    }
   }
 
   async function persistEduConfig() {
@@ -753,10 +756,18 @@
   }
 
   function renderEduNavPills() {
+    const navBar = document.getElementById('edu-nav-bar');
     const container = document.getElementById('edu-page-tabs');
     if (!container) return;
     const active = isEduTabActive();
     const pubPages = getPublishedPages();
+    if (navBar) navBar.hidden = pubPages.length === 0;
+    if (pubPages.length && !pubPages.some((p) => p.id === eduState.activePageId)) {
+      eduState.activePageId = pubPages[0].id;
+    }
+    if (!pubPages.length && active && window.MadarisEduBridge && typeof window.MadarisEduBridge.switchToJobs === 'function') {
+      window.MadarisEduBridge.switchToJobs();
+    }
     const countByPage = {};
     eduState.items.filter((i) => i.published !== false).forEach((i) => {
       countByPage[i.pageId] = (countByPage[i.pageId] || 0) + 1;
@@ -1143,39 +1154,169 @@
   /* --------------------------------------------------------------------------
    * Admin Dashboard CMS (Upload / Edit / Delete / Categories / Custom Pages)
    * ------------------------------------------------------------------------ */
+  function createCustomPageFromTitle(rawTitle) {
+    const title = String(rawTitle || '').trim();
+    if (!title) return null;
+    const id = 'page_' + Date.now();
+    const newPage = {
+      id,
+      icon: '📘',
+      core: false,
+      published: true,
+      order: eduState.config.pages.length + 1,
+      title: { ur: title, ar: title, en: title, hi: title },
+      desc: { ur: '', ar: '', en: '', hi: '' }
+    };
+    eduState.config.pages.push(newPage);
+    return newPage;
+  }
+
+  async function deleteEduPageById(pageId) {
+    eduState.config.pages = eduState.config.pages.filter((p) => p.id !== pageId);
+    eduState.config.deletedPageIds = [...new Set([...(eduState.config.deletedPageIds || []), pageId])];
+    if (eduState.adminFilters.pageId === pageId) {
+      eduState.adminFilters.pageId = 'all';
+    }
+    await persistEduConfig();
+    renderEduNavPills();
+    renderEduPublicView();
+    renderEduAdminSidebarPages(true);
+    renderEduAdminPane();
+    if (document.getElementById('edu-pages-manager-dialog')?.open) {
+      renderPagesManagerList();
+    }
+  }
+
+  function renderEduAdminSidebarPages(isEduSectionActive = false) {
+    const host = document.getElementById('admin-edu-pages-nav');
+    if (!host) return;
+    if (!isAdmin()) {
+      host.innerHTML = '';
+      return;
+    }
+    const counts = {};
+    eduState.items.forEach((i) => {
+      counts[i.pageId] = (counts[i.pageId] || 0) + 1;
+    });
+
+    // If a specific page is selected under edu_cms, shift highlight to that specific page button
+    const topAllBtn = document.querySelector('.admin-nav-btn[data-admin-section="edu_cms"]');
+    if (topAllBtn && isEduSectionActive) {
+      const isOverview = eduState.adminFilters.pageId === 'all';
+      topAllBtn.className = `admin-nav-btn flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-bold shrink-0 text-start min-h-[44px] border border-amber-400/25 ${
+        isOverview ? 'text-white bg-emerald-700' : 'text-amber-300 hover:bg-slate-800'
+      }`;
+    }
+
+    host.innerHTML = eduState.config.pages.map((pg) => {
+      const selected = isEduSectionActive && eduState.adminFilters.pageId === pg.id;
+      const cnt = counts[pg.id] || 0;
+      return `
+        <button
+          type="button"
+          data-edu-admin-sidebar-page="${esc(pg.id)}"
+          class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-bold shrink-0 text-start min-h-[38px] transition ${
+            selected
+              ? 'bg-amber-400 text-slate-950 shadow-sm'
+              : 'text-slate-300 hover:bg-slate-800 hover:text-amber-200'
+          }"
+        >
+          <span class="truncate">${esc((pg.icon || '📘') + ' ' + pickLoc(pg.title))}</span>
+          <span class="font-latin-num px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${
+            selected ? 'bg-slate-900 text-amber-300' : 'bg-slate-800 text-slate-300'
+          }">${cnt}</span>
+        </button>
+      `;
+    }).join('');
+  }
+
   function renderEduAdminPane() {
     if (!isAdmin()) return;
+    if (eduState.adminFilters.pageId !== 'all' && !eduState.config.pages.some((p) => p.id === eduState.adminFilters.pageId)) {
+      eduState.adminFilters.pageId = 'all';
+    }
     const allItems = eduState.items;
-    const pubCount = allItems.filter((i) => i.published !== false).length;
-    const draftCount = allItems.length - pubCount;
+    const fPage = eduState.adminFilters.pageId;
+    const activePageObj = fPage !== 'all' ? eduState.config.pages.find((p) => p.id === fPage) : null;
+    const scopeItems = activePageObj ? allItems.filter((i) => i.pageId === activePageObj.id) : allItems;
+    const pubCount = scopeItems.filter((i) => i.published !== false).length;
+    const draftCount = scopeItems.length - pubCount;
     const pagesCount = eduState.config.pages.length;
 
     const mTotal = document.getElementById('edu-admin-metric-total');
     const mPub = document.getElementById('edu-admin-metric-pub');
     const mDraft = document.getElementById('edu-admin-metric-draft');
     const mPages = document.getElementById('edu-admin-metric-pages');
-    if (mTotal) mTotal.textContent = String(allItems.length);
+    if (mTotal) mTotal.textContent = String(scopeItems.length);
     if (mPub) mPub.textContent = String(pubCount);
     if (mDraft) mDraft.textContent = String(draftCount);
     if (mPages) mPages.textContent = String(pagesCount);
 
+    renderEduAdminSidebarPages(true);
+
+    // Page switcher pills inside CMS workspace
+    const pillsHost = document.getElementById('edu-admin-page-pills');
+    if (pillsHost) {
+      const allSelected = !activePageObj;
+      const allBtn = `
+        <button type="button" data-edu-admin-pill="all" class="px-3 py-1.5 rounded-lg text-xs font-bold min-h-[36px] transition ${
+          allSelected ? 'bg-emerald-800 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-emerald-50'
+        }">${esc(tEdu('edu.allPagesShort'))}</button>
+      `;
+      const pageBtns = eduState.config.pages.map((pg) => {
+        const isSel = activePageObj && activePageObj.id === pg.id;
+        return `
+          <button type="button" data-edu-admin-pill="${esc(pg.id)}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold min-h-[36px] transition ${
+            isSel ? 'bg-emerald-800 text-white shadow-sm ring-1 ring-amber-400' : 'bg-slate-100 text-slate-700 hover:bg-emerald-50'
+          }">
+            <span>${esc(pg.icon || '📘')}</span>
+            <span>${esc(pickLoc(pg.title))}</span>
+          </button>
+        `;
+      }).join('');
+      pillsHost.innerHTML = allBtn + pageBtns;
+    }
+
+    // Active Page Header + Dedicated Post CTA + Per-Page Actions
+    const paneTitle = document.getElementById('edu-admin-pane-title');
+    const paneSub = document.getElementById('edu-admin-pane-subtitle');
+    const addBtn = document.getElementById('edu-admin-add-item-btn');
+    const pageActions = document.getElementById('edu-admin-page-actions');
+    const togglePageBtn = document.getElementById('edu-admin-toggle-this-page-btn');
+    const delConfirmBox = document.getElementById('edu-admin-delete-page-confirm');
+    if (delConfirmBox) delConfirmBox.hidden = true;
+
+    if (activePageObj) {
+      const pageTitle = pickLoc(activePageObj.title);
+      if (paneTitle) paneTitle.textContent = tEdu('edu.pageWorkspaceTitle', { icon: activePageObj.icon || '📘', page: pageTitle });
+      if (paneSub) paneSub.textContent = pickLoc(activePageObj.desc) || tEdu('edu.adminSubtitle');
+      if (addBtn) addBtn.textContent = tEdu('edu.postInPageBtn', { page: pageTitle });
+      if (pageActions) pageActions.hidden = false;
+      if (togglePageBtn) {
+        const isPub = activePageObj.published !== false;
+        togglePageBtn.textContent = tEdu(isPub ? 'edu.actionHide' : 'edu.actionPublish');
+      }
+    } else {
+      if (paneTitle) paneTitle.textContent = tEdu('edu.adminTitle');
+      if (paneSub) paneSub.textContent = tEdu('edu.allPagesWorkspaceDesc');
+      if (addBtn) addBtn.textContent = tEdu('edu.addItemBtn');
+      if (pageActions) pageActions.hidden = true;
+    }
+
     const pSel = document.getElementById('edu-admin-page-filter');
     if (pSel) {
-      const prev = eduState.adminFilters.pageId;
       const opts = eduState.config.pages.map((p) =>
         `<option value="${esc(p.id)}">${esc((p.icon || '') + ' ' + pickLoc(p.title))}</option>`
       ).join('');
       pSel.innerHTML = `<option value="all">${esc(tEdu('edu.allPagesOption'))}</option>${opts}`;
-      pSel.value = prev;
+      pSel.value = fPage;
     }
 
     const q = eduState.adminFilters.query.trim().toLowerCase();
-    const fPage = eduState.adminFilters.pageId;
     const fStatus = eduState.adminFilters.status;
 
-    const filtered = allItems
+    const filtered = scopeItems
       .filter((item) => {
-        if (fPage !== 'all' && item.pageId !== fPage) return false;
         const pub = item.published !== false;
         if (fStatus === 'published' && !pub) return false;
         if (fStatus === 'draft' && pub) return false;
@@ -1233,8 +1374,8 @@
       const prev = pageSel.value;
       pageSel.innerHTML = eduState.config.pages.map((p) =>
         `<option value="${esc(p.id)}">${esc((p.icon || '') + ' ' + pickLoc(p.title))}</option>`
-      ).join('');
-      if (prev && eduState.config.pages.some((p) => p.id === prev)) pageSel.value = prev;
+      ).join('') + `<option value="__new__">${esc(tEdu('edu.newPageOption'))}</option>`;
+      if (prev && (prev === '__new__' || eduState.config.pages.some((p) => p.id === prev))) pageSel.value = prev;
     }
 
     if (catSel) {
@@ -1254,6 +1395,23 @@
     }
   }
 
+  function updateEditorHeadingForPage() {
+    const heading = document.getElementById('edu-editor-heading');
+    if (!heading) return;
+    if (eduState.editingItemId) {
+      heading.textContent = tEdu('edu.editorEditHeading');
+      return;
+    }
+    const pageSel = document.getElementById('edu-edit-page');
+    const selectedId = pageSel ? pageSel.value : '';
+    const pg = eduState.config.pages.find((p) => p.id === selectedId);
+    if (pg) {
+      heading.textContent = tEdu('edu.editorAddInPageHeading', { page: pickLoc(pg.title) });
+    } else {
+      heading.textContent = tEdu('edu.editorAddHeading');
+    }
+  }
+
   function openEduItemEditor(item = null) {
     if (!isAdmin()) return;
     const dlg = document.getElementById('edu-item-editor-dialog');
@@ -1266,8 +1424,8 @@
     eduState.pendingFilePayload = null;
     eduState.pendingThumbUrl = item ? (item.thumbUrl || '') : '';
 
-    const heading = document.getElementById('edu-editor-heading');
-    if (heading) heading.textContent = tEdu(item ? 'edu.editorEditHeading' : 'edu.editorAddHeading');
+    const newPageInput = document.getElementById('edu-edit-page-new');
+    if (newPageInput) { newPageInput.hidden = true; newPageInput.value = ''; }
 
     const newCatInput = document.getElementById('edu-edit-category-new');
     if (newCatInput) { newCatInput.hidden = true; newCatInput.value = ''; }
@@ -1277,7 +1435,7 @@
     const thumbStatus = document.getElementById('edu-edit-thumb-status');
 
     if (item) {
-      document.getElementById('edu-edit-page').value = item.pageId || 'library';
+      document.getElementById('edu-edit-page').value = item.pageId || eduState.config.pages[0]?.id || '__new__';
       document.getElementById('edu-edit-category').value = item.category || eduState.config.categories[0]?.id || 'quran_tajweed';
       document.getElementById('edu-edit-type').value = item.type || 'book';
       document.getElementById('edu-edit-lang').value = item.lang || 'ur';
@@ -1297,12 +1455,21 @@
       if (fileRemoveBtn) fileRemoveBtn.hidden = !item.hasFile;
       if (thumbStatus) thumbStatus.textContent = (item.thumbUrl && item.thumbUrl.startsWith('data:')) ? '✓ تصویر محفوظ ہے' : '';
     } else {
+      const targetPageId = (eduState.adminFilters.pageId && eduState.adminFilters.pageId !== 'all')
+        ? eduState.adminFilters.pageId
+        : (eduState.config.pages[0]?.id || '__new__');
+      const pageSel = document.getElementById('edu-edit-page');
+      if (pageSel) pageSel.value = targetPageId;
+      if (targetPageId === '__new__' && newPageInput) {
+        newPageInput.hidden = false;
+      }
       document.getElementById('edu-edit-published').checked = true;
       if (fileStatus) fileStatus.textContent = '';
       if (fileRemoveBtn) fileRemoveBtn.hidden = true;
       if (thumbStatus) thumbStatus.textContent = '';
     }
 
+    updateEditorHeadingForPage();
     dlg.showModal();
   }
 
@@ -1316,13 +1483,19 @@
             <div class="flex items-center gap-2 font-bold text-sm text-emerald-950">
               <span>${esc(pg.icon || '📘')}</span>
               <span>${esc(pickLoc(pg.title))}</span>
-              ${pg.core ? `<span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-100 text-emerald-900">بنیادی</span>` : ''}
             </div>
-            <div class="flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
               <button type="button" data-page-action="toggle" data-page-id="${esc(pg.id)}" class="px-2.5 py-1 rounded-lg text-xs font-bold ${pg.published !== false ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 text-slate-700'}">
                 ${esc(tEdu(pg.published !== false ? 'edu.statusPublished' : 'edu.statusDraft'))}
               </button>
-              ${!pg.core ? `<button type="button" data-page-action="delete" data-page-id="${esc(pg.id)}" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-xs font-bold">${esc(tEdu('adminDash.actionDelete'))}</button>` : ''}
+              <button type="button" data-page-action="ask-delete" data-page-id="${esc(pg.id)}" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold">${esc(tEdu('adminDash.actionDelete'))}</button>
+            </div>
+          </div>
+          <div class="hidden rounded-lg bg-red-50 border border-red-200 p-2 flex-wrap items-center justify-between gap-2 text-xs" data-page-delete-confirm="${esc(pg.id)}">
+            <span class="font-bold text-red-900">${esc(tEdu('edu.deletePageConfirm'))}</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-page-action="confirm-delete" data-page-id="${esc(pg.id)}" class="px-2.5 py-1 rounded-md bg-red-600 text-white font-bold">${esc(tEdu('edu.deletePageYes'))}</button>
+              <button type="button" data-page-action="cancel-delete" data-page-id="${esc(pg.id)}" class="px-2.5 py-1 rounded-md bg-white border border-slate-300 text-slate-700 font-bold">${esc(tEdu('edu.deletePageNo'))}</button>
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -1429,6 +1602,79 @@
     if (admP) admP.addEventListener('change', (e) => { eduState.adminFilters.pageId = e.target.value; renderEduAdminPane(); });
     if (admS) admS.addEventListener('change', (e) => { eduState.adminFilters.status = e.target.value; renderEduAdminPane(); });
 
+    // Per-page Sidebar navigation inside Admin Dashboard
+    const admSidebarNav = document.getElementById('admin-edu-pages-nav');
+    if (admSidebarNav) {
+      admSidebarNav.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-edu-admin-sidebar-page]');
+        if (!btn || !isAdmin()) return;
+        eduState.adminFilters.pageId = btn.dataset.eduAdminSidebarPage;
+        if (window.MadarisEduBridge && typeof window.MadarisEduBridge.openAdminEduSection === 'function') {
+          window.MadarisEduBridge.openAdminEduSection();
+        } else {
+          renderEduAdminPane();
+        }
+      });
+    }
+
+    // Per-page quick switcher pills inside CMS workspace
+    const admPills = document.getElementById('edu-admin-page-pills');
+    if (admPills) {
+      admPills.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-edu-admin-pill]');
+        if (!btn || !isAdmin()) return;
+        eduState.adminFilters.pageId = btn.dataset.eduAdminPill;
+        renderEduAdminPane();
+      });
+    }
+
+    // Per-page quick actions in active page workspace
+    const editThisPageBtn = document.getElementById('edu-admin-edit-this-page-btn');
+    if (editThisPageBtn) {
+      editThisPageBtn.addEventListener('click', () => {
+        if (!isAdmin()) return;
+        renderPagesManagerList();
+        document.getElementById('edu-pages-manager-dialog')?.showModal();
+      });
+    }
+    const toggleThisPageBtn = document.getElementById('edu-admin-toggle-this-page-btn');
+    if (toggleThisPageBtn) {
+      toggleThisPageBtn.addEventListener('click', async () => {
+        if (!isAdmin()) return;
+        const pg = eduState.config.pages.find((p) => p.id === eduState.adminFilters.pageId);
+        if (!pg) return;
+        pg.published = !(pg.published !== false);
+        await persistEduConfig();
+        renderEduNavPills();
+        renderEduPublicView();
+        renderEduAdminPane();
+        toast(tEdu('edu.pageSavedToast'));
+      });
+    }
+    const delThisPageBtn = document.getElementById('edu-admin-delete-this-page-btn');
+    const delThisConfirm = document.getElementById('edu-admin-delete-page-confirm');
+    const delThisYes = document.getElementById('edu-admin-delete-page-yes');
+    const delThisCancel = document.getElementById('edu-admin-delete-page-cancel');
+    if (delThisPageBtn && delThisConfirm) {
+      delThisPageBtn.addEventListener('click', () => {
+        delThisConfirm.hidden = !delThisConfirm.hidden;
+      });
+    }
+    if (delThisCancel && delThisConfirm) {
+      delThisCancel.addEventListener('click', () => {
+        delThisConfirm.hidden = true;
+      });
+    }
+    if (delThisYes) {
+      delThisYes.addEventListener('click', async () => {
+        if (!isAdmin() || eduState.adminFilters.pageId === 'all') return;
+        const id = eduState.adminFilters.pageId;
+        if (delThisConfirm) delThisConfirm.hidden = true;
+        await deleteEduPageById(id);
+        toast(tEdu('edu.deletedToast'), 'danger');
+      });
+    }
+
     const admAddBtn = document.getElementById('edu-admin-add-item-btn');
     if (admAddBtn) admAddBtn.addEventListener('click', () => openEduItemEditor(null));
 
@@ -1475,6 +1721,17 @@
     }
 
     // Editor Modal Events
+    const pageSelect = document.getElementById('edu-edit-page');
+    const newPageInput = document.getElementById('edu-edit-page-new');
+    if (pageSelect && newPageInput) {
+      pageSelect.addEventListener('change', () => {
+        const isNew = pageSelect.value === '__new__';
+        newPageInput.hidden = !isNew;
+        updateEditorHeadingForPage();
+        if (isNew) newPageInput.focus();
+      });
+    }
+
     const catSelect = document.getElementById('edu-edit-category');
     const newCatInput = document.getElementById('edu-edit-category-new');
     if (catSelect && newCatInput) {
@@ -1557,10 +1814,26 @@
         e.preventDefault();
         if (!isAdmin() || eduState.uploadingFile) return;
 
+        let pageId = document.getElementById('edu-edit-page').value;
+        if (pageId === '__new__') {
+          const customPageTitle = (document.getElementById('edu-edit-page-new').value || '').trim();
+          if (!customPageTitle) {
+            document.getElementById('edu-edit-page-new').focus();
+            return;
+          }
+          const createdPage = createCustomPageFromTitle(customPageTitle);
+          pageId = createdPage.id;
+          eduState.adminFilters.pageId = pageId;
+          await persistEduConfig();
+        }
+
         let categoryId = document.getElementById('edu-edit-category').value;
         if (categoryId === '__new__') {
           const customCatName = (document.getElementById('edu-edit-category-new').value || '').trim();
-          if (!customCatName) return;
+          if (!customCatName) {
+            document.getElementById('edu-edit-category-new').focus();
+            return;
+          }
           categoryId = 'cat_' + Date.now();
           eduState.config.categories.push({
             id: categoryId,
@@ -1600,7 +1873,7 @@
 
         const nextItem = {
           id: itemId,
-          pageId: document.getElementById('edu-edit-page').value || 'library',
+          pageId: pageId || (eduState.config.pages[0]?.id || 'library'),
           category: categoryId,
           type: document.getElementById('edu-edit-type').value || 'article',
           lang: document.getElementById('edu-edit-lang').value || 'ur',
@@ -1701,6 +1974,7 @@
 
         if (action === 'toggle') {
           pg.published = !(pg.published !== false);
+          await persistEduConfig();
         } else if (action === 'save-title') {
           const card = btn.closest('[data-manage-page-id]');
           const u = (card.querySelector('[data-page-field="titleUr"]').value || '').trim();
@@ -1709,16 +1983,47 @@
           if (u) pg.title.ur = u;
           if (a) pg.title.ar = a;
           if (en) pg.title.en = en;
-        } else if (action === 'delete' && !pg.core) {
-          eduState.config.pages = eduState.config.pages.filter((p) => p.id !== pageId);
-          eduState.config.deletedPageIds = [...new Set([...(eduState.config.deletedPageIds || []), pageId])];
+          await persistEduConfig();
+        } else if (action === 'ask-delete') {
+          const box = pagesMgrList.querySelector(`[data-page-delete-confirm="${CSS.escape ? CSS.escape(pageId) : pageId}"]`);
+          if (box) { box.classList.toggle('hidden'); box.classList.toggle('flex'); }
+          return;
+        } else if (action === 'cancel-delete') {
+          const box = pagesMgrList.querySelector(`[data-page-delete-confirm="${CSS.escape ? CSS.escape(pageId) : pageId}"]`);
+          if (box) { box.classList.add('hidden'); box.classList.remove('flex'); }
+          return;
+        } else if (action === 'confirm-delete' || action === 'delete') {
+          await deleteEduPageById(pageId);
+          toast(tEdu('edu.deletedToast'), 'danger');
+          return;
         }
+        renderPagesManagerList();
+        renderEduNavPills();
+        renderEduPublicView();
+        renderEduAdminSidebarPages(true);
+        renderEduAdminPane();
+        toast(tEdu('edu.pageSavedToast'));
+      });
+    }
+
+    const restoreDefaultsBtn = document.getElementById('edu-restore-default-pages-btn');
+    if (restoreDefaultsBtn) {
+      restoreDefaultsBtn.addEventListener('click', async () => {
+        if (!isAdmin()) return;
+        const existingMap = new Map(eduState.config.pages.map((p) => [p.id, p]));
+        DEFAULT_PAGES.forEach((def) => {
+          if (!existingMap.has(def.id)) existingMap.set(def.id, structuredClone(def));
+        });
+        const defIds = new Set(DEFAULT_PAGES.map((p) => p.id));
+        eduState.config.deletedPageIds = (eduState.config.deletedPageIds || []).filter((id) => !defIds.has(id));
+        eduState.config.pages = Array.from(existingMap.values()).sort((a, b) => (a.order || 99) - (b.order || 99));
         await persistEduConfig();
         renderPagesManagerList();
         renderEduNavPills();
         renderEduPublicView();
+        renderEduAdminSidebarPages(true);
         renderEduAdminPane();
-        toast(tEdu('edu.pageSavedToast'));
+        toast(tEdu('edu.pagesRestoredToast'));
       });
     }
 
@@ -1778,7 +2083,10 @@
     onLanguageChanged: function () {
       renderEduNavPills();
       renderEduPublicView();
-      if (isAdmin()) renderEduAdminPane();
+      if (isAdmin()) {
+        renderEduAdminSidebarPages();
+        renderEduAdminPane();
+      }
     },
     onAdminSectionChanged: function (section) {
       const jobsPane = document.getElementById('admin-jobs-workspace');
@@ -1786,7 +2094,11 @@
       const showEdu = section === 'edu_cms' && isAdmin();
       if (jobsPane) jobsPane.hidden = showEdu;
       if (eduPane) eduPane.hidden = !showEdu;
+      renderEduAdminSidebarPages(showEdu);
       if (showEdu) renderEduAdminPane();
+    },
+    selectAdminPage: function (pageId) {
+      eduState.adminFilters.pageId = pageId || 'all';
     },
     openPage: openEduPage,
     refreshFromCloud: syncEduFromCloud
