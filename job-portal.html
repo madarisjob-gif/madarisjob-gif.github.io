@@ -2002,17 +2002,17 @@
         </div>
 
         <div>
-          <label for="job-currency" class="block text-sm font-bold text-slate-800 mb-1">
-            <span data-i18n="form.currencyLabel">تنخواہ / ہدیہ کی کرنسی</span> <span class="text-red-600" aria-hidden="true">*</span>
+          <label for="job-state" class="block text-sm font-bold text-slate-800 mb-1">
+            <span data-i18n="form.stateLabel">صوبہ / ریاست (اختیاری)</span>
           </label>
+          <input type="hidden" id="job-currency" name="currency" value="INR">
           <select
-            id="job-currency"
-            name="currency"
-            required
-            aria-describedby="job-currency-error"
+            id="job-state"
+            name="province"
+            aria-describedby="job-state-error"
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-emerald-700"
           ></select>
-          <p id="job-currency-error" class="text-xs font-semibold text-red-600 mt-1 min-h-[1rem]"></p>
+          <p id="job-state-error" class="text-xs font-semibold text-red-600 mt-1 min-h-[1rem]"></p>
         </div>
 
         <div>
@@ -2057,22 +2057,20 @@
 
         <div class="sm:col-span-2">
           <label for="job-location" class="block text-sm font-bold text-slate-800 mb-1">
-            <span data-i18n="jobForm.locationLabel">ضلع و مقام (مع ریاست)</span> <span class="text-red-600" aria-hidden="true">*</span>
+            <span data-i18n="jobForm.locationLabel">ضلع و مقام / پتہ (اختیاری)</span>
           </label>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2">
             <select
               id="job-city-preset"
-              aria-label="ملک کے مشہور شہر منتخب کریں"
+              aria-label="ملک و صوبے کے مشہور شہر منتخب کریں"
               class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50/60 focus:border-emerald-700 text-xs font-semibold text-emerald-950"
             ></select>
             <input
               type="text"
               id="job-location"
               name="location"
-              required
-              minlength="3"
               aria-describedby="job-location-error"
-              placeholder="مثلاً: دیوبند، سہارنپور (یوپی)"
+              placeholder="مثلاً: دیوبند، سہارنپور (اختیاری)"
               class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white focus:border-emerald-700"
             >
           </div>
@@ -2091,20 +2089,25 @@
               class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-emerald-700 text-xs font-semibold"
             ></select>
             <select
-              id="job-candidate-city-preset"
-              aria-label="ترجیحی ملک کے مشہور شہر"
+              id="job-candidate-state"
+              aria-label="ترجیحی صوبہ"
               class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-emerald-700 text-xs font-semibold"
             ></select>
-            <input
-              type="text"
-              id="job-candidate-origin"
-              name="candidateOrigin"
-              data-i18n-placeholder="jobForm.candidateOriginPlaceholder"
-              placeholder="مثلاً: دیوبند، سہارنپور یا مقامی (اختیاری)"
-              class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-emerald-700 text-xs"
-            >
+            <select
+              id="job-candidate-city-preset"
+              aria-label="ترجیحی شہر"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-emerald-700 text-xs font-semibold"
+            ></select>
           </div>
-          <span data-i18n="jobForm.candidateOriginHint" class="block text-[11px] text-slate-500">اگر آپ کسی خاص شہر یا علاقے کا استاد / امام چاہتے ہیں تو اوپر سے ملک و شہر منتخب کریں یا خود لکھیں</span>
+          <input
+            type="text"
+            id="job-candidate-origin"
+            name="candidateOrigin"
+            data-i18n-placeholder="jobForm.candidateOriginPlaceholder"
+            placeholder="مثلاً: دیوبند، سہارنپور یا مقامی (اختیاری)"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:border-emerald-700 text-xs"
+          >
+          <span data-i18n="jobForm.candidateOriginHint" class="block text-[11px] text-slate-500">اگر آپ کسی خاص ملک، صوبے یا شہر کا استاد / امام چاہتے ہیں تو اوپر سے منتخب کریں یا خود لکھیں</span>
         </div>
 
         <div>
@@ -2606,37 +2609,35 @@
         </div>
 
         <div>
-          <label for="teacher-currency" class="block text-sm font-bold text-slate-800 mb-1">
-            <span data-i18n="teacherForm.currencyLabel">کرنسی (تنخواہ / ہدیہ)</span> <span class="text-red-600" aria-hidden="true">*</span>
+          <label for="teacher-state" class="block text-sm font-bold text-slate-800 mb-1">
+            <span data-i18n="form.stateLabel">صوبہ / ریاست (اختیاری)</span>
           </label>
+          <input type="hidden" id="teacher-currency" name="currency" value="INR">
           <select
-            id="teacher-currency"
-            name="currency"
-            required
-            aria-describedby="teacher-currency-error"
+            id="teacher-state"
+            name="province"
+            aria-describedby="teacher-state-error"
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-emerald-700"
           ></select>
-          <p id="teacher-currency-error" class="text-xs font-semibold text-red-600 mt-1 min-h-[1rem]"></p>
+          <p id="teacher-state-error" class="text-xs font-semibold text-red-600 mt-1 min-h-[1rem]"></p>
         </div>
 
         <div>
           <label for="teacher-city" class="block text-sm font-bold text-slate-800 mb-1">
-            <span data-i18n="teacherForm.cityLabel">موجودہ رہائش / ضلع</span> <span class="text-red-600" aria-hidden="true">*</span>
+            <span data-i18n="teacherForm.cityLabel">آپ کہاں کے رہنے والے ہیں؟ / ذاتی پتہ (اختیاری)</span>
           </label>
           <select
             id="teacher-city-preset"
-            aria-label="ملک کے مشہور شہر منتخب کریں"
+            aria-label="صوبے یا ملک کا شہر منتخب کریں"
             class="w-full px-3 py-2 mb-1.5 rounded-xl border border-emerald-300 bg-emerald-50/60 focus:border-emerald-700 text-xs font-semibold text-emerald-950"
           ></select>
           <input
             type="text"
             id="teacher-city"
             name="city"
-            required
-            minlength="2"
             autocomplete="address-level2"
             aria-describedby="teacher-city-error"
-            placeholder="مثلاً: مرادآباد، اتر پردیش"
+            placeholder="مثلاً: دیوبند، مرادآباد یا اپنا مکمل پتہ (اختیاری)"
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-emerald-700"
           >
           <p id="teacher-city-error" class="text-xs font-semibold text-red-600 mt-1 min-h-[1rem]"></p>
@@ -2659,15 +2660,20 @@
           <label id="teacher-preferred-location-label" for="imam-preferred-location" class="block text-sm font-bold text-slate-800">
             <span data-i18n="teacherForm.preferredLocationSharedLabel">جگہ کہاں کی چاہیے؟ / ترجیحی مقامِ ملازمت (اختیاری)</span>
           </label>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <select
               id="teacher-pref-country"
               aria-label="ترجیحی ملک منتخب کریں"
               class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white focus:border-emerald-700 text-xs font-semibold"
             ></select>
             <select
+              id="teacher-pref-state"
+              aria-label="ترجیحی صوبہ منتخب کریں"
+              class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white focus:border-emerald-700 text-xs font-semibold"
+            ></select>
+            <select
               id="teacher-pref-city-preset"
-              aria-label="ترجیحی ملک کے مشہور شہر منتخب کریں"
+              aria-label="ترجیحی شہر منتخب کریں"
               class="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white focus:border-emerald-700 text-xs font-semibold"
             ></select>
           </div>
@@ -3915,85 +3921,211 @@
         }
       ];
 
-      const COUNTRY_CITIES_BY_CODE = {
-        IN: {
-          ur: ['دیوبند / سہارنپور (یوپی)', 'لکھنؤ (یوپی)', 'مرادآباد / رامپور (یوپی)', 'دہلی / این سی آر', 'پٹنہ / دربھنگہ (بہار)', 'ارریہ / کشن گنج (بہار)', 'کلکتہ / مالدہ (بنگال)', 'ممبئی / پونے (مہاراشٹر)', 'حیدرآباد (تلنگانہ)', 'احمدآباد / سورت (گجرات)', 'بنگلورو (کرناٹک)', 'بھوپال / اندور (ایم پی)', 'رانچی (جھارکھنڈ)', 'میوات / جے پور (راجستھان)', 'چنئی (تمل ناڈو)', 'گوہاٹی / ہجائی (آسام)'],
-          ar: ['ديوبند / سهارنبور (أوتار براديش)', 'لكناو (أوتار براديش)', 'مراد آباد / رامبور', 'دلهي', 'باتنا / داربهانغا (بيهار)', 'كولكاتا / مالدا (البنغال)', 'مومباي / بونه (ماهاراشترا)', 'حيدر آباد', 'أحمد آباد / سورت (غوجارات)', 'بنغالور', 'بوبال / إندور', 'رانشي (جارخاند)', 'جايبور / ميوات', 'تشيناي', 'غواهاتي (آسام)'],
-          en: ['Deoband / Saharanpur (UP)', 'Lucknow (UP)', 'Moradabad / Rampur (UP)', 'Delhi / NCR', 'Patna / Darbhanga (Bihar)', 'Araria / Kishanganj (Bihar)', 'Kolkata / Malda (Bengal)', 'Mumbai / Pune (Maharashtra)', 'Hyderabad (Telangana)', 'Ahmedabad / Surat (Gujarat)', 'Bengaluru (Karnataka)', 'Bhopal / Indore (MP)', 'Ranchi (Jharkhand)', 'Jaipur / Mewat (Rajasthan)', 'Chennai (Tamil Nadu)', 'Guwahati / Hojai (Assam)'],
-          hi: ['देवबंद / सहारनपुर (यूपी)', 'लखनऊ (यूपी)', 'मुरादाबाद / रामपुर (यूपी)', 'दिल्ली / NCR', 'पटना / दरभंगा (बिहार)', 'अररिया / किशनगंज (बिहार)', 'कोलकाता / मालदा (बंगाल)', 'मुंबई / पुणे (महाराष्ट्र)', 'हैदराबाद (तेलंगाना)', 'अहमदाबाद / सूरत (गुजरात)', 'बेंगलुरु (कर्नाटक)', 'भोपाल / इंदौर (म.प्र.)', 'रांची (झारखंड)', 'जयपुर / मेवात (राजस्थान)', 'चेन्नई (तमिलनाडु)', 'गुवाहाटी / होजाई (असम)']
-        },
-        NP: {
-          ur: ['کاٹھمنڈو (باگمتی)', 'جنک پور / دھنوشا', 'روتاہٹ / گور', 'برسا / بیرگنج', 'سنسری / برات نگر', 'کپیل وستو / بھیرہوا', 'نیپال گنج / بانکے', 'بارا / کلیا', 'سرلاہی / ملنگوا', 'مہوتری / جلیشور', 'سیراہا / لاہان', 'سفتری / راج براج', 'جھاپا / مورنگ'],
-          ar: ['كاتماندو', 'جاناكبور / دهانوشا', 'روتاهات / غور', 'بيرغانج / بارسا', 'بيراتناغار / سونساري', 'كابيلافاستو / بهايراهاوا', 'نيبالغانج / بانكي', 'بارا / كالايا', 'سارلاهي', 'ماهوتاري', 'سيراها', 'سابتاري', 'جهابا'],
-          en: ['Kathmandu (Bagmati)', 'Janakpur / Dhanusha', 'Rautahat / Gaur', 'Birgunj / Parsa', 'Biratnagar / Sunsari', 'Kapilvastu / Bhairahawa', 'Nepalgunj / Banke', 'Bara / Kalaiya', 'Sarlahi / Malangwa', 'Mahottari / Jaleshwar', 'Siraha / Lahan', 'Saptari / Rajbiraj', 'Jhapa / Morang'],
-          hi: ['काठमांडू (बागमती)', 'जनकपुर / धनुषा', 'रौतहट / गौर', 'बीरगंज / परसा', 'बिराटनगर / सुनसरी', 'कपिलवस्तु / भैरहवा', 'नेपालगंज / बांके', 'बारा / कलैया', 'सर्लाही / मलंगवा', 'महोत्तरी / जलेश्वर', 'सिराहा / लाहान', 'सप्तरी / राजविराज', 'झापा / मोरंग']
-        },
-        SA: {
-          ur: ['مکہ مکرمہ', 'مدینہ منورہ', 'الریاض', 'جدہ', 'الدمام / الخبر', 'الطائف', 'ابہا / خمیس مشیط', 'بریدہ / القصیم', 'تبوک', 'نجران'],
-          ar: ['مكة المكرمة', 'المدينة المنورة', 'الرياض', 'جدة', 'الدمام / الخبر', 'الطائف', 'أبها / خميس مشيط', 'بريدة / القصيم', 'تبوك', 'نجران'],
-          en: ['Makkah', 'Madinah', 'Riyadh', 'Jeddah', 'Dammam / Khobar', 'Taif', 'Abha / Khamis Mushait', 'Buraydah / Al-Qassim', 'Tabuk', 'Najran'],
-          hi: ['मक्का मुकर्रमा', 'मदीना मुनव्वरा', 'रियाद', 'जेद्दाह', 'दम्माम / खोबर', 'ताइफ़', 'अभा', 'क़सीम', 'तबूक', 'नजरान']
-        },
-        AE: {
-          ur: ['دبئی', 'ابوظہبی', 'شارجہ', 'عجمان', 'العین', 'راس الخیمہ', 'فجیرہ'],
-          ar: ['دبي', 'أبوظبي', 'الشارقة', 'عجمان', 'العين', 'رأس الخيمة', 'الفجيرة'],
-          en: ['Dubai', 'Abu Dhabi', 'Sharjah', 'Ajman', 'Al Ain', 'Ras Al Khaimah', 'Fujairah'],
-          hi: ['दुबई', 'अबू धाबी', 'शारजाह', 'अजमान', 'अल ऐन', 'रास अल खैमाह', 'फुजैराह']
-        },
-        PK: {
-          ur: ['لاہور', 'کراچی', 'اسلام آباد / راولپنڈی', 'ملتان', 'فیصل آباد', 'پشاور', 'کوئٹہ', 'بہاولپور', 'گوجرانوالہ', 'سیالکوٹ', 'حیدرآباد (سندھ)', 'سکھر'],
-          ar: ['لاهور', 'كراتشي', 'إسلام آباد / روالبندي', 'ملتان', 'فيصل آباد', 'بيشاور', 'كويتا', 'بهاولبور', 'غوجرانوالا', 'سيالكوت', 'حيدر آباد'],
-          en: ['Lahore', 'Karachi', 'Islamabad / Rawalpindi', 'Multan', 'Faisalabad', 'Peshawar', 'Quetta', 'Bahawalpur', 'Gujranwala', 'Sialkot', 'Hyderabad (Sindh)', 'Sukkur'],
-          hi: ['लाहौर', 'कराची', 'इस्लामाबाद / रावलपिंडी', 'मुल्तान', 'फ़ैसलाबाद', 'पेशावर', 'क्वेटा', 'बहावलपुर', 'गुजरांवाला', 'सियालकोट', 'हैदराबाद']
-        },
-        GB: {
-          ur: ['لندن', 'برمنگھم', 'بریڈفورڈ', 'مانچسٹر', 'لیسٹر', 'بلیک برن', 'ڈیوزبری / بیٹلی', 'بولٹن', 'گلاسگو'],
-          ar: ['لندن', 'برمنغهام', 'برادفورد', 'مانشستر', 'ليستر', 'بلاكبيرن', 'ديوسبوري', 'بولتون', 'غلاسكو'],
-          en: ['London', 'Birmingham', 'Bradford', 'Manchester', 'Leicester', 'Blackburn', 'Dewsbury / Batley', 'Bolton', 'Glasgow'],
-          hi: ['लंदन', 'बर्मिंघम', 'ब्रैडफोर्ड', 'मैनचेस्टर', 'लीसेस्टर', 'ब्लैकबर्न', 'ड्यूज़बरी', 'बोल्टन', 'ग्लासगो']
-        },
-        QA: {
-          ur: ['دوحہ', 'الوکرہ', 'الریان', 'الخور', 'ام صلال'],
-          ar: ['الدوحة', 'الوكرة', 'الريان', 'الخور', 'أم صلال'],
-          en: ['Doha', 'Al Wakrah', 'Al Rayyan', 'Al Khor', 'Umm Salal'],
-          hi: ['दोहा', 'अल वकराह', 'अल रय्यान', 'अल खोर', 'उम्म सलाल']
-        },
-        KW: {
-          ur: ['کویت سٹی', 'حولی', 'الفروانیہ', 'الاحمدی', 'الجہراء'],
-          ar: ['مدينة الكويت', 'حولي', 'الفروانية', 'الأحمدي', 'الجهراء'],
-          en: ['Kuwait City', 'Hawalli', 'Farwaniya', 'Ahmadi', 'Jahra'],
-          hi: ['कुवैत सिटी', 'हवल्ली', 'फ़रवानिया', 'अहमदी', 'जहरा']
-        },
-        OM: {
-          ur: ['مسقط', 'صلالہ', 'صحار', 'نزوی', 'صور'],
-          ar: ['مسقط', 'صلالة', 'صحار', 'نزوى', 'صور'],
-          en: ['Muscat', 'Salalah', 'Sohar', 'Nizwa', 'Sur'],
-          hi: ['मस्कट', 'सलालाह', 'सोहार', 'निज़वा', 'सूर']
-        },
-        BD: {
-          ur: ['ڈھاکہ', 'چٹاگانگ (چٹوگرام)', 'سلہٹ', 'کومیلا', 'راجشاہی', 'کھلنا', 'بگوڑہ', 'میمن سنگھ'],
-          ar: ['دكا', 'شيتاغونغ', 'سيلهيت', 'كوميلا', 'راجشاهي', 'خولنا', 'بوغرا', 'ميمينسينغ'],
-          en: ['Dhaka', 'Chattogram', 'Sylhet', 'Cumilla', 'Rajshahi', 'Khulna', 'Bogura', 'Mymensingh'],
-          hi: ['ढाका', 'चटगाँव', 'सिलहट', 'कोमिल्ला', 'राजशाही', 'खुलना', 'बोगरा', 'मैमनसिंह']
-        },
-        US: {
-          ur: ['شکاگو', 'نیویارک / نیوجرسی', 'ڈیلس / ہیوسٹن (ٹیکساس)', 'ڈیٹرائٹ (مشی گن)', 'لوس اینجلس / کیلیفورنیا', 'اٹلانٹا', 'واشنگٹن ڈی سی'],
-          ar: ['شيكاغو', 'نيويورك / نيوجيرسي', 'دالاس / هيوستن', 'ديترويت', 'لوس أنجلوس / كاليفورنيا', 'أتلانتا', 'واشنطن'],
-          en: ['Chicago', 'New York / New Jersey', 'Dallas / Houston (TX)', 'Detroit (MI)', 'Los Angeles / Bay Area (CA)', 'Atlanta (GA)', 'Washington DC / VA'],
-          hi: ['शिकागो', 'न्यूयॉर्क / न्यू जर्सी', 'डैलस / ह्यूस्टन', 'डेट्रॉइट', 'लॉस एंजिल्स', 'अटलांटा', 'वाशिंगटन डीसी']
-        },
-        CA: {
-          ur: ['ٹورنٹو', 'مسی ساگا / برامپٹن', 'اوٹاوا', 'مانٹریال', 'کیلگری', 'ایڈمونٹن', 'وینکوور'],
-          ar: ['تورونتو', 'ميسيساغا', 'أوتاوا', 'مونتريال', 'كالغاري', 'إدمونتون', 'فانكوفر'],
-          en: ['Toronto', 'Mississauga / Brampton', 'Ottawa', 'Montreal', 'Calgary', 'Edmonton', 'Vancouver'],
-          hi: ['टोरंटो', 'मिसिसॉगा', 'ओटावा', 'मॉन्ट्रियल', 'कैलगरी', 'एडमंटन', 'वैंकूवर']
-        },
-        ZA: {
-          ur: ['جوہانسبرگ / لینیشیا', 'ڈربن', 'کیپ ٹاؤن', 'پریٹوریا', 'پورٹ الزبتھ'],
-          ar: ['جوهانسبرغ / ليناسيا', 'ديربان', 'كيب تاون', 'بريتوريا', 'بورت إليزابيث'],
-          en: ['Johannesburg / Lenasia', 'Durban', 'Cape Town', 'Pretoria', 'Gqeberha (PE)'],
-          hi: ['जोहान्सबर्ग / लेनासिया', 'डरबन', 'केप टाउन', 'प्रिटोरिया', 'पोर्ट एलिजाबेथ']
-        }
+      const COUNTRY_REGIONS = {
+        IN: [
+          { key: 'UP', label: { ur: 'اتر پردیش (UP)', ar: 'أوتار براديش', en: 'Uttar Pradesh (UP)', hi: 'उत्तर प्रदेश (UP)' },
+            cities: {
+              ur: ['دیوبند', 'سہارنپور', 'لکھنؤ', 'مرادآباد', 'رامپور', 'بجنور', 'شاملی / مظفرنگر', 'بریلی', 'علی گڑھ', 'کانپور', 'بنارس', 'گورکھپور', 'اعظم گڑھ', 'سنبھل / امروہہ'],
+              ar: ['ديوبند', 'سهارنبور', 'لكناو', 'مراد آباد', 'رامبور', 'بجنور', 'شاملي / مظفر نجار', 'بريلي', 'عليكره', 'كانبور', 'فاراناسي', 'غوراكبور', 'أعظم كره'],
+              en: ['Deoband', 'Saharanpur', 'Lucknow', 'Moradabad', 'Rampur', 'Bijnor', 'Shamli / Muzaffarnagar', 'Bareilly', 'Aligarh', 'Kanpur', 'Varanasi', 'Gorakhpur', 'Azamgarh', 'Sambhal / Amroha'],
+              hi: ['देवबंद', 'सहारनपुर', 'लखनऊ', 'मुरादाबाद', 'रामपुर', 'बिजनौर', 'शामली / मुज़फ्फरनगर', 'बरेली', 'अलीगढ़', 'कानपुर', 'वाराणसी', 'गोरखपुर', 'आजमगढ़', 'संभल / अमरोहा']
+            } },
+          { key: 'BR', label: { ur: 'بہار (Bihar)', ar: 'بيهار', en: 'Bihar', hi: 'बिहार' },
+            cities: {
+              ur: ['پٹنہ', 'دربھنگہ', 'ارریہ', 'کشن گنج', 'مدھوبنی', 'پورنیہ', 'کٹیہار', 'مظفرپور', 'بھاگلپور', 'سیتامڑھی', 'موتیہاری', 'گیا', 'سیوان / چھپرہ'],
+              ar: ['باتنا', 'داربهانغا', 'أراريا', 'كيشانغانج', 'مادهوباني', 'بورنيا', 'كاتيهار', 'مظفربور', 'باغالبور', 'سيتامارهي', 'غايا'],
+              en: ['Patna', 'Darbhanga', 'Araria', 'Kishanganj', 'Madhubani', 'Purnia', 'Katihar', 'Muzaffarpur', 'Bhagalpur', 'Sitamarhi', 'Motihari', 'Gaya', 'Siwan'],
+              hi: ['पटना', 'दरभंगा', 'अररिया', 'किशनगंज', 'मधुबनी', 'पूर्णिया', 'कटिहार', 'मुजफ्फरपुर', 'भागलपुर', 'सीतामढ़ी', 'मोतिहारी', 'गया', 'सीवान']
+            } },
+          { key: 'WB', label: { ur: 'مغربی بنگال (Bengal)', ar: 'البنغال الغربية', en: 'West Bengal', hi: 'पश्चिम बंगाल' },
+            cities: {
+              ur: ['کلکتہ', 'مالدہ', 'مرشدآباد', 'اتر دیناجپور', 'دکشن دیناجپور', 'ہوڑہ', 'بردوان', 'بیربھوم', 'ندیا / ہگلی'],
+              ar: ['كولكاتا', 'مالدا', 'مرشد أباد', 'شمال ديناجبور', 'هاوراه', 'بردوان', 'بيربهوم'],
+              en: ['Kolkata', 'Malda', 'Murshidabad', 'Uttar Dinajpur', 'Dakshin Dinajpur', 'Howrah', 'Bardhaman', 'Birbhum', 'Nadia / Hooghly'],
+              hi: ['कोलकाता', 'मालदा', 'मुर्शिदाबाद', 'उत्तर दिनाजपुर', 'दक्षिण दिनाजपुर', 'हावड़ा', 'बर्धमान', 'बीरभूम', 'नदिया']
+            } },
+          { key: 'DL', label: { ur: 'دہلی / این سی آر (Delhi NCR)', ar: 'دلهي الكبرى', en: 'Delhi / NCR', hi: 'दिल्ली / NCR' },
+            cities: {
+              ur: ['نئی دہلی / اوکھلا', 'پرانی دہلی / جامع مسجد', 'سیلم پور / شمال مشرقی دہلی', 'مصطفی آباد', 'نوئیڈا / غازی آباد', 'فرید آباد / گروگرام'],
+              ar: ['نيودلهي / أوخلا', 'دلهي القديمة', 'سيلمبور', 'نويدا / غازي أباد', 'فريد أباد'],
+              en: ['New Delhi / Okhla', 'Old Delhi / Jama Masjid', 'Seelampur / North East Delhi', 'Mustafabad', 'Noida / Ghaziabad', 'Faridabad / Gurugram'],
+              hi: ['नई दिल्ली / ओखला', 'पुरानी दिल्ली', 'सीलमपुर', 'मुस्तफ़ाबाद', 'नोएडा / गाज़ियाबाद', 'फ़रीदाबाद / गुरुग्राम']
+            } },
+          { key: 'MH', label: { ur: 'مہاراشٹر (Maharashtra)', ar: 'ماهاراشترا', en: 'Maharashtra', hi: 'महाराष्ट्र' },
+            cities: {
+              ur: ['ممبئی', 'تھانے / بھیونڈی', 'پونے', 'مالیگاؤں', 'اورنگ آباد', 'ناگپور', 'جالنا / اکولہ', 'ناسک', 'سولہ پور'],
+              ar: ['مومباي', 'ثاني / بهيوندي', 'بونه', 'ماليغاون', 'أورانغ أباد', 'ناغبور', 'ناشيك'],
+              en: ['Mumbai', 'Thane / Bhiwandi', 'Pune', 'Malegaon', 'Aurangabad', 'Nagpur', 'Jalna / Akola', 'Nashik', 'Solapur'],
+              hi: ['मुंबई', 'ठाणे / भिवंडी', 'पुणे', 'मालेगाँव', 'औरंगाबाद', 'नागपुर', 'जालना / अकोला', 'नासिक', 'सोलापुर']
+            } },
+          { key: 'GJ', label: { ur: 'گجرات (Gujarat)', ar: 'غوجارات', en: 'Gujarat', hi: 'गुजरात' },
+            cities: {
+              ur: ['احمدآباد', 'سورت', 'وڈودرا', 'بھروچ / نوساری', 'راجکوٹ', 'پالن پور', 'گودھرا / آنند'],
+              ar: ['أحمد آباد', 'سورت', 'فادودارا', 'بهاروتش', 'راجكوت', 'غودرا'],
+              en: ['Ahmedabad', 'Surat', 'Vadodara', 'Bharuch / Navsari', 'Rajkot', 'Palanpur', 'Godhra / Anand'],
+              hi: ['अहमदाबाद', 'सूरत', 'वडोदरा', 'भरूच / नवसारी', 'राजकोट', 'पालनपुर', 'गोधरा / आणंद']
+            } },
+          { key: 'TS', label: { ur: 'تلنگانہ و آندھرا (Telangana / AP)', ar: 'تيلانغانا وأندرا', en: 'Telangana & Andhra Pradesh', hi: 'तेलंगाना व आंध्र प्रदेश' },
+            cities: {
+              ur: ['حیدرآباد', 'نظام آباد', 'ورنگل', 'کرنول', 'کڈپہ', 'گنٹور / وجئے واڑہ'],
+              ar: ['حيدر آباد', 'نظام آباد', 'ورانغال', 'كورنول', 'فيجاياوادا'],
+              en: ['Hyderabad', 'Nizamabad', 'Warangal', 'Kurnool', 'Kadapa', 'Guntur / Vijayawada'],
+              hi: ['हैदराबाद', 'निज़ामाबाद', 'वारंगल', 'कुरनूल', 'कडपा', 'गुंटूर / विजयवाड़ा']
+            } },
+          { key: 'JH', label: { ur: 'جھارکھنڈ (Jharkhand)', ar: 'جارخاند', en: 'Jharkhand', hi: 'झारखंड' },
+            cities: {
+              ur: ['رانچی', 'جمشیدپور', 'دھنباد', 'گریڈیہہ', 'ہزاری باغ', 'صاحب گنج / پاکڑ', 'گوڈا / دیوگھر'],
+              ar: ['رانشي', 'جامشيدبور', 'دهانباد', 'هازاريباغ', 'صاحب غانج'],
+              en: ['Ranchi', 'Jamshedpur', 'Dhanbad', 'Giridih', 'Hazaribagh', 'Sahibganj / Pakur', 'Godda / Deoghar'],
+              hi: ['रांची', 'जमशेदपुर', 'धनबाद', 'गिरिडीह', 'हजारीबाग', 'साहिबगंज / पाकुड़', 'गोड्डा / देवघर']
+            } },
+          { key: 'AS', label: { ur: 'آسام و شمال مشرق (Assam)', ar: 'آسام', en: 'Assam & North East', hi: 'असम' },
+            cities: {
+              ur: ['گوہاٹی', 'ہجائی', 'ناگاؤں', 'دھبری', 'بارپیٹا', 'کریم گنج / سلچر'],
+              ar: ['غواهاتي', 'هوجاي', 'ناغاون', 'دهوبري', 'سيلشار'],
+              en: ['Guwahati', 'Hojai', 'Nagaon', 'Dhubri', 'Barpeta', 'Karimganj / Silchar'],
+              hi: ['गुवाहाटी', 'होजाई', 'नगाँव', 'धुबरी', 'बरपेटा', 'करीमगंज / सिलचर']
+            } },
+          { key: 'RJ', label: { ur: 'راجستھان و ہریانہ (Rajasthan / Haryana)', ar: 'راجستان وهاريانا', en: 'Rajasthan & Haryana', hi: 'राजस्थान व हरियाणा' },
+            cities: {
+              ur: ['جے پور', 'اجمیر', 'میوات (نوح / الور)', 'جودھپور', 'کوٹہ / ٹونک', 'گروگرام / پانی پت'],
+              ar: ['جايبور', 'أجمير', 'ميوات / نوح', 'جودبور', 'كوتا'],
+              en: ['Jaipur', 'Ajmer', 'Mewat (Nuh / Alwar)', 'Jodhpur', 'Kota / Tonk', 'Gurugram / Panipat'],
+              hi: ['जयपुर', 'अजमेर', 'मेवात (नूह / अलवर)', 'जोधपुर', 'कोटा / टोंक', 'पानीपत']
+            } },
+          { key: 'MP', label: { ur: 'مدھیہ پردیش و چھتیس گڑھ (MP)', ar: 'مادهيا براديش', en: 'Madhya Pradesh', hi: 'मध्य प्रदेश' },
+            cities: {
+              ur: ['بھوپال', 'اندور', 'اُجین', 'جبل پور', 'برہانپور / کھنڈوا', 'رائے پور (CG)'],
+              ar: ['بوبال', 'إندور', 'أوجين', 'جبالبور', 'رايبور'],
+              en: ['Bhopal', 'Indore', 'Ujjain', 'Jabalpur', 'Burhanpur / Khandwa', 'Raipur (CG)'],
+              hi: ['भोपाल', 'इंदौर', 'उज्जैन', 'जबलपुर', 'बुरहानपुर / खंडवा', 'रायपुर']
+            } },
+          { key: 'KA', label: { ur: 'کرناٹک، تمل ناڈو و کیرالہ', ar: 'كارناتاكا وكيرالا وتاميل نادو', en: 'Karnataka / TN / Kerala', hi: 'कर्नाटक / तमिलनाडु / केरल' },
+            cities: {
+              ur: ['بنگلورو', 'میسور', 'بھٹکل / ہبلی', 'گلبرگہ', 'چنئی', 'ویلور / وانیامباڑی', 'کالیکٹ / ملاپورم'],
+              ar: ['بنغالور', 'مايسور', 'بهاتكال', 'تشيناي', 'فيلور', 'كاليكوت'],
+              en: ['Bengaluru', 'Mysuru', 'Bhatkal / Hubballi', 'Kalaburagi', 'Chennai', 'Vellore / Vaniyambadi', 'Kozhikode / Malappuram'],
+              hi: ['बेंगलुरु', 'मैसूरु', 'भटकल / हुबली', 'कलबुर्गी', 'चेन्नई', 'वेल्लोर', 'कोझिकोड / मलप्पुरम']
+            } },
+          { key: 'UK', label: { ur: 'اتراکھنڈ، پنجاب و کشمیر', ar: 'أوتاراخاند وبنجاب وكشمير', en: 'Uttarakhand / Punjab / J&K', hi: 'उत्तराखंड / पंजाब / जम्मू-कश्मीर' },
+            cities: {
+              ur: ['روڑکی / ہری دوار', 'دہرادون', 'ہلدوانی', 'مالیرکوٹلہ / لدھیانہ', 'سرینگر / جموں'],
+              ar: ['روركي / هاريدوار', 'دهرادون', 'ماليركوتلا', 'سريناغار'],
+              en: ['Roorkee / Haridwar', 'Dehradun', 'Haldwani', 'Malerkotla / Ludhiana', 'Srinagar / Jammu'],
+              hi: ['रुड़की / हरिद्वार', 'देहरादून', 'हल्द्वानी', 'मलेरकोटला / लुधियाना', 'श्रीनगर / जम्मू']
+            } }
+        ],
+        NP: [
+          { key: 'MD', label: { ur: 'مدھیش پردیش (صوبہ 2)', ar: 'إقليم مادهيش', en: 'Madhesh Province', hi: 'मधेश प्रदेश' },
+            cities: {
+              ur: ['جنک پور / دھنوشا', 'روتاہٹ / گور', 'برسا / بیرگنج', 'بارا / کلیا', 'سرلاہی / ملنگوا', 'مہوتری / جلیشور', 'سیراہا / لاہان', 'سفتری / راج براج'],
+              ar: ['جاناكبور / دهانوشا', 'روتاهات / غور', 'بيرغانج / بارسا', 'بارا / كالايا', 'سارلاهي', 'ماهوتاري', 'سيراها', 'سابتاري'],
+              en: ['Janakpur / Dhanusha', 'Rautahat / Gaur', 'Birgunj / Parsa', 'Bara / Kalaiya', 'Sarlahi / Malangwa', 'Mahottari / Jaleshwar', 'Siraha / Lahan', 'Saptari / Rajbiraj'],
+              hi: ['जनकपुर / धनुषा', 'रौतहट / गौर', 'बीरगंज / परसा', 'बारा / कलैया', 'सर्लाही / मलंगवा', 'महोत्तरी / जलेश्वर', 'सिराहा / लाहान', 'सप्तरी / राजविराज']
+            } },
+          { key: 'KS', label: { ur: 'کوشی پردیش (صوبہ 1)', ar: 'إقليم كوشي', en: 'Koshi Province', hi: 'कोशी प्रदेश' },
+            cities: {
+              ur: ['برات نگر / مورنگ', 'سنسری / دھران', 'جھاپا / بِرتاموڈ', 'اُدے پور'],
+              ar: ['بيراتناغار / مورانغ', 'سونساري / دهاران', 'جهابا', 'أودايبور'],
+              en: ['Biratnagar / Morang', 'Inaruwa / Sunsari', 'Dharan', 'Birtamod / Jhapa', 'Udayapur'],
+              hi: ['बिराटनगर / मोरंग', 'इनरुवा / सुनसरी', 'धरान', 'बिर्तामोड / झापा', 'उदयपुर']
+            } },
+          { key: 'BG', label: { ur: 'باگمتی پردیش (کاٹھمنڈو)', ar: 'إقليم باغماتي', en: 'Bagmati Province', hi: 'बागमती प्रदेश' },
+            cities: {
+              ur: ['کاٹھمنڈو', 'للت پور / بھکتاپور', 'بھرت پور / چتوان', 'ہیٹودا / مکوانپور'],
+              ar: ['كاتماندو', 'لاليتبور', 'تشيتوان', 'هيتاودا'],
+              en: ['Kathmandu', 'Lalitpur / Bhaktapur', 'Bharatpur / Chitwan', 'Hetauda / Makwanpur'],
+              hi: ['काठमांडू', 'ललितपुर / भक्तपुर', 'भरतपुर / चितवन', 'हेटौड़ा']
+            } },
+          { key: 'LM', label: { ur: 'لمبینی پردیش (صوبہ 5)', ar: 'إقليم لومبيني', en: 'Lumbini Province', hi: 'लुम्बिनी प्रदेश' },
+            cities: {
+              ur: ['کپیل وستو / تالہوا', 'بھیرہوا / روپندیہی', 'نیپال گنج / بانکے', 'دانگ / گھوراہی', 'نوول پراسی / بردیہ'],
+              ar: ['كابيلافاستو', 'بهايراهاوا / روباندياهي', 'نيبالغانج / بانكي', 'دانغ'],
+              en: ['Kapilvastu / Taulihawa', 'Bhairahawa / Rupandehi', 'Nepalgunj / Banke', 'Dang', 'Nawalparasi / Bardiya'],
+              hi: ['कपिलवस्तु / तौलिहवा', 'भैरहवा / रूपन्देही', 'नेपालगंज / बांके', 'दांग', 'नवलपरासी / बर्दिया']
+            } },
+          { key: 'GD', label: { ur: 'گندکی و مغربی نیپال', ar: 'غاندكي وغرب نيبال', en: 'Gandaki / Karnali / Sudurpashchim', hi: 'गंडकी व पश्चिम नेपाल' },
+            cities: {
+              ur: ['پوکھرا / کاسکی', 'گورکھا / تنہون', 'سرکھیت', 'دھنگڑھی / کیلالی'],
+              ar: ['بوخارا', 'غورخا', 'سورخيت', 'دهانغادهي'],
+              en: ['Pokhara / Kaski', 'Gorkha / Tanahun', 'Birendranagar / Surkhet', 'Dhangadhi / Kailali'],
+              hi: ['पोखरा / कास्की', 'गोरखा', 'सुर्खेत', 'धनगढ़ी / कैलाली']
+            } }
+        ],
+        SA: [
+          { key: 'MK', label: { ur: 'منطقۂ مکہ مکرمہ', ar: 'منطقة مكة المكرمة', en: 'Makkah Region', hi: 'मक्का क्षेत्र' },
+            cities: { ur: ['مکہ مکرمہ', 'جدہ', 'الطائف', 'رابغ'], ar: ['مكة المكرمة', 'جدة', 'الطائف', 'رابغ'], en: ['Makkah', 'Jeddah', 'Taif', 'Rabigh'], hi: ['मक्का', 'जेद्दाह', 'ताइफ़', 'राबिग'] } },
+          { key: 'MD', label: { ur: 'منطقۂ مدینہ منورہ', ar: 'منطقة المدينة المنورة', en: 'Madinah Region', hi: 'मदीना क्षेत्र' },
+            cities: { ur: ['مدینہ منورہ', 'ینبع', 'العلا'], ar: ['المدينة المنورة', 'ينبع', 'العلا'], en: ['Madinah', 'Yanbu', 'AlUla'], hi: ['मदीना', 'यानबू', 'अलउला'] } },
+          { key: 'RY', label: { ur: 'منطقۂ الریاض', ar: 'منطقة الرياض', en: 'Riyadh Region', hi: 'रियाद क्षेत्र' },
+            cities: { ur: ['الریاض', 'الخرج', 'المجمعہ', 'الدوادمی'], ar: ['الرياض', 'الخرج', 'المجمعة', 'الدوادمي'], en: ['Riyadh', 'Al Kharj', 'Al Majmaah', 'Dawadmi'], hi: ['रियाद', 'अल खर्ज', 'मजमाह'] } },
+          { key: 'EP', label: { ur: 'المنطقۂ الشرقیہ', ar: 'المنطقة الشرقية', en: 'Eastern Province', hi: 'पूर्वी प्रांत' },
+            cities: { ur: ['الدمام', 'الخبر', 'الجبيل', 'الأحساء / الہفوف', 'حفر الباطن'], ar: ['الدمام', 'الخبر', 'الجبيل', 'الأحساء', 'حفر الباطن'], en: ['Dammam', 'Khobar', 'Jubail', 'Al-Ahsa / Hofuf', 'Hafar Al-Batin'], hi: ['दम्माम', 'खोबर', 'जुबैल', 'अल-अहसा'] } },
+          { key: 'OT', label: { ur: 'القصیم، عسیر و دیگر', ar: 'القصيم وعسير ومناطق أخرى', en: 'Qassim / Asir / Tabuk / South', hi: 'क़सीम / असीर / तबूक' },
+            cities: { ur: ['بریدہ / القصیم', 'ابہا / خمیس مشیط', 'تبوک', 'نجران', 'جازان', 'حائل'], ar: ['بريدة / القصيم', 'أبها / خميس مشيط', 'تبوك', 'نجران', 'جازان', 'حائل'], en: ['Buraydah / Qassim', 'Abha / Khamis Mushait', 'Tabuk', 'Najran', 'Jazan', 'Hail'], hi: ['बुरैदाह / क़सीम', 'अभा', 'तबूक', 'नजरान', 'जाज़ान'] } }
+        ],
+        AE: [
+          { key: 'DXB', label: { ur: 'دبئی و شارجہ', ar: 'دبي والشارقة', en: 'Dubai & Sharjah', hi: 'दुबई और शारजाह' },
+            cities: { ur: ['دبئی', 'شارجہ', 'عجمان'], ar: ['دبي', 'الشارقة', 'عجمان'], en: ['Dubai', 'Sharjah', 'Ajman'], hi: ['दुबई', 'शारजाह', 'अजमान'] } },
+          { key: 'AUH', label: { ur: 'ابوظہبی و العین', ar: 'أبوظبي والعين', en: 'Abu Dhabi & Al Ain', hi: 'अबू धाबी व अल ऐन' },
+            cities: { ur: ['ابوظہبی', 'العین', 'الظفرہ'], ar: ['أبوظبي', 'العين', 'الظفرة'], en: ['Abu Dhabi', 'Al Ain', 'Al Dhafra'], hi: ['अबू धाबी', 'अल ऐन'] } },
+          { key: 'NE', label: { ur: 'شمالی امارات', ar: 'الإمارات الشمالية', en: 'Northern Emirates', hi: 'उत्तरी अमीरात' },
+            cities: { ur: ['راس الخیمہ', 'فجیرہ', 'ام القیوین'], ar: ['رأس الخيمة', 'الفجيرة', 'أم القيوين'], en: ['Ras Al Khaimah', 'Fujairah', 'Umm Al Quwain'], hi: ['रास अल खैमाह', 'फुजैराह', 'उम्म अल क्वैन'] } }
+        ],
+        PK: [
+          { key: 'PB', label: { ur: 'پنجاب (Punjab)', ar: 'البنجاب', en: 'Punjab', hi: 'पंजाब' },
+            cities: { ur: ['لاہور', 'راولپنڈی', 'ملتان', 'فیصل آباد', 'بہاولپور', 'گوجرانوالہ', 'سیالکوٹ', 'ساہیوال / سرگودھا'], ar: ['لاهور', 'روالبندي', 'ملتان', 'فيصل آباد', 'بهاولبور', 'غوجرانوالا', 'سيالكوت'], en: ['Lahore', 'Rawalpindi', 'Multan', 'Faisalabad', 'Bahawalpur', 'Gujranwala', 'Sialkot', 'Sargodha'], hi: ['लाहौर', 'रावलपिंडी', 'मुल्तान', 'फ़ैसलाबाद', 'बहावलपुर', 'गुजरांवाला', 'सियालकोट'] } },
+          { key: 'SD', label: { ur: 'سندھ (Sindh)', ar: 'السند', en: 'Sindh', hi: 'सिंध' },
+            cities: { ur: ['کراچی', 'حیدرآباد', 'سکھر', 'لاڑکانہ', 'میرپورخاص / نوابشاہ'], ar: ['كراتشي', 'حيدر آباد', 'سكهر', 'لاركانا'], en: ['Karachi', 'Hyderabad', 'Sukkur', 'Larkana', 'Mirpur Khas'], hi: ['कराची', 'हैदराबाद', 'सक्खर', 'लरकाना'] } },
+          { key: 'KP', label: { ur: 'خیبر پختونخوا (KPK)', ar: 'خيبر بختونخوا', en: 'Khyber Pakhtunkhwa', hi: 'ख़ैबर पख़्तूनख़्वा' },
+            cities: { ur: ['پشاور', 'مردان', 'ایبٹ آباد', 'سوات / دیر', 'بنوں / کوہاٹ'], ar: ['بيشاور', 'مردان', 'أبوت آباد', 'سوات'], en: ['Peshawar', 'Mardan', 'Abbottabad', 'Swat / Dir', 'Kohat / Bannu'], hi: ['पेशावर', 'मरदान', 'एबटाबाद', 'स्वात'] } },
+          { key: 'IC', label: { ur: 'اسلام آباد، بلوچستان و کشمیر', ar: 'إسلام آباد وبلوشستان وكشمير', en: 'Islamabad / Balochistan / AJK', hi: 'इस्लामाबाद व बलूचिस्तान' },
+            cities: { ur: ['اسلام آباد', 'کوئٹہ', 'مظفرآباد / میرپور', 'گلگت'], ar: ['إسلام آباد', 'كويتا', 'مظفر أباد', 'غلغت'], en: ['Islamabad', 'Quetta', 'Muzaffarabad / Mirpur', 'Gilgit'], hi: ['इस्लामाबाद', 'क्वेटा', 'मुज़फ़्फ़राबाद'] } }
+        ],
+        GB: [
+          { key: 'LDN', label: { ur: 'لندن و جنوب', ar: 'لندن والجنوب', en: 'London & South England', hi: 'लंदन व दक्षिण' },
+            cities: { ur: ['لندن', 'ایسٹ لندن / نیوہیم', 'ریڈنگ / سلاؤ', 'لوٹن'], ar: ['لندن', 'شرق لندن', 'لوتون', 'ريدينغ'], en: ['London', 'East London / Newham', 'Slough / Reading', 'Luton'], hi: ['लंदन', 'ईस्ट लंदन', 'लूटन'] } },
+          { key: 'MID', label: { ur: 'مڈلینڈز و شمال', ar: 'ميدلاندز وشمال إنجلترا', en: 'Midlands & North', hi: 'मिडलैंड्स व उत्तर' },
+            cities: { ur: ['برمنگھم', 'لیسٹر', 'بریڈفورڈ', 'مانچسٹر', 'بلیک برن', 'ڈیوزبری / بیٹلی', 'بولٹن'], ar: ['برمنغهام', 'ليستر', 'برادفورد', 'مانشستر', 'بلاكبيرن', 'ديوسبوري'], en: ['Birmingham', 'Leicester', 'Bradford', 'Manchester', 'Blackburn', 'Dewsbury / Batley', 'Bolton'], hi: ['बर्मिंघम', 'लीसेस्टर', 'ब्रैडफोर्ड', 'मैनचेस्टर', 'ब्लैकबर्न', 'ड्यूज़बरी'] } },
+          { key: 'SCT', label: { ur: 'اسکاٹ لینڈ و ویلز', ar: 'اسكتلندا وويلز', en: 'Scotland & Wales', hi: 'स्कॉटलैंड व वेल्स' },
+            cities: { ur: ['گلاسگو', 'ایڈنبرا', 'کارڈف'], ar: ['غلاسكو', 'إدنبرة', 'كارديف'], en: ['Glasgow', 'Edinburgh', 'Cardiff'], hi: ['ग्लासगो', 'एडिनबर्ग', 'कार्डिफ़'] } }
+        ],
+        QA: [
+          { key: 'QA', label: { ur: 'قطر کے تمام بلدیات', ar: 'بلديات قطر', en: 'All Qatar Municipalities', hi: 'क़तर के सभी क्षेत्र' },
+            cities: { ur: ['دوحہ', 'الوکرہ', 'الریان', 'الخور', 'ام صلال'], ar: ['الدوحة', 'الوكرة', 'الريان', 'الخور', 'أم صلال'], en: ['Doha', 'Al Wakrah', 'Al Rayyan', 'Al Khor', 'Umm Salal'], hi: ['दोहा', 'अल वकराह', 'अल रय्यान', 'अल खोर'] } }
+        ],
+        KW: [
+          { key: 'KW', label: { ur: 'کویت کے محافظات', ar: 'محافظات الكويت', en: 'Kuwait Governorates', hi: 'कुवैत प्रांत' },
+            cities: { ur: ['کویت سٹی (العاصمہ)', 'حولی', 'الفروانیہ', 'الاحمدی', 'الجہراء'], ar: ['مدينة الكويت', 'حولي', 'الفروانية', 'الأحمدي', 'الجهراء'], en: ['Kuwait City', 'Hawalli', 'Farwaniya', 'Ahmadi', 'Jahra'], hi: ['कुवैत सिटी', 'हवल्ली', 'फ़रवानिया', 'अहमदी', 'जहरा'] } }
+        ],
+        OM: [
+          { key: 'OM', label: { ur: 'عمان کے محافظات', ar: 'محافظات سلطنة عُمان', en: 'Oman Governorates', hi: 'ओमान प्रांत' },
+            cities: { ur: ['مسقط', 'صلالہ / ظفار', 'صحار / الباطنہ', 'نزوی / الداخلیہ', 'صور / الشرقیہ'], ar: ['مسقط', 'صلالة', 'صحار', 'نزوى', 'صور'], en: ['Muscat', 'Salalah', 'Sohar', 'Nizwa', 'Sur'], hi: ['मस्कट', 'सलालाह', 'सोहार', 'निज़वा', 'सूर'] } }
+        ],
+        BD: [
+          { key: 'DHK', label: { ur: 'ڈھاکہ و مضافات', ar: 'دكا ومحيطها', en: 'Dhaka & Central', hi: 'ढाका क्षेत्र' },
+            cities: { ur: ['ڈھاکہ', 'نارائن گنج', 'غازی پور', 'میمن سنگھ', 'فرید پور'], ar: ['دكا', 'نارايانغانج', 'غازيبور', 'ميمينسينغ'], en: ['Dhaka', 'Narayanganj', 'Gazipur', 'Mymensingh', 'Faridpur'], hi: ['ढाका', 'नारायणगंज', 'गाज़ीपुर', 'मैमनसिंह'] } },
+          { key: 'CTG', label: { ur: 'چٹاگانگ، سلہٹ و کومیلا', ar: 'شيتاغونغ وسيلهيت وكوميلا', en: 'Chattogram / Sylhet / Cumilla', hi: 'चटगाँव / सिलहट' },
+            cities: { ur: ['چٹاگانگ', 'کومیلا', 'سلہٹ', 'نواکھالی / برہمن باڑیہ', 'کاکس بازار'], ar: ['شيتاغونغ', 'كوميلا', 'سيلهيت', 'نواخالي'], en: ['Chattogram', 'Cumilla', 'Sylhet', 'Noakhali / Brahmanbaria', 'Cox’s Bazar'], hi: ['चटगाँव', 'कोमिल्ला', 'सिलहट', 'नोआखाली'] } },
+          { key: 'RJ', label: { ur: 'راجشاہی، کھلنا و رنگپور', ar: 'راجشاهي وخولنا ورانغبور', en: 'Rajshahi / Khulna / Rangpur', hi: 'राजशाही व खुलना' },
+            cities: { ur: ['راجشاہی', 'بگوڑہ', 'کھلنا', 'رنگپور / دیناجپور', 'بریسال'], ar: ['راجشاهي', 'بوغرا', 'خولنا', 'رانغبور', 'باريسال'], en: ['Rajshahi', 'Bogura', 'Khulna', 'Rangpur / Dinajpur', 'Barishal'], hi: ['राजशाही', 'बोगरा', 'खुलना', 'रंगपुर'] } }
+        ],
+        US: [
+          { key: 'MW', label: { ur: 'مڈویسٹ و مشرقی امریکہ (NY/IL/MI)', ar: 'الشرق والوسط (نيويورك/شيكاغو/ديترويت)', en: 'Northeast & Midwest (NY/IL/MI)', hi: 'ईस्ट व मिडवेस्ट (NY/IL/MI)' },
+            cities: { ur: ['نیویارک / نیوجرسی', 'شکاگو (الینوائے)', 'ڈیٹرائٹ (مشی گن)', 'بوسٹن / فلاڈیلفیا'], ar: ['نيويورك / نيوجيرسي', 'شيكاغو', 'ديترويت', 'بوسطن'], en: ['New York / NJ', 'Chicago (IL)', 'Detroit (MI)', 'Boston / Philadelphia'], hi: ['न्यूयॉर्क / NJ', 'शिकागो', 'डेट्रॉइट'] } },
+          { key: 'SW', label: { ur: 'جنوب و مغرب (TX/CA/GA)', ar: 'الجنوب والغرب (تكساس/كاليفورنيا)', en: 'South & West (TX/CA/GA)', hi: 'साउथ व वेस्ट (TX/CA/GA)' },
+            cities: { ur: ['ڈیلس / ہیوسٹن (ٹیکساس)', 'اٹلانٹا (جارجیا)', 'لوس اینجلس / بے ایریا (CA)', 'واشنگٹن ڈی سی / ورجینیا'], ar: ['دالاس / هيوستن', 'أتلانتا', 'لوس أنجلوس / كاليفورنيا', 'واشنطن'], en: ['Dallas / Houston (TX)', 'Atlanta (GA)', 'Los Angeles / Bay Area (CA)', 'Washington DC / VA'], hi: ['डैलस / ह्यूस्टन', 'अटलांटा', 'लॉस एंजिल्स', 'वाशिंगटन DC'] } }
+        ],
+        CA: [
+          { key: 'ON', label: { ur: 'اونٹاریو و کیوبیک (ON/QC)', ar: 'أونتاريو وكيبيك', en: 'Ontario & Quebec', hi: 'ओंटारियो व क्यूबेक' },
+            cities: { ur: ['ٹورنٹو', 'مسی ساگا / برامپٹن', 'اوٹاوا', 'مانٹریال', 'لندن / ونڈسر'], ar: ['تورونتو', 'ميسيساغا', 'أوتاوا', 'مونتريال'], en: ['Toronto', 'Mississauga / Brampton', 'Ottawa', 'Montreal', 'London / Windsor'], hi: ['टोरंटो', 'मिसिसॉगा', 'ओटावा', 'मॉन्ट्रियल'] } },
+          { key: 'WC', label: { ur: 'مغربی کینیڈا (AB/BC)', ar: 'غرب كندا', en: 'Western Canada (AB/BC)', hi: 'पश्चिमी कनाडा' },
+            cities: { ur: ['کیلگری', 'ایڈمونٹن', 'وینکوور / سرے'], ar: ['كالغاري', 'إدمونتون', 'فانكوفر'], en: ['Calgary', 'Edmonton', 'Vancouver / Surrey'], hi: ['कैलगरी', 'एडमंटन', 'वैंकूवर'] } }
+        ],
+        ZA: [
+          { key: 'ZA', label: { ur: 'جنوبی افریقہ کے صوبے', ar: 'مقاطعات جنوب أفريقيا', en: 'South Africa Provinces', hi: 'दक्षिण अफ़्रीका प्रांत' },
+            cities: { ur: ['جوہانسبرگ / لینیشیا (گاوٹینگ)', 'ڈربن / پیٹرمیرٹزبرگ (KZN)', 'کیپ ٹاؤن (ویسٹرن کیپ)', 'پریٹوریا', 'پورٹ الزبتھ'], ar: ['جوهانسبرغ / ليناسيا', 'ديربان', 'كيب تاون', 'بريتوريا'], en: ['Johannesburg / Lenasia (Gauteng)', 'Durban (KZN)', 'Cape Town (Western Cape)', 'Pretoria', 'Gqeberha (PE)'], hi: ['जोहान्सबर्ग / लेनासिया', 'डरबन', 'केप टाउन', 'प्रिटोरिया'] } }
+        ]
       };
 
       const BASE_CURRENCIES = [
@@ -4703,6 +4835,8 @@
           },
           form: {
             selectCountry: 'ملک منتخب کریں',
+            stateLabel: 'صوبہ / ریاست (اختیاری)',
+            selectStateOptional: 'تمام / صوبہ منتخب کریں (اختیاری)...',
             currencyLabel: 'کرنسی (ملک کے مطابق خودکار)',
             whatsappNumber: 'واٹس ایپ / رابطہ نمبر',
             whatsappCallNumber: 'واٹس ایپ / کال نمبر',
@@ -4734,7 +4868,7 @@
             madrasaLabelMosque: 'مسجد / کمیٹی کا نام',
             madrasaPlaceholder: 'مثلاً: مدرسہ عربیہ مفتاح العلوم',
             madrasaPlaceholderMosque: 'مثلاً: جامع مسجد نورانی، محلہ قاضی پورہ',
-            locationLabel: 'شہر، ضلع و صوبہ',
+            locationLabel: 'ضلع و مقام / پتہ (اختیاری)',
             titleLabel: 'عہدہ / عنوانِ خدمت',
             titlePlaceholderMadrasa: 'مثلاً: استادِ شعبہ حفظِ قرآن',
             titlePlaceholderMosque: 'مثلاً: امام و خطیب (جمعہ و پنج وقتہ نماز)',
@@ -4750,7 +4884,7 @@
             requirementsLabel: 'تفصیلی شرائط، مکمل پتہ اور ذمہ داریاں',
             requiredQualLabel: 'مطلوبہ تعلیمی قابلیت (اختیاری)',
             requiredQualAny: 'کوئی خاص قید نہیں / ہر قابلیت',
-            cityPresetDefault: 'ملک کے مشہور شہر / ضلع منتخب کریں...',
+            cityPresetDefault: 'شہر منتخب کریں (اختیاری)...',
             candidateOriginLabel: 'استاد کہاں کا چاہیے؟ / ترجیحی علاقہ (اختیاری)',
             candidateOriginAnyCountry: 'ہر ملک / کوئی قید نہیں',
             candidateOriginPlaceholder: 'مثلاً: دیوبند، سہارنپور یا مقامی (اختیاری)',
@@ -4784,7 +4918,8 @@
             currencyLabel: 'کرنسی (ملک کے مطابق خودکار)',
             salaryLabelTeacher: 'مطلوبہ تنخواہ (اختیاری)',
             salaryLabelImam: 'مطلوبہ ماہانہ ہدیہ (اختیاری)',
-            cityLabel: 'موجودہ رہائش / شہر و ضلع',
+            cityLabel: 'آپ کہاں کے رہنے والے ہیں؟ / ذاتی پتہ (اختیاری)',
+            cityPlaceholderOptional: 'مثلاً: دیوبند، مرادآباد یا اپنا مکمل پتہ (اختیاری)',
             pinHint: 'اپنی پروفائل بند یا حذف کرنے کے لیے محفوظ رکھیں',
             imamLegend: 'امامت و مؤذنی سے متعلق خصوصی تفصیلات',
             tajweedLabel: 'تجوید و قرأت کی سطح',
@@ -4794,8 +4929,8 @@
             preferredLocationLabel: 'جگہ کہاں کی چاہیے؟ / امامت کے لیے ترجیحی مقام و علاقہ',
             preferredLocationSharedLabel: 'جگہ کہاں کی چاہیے؟ / ترجیحی مقامِ ملازمت (اختیاری)',
             preferredLocationPlaceholder: 'مثلاً: اتر پردیش، دہلی، یا ممبئی (گھر کے قریبی علاقے کا نام لکھیں)',
-            cityPresetDefault: 'ملک کا مشہور شہر / ضلع منتخب کریں...',
-            prefCityPresetDefault: 'ملازمت کا شہر / علاقہ منتخب کریں...',
+            cityPresetDefault: 'شہر منتخب کریں (اختیاری)...',
+            prefCityPresetDefault: 'شہر منتخب کریں (اختیاری)...',
             preferredLocationHint: 'اوپر سے ملک اور مشہور شہر چنیں یا اپنے گھر کے قریبی علاقے / محلے کا نام خود لکھیں',
             areaQuickTitle: 'علاقہ منتخب کریں:',
             areaUrban: 'شہری علاقہ',
@@ -5260,6 +5395,8 @@
           },
           form: {
             selectCountry: 'اختر الدولة',
+            stateLabel: 'المنطقة / الولاية (اختياري)',
+            selectStateOptional: 'الكل / اختر المنطقة (اختياري)...',
             currencyLabel: 'العملة (تلقائية حسب الدولة)',
             whatsappNumber: 'رقم واتساب / التواصل',
             whatsappCallNumber: 'رقم واتساب / الاتصال',
@@ -5291,7 +5428,7 @@
             madrasaLabelMosque: 'اسم المسجد / اللجنة',
             madrasaPlaceholder: 'مثال: المدرسة العربية مفتاح العلوم',
             madrasaPlaceholderMosque: 'مثال: جامع النوراني',
-            locationLabel: 'المدينة والحي / الولاية',
+            locationLabel: 'المدينة / العنوان (اختياري)',
             titleLabel: 'المسمى الوظيفي / الخدمة',
             titlePlaceholderMadrasa: 'مثال: معلم تحفيظ القرآن الكريم',
             titlePlaceholderMosque: 'مثال: إمام وخطيب (الجمعة والصلوات الخمس)',
@@ -5307,7 +5444,7 @@
             requirementsLabel: 'الشروط التفصيلية والعنوان الكامل',
             requiredQualLabel: 'المؤهل العلمي المطلوب (اختياري)',
             requiredQualAny: 'لا يوجد قيد محدد / جميع المؤهلات',
-            cityPresetDefault: 'اختر مدينة أو منطقة مشهورة...',
+            cityPresetDefault: 'اختر المدينة (اختياري)...',
             candidateOriginLabel: 'من أين تفضل المعلم / الإمام؟ (اختياري)',
             candidateOriginAnyCountry: 'أي دولة / لا يوجد قيد',
             candidateOriginPlaceholder: 'مثال: الرياض أو ديوبند أو محلي (اختياري)',
@@ -5341,7 +5478,8 @@
             currencyLabel: 'العملة (تلقائية حسب الدولة)',
             salaryLabelTeacher: 'الراتب المطلوب (اختياري)',
             salaryLabelImam: 'المكافأة الشهرية المطلوبة (اختياري)',
-            cityLabel: 'السكن الحالي / المدينة',
+            cityLabel: 'من أين أنت؟ / عنوان السكن (اختياري)',
+            cityPlaceholderOptional: 'مثال: الرياض أو ديوبند أو عنوانك (اختياري)',
             pinHint: 'احتفظ به لإغلاق ملفك أو حذفه لاحقاً',
             imamLegend: 'تفاصيل خاصة بالإمامة والأذان',
             tajweedLabel: 'مستوى التجويد والقراءة',
@@ -5351,8 +5489,8 @@
             preferredLocationLabel: 'أين تفضل العمل؟ / المنطقة المفضلة للإمامة',
             preferredLocationSharedLabel: 'أين تفضل العمل؟ / مكان العمل المفضل (اختياري)',
             preferredLocationPlaceholder: 'مثال: الرياض، جدة أو الحي القريب من السكن',
-            cityPresetDefault: 'اختر المدينة المشهورة...',
-            prefCityPresetDefault: 'اختر مدينة العمل المفضلة...',
+            cityPresetDefault: 'اختر المدينة (اختياري)...',
+            prefCityPresetDefault: 'اختر المدينة (اختياري)...',
             preferredLocationHint: 'اختر الدولة والمدينة المشهورة أعلاه أو اكتب اسم الحي القريب من سكنك',
             areaQuickTitle: 'نوع المنطقة:',
             areaUrban: 'منطقة حضرية / مدينة',
@@ -5817,6 +5955,8 @@
           },
           form: {
             selectCountry: 'Select Country',
+            stateLabel: 'State / Province (Optional)',
+            selectStateOptional: 'All / Select State (Optional)...',
             currencyLabel: 'Currency (Auto-matched)',
             whatsappNumber: 'WhatsApp / Contact Number',
             whatsappCallNumber: 'WhatsApp / Call Number',
@@ -5848,7 +5988,7 @@
             madrasaLabelMosque: 'Mosque / Committee Name',
             madrasaPlaceholder: 'e.g., Madrasa Arabia Miftah-ul-Uloom',
             madrasaPlaceholderMosque: 'e.g., Jama Masjid Noorani',
-            locationLabel: 'City, District & Region',
+            locationLabel: 'City / District / Address (Optional)',
             titleLabel: 'Position / Role Title',
             titlePlaceholderMadrasa: 'e.g., Hifz-ul-Quran Teacher',
             titlePlaceholderMosque: 'e.g., Imam & Khateeb (Jumuah & 5 Daily Prayers)',
@@ -5864,7 +6004,7 @@
             requirementsLabel: 'Requirements, Full Address & Terms',
             requiredQualLabel: 'Required Educational Qualification (Optional)',
             requiredQualAny: 'Any Qualification / No Specific Restriction',
-            cityPresetDefault: 'Select popular city / region...',
+            cityPresetDefault: 'Pick city (optional)...',
             candidateOriginLabel: 'Preferred Candidate City / Region (Optional)',
             candidateOriginAnyCountry: 'Any Country / Open',
             candidateOriginPlaceholder: 'e.g., Deoband, Lucknow or local (Optional)',
@@ -5898,7 +6038,8 @@
             currencyLabel: 'Currency (Auto-matched)',
             salaryLabelTeacher: 'Expected Salary (Optional)',
             salaryLabelImam: 'Expected Monthly Stipend (Optional)',
-            cityLabel: 'Current City / District',
+            cityLabel: 'Where are you from? / Address (Optional)',
+            cityPlaceholderOptional: 'e.g., Deoband, Moradabad or your address (Optional)',
             pinHint: 'Keep this PIN safe to close or remove your profile later',
             imamLegend: 'Imamat & Muazzin Credentials',
             tajweedLabel: 'Tajweed & Qiraat Level',
@@ -5908,8 +6049,8 @@
             preferredLocationLabel: 'Where do you want the job? / Preferred Area for Imamat',
             preferredLocationSharedLabel: 'Where do you want the job? / Preferred Location (Optional)',
             preferredLocationPlaceholder: 'e.g., Riyadh, Lucknow, or neighborhood near home',
-            cityPresetDefault: 'Pick famous city / district...',
-            prefCityPresetDefault: 'Pick preferred work city / region...',
+            cityPresetDefault: 'Pick city (optional)...',
+            prefCityPresetDefault: 'Pick city (optional)...',
             preferredLocationHint: 'Pick a country and famous city above, or type your exact area/locality near home',
             areaQuickTitle: 'Area Type:',
             areaUrban: 'Urban / City Area',
@@ -6374,6 +6515,8 @@
           },
           form: {
             selectCountry: 'देश चुनें',
+            stateLabel: 'राज्य / प्रांत (वैकल्पिक)',
+            selectStateOptional: 'सभी / राज्य चुनें (वैकल्पिक)...',
             currencyLabel: 'मुद्रा (स्वतः मिलान)',
             whatsappNumber: 'व्हाट्सएप / संपर्क नंबर',
             whatsappCallNumber: 'व्हाट्सएप / कॉल नंबर',
@@ -6405,7 +6548,7 @@
             madrasaLabelMosque: 'मस्जिद / समिति का नाम',
             madrasaPlaceholder: 'उदा., मदरसा अरबिया मिफ़्ताह-उल-उलूम',
             madrasaPlaceholderMosque: 'उदा., जामा मस्जिद नूरानी',
-            locationLabel: 'शहर, ज़िला और क्षेत्र',
+            locationLabel: 'शहर / ज़िला / पता (वैकल्पिक)',
             titleLabel: 'पद / भूमिका शीर्षक',
             titlePlaceholderMadrasa: 'उदा., हिफ़्ज़-उल-क़ुरआन शिक्षक',
             titlePlaceholderMosque: 'उदा., इमाम और खतीब (जुमुआ और पाँच वक़्त की नमाज़)',
@@ -6421,7 +6564,7 @@
             requirementsLabel: 'आवश्यकताएँ, पूरा पता और शर्तें',
             requiredQualLabel: 'आवश्यक शैक्षणिक योग्यता (वैकल्पिक)',
             requiredQualAny: 'कोई विशेष बंधन नहीं / सभी योग्यताएँ',
-            cityPresetDefault: 'देश का प्रसिद्ध शहर / ज़िला चुनें...',
+            cityPresetDefault: 'शहर चुनें (वैकल्पिक)...',
             candidateOriginLabel: 'उस्ताद / इमाम कहाँ का चाहिए? (वैकल्पिक)',
             candidateOriginAnyCountry: 'कोई भी देश / खुला',
             candidateOriginPlaceholder: 'उदा., देवबंद, लखनऊ या स्थानीय (वैकल्पिक)',
@@ -6455,7 +6598,8 @@
             currencyLabel: 'मुद्रा (स्वतः मिलान)',
             salaryLabelTeacher: 'अपेक्षित वेतन (वैकल्पिक)',
             salaryLabelImam: 'अपेक्षित मासिक वृत्ति (वैकल्पिक)',
-            cityLabel: 'वर्तमान शहर / ज़िला',
+            cityLabel: 'आप कहाँ के रहने वाले हैं? / अपना पता (वैकल्पिक)',
+            cityPlaceholderOptional: 'उदा., देवबंद, मुरादाबाद या आपका पता (वैकल्पिक)',
             pinHint: 'बाद में प्रोफ़ाइल बंद या हटाने के लिए यह पिन सुरक्षित रखें',
             imamLegend: 'इमामत और मुअज़्ज़िन क्रेडेंशियल',
             tajweedLabel: 'तजवीद और क़िराअत स्तर',
@@ -6465,8 +6609,8 @@
             preferredLocationLabel: 'नौकरी कहाँ चाहिए? / इमामत के लिए पसंदीदा क्षेत्र',
             preferredLocationSharedLabel: 'नौकरी कहाँ चाहिए? / पसंदीदा कार्य स्थान (वैकल्पिक)',
             preferredLocationPlaceholder: 'उदा., देवबंद, लखनऊ, या अपने घर के पास का क्षेत्र',
-            cityPresetDefault: 'अपना प्रसिद्ध शहर / ज़िला चुनें...',
-            prefCityPresetDefault: 'नौकरी का शहर / क्षेत्र चुनें...',
+            cityPresetDefault: 'शहर चुनें (वैकल्पिक)...',
+            prefCityPresetDefault: 'शहर चुनें (वैकल्पिक)...',
             preferredLocationHint: 'ऊपर से देश और प्रसिद्ध शहर चुनें या अपने घर के पास के क्षेत्र / मोहल्ले का नाम लिखें',
             areaQuickTitle: 'क्षेत्र प्रकार चुनें:',
             areaUrban: 'शहरी क्षेत्र',
@@ -7503,6 +7647,7 @@
           whatsapp: String(src.whatsapp || '').trim().slice(0, 40),
           position: String(src.position || src.desiredPosition || '').trim().slice(0, 60),
           requiredQualification: String(src.requiredQualification || '').trim().slice(0, 120),
+          province: String(src.province || '').trim().slice(0, 80),
           candidateOrigin: String(src.candidateOrigin || '').trim().slice(0, 120),
           cvUrl: sanitizeCvUrl(src.cvUrl || ''),
           cvName: String(src.cvName || '').trim().slice(0, 120)
@@ -7515,6 +7660,7 @@
           extras.whatsapp ||
           extras.position ||
           extras.requiredQualification ||
+          extras.province ||
           extras.candidateOrigin ||
           extras.cvUrl ||
           extras.cvName
@@ -7562,6 +7708,9 @@
         if (entryObj.position) {
           if (table === 'listings' && !next.position) next.position = entryObj.position;
           if (table === 'profiles' && !next.desiredPosition) next.desiredPosition = entryObj.position;
+        }
+        if (entryObj.province && !next.province) {
+          next.province = entryObj.province;
         }
         if (table === 'listings') {
           if (entryObj.requiredQualification && !next.requiredQualification) {
@@ -7899,7 +8048,7 @@
           x.location || x.city || '', x.salary || x.desiredSalary || '',
           x.requirements || x.bio || '', x.whatsapp || '',
           x.position || x.desiredPosition || '', x.requiredQualification || '',
-          x.candidateOrigin || '',
+          x.province || '', x.candidateOrigin || '',
           (x.institutionLogoUrl || x.profilePhotoUrl || '').length,
           (x.cvUrl || '').length
         ].join('|')).join(';');
@@ -8352,6 +8501,7 @@
         if (!metaExtras.whatsapp) delete patch.whatsapp;
         if (!metaExtras.position) { delete patch.position; delete patch.desiredPosition; }
         if (!metaExtras.requiredQualification) delete patch.requiredQualification;
+        if (!metaExtras.province) delete patch.province;
         if (!metaExtras.candidateOrigin) delete patch.candidateOrigin;
         if (!metaExtras.cvUrl) { delete patch.cvUrl; delete patch.cvName; }
 
@@ -8392,6 +8542,7 @@
           if (!metaExtras.whatsapp) delete next.whatsapp;
           if (!metaExtras.position) { delete next.position; delete next.desiredPosition; }
           if (!metaExtras.requiredQualification) delete next.requiredQualification;
+          if (!metaExtras.province) delete next.province;
           if (!metaExtras.candidateOrigin) delete next.candidateOrigin;
           if (!metaExtras.cvUrl) { delete next.cvUrl; delete next.cvName; }
           updatedRecord = next;
@@ -8460,6 +8611,7 @@
         if (!metaExtras.whatsapp) delete patch.whatsapp;
         if (!metaExtras.position) { delete patch.position; delete patch.desiredPosition; }
         if (!metaExtras.requiredQualification) delete patch.requiredQualification;
+        if (!metaExtras.province) delete patch.province;
         if (!metaExtras.candidateOrigin) delete patch.candidateOrigin;
         if (!metaExtras.cvUrl) { delete patch.cvUrl; delete patch.cvName; }
 
@@ -8500,6 +8652,7 @@
           if (!metaExtras.whatsapp) delete next.whatsapp;
           if (!metaExtras.position) { delete next.position; delete next.desiredPosition; }
           if (!metaExtras.requiredQualification) delete next.requiredQualification;
+          if (!metaExtras.province) delete next.province;
           if (!metaExtras.candidateOrigin) delete next.candidateOrigin;
           if (!metaExtras.cvUrl) { delete next.cvUrl; delete next.cvName; }
           updatedRecord = next;
@@ -8761,6 +8914,7 @@
         postJobDialog: document.getElementById('post-job-dialog'),
         postJobForm: document.getElementById('post-job-form'),
         jobCountrySelect: document.getElementById('job-country'),
+        jobStateSelect: document.getElementById('job-state'),
         jobCurrencySelect: document.getElementById('job-currency'),
         jobPhoneInput: document.getElementById('job-phone'),
         jobWhatsappInput: document.getElementById('job-whatsapp'),
@@ -8769,6 +8923,7 @@
         jobCityPills: document.getElementById('job-city-pills'),
         jobLocationInput: document.getElementById('job-location'),
         jobCandidateCountrySelect: document.getElementById('job-candidate-country'),
+        jobCandidateStateSelect: document.getElementById('job-candidate-state'),
         jobCandidateCityPresetSelect: document.getElementById('job-candidate-city-preset'),
         jobCandidateOriginInput: document.getElementById('job-candidate-origin'),
         jobDepartmentSelect: document.getElementById('job-department'),
@@ -8778,6 +8933,7 @@
         registerTeacherDialog: document.getElementById('register-teacher-dialog'),
         registerTeacherForm: document.getElementById('register-teacher-form'),
         teacherCountrySelect: document.getElementById('teacher-country'),
+        teacherStateSelect: document.getElementById('teacher-state'),
         teacherCurrencySelect: document.getElementById('teacher-currency'),
         teacherPhoneInput: document.getElementById('teacher-phone'),
         teacherWhatsappInput: document.getElementById('teacher-whatsapp'),
@@ -8787,6 +8943,7 @@
         teacherDepartmentSelect: document.getElementById('teacher-department'),
         teacherPositionSelect: document.getElementById('teacher-position'),
         teacherPrefCountrySelect: document.getElementById('teacher-pref-country'),
+        teacherPrefStateSelect: document.getElementById('teacher-pref-state'),
         teacherPrefCityPresetSelect: document.getElementById('teacher-pref-city-preset'),
         teacherPrefCityPills: document.getElementById('teacher-pref-city-pills'),
         teacherPrefAreaChips: document.getElementById('teacher-pref-area-chips'),
@@ -9037,26 +9194,71 @@
         }
 
         [dom.jobCurrencySelect, dom.teacherCurrencySelect].forEach((sel) => {
-          if (!sel) return;
+          if (!sel || sel.tagName !== 'SELECT') return;
           const prev = sel.value;
           sel.innerHTML = currencyOptionsHtml;
           if (prev && currencies.some((c) => c.code === prev)) sel.value = prev;
         });
       }
 
-      function getCountryCitiesList(countryCode, lang = getActiveLang()) {
+      function getCountryRegionsList(countryCode, lang = getActiveLang()) {
         const code = String(countryCode || 'IN').trim().toUpperCase();
-        const entry = COUNTRY_CITIES_BY_CODE[code];
-        if (!entry) {
-          const meta = getCountryMeta(code);
+        const regions = COUNTRY_REGIONS[code];
+        if (!Array.isArray(regions)) return [];
+        return regions.map((r) => ({
+          key: r.key,
+          label: (r.label && (r.label[lang] || r.label.en || r.label.ur)) || r.key,
+          cities: (r.cities && (r.cities[lang] || r.cities.en || r.cities.ur)) || []
+        }));
+      }
+
+      function getCountryCitiesList(countryCode, regionKey = '', lang = getActiveLang()) {
+        const regions = getCountryRegionsList(countryCode, lang);
+        if (!regions.length) {
+          const meta = getCountryMeta(countryCode);
           const samples = getLocalizedCountrySamples(meta, false);
           return samples.city ? [samples.city] : [];
         }
-        return entry[lang] || entry.en || entry.ur || [];
+        if (regionKey) {
+          const found = regions.find((r) => r.key === regionKey || r.label === regionKey);
+          if (found) return found.cities;
+        }
+        const seen = new Set();
+        const combined = [];
+        regions.forEach((r) => {
+          (r.cities || []).forEach((c) => {
+            if (!seen.has(c)) {
+              seen.add(c);
+              combined.push(c);
+            }
+          });
+        });
+        return combined;
       }
 
-      function populateCityPickerControls(countryCode, selectEl, pillsEl, defaultKey) {
-        const cities = getCountryCitiesList(countryCode);
+      function populateStateSelect(countryCode, stateSelectEl) {
+        if (!stateSelectEl) return '';
+        const prev = stateSelectEl.value;
+        const prevKey = stateSelectEl.selectedOptions && stateSelectEl.selectedOptions[0]
+          ? (stateSelectEl.selectedOptions[0].dataset.regionKey || '')
+          : '';
+        const regions = getCountryRegionsList(countryCode);
+        const optionsHtml = regions.map((r) =>
+          `<option value="${escapeHtml(r.label)}" data-region-key="${escapeHtml(r.key)}">${escapeHtml(r.label)}</option>`
+        ).join('');
+        stateSelectEl.innerHTML = `<option value="">${escapeHtml(t('form.selectStateOptional'))}</option>${optionsHtml}`;
+        if (prevKey) {
+          const matchedOpt = Array.from(stateSelectEl.options).find((o) => o.dataset.regionKey === prevKey);
+          if (matchedOpt) stateSelectEl.value = matchedOpt.value;
+        } else if (prev && regions.some((r) => r.label === prev)) {
+          stateSelectEl.value = prev;
+        }
+        const activeOpt = stateSelectEl.selectedOptions && stateSelectEl.selectedOptions[0];
+        return activeOpt ? (activeOpt.dataset.regionKey || '') : '';
+      }
+
+      function populateCityPickerControls(countryCode, selectEl, pillsEl, defaultKey, regionKey = '') {
+        const cities = getCountryCitiesList(countryCode, regionKey);
         if (selectEl) {
           const prev = selectEl.value;
           const optionsHtml = cities.map((city) => `<option value="${escapeHtml(city)}">${escapeHtml(city)}</option>`).join('');
@@ -9077,9 +9279,11 @@
         if (setSelect && dom.jobCountrySelect) dom.jobCountrySelect.value = meta.code;
         if (dom.jobCurrencySelect) dom.jobCurrencySelect.value = meta.currency || 'INR';
 
-        populateCityPickerControls(meta.code, dom.jobCityPresetSelect, dom.jobCityPills, 'jobForm.cityPresetDefault');
+        const jobStateKey = populateStateSelect(meta.code, dom.jobStateSelect);
+        populateCityPickerControls(meta.code, dom.jobCityPresetSelect, dom.jobCityPills, 'jobForm.cityPresetDefault', jobStateKey);
         const candCode = (dom.jobCandidateCountrySelect && dom.jobCandidateCountrySelect.value) || meta.code;
-        populateCityPickerControls(candCode, dom.jobCandidateCityPresetSelect, null, 'jobForm.cityPresetDefault');
+        const candStateKey = populateStateSelect(candCode, dom.jobCandidateStateSelect);
+        populateCityPickerControls(candCode, dom.jobCandidateCityPresetSelect, null, 'jobForm.cityPresetDefault', candStateKey);
 
         const isMosque = dom.postJobForm.querySelector('input[name="openingType"]:checked')?.value === 'mosque';
         const samples = getLocalizedCountrySamples(meta, isMosque);
@@ -9108,12 +9312,14 @@
         if (setSelect && dom.teacherCountrySelect) dom.teacherCountrySelect.value = meta.code;
         if (dom.teacherCurrencySelect) dom.teacherCurrencySelect.value = meta.currency || 'INR';
 
-        populateCityPickerControls(meta.code, dom.teacherCityPresetSelect, null, 'teacherForm.cityPresetDefault');
+        const tStateKey = populateStateSelect(meta.code, dom.teacherStateSelect);
+        populateCityPickerControls(meta.code, dom.teacherCityPresetSelect, null, 'teacherForm.cityPresetDefault', tStateKey);
         if (dom.teacherPrefCountrySelect && !dom.teacherPrefCountrySelect.dataset.userTouched) {
           dom.teacherPrefCountrySelect.value = meta.code;
         }
         const prefCode = (dom.teacherPrefCountrySelect && dom.teacherPrefCountrySelect.value) || meta.code;
-        populateCityPickerControls(prefCode, dom.teacherPrefCityPresetSelect, dom.teacherPrefCityPills, 'teacherForm.prefCityPresetDefault');
+        const prefStateKey = populateStateSelect(prefCode, dom.teacherPrefStateSelect);
+        populateCityPickerControls(prefCode, dom.teacherPrefCityPresetSelect, dom.teacherPrefCityPills, 'teacherForm.prefCityPresetDefault', prefStateKey);
 
         const isImam = dom.registerTeacherForm.querySelector('input[name="profileType"]:checked')?.value === 'imam';
         const samples = getLocalizedCountrySamples(meta, isImam);
@@ -9122,7 +9328,7 @@
           salaryInput.placeholder = `${t('common.examplePrefix')} ${samples.salary}`;
         }
         if (dom.teacherCityInput) {
-          dom.teacherCityInput.placeholder = `${t('common.examplePrefix')} ${samples.city}`;
+          dom.teacherCityInput.placeholder = t('teacherForm.cityPlaceholderOptional');
         }
         if (dom.teacherPhoneInput) {
           dom.teacherPhoneInput.placeholder = meta.dialCode
@@ -9462,18 +9668,14 @@
         });
         if (dom.imamPreferredLocation) {
           dom.imamPreferredLocation.disabled = false;
-          if (isImam) {
-            dom.imamPreferredLocation.setAttribute('required', '');
-          } else {
-            dom.imamPreferredLocation.removeAttribute('required');
-            setFieldError(dom.imamPreferredLocation, '');
-          }
+          dom.imamPreferredLocation.removeAttribute('required');
+          setFieldError(dom.imamPreferredLocation, '');
         }
         const prefLocLabelEl = document.getElementById('teacher-preferred-location-label');
         if (prefLocLabelEl) {
-          prefLocLabelEl.innerHTML = isImam
-            ? `${escapeHtml(t('teacherForm.preferredLocationLabel'))} <span class="text-red-600" aria-hidden="true">*</span>`
-            : `${escapeHtml(t('teacherForm.preferredLocationSharedLabel'))}`;
+          prefLocLabelEl.textContent = isImam
+            ? t('teacherForm.preferredLocationLabel')
+            : t('teacherForm.preferredLocationSharedLabel');
         }
 
         const headingEl = document.getElementById('register-teacher-heading');
@@ -9879,6 +10081,12 @@
           dom.jobWhatsappInput.value = job.whatsapp ? formatPhoneForEdit(job.whatsapp, countryCode) : '';
         }
         dom.jobLocationInput.value = job.location || '';
+        if (dom.jobStateSelect && job.province) {
+          dom.jobStateSelect.value = job.province;
+          const activeOpt = dom.jobStateSelect.selectedOptions && dom.jobStateSelect.selectedOptions[0];
+          const rk = activeOpt ? (activeOpt.dataset.regionKey || '') : '';
+          populateCityPickerControls(countryCode, dom.jobCityPresetSelect, dom.jobCityPills, 'jobForm.cityPresetDefault', rk);
+        }
         if (dom.jobCandidateOriginInput) {
           dom.jobCandidateOriginInput.value = job.candidateOrigin || '';
         }
@@ -9976,6 +10184,12 @@
         document.getElementById('teacher-experience').value = String(profile.experienceYears ?? 0);
         dom.teacherDepartmentSelect.value = profile.department || '';
         dom.teacherCityInput.value = profile.city || '';
+        if (dom.teacherStateSelect && profile.province) {
+          dom.teacherStateSelect.value = profile.province;
+          const activeOpt = dom.teacherStateSelect.selectedOptions && dom.teacherStateSelect.selectedOptions[0];
+          const rk = activeOpt ? (activeOpt.dataset.regionKey || '') : '';
+          populateCityPickerControls(countryCode, dom.teacherCityPresetSelect, null, 'teacherForm.cityPresetDefault', rk);
+        }
         if (dom.imamPreferredLocation) {
           dom.imamPreferredLocation.value = profile.preferredLocation || '';
         }
@@ -10317,6 +10531,7 @@
             </div>`
           : '';
 
+        const jobLocText = [tRecord(job, 'location'), (job.province && !String(job.location || '').includes(job.province)) ? tRecord(job, 'province') : ''].filter(Boolean).join(' — ') || tCountryName(getCountryMeta(job.country));
         const contactActionHtml = isFulfilled
           ? `<button type="button" disabled class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-200 text-slate-500 font-bold text-xs cursor-not-allowed min-h-[48px]">
                <span>${escapeHtml(t('cards.contactClosed'))}</span>
@@ -10374,7 +10589,7 @@
                   <svg class="w-4 h-4 text-emerald-700 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
                   </svg>
-                  <span><strong class="text-slate-900">${escapeHtml(t('cards.locationLabel'))}</strong> ${escapeHtml(tRecord(job, 'location'))}</span>
+                  <span><strong class="text-slate-900">${escapeHtml(t('cards.locationLabel'))}</strong> ${escapeHtml(jobLocText)}</span>
                 </div>
                 <div class="flex items-start gap-2 text-slate-700">
                   <svg class="w-4 h-4 text-amber-600 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -10469,6 +10684,7 @@
           `
           : '';
 
+        const jobLocText = [tRecord(job, 'location'), (job.province && !String(job.location || '').includes(job.province)) ? tRecord(job, 'province') : ''].filter(Boolean).join(' — ') || tCountryName(getCountryMeta(job.country));
         const contactActionHtml = isFulfilled
           ? `<button type="button" disabled class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-200 text-slate-500 font-bold text-xs cursor-not-allowed min-h-[48px]">
                <span>${escapeHtml(t('cards.contactClosed'))}</span>
@@ -10486,6 +10702,7 @@
              </a>`;
 
         const localizedName = tRecord(profile, 'name');
+        const teacherResidence = [profile.city ? tRecord(profile, 'city') : '', (profile.province && !String(profile.city || '').includes(profile.province)) ? tRecord(profile, 'province') : ''].filter(Boolean).join(' — ');
         const rawSal = tRecord(profile, 'desiredSalary');
         const displaySalary = (!rawSal || rawSal === 'باہمی مشورے سے') ? t('common.mutualConsultation') : rawSal;
 
@@ -10525,12 +10742,14 @@
               </div>
 
               <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70 space-y-1.5 text-sm">
-                <div class="flex items-start gap-2 text-slate-700">
-                  <svg class="w-4 h-4 text-emerald-700 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
-                  </svg>
-                  <span><strong class="text-slate-900">${escapeHtml(t('cards.residenceLabel'))}</strong> ${escapeHtml(tRecord(profile, 'city'))}</span>
-                </div>
+                ${teacherResidence ? `
+                  <div class="flex items-start gap-2 text-slate-700">
+                    <svg class="w-4 h-4 text-emerald-700 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <span><strong class="text-slate-900">${escapeHtml(t('cards.residenceLabel'))}</strong> ${escapeHtml(teacherResidence)}</span>
+                  </div>
+                ` : ''}
                 <div class="flex items-start gap-2 text-slate-700">
                   <svg class="w-4 h-4 text-amber-600 shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>
@@ -10717,9 +10936,9 @@
           if (q) {
             const cMeta = getCountryMeta(job.country);
             const haystack = [
-              job.title, job.madrasa, job.location, job.department, job.salary, job.requirements,
+              job.title, job.madrasa, job.location, job.province, job.department, job.salary, job.requirements,
               job.position, tPosition(job.position), job.requiredQualification, tQual(job.requiredQualification),
-              job.candidateOrigin, tRecord(job, 'candidateOrigin'),
+              job.candidateOrigin, tRecord(job, 'candidateOrigin'), tRecord(job, 'province'),
               tRecord(job, 'title'), tRecord(job, 'madrasa'), tRecord(job, 'location'),
               tRecord(job, 'salary'), tRecord(job, 'requirements'), tDept(job.department),
               cMeta.nameUr, cMeta.nameAr, cMeta.nameEn, cMeta.code, job.currency
@@ -10766,7 +10985,7 @@
             const haystack = [
               profile.name, profile.qualCategory, profile.degree, profile.department,
               profile.desiredPosition, tPosition(profile.desiredPosition),
-              profile.city, profile.preferredLocation, tRecord(profile, 'preferredLocation'),
+              profile.city, profile.province, tRecord(profile, 'province'), profile.preferredLocation, tRecord(profile, 'preferredLocation'),
               profile.desiredSalary, (profile.subjects || []).join(' '), profile.bio,
               tRecord(profile, 'name'), tRecord(profile, 'degree'), tRecord(profile, 'city'),
               tRecord(profile, 'desiredSalary'), (tRecord(profile, 'subjects') || []).join(' '),
@@ -10915,7 +11134,7 @@
             </div>
             <div>
               <span class="block text-xs font-bold text-slate-500">${escapeHtml(t('jobDetail.countryLocLabel'))}</span>
-              <p class="text-base font-semibold text-slate-800 mt-0.5 flex flex-wrap items-center gap-1.5">${formatCountryBadgeHtml(job.country, true)} <span>${escapeHtml(tRecord(job, 'location'))}</span></p>
+              <p class="text-base font-semibold text-slate-800 mt-0.5 flex flex-wrap items-center gap-1.5">${formatCountryBadgeHtml(job.country, true)} <span>${escapeHtml([tRecord(job, 'location'), (job.province && !String(job.location || '').includes(job.province)) ? tRecord(job, 'province') : ''].filter(Boolean).join(' — '))}</span></p>
             </div>
             <div>
               <span class="block text-xs font-bold text-slate-500">${escapeHtml(t(mosqueMode ? 'jobDetail.hadiyaLabel' : 'jobDetail.salaryLabel', { currency: job.currency || countryMeta.currency }))}</span>
@@ -11084,7 +11303,7 @@
             ` : ''}
             <div>
               <span class="block text-xs font-bold text-slate-500">${escapeHtml(t('teacherDetail.countryCityLabel'))}</span>
-              <p class="text-sm font-semibold text-slate-800 mt-0.5 flex flex-wrap items-center gap-1.5">${formatCountryBadgeHtml(profile.country, true)} <span>${escapeHtml(localizedCity)}</span></p>
+              <p class="text-sm font-semibold text-slate-800 mt-0.5 flex flex-wrap items-center gap-1.5">${formatCountryBadgeHtml(profile.country, true)} <span>${escapeHtml([localizedCity, (profile.province && !String(profile.city || '').includes(profile.province)) ? tRecord(profile, 'province') : ''].filter(Boolean).join(' — ') || tCountryName(countryMeta))}</span></p>
             </div>
             ${(localizedPrefLoc && !imamMode) ? `
               <div>
@@ -11946,7 +12165,13 @@
           });
         });
 
-        // Form Country Auto-Sync Listeners & Famous Cities Pickers
+        // Form Country -> State/Province -> Famous Cities Pickers (All Optional)
+        const getSelectedRegionKey = (stateEl) => (
+          stateEl && stateEl.selectedOptions && stateEl.selectedOptions[0]
+            ? (stateEl.selectedOptions[0].dataset.regionKey || '')
+            : ''
+        );
+
         dom.jobCountrySelect.addEventListener('change', (e) => {
           applyCountryDefaultsToJobForm(e.target.value, { setSelect: false });
           if (dom.jobPhoneInput.getAttribute('aria-invalid') === 'true') {
@@ -11957,9 +12182,17 @@
         const applyPickedJobCity = (cityText) => {
           const val = String(cityText || '').trim();
           if (!val || !dom.jobLocationInput) return;
-          dom.jobLocationInput.value = val;
+          const stVal = (dom.jobStateSelect && dom.jobStateSelect.value) || '';
+          dom.jobLocationInput.value = (stVal && !val.includes(stVal)) ? `${val}، ${stVal}` : val;
           validateControl(dom.jobLocationInput);
         };
+        if (dom.jobStateSelect) {
+          dom.jobStateSelect.addEventListener('change', (e) => {
+            const cCode = (dom.jobCountrySelect && dom.jobCountrySelect.value) || state.activeCountry;
+            const rk = getSelectedRegionKey(e.target);
+            populateCityPickerControls(cCode, dom.jobCityPresetSelect, dom.jobCityPills, 'jobForm.cityPresetDefault', rk);
+          });
+        }
         if (dom.jobCityPresetSelect) {
           dom.jobCityPresetSelect.addEventListener('change', (e) => applyPickedJobCity(e.target.value));
         }
@@ -11974,9 +12207,24 @@
         if (dom.jobCandidateCountrySelect) {
           dom.jobCandidateCountrySelect.addEventListener('change', (e) => {
             const code = e.target.value || (dom.jobCountrySelect && dom.jobCountrySelect.value) || state.activeCountry;
-            populateCityPickerControls(code, dom.jobCandidateCityPresetSelect, null, 'jobForm.cityPresetDefault');
+            const rk = populateStateSelect(code, dom.jobCandidateStateSelect);
+            populateCityPickerControls(code, dom.jobCandidateCityPresetSelect, null, 'jobForm.cityPresetDefault', rk);
             if (!e.target.value && dom.jobCandidateOriginInput) {
               dom.jobCandidateOriginInput.value = '';
+            }
+          });
+        }
+        if (dom.jobCandidateStateSelect) {
+          dom.jobCandidateStateSelect.addEventListener('change', (e) => {
+            const cCode = (dom.jobCandidateCountrySelect && dom.jobCandidateCountrySelect.value) ||
+              (dom.jobCountrySelect && dom.jobCountrySelect.value) || state.activeCountry;
+            const rk = getSelectedRegionKey(e.target);
+            populateCityPickerControls(cCode, dom.jobCandidateCityPresetSelect, null, 'jobForm.cityPresetDefault', rk);
+            if (e.target.value && dom.jobCandidateOriginInput) {
+              const cName = dom.jobCandidateCountrySelect && dom.jobCandidateCountrySelect.value
+                ? tCountryName(getCountryMeta(dom.jobCandidateCountrySelect.value))
+                : '';
+              dom.jobCandidateOriginInput.value = cName ? `${cName} — ${e.target.value}` : e.target.value;
             }
           });
         }
@@ -11986,7 +12234,8 @@
             if (!pickedCity || !dom.jobCandidateOriginInput) return;
             const cCode = (dom.jobCandidateCountrySelect && dom.jobCandidateCountrySelect.value) || '';
             const cName = cCode ? tCountryName(getCountryMeta(cCode)) : '';
-            dom.jobCandidateOriginInput.value = cName ? `${cName} — ${pickedCity}` : pickedCity;
+            const stName = (dom.jobCandidateStateSelect && dom.jobCandidateStateSelect.value) || '';
+            dom.jobCandidateOriginInput.value = [cName, stName, pickedCity].filter(Boolean).join(' — ');
           });
         }
 
@@ -11997,34 +12246,50 @@
           }
         });
 
+        if (dom.teacherStateSelect) {
+          dom.teacherStateSelect.addEventListener('change', (e) => {
+            const cCode = (dom.teacherCountrySelect && dom.teacherCountrySelect.value) || state.activeCountry;
+            const rk = getSelectedRegionKey(e.target);
+            populateCityPickerControls(cCode, dom.teacherCityPresetSelect, null, 'teacherForm.cityPresetDefault', rk);
+          });
+        }
         if (dom.teacherCityPresetSelect) {
           dom.teacherCityPresetSelect.addEventListener('change', (e) => {
             const pickedCity = String(e.target.value || '').trim();
             if (!pickedCity || !dom.teacherCityInput) return;
-            dom.teacherCityInput.value = pickedCity;
+            const stName = (dom.teacherStateSelect && dom.teacherStateSelect.value) || '';
+            dom.teacherCityInput.value = (stName && !pickedCity.includes(stName)) ? `${pickedCity}، ${stName}` : pickedCity;
             validateControl(dom.teacherCityInput);
           });
         }
 
-        const applyPreferredLocationSelection = ({ city = '', areaTag = '' } = {}) => {
+        const applyPreferredLocationSelection = ({ stateName = '', city = '', areaTag = '' } = {}) => {
           if (!dom.imamPreferredLocation) return;
           const prefCode = (dom.teacherPrefCountrySelect && dom.teacherPrefCountrySelect.value) ||
             (dom.teacherCountrySelect && dom.teacherCountrySelect.value) || state.activeCountry;
           const prefCountryName = tCountryName(getCountryMeta(prefCode));
+          const activeState = stateName || (dom.teacherPrefStateSelect && dom.teacherPrefStateSelect.value) || '';
           let current = dom.imamPreferredLocation.value.trim();
 
           if (city) {
-            const baseCity = `${city} (${prefCountryName})`;
+            const place = activeState && !city.includes(activeState)
+              ? `${city}، ${activeState} (${prefCountryName})`
+              : `${city} (${prefCountryName})`;
             if (!current) {
-              current = baseCity;
+              current = place;
             } else if (!current.includes(city)) {
-              current = `${baseCity} — ${current}`;
+              current = `${place} — ${current}`;
             }
+          } else if (stateName) {
+            const stPlace = `${stateName} (${prefCountryName})`;
+            if (!current) current = stPlace;
+            else if (!current.includes(stateName)) current = `${stPlace} — ${current}`;
           }
           if (areaTag) {
             if (!current) {
               const selectedPresetCity = (dom.teacherPrefCityPresetSelect && dom.teacherPrefCityPresetSelect.value) || '';
-              current = selectedPresetCity ? `${selectedPresetCity} (${prefCountryName}) — ${areaTag}` : `${prefCountryName} — ${areaTag}`;
+              const base = selectedPresetCity || activeState || prefCountryName;
+              current = `${base} — ${areaTag}`;
             } else if (!current.includes(areaTag)) {
               current = `${current} — ${areaTag}`;
             }
@@ -12036,7 +12301,17 @@
         if (dom.teacherPrefCountrySelect) {
           dom.teacherPrefCountrySelect.addEventListener('change', (e) => {
             e.target.dataset.userTouched = '1';
-            populateCityPickerControls(e.target.value, dom.teacherPrefCityPresetSelect, dom.teacherPrefCityPills, 'teacherForm.prefCityPresetDefault');
+            const rk = populateStateSelect(e.target.value, dom.teacherPrefStateSelect);
+            populateCityPickerControls(e.target.value, dom.teacherPrefCityPresetSelect, dom.teacherPrefCityPills, 'teacherForm.prefCityPresetDefault', rk);
+          });
+        }
+        if (dom.teacherPrefStateSelect) {
+          dom.teacherPrefStateSelect.addEventListener('change', (e) => {
+            const prefCode = (dom.teacherPrefCountrySelect && dom.teacherPrefCountrySelect.value) ||
+              (dom.teacherCountrySelect && dom.teacherCountrySelect.value) || state.activeCountry;
+            const rk = getSelectedRegionKey(e.target);
+            populateCityPickerControls(prefCode, dom.teacherPrefCityPresetSelect, dom.teacherPrefCityPills, 'teacherForm.prefCityPresetDefault', rk);
+            if (e.target.value) applyPreferredLocationSelection({ stateName: e.target.value });
           });
         }
         if (dom.teacherPrefCityPresetSelect) {
@@ -12198,15 +12473,18 @@
             const currency = String(formData.get('currency') || getCountryMeta(country).currency || 'INR').toUpperCase();
             const logoUrl = jobMediaUploader ? jobMediaUploader.getValue() : '';
             const rawWa = String(formData.get('whatsapp') || '').trim();
+            const province = String(formData.get('province') || '').trim();
+            const rawLoc = String(formData.get('location') || '').trim();
 
             const payload = {
               isMosqueService: mosqueService,
               country,
               currency,
+              province,
               madrasa: String(formData.get('madrasa') || '').trim(),
               phone: normalizePhone(formData.get('phone'), country),
               whatsapp: rawWa ? normalizePhone(rawWa, country) : '',
-              location: String(formData.get('location') || '').trim(),
+              location: rawLoc || province || tCountryName(getCountryMeta(country)),
               candidateOrigin: String(formData.get('candidateOrigin') || '').trim(),
               department,
               position: String(formData.get('position') || '').trim(),
@@ -12280,6 +12558,7 @@
               isImamProfile: imamProfile,
               country,
               currency,
+              province: String(formData.get('province') || '').trim(),
               name: String(formData.get('name') || '').trim(),
               phone: normalizePhone(formData.get('phone'), country),
               whatsapp: rawWa ? normalizePhone(rawWa, country) : '',
@@ -12371,7 +12650,10 @@
             if (!record || !state.managingTarget) return;
             const { table } = state.managingTarget;
             dom.manageListingDialog.close('edit');
-            if (table === 'listings') {
+            if (entryObj.province && !next.province) {
+          next.province = entryObj.province;
+        }
+        if (table === 'listings') {
               openEditJobModal(record);
             } else {
               openEditTeacherModal(record);
