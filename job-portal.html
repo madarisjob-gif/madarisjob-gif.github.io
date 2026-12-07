@@ -5567,6 +5567,7 @@
             fileTooLargeHint: 'فائل کمپریشن کے بعد بھی 25 MB سے بڑی ہے۔ براہِ کرم Google Drive یا YouTube لنک استعمال کریں۔',
             compressingFile: 'فائل اوریجنل کوالٹی میں خودکار کمپریس ہو رہی ہے...',
             uploadFailedToast: 'فائل اپلوڈ کرنے میں مسئلہ پیش آیا، دوبارہ کوشش کریں۔',
+            translatingArticle: 'مضمون کا ترجمہ کیا جا رہا ہے...',
             fieldPage: 'صفحہ',
             fieldCategory: 'زمرہ',
             newCatPlaceholder: 'نئے زمرے کا نام لکھیں...',
@@ -6239,6 +6240,7 @@
             fileTooLargeHint: 'حجم الملف بعد الضغط لا يزال أكبر من 25 MB. يرجى استخدام رابط Google Drive أو YouTube.',
             compressingFile: 'جارٍ ضغط الملف تلقائياً بالجودة الأصلية...',
             uploadFailedToast: 'تعذر رفع الملف، يرجى المحاولة مرة أخرى.',
+            translatingArticle: 'جارٍ ترجمة المقال...',
             fieldPage: 'الصفحة',
             fieldCategory: 'التصنيف',
             newCatPlaceholder: 'اكتب اسم التصنيف الجديد...',
@@ -6911,6 +6913,7 @@
             fileTooLargeHint: 'File still exceeds 25 MB after compression. Please use a Google Drive or YouTube URL instead.',
             compressingFile: 'Smart-compressing file with original quality...',
             uploadFailedToast: 'Could not upload file chunks. Please try again.',
+            translatingArticle: 'Translating article...',
             fieldPage: 'Page',
             fieldCategory: 'Category',
             newCatPlaceholder: 'Enter new category name...',
@@ -7583,6 +7586,7 @@
             fileTooLargeHint: 'कम्प्रेशन के बाद भी फ़ाइल 25 MB से बड़ी है। कृपया Google Drive या YouTube लिंक उपयोग करें।',
             compressingFile: 'मूल गुणवत्ता के साथ फ़ाइल स्वतः कंप्रेस हो रही है...',
             uploadFailedToast: 'फ़ाइल अपलोड करने में समस्या हुई, कृपया पुनः प्रयास करें।',
+            translatingArticle: 'लेख का अनुवाद किया जा रहा है...',
             fieldPage: 'पृष्ठ',
             fieldCategory: 'श्रेणी',
             newCatPlaceholder: 'नई श्रेणी का नाम लिखें...',
@@ -8011,6 +8015,99 @@
             }
           }
         }
+      }
+
+      function splitTextForTranslationChunks(text, maxLen = 360) {
+        const s = String(text || '').trim();
+        if (!s) return [];
+        if (s.length <= maxLen) return [s];
+        const parts = [];
+        const sentences = s.split(/(?<=[.۔؟?!])\s+/);
+        let buf = '';
+        for (const sent of sentences) {
+          if (!sent) continue;
+          if (buf && (buf.length + 1 + sent.length > maxLen)) {
+            parts.push(buf);
+            buf = '';
+          }
+          if (sent.length <= maxLen) {
+            buf = buf ? `${buf} ${sent}` : sent;
+          } else {
+            if (buf) { parts.push(buf); buf = ''; }
+            for (let i = 0; i < sent.length; i += maxLen) {
+              parts.push(sent.slice(i, i + maxLen));
+            }
+          }
+        }
+        if (buf) parts.push(buf);
+        return parts;
+      }
+
+      async function translateLongText(rawText, targetLang = getActiveLang()) {
+        if (typeof rawText !== 'string') return rawText;
+        const trimmed = rawText.trim();
+        if (!trimmed || !['ur', 'ar', 'en', 'hi'].includes(targetLang)) return rawText;
+        if (dynamicTranslationsCache[targetLang] && dynamicTranslationsCache[targetLang][trimmed]) {
+          return dynamicTranslationsCache[targetLang][trimmed];
+        }
+        const srcLang = detectRecordTextLang(trimmed);
+        if (!srcLang || srcLang === targetLang) return rawText;
+
+        const lines = rawText.split('\n');
+        const outLines = lines.slice();
+        const jobs = [];
+        lines.forEach((line, lineIdx) => {
+          const cleanLine = line.trim();
+          if (!cleanLine || /^[\s•\-_=*—|─]+$/.test(cleanLine)) return;
+          const lineSrc = detectRecordTextLang(cleanLine) || srcLang;
+          if (!lineSrc || lineSrc === targetLang) return;
+          const subChunks = splitTextForTranslationChunks(cleanLine, 350);
+          jobs.push({ lineIdx, cleanLine, lineSrc, subChunks });
+        });
+
+        if (!jobs.length) return rawText;
+
+        let changed = false;
+        let ptr = 0;
+        const workerCount = Math.min(3, jobs.length);
+        async function runWorker() {
+          while (ptr < jobs.length) {
+            const job = jobs[ptr++];
+            if (dynamicTranslationsCache[targetLang] && dynamicTranslationsCache[targetLang][job.cleanLine]) {
+              outLines[job.lineIdx] = dynamicTranslationsCache[targetLang][job.cleanLine];
+              continue;
+            }
+            const translatedParts = [];
+            for (const ch of job.subChunks) {
+              const chSrc = detectRecordTextLang(ch) || job.lineSrc;
+              const res = (chSrc && chSrc !== targetLang)
+                ? await translateSingleTextViaApi(ch, chSrc, targetLang)
+                : ch;
+              if (res) {
+                translatedParts.push(res);
+                changed = true;
+              } else {
+                translatedParts.push(ch);
+              }
+            }
+            const joined = translatedParts.join(' ').trim();
+            if (joined) {
+              outLines[job.lineIdx] = joined;
+              if (!dynamicTranslationsCache[targetLang]) dynamicTranslationsCache[targetLang] = {};
+              dynamicTranslationsCache[targetLang][job.cleanLine] = joined;
+            }
+          }
+        }
+        await Promise.all(Array.from({ length: workerCount }, () => runWorker()));
+
+        const finalStr = outLines.join('\n');
+        if (changed) {
+          if (!dynamicTranslationsCache[targetLang]) dynamicTranslationsCache[targetLang] = {};
+          dynamicTranslationsCache[targetLang][trimmed] = finalStr;
+          saveDynamicTranslationsLocal();
+          saveDynamicTranslationsToSupabase();
+        }
+        return finalStr;
       }
 
       function tRecord(item, field) {
@@ -13954,7 +14051,10 @@
         openAdminEduSection: () => {
           state.adminFilters.section = 'edu_cms';
           renderAdminDashboard();
-        }
+        },
+        detectTextLang: (text) => detectRecordTextLang(text),
+        translateTextSync: (text, lang) => translateTextSyncOnly(text, 'edu', lang || getActiveLang()),
+        translateLongText: (text, lang) => translateLongText(text, lang || getActiveLang())
       };
 
       document.addEventListener('DOMContentLoaded', initApp);
@@ -13965,7 +14065,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/portal-analytics.js?v=20261206_visitors_v3"></script>
   <script src="js/visitor-analytics.js?v=20261206_visitors_v3"></script>
-  <script src="js/edu-hub.js?v=20261207_edu_v3"></script>
+  <script src="js/edu-hub.js?v=20261207_edu_v4"></script>
   <script>
   /* Live Visitor Tracker admin stats backed by Supabase `site_collections.visitorAnalytics`. */
   (function () {

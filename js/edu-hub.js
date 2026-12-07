@@ -379,24 +379,149 @@
       .replace(/'/g, '&#39;');
   }
 
+  function detectTextLangSafe(text) {
+    if (window.MadarisEduBridge && typeof window.MadarisEduBridge.detectTextLang === 'function') {
+      return window.MadarisEduBridge.detectTextLang(text);
+    }
+    const s = String(text || '').trim();
+    if (!s) return null;
+    if (/[\u0900-\u097F]/.test(s)) return 'hi';
+    if (/[\u0600-\u06FF]/.test(s)) return /[ٹڈڑںےہھگچپژ]/.test(s) ? 'ur' : 'ar';
+    if (/[A-Za-z]/.test(s)) return 'en';
+    return null;
+  }
+
+  function autoTranslateSync(rawText, lang = getLang()) {
+    if (typeof rawText !== 'string' || !rawText.trim()) return rawText || '';
+    if (window.MadarisEduBridge && typeof window.MadarisEduBridge.translateTextSync === 'function') {
+      return window.MadarisEduBridge.translateTextSync(rawText, lang);
+    }
+    return rawText;
+  }
+
+  function needsDynamicTranslation(rawText, targetLang = getLang()) {
+    const s = String(rawText || '').trim();
+    if (!s) return false;
+    const srcLang = detectTextLangSafe(s);
+    if (!srcLang || srcLang === targetLang) return false;
+    const translated = autoTranslateSync(s, targetLang);
+    return translated === rawText || translated === s;
+  }
+
   function pickLoc(objOrText, lang = getLang()) {
     if (!objOrText) return '';
-    if (typeof objOrText === 'string') return objOrText;
-    return objOrText[lang] || objOrText.ur || objOrText.ar || objOrText.en || objOrText.hi || '';
+    if (typeof objOrText === 'string') return autoTranslateSync(objOrText, lang);
+    const explicit = objOrText[lang];
+    if (explicit) {
+      const det = detectTextLangSafe(explicit);
+      if (!det || det === lang) return explicit;
+      return autoTranslateSync(explicit, lang);
+    }
+    const fallback = objOrText.ur || objOrText.ar || objOrText.en || objOrText.hi || '';
+    return autoTranslateSync(fallback, lang);
   }
 
   function pickItemTitle(item, lang = getLang()) {
     if (!item) return '';
     if (lang === 'ar' && item.titleAr) return item.titleAr;
-    if ((lang === 'en' || lang === 'hi') && item.titleEn) return item.titleEn;
-    return item.title || item.titleAr || item.titleEn || '';
+    if (lang === 'en' && item.titleEn) return item.titleEn;
+    const primary = item.title || item.titleAr || item.titleEn || '';
+    return autoTranslateSync(primary, lang);
   }
 
   function pickItemDesc(item, lang = getLang()) {
     if (!item) return '';
     if (lang === 'ar' && item.descriptionAr) return item.descriptionAr;
-    if ((lang === 'en' || lang === 'hi') && item.descriptionEn) return item.descriptionEn;
-    return item.description || item.descriptionAr || item.descriptionEn || '';
+    if (lang === 'en' && item.descriptionEn) return item.descriptionEn;
+    const primary = item.description || item.descriptionAr || item.descriptionEn || '';
+    return autoTranslateSync(primary, lang);
+  }
+
+  function pickItemBody(item, lang = getLang()) {
+    if (!item) return '';
+    if (lang === 'ar' && item.bodyAr) return item.bodyAr;
+    if (lang === 'en' && item.bodyEn) return item.bodyEn;
+    const primary = item.body || item.bodyAr || item.bodyEn || '';
+    return autoTranslateSync(primary, lang);
+  }
+
+  function pickItemAuthor(item, lang = getLang()) {
+    if (!item || !item.author) return '';
+    return autoTranslateSync(item.author, lang);
+  }
+
+  function pickItemMeta(item, lang = getLang()) {
+    if (!item || !item.metaInfo) return '';
+    return autoTranslateSync(item.metaInfo, lang);
+  }
+
+  async function translateEduTextAsync(rawText, targetLang = getLang()) {
+    if (!rawText || typeof rawText !== 'string') return rawText || '';
+    if (window.MadarisEduBridge && typeof window.MadarisEduBridge.translateLongText === 'function') {
+      return window.MadarisEduBridge.translateLongText(rawText, targetLang);
+    }
+    return rawText;
+  }
+
+  let activeEduTranslatePromise = null;
+  async function translateVisibleEduContent(targetLang = getLang()) {
+    if (!['ur', 'ar', 'en', 'hi'].includes(targetLang)) return;
+    if (!window.MadarisEduBridge || typeof window.MadarisEduBridge.translateLongText !== 'function') return;
+
+    const candidates = new Set();
+    const queueIfNeeded = (val) => {
+      if (typeof val !== 'string') return;
+      const s = val.trim();
+      if (!s || s.length < 2) return;
+      if (needsDynamicTranslation(s, targetLang)) candidates.add(s);
+    };
+
+    eduState.config.pages.forEach((pg) => {
+      const rawTitle = (pg.title && (pg.title[targetLang] || pg.title.ur || pg.title.ar || pg.title.en)) || '';
+      const rawDesc = (pg.desc && (pg.desc[targetLang] || pg.desc.ur || pg.desc.ar || pg.desc.en)) || '';
+      if (rawTitle && detectTextLangSafe(rawTitle) !== targetLang) queueIfNeeded(rawTitle);
+      if (rawDesc && detectTextLangSafe(rawDesc) !== targetLang) queueIfNeeded(rawDesc);
+    });
+    eduState.config.categories.forEach((cat) => {
+      const rawLbl = (cat.label && (cat.label[targetLang] || cat.label.ur || cat.label.ar || cat.label.en)) || '';
+      if (rawLbl && detectTextLangSafe(rawLbl) !== targetLang) queueIfNeeded(rawLbl);
+    });
+
+    const pubItems = eduState.items.filter((i) => i.published !== false);
+    const activeFirst = pubItems.filter((i) => i.pageId === eduState.activePageId);
+    const listToTranslate = activeFirst.length ? activeFirst : pubItems.slice(0, 12);
+    listToTranslate.forEach((item) => {
+      if (!(targetLang === 'ar' && item.titleAr) && !(targetLang === 'en' && item.titleEn)) {
+        queueIfNeeded(item.title);
+      }
+      if (!(targetLang === 'ar' && item.descriptionAr) && !(targetLang === 'en' && item.descriptionEn)) {
+        queueIfNeeded(item.description);
+      }
+      queueIfNeeded(item.author);
+      queueIfNeeded(item.metaInfo);
+    });
+
+    const list = Array.from(candidates);
+    if (!list.length) return;
+
+    let ptr = 0;
+    let updatedAny = false;
+    const workers = Math.min(2, list.length);
+    const run = async () => {
+      while (ptr < list.length) {
+        if (getLang() !== targetLang) return;
+        const txt = list[ptr++];
+        const out = await translateEduTextAsync(txt, targetLang);
+        if (out && out !== txt) updatedAny = true;
+      }
+    };
+    activeEduTranslatePromise = Promise.all(Array.from({ length: workers }, () => run()));
+    await activeEduTranslatePromise;
+
+    if (updatedAny && getLang() === targetLang) {
+      renderEduNavPills();
+      renderEduPublicView();
+    }
   }
 
   function sanitizeHttpOrDataUrl(raw, allowData = true) {
@@ -924,6 +1049,7 @@
 
     renderEduNavPills();
     renderEduPublicView();
+    translateVisibleEduContent(getLang());
     if (isAdmin()) {
       renderEduAdminSidebarPages();
       renderEduAdminPane();
@@ -991,6 +1117,7 @@
 
     renderEduNavPills();
     renderEduPublicView();
+    translateVisibleEduContent(getLang());
     try {
       if (window.history && typeof window.history.replaceState === 'function') {
         window.history.replaceState(null, '', '#edu-' + encodeURIComponent(target.id));
@@ -1101,6 +1228,7 @@
           item.title, item.titleAr, item.titleEn,
           item.description, item.descriptionAr, item.descriptionEn,
           item.author, item.body, item.metaInfo,
+          pickItemTitle(item), pickItemDesc(item), pickItemAuthor(item), pickItemBody(item),
           getCategoryLabel(item.category),
           (item.tags || []).join(' ')
         ].join(' ').toLowerCase();
@@ -1171,7 +1299,7 @@
               ${headerVisual}
               <div class="min-w-0 flex-1">
                 <h3 class="font-nastaliq-title text-lg sm:text-xl font-extrabold text-emerald-950 leading-snug break-words">${esc(title)}</h3>
-                ${item.author ? `<p class="text-xs font-bold text-emerald-800 mt-1">${esc(item.author)}</p>` : ''}
+                ${item.author ? `<p class="text-xs font-bold text-emerald-800 mt-1">${esc(pickItemAuthor(item))}</p>` : ''}
                 ${catLabel ? `<span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200">${esc(catLabel)}</span>` : ''}
               </div>
             </div>
@@ -1180,7 +1308,7 @@
 
             ${item.metaInfo || item.fileName ? `
               <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-slate-600 bg-slate-50 rounded-lg px-3 py-1.5 border border-slate-200/70">
-                ${item.metaInfo ? `<span>⏱️ ${esc(item.metaInfo)}</span>` : ''}
+                ${item.metaInfo ? `<span>⏱️ ${esc(pickItemMeta(item))}</span>` : ''}
                 ${item.fileName ? `<span class="truncate max-w-[180px]" title="${esc(item.fileName)}">📎 ${esc(item.fileName)} ${item.fileSize ? `(${esc(formatBytes(item.fileSize))})` : ''}</span>` : ''}
               </div>
             ` : ''}
@@ -1283,6 +1411,7 @@
     const item = eduState.items.find((i) => i.id === itemId);
     if (!item) return;
 
+    eduState.activeReaderItemId = itemId;
     const dlg = document.getElementById('edu-reader-dialog');
     const badgeEl = document.getElementById('edu-reader-badge');
     const titleEl = document.getElementById('edu-reader-title');
@@ -1290,11 +1419,12 @@
     const footerEl = document.getElementById('edu-reader-footer');
     if (!dlg || !bodyEl || !footerEl) return;
 
+    const targetLang = getLang();
     const tMeta = getTypeMeta(item.type);
     const page = getPageById(item.pageId);
     const catLabel = getCategoryLabel(item.category);
-    if (badgeEl) badgeEl.textContent = `${tMeta.icon} ${pickLoc(tMeta.label)} • ${page ? pickLoc(page.title) : ''}`;
-    if (titleEl) titleEl.textContent = pickItemTitle(item);
+    if (badgeEl) badgeEl.textContent = `${tMeta.icon} ${pickLoc(tMeta.label, targetLang)} • ${page ? pickLoc(page.title, targetLang) : ''}`;
+    if (titleEl) titleEl.textContent = pickItemTitle(item, targetLang);
 
     const extUrl = sanitizeHttpOrDataUrl(item.externalUrl, false);
     const thumb = sanitizeHttpOrDataUrl(item.thumbUrl, true);
@@ -1320,22 +1450,36 @@
 
     const mediaHtml = extractEmbedMediaHtml(extUrl, item.type, embeddedDataUrl, fileType, fileName);
     const finalFileHref = embeddedDataUrl || extUrl;
-    const desc = pickItemDesc(item);
+    const desc = pickItemDesc(item, targetLang);
+    const authorText = pickItemAuthor(item, targetLang);
+    const metaText = pickItemMeta(item, targetLang);
+    let displayedBody = pickItemBody(item, targetLang);
+
+    const needsBodyTx = Boolean(item.body && !(targetLang === 'ar' && item.bodyAr) && !(targetLang === 'en' && item.bodyEn) && needsDynamicTranslation(item.body, targetLang));
+    const needsDescTx = Boolean(item.description && !(targetLang === 'ar' && item.descriptionAr) && !(targetLang === 'en' && item.descriptionEn) && needsDynamicTranslation(item.description, targetLang));
+    const needsTitleTx = Boolean(item.title && !(targetLang === 'ar' && item.titleAr) && !(targetLang === 'en' && item.titleEn) && needsDynamicTranslation(item.title, targetLang));
 
     bodyEl.innerHTML = `
       <div class="flex flex-wrap items-center gap-2 text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3">
-        ${item.author ? `<span class="font-bold text-emerald-950">✍️ ${esc(item.author)}</span>` : ''}
+        ${authorText ? `<span id="edu-reader-author" class="font-bold text-emerald-950">✍️ ${esc(authorText)}</span>` : ''}
         ${catLabel ? `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 font-bold">${esc(catLabel)}</span>` : ''}
-        ${item.metaInfo ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-950 font-bold">${esc(item.metaInfo)}</span>` : ''}
+        ${metaText ? `<span id="edu-reader-meta" class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-950 font-bold">${esc(metaText)}</span>` : ''}
         <span class="ms-auto font-semibold">${esc(formatDisplayDate(item.created_at))}</span>
       </div>
 
+      ${(needsBodyTx || needsDescTx || needsTitleTx) ? `
+        <div id="edu-reader-translating-badge" class="rounded-xl bg-amber-50 border border-amber-200 px-3.5 py-2 text-xs font-bold text-amber-950 flex items-center gap-2">
+          <span aria-hidden="true">🌐</span>
+          <span>${esc(tEdu('edu.translatingArticle'))}</span>
+        </div>
+      ` : ''}
+
       ${thumb && !/^image\//i.test(fileType || '') ? `<img src="${esc(thumb)}" alt="" class="max-h-56 rounded-xl border border-emerald-200 object-contain mx-auto">` : ''}
-      ${desc ? `<p class="font-urdu-body text-sm sm:text-base font-semibold text-slate-700 bg-emerald-50/50 border border-emerald-200/80 rounded-xl p-3.5">${esc(desc)}</p>` : ''}
+      ${desc ? `<p id="edu-reader-desc" class="font-urdu-body text-sm sm:text-base font-semibold text-slate-700 bg-emerald-50/50 border border-emerald-200/80 rounded-xl p-3.5">${esc(desc)}</p>` : ''}
       ${mediaHtml}
       ${item.body ? `
         <div class="bg-amber-50/40 border border-amber-200/80 rounded-xl p-4 sm:p-5">
-          <div class="font-urdu-body text-base sm:text-lg text-slate-900 whitespace-pre-wrap leading-relaxed select-all">${esc(item.body)}</div>
+          <div id="edu-reader-body-text" class="font-urdu-body text-base sm:text-lg text-slate-900 whitespace-pre-wrap leading-relaxed select-all">${esc(displayedBody)}</div>
         </div>
       ` : ''}
     `;
@@ -1364,7 +1508,7 @@
     if (copyBtn && item.body) {
       copyBtn.addEventListener('click', async () => {
         try {
-          await navigator.clipboard.writeText(item.body);
+          await navigator.clipboard.writeText(displayedBody || item.body);
           copyBtn.querySelector('span:last-child').textContent = tEdu('edu.copiedLabel');
           toast(tEdu('edu.copiedLabel'));
           setTimeout(() => {
@@ -1375,6 +1519,33 @@
     }
     const closeBtn = document.getElementById('edu-reader-close-btn');
     if (closeBtn) closeBtn.addEventListener('click', () => dlg.close('close'));
+
+    if (needsBodyTx || needsDescTx || needsTitleTx || (item.author && needsDynamicTranslation(item.author, targetLang)) || (item.metaInfo && needsDynamicTranslation(item.metaInfo, targetLang))) {
+      const [txTitle, txDesc, txAuthor, txMeta, txBody] = await Promise.all([
+        needsTitleTx ? translateEduTextAsync(item.title, targetLang) : Promise.resolve(null),
+        needsDescTx ? translateEduTextAsync(item.description, targetLang) : Promise.resolve(null),
+        item.author && needsDynamicTranslation(item.author, targetLang) ? translateEduTextAsync(item.author, targetLang) : Promise.resolve(null),
+        item.metaInfo && needsDynamicTranslation(item.metaInfo, targetLang) ? translateEduTextAsync(item.metaInfo, targetLang) : Promise.resolve(null),
+        needsBodyTx ? translateEduTextAsync(item.body, targetLang) : Promise.resolve(null)
+      ]);
+      if (dlg.open && eduState.activeReaderItemId === itemId && getLang() === targetLang) {
+        if (txTitle && titleEl) titleEl.textContent = txTitle;
+        const dEl = document.getElementById('edu-reader-desc');
+        if (txDesc && dEl) dEl.textContent = txDesc;
+        const aEl = document.getElementById('edu-reader-author');
+        if (txAuthor && aEl) aEl.textContent = `✍️ ${txAuthor}`;
+        const mEl = document.getElementById('edu-reader-meta');
+        if (txMeta && mEl) mEl.textContent = txMeta;
+        const bEl = document.getElementById('edu-reader-body-text');
+        if (txBody && bEl) {
+          displayedBody = txBody;
+          bEl.textContent = txBody;
+        }
+        const txBadge = document.getElementById('edu-reader-translating-badge');
+        if (txBadge) txBadge.remove();
+        renderEduPublicView();
+      }
+    }
   }
 
   async function triggerEduDownload(itemId) {
@@ -1835,7 +2006,12 @@
           const item = eduState.items.find((i) => i.id === cpBtn.dataset.eduCopy);
           if (item && item.body) {
             try {
-              await navigator.clipboard.writeText(item.body);
+              const lang = getLang();
+              let textToCopy = pickItemBody(item, lang);
+              if (needsDynamicTranslation(item.body, lang) && !(lang === 'ar' && item.bodyAr) && !(lang === 'en' && item.bodyEn)) {
+                textToCopy = await translateEduTextAsync(item.body, lang);
+              }
+              await navigator.clipboard.writeText(textToCopy || item.body);
               toast(tEdu('edu.copiedLabel'));
             } catch (err) {}
           }
@@ -2309,6 +2485,7 @@
     const readerDlg = document.getElementById('edu-reader-dialog');
     if (readerDlg) {
       readerDlg.addEventListener('close', () => {
+        eduState.activeReaderItemId = null;
         while (eduState.activePreviewBlobUrls.length) {
           const u = eduState.activePreviewBlobUrls.pop();
           try { URL.revokeObjectURL(u); } catch (err) {}
@@ -2354,8 +2531,14 @@
       } catch (err) {}
     },
     onLanguageChanged: function () {
+      const lang = getLang();
       renderEduNavPills();
       renderEduPublicView();
+      translateVisibleEduContent(lang);
+      const dlg = document.getElementById('edu-reader-dialog');
+      if (dlg && dlg.open && eduState.activeReaderItemId) {
+        openEduReaderModal(eduState.activeReaderItemId);
+      }
       if (isAdmin()) {
         renderEduAdminSidebarPages();
         renderEduAdminPane();
