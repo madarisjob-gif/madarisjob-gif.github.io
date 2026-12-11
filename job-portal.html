@@ -48,9 +48,9 @@
   }
   </script>
 
-  <!-- Preload Official Jameel Noori Nastaleeq Fonts -->
-  <link rel="preload" href="assets/fonts/Jameel-Noori-Nastaleeq.woff2" as="font" type="font/woff2" fetchpriority="high" crossorigin>
-  <link rel="preload" href="assets/fonts/Jameel-Noori-Nastaleeq-Kasheeda.woff2" as="font" type="font/woff2" fetchpriority="high" crossorigin>
+  <!-- Official Jameel Noori Nastaleeq Fonts loaded non-blockingly via @font-face (font-display: swap) -->
+  <link rel="preload" href="assets/fonts/Jameel-Noori-Nastaleeq.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Jameel-Noori-Nastaleeq-Kasheeda.woff2" as="font" type="font/woff2" crossorigin>
 
   <script>
     // Priority 1: Explicit ?lang= query -> Priority 2: Manual Saved Choice ('portal_lang') -> Priority 3: Arab countries -> 'ar', all others (PK, BD, IN, etc.) -> 'ur'
@@ -105,7 +105,7 @@
         document.documentElement.classList.add('fonts-loading');
         window.__fontFailsafeTimer = setTimeout(function () {
           document.documentElement.classList.remove('fonts-loading');
-        }, 3200);
+        }, 1200);
       }
     })();
   </script>
@@ -161,7 +161,7 @@
            url('assets/fonts/JameelNooriNastaleeqRegular.woff') format('woff');
       font-weight: 100 900;
       font-style: normal;
-      font-display: block;
+      font-display: swap;
     }
 
     @font-face {
@@ -169,28 +169,17 @@
       src: url('assets/fonts/Jameel-Noori-Nastaleeq-Kasheeda.woff2') format('woff2');
       font-weight: 100 900;
       font-style: normal;
-      font-display: block;
+      font-display: swap;
     }
 
-    /* Anti-FOUT Smooth Reveal until Active Language Font is Ready */
-    html.fonts-loading body > *:not(#font-micro-loader) {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    html:not(.fonts-loading) body > *:not(#font-micro-loader) {
-      opacity: 1;
-      transition: opacity 220ms ease-out;
-    }
-
+    /* Non-blocking slim progress indicator while custom fonts stream in (never hides page or blocks clicks) */
     .font-micro-loader {
       position: fixed;
-      inset: 0;
+      inset-block-start: 0;
+      inset-inline: 0;
+      height: 3px;
       z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: var(--surface-bg);
+      background: transparent;
       pointer-events: none;
       opacity: 0;
       visibility: hidden;
@@ -213,12 +202,7 @@
     }
 
     .font-micro-loader-ring {
-      width: 2.5rem;
-      height: 2.5rem;
-      border-radius: 9999px;
-      border: 3px solid #d1fae5;
-      border-top-color: #065f46;
-      animation: fontLoaderSpin 0.75s linear infinite;
+      display: none;
     }
 
     @keyframes fontLoaderSlide {
@@ -13666,7 +13650,8 @@
           state.lang = window.__initialPortalLang || 'ur';
         }
 
-        const fontsReadyPromise = ensurePortalFontsReady(state.lang);
+        // Non-blocking background font load & instant local UI paint before attaching all interactive handlers.
+        ensurePortalFontsReady(state.lang);
         initDialogEnhancements();
         attachLiveValidation(dom.postJobForm);
         attachLiveValidation(dom.registerTeacherForm);
@@ -13681,30 +13666,37 @@
         initGeoBootstrapSync();
         applyPortalLanguage(state.lang, { persist: false, skipFullRender: true, skipFontLoad: true });
 
-        // Instant first paint from LocalStorage, immediately refreshed by Supabase Cloud + Realtime.
+        // Instant first paint from LocalStorage; cloud sync updates silently in the background.
         const initialMediaMap = readLocalMediaMap();
         const localListings = attachMediaToCollection('listings', readLocalCollection(STORAGE_KEYS.listings, INITIAL_LISTINGS).filter((i) => !i.is_sample).map(normalizeRecordGeo), initialMediaMap);
         const localProfiles = attachMediaToCollection('profiles', readLocalCollection(STORAGE_KEYS.profiles, INITIAL_PROFILES).filter((i) => !i.is_sample).map(normalizeRecordGeo), initialMediaMap);
         state.listings = localListings;
         state.profiles = localProfiles;
         lastLiveSignature = computeFeedSignature(localListings, localProfiles);
-        if (localListings.length || localProfiles.length) {
-          renderCountryOptionsGrid();
-          renderAllViews();
-        }
-
-        await flushPendingCloudDeletes();
-        const data = await dbFetchAll();
-        state.listings = data.listings;
-        state.profiles = data.profiles;
-        lastLiveSignature = computeFeedSignature(data.listings, data.profiles);
-
         renderCountryOptionsGrid();
         renderAllViews();
-        translateLoadedRecordsForLang(state.lang);
-        startContinuousCloudSync();
 
-        await fontsReadyPromise;
+        // Background Cloud Sync + Realtime + Geo/Admin Sync (never blocks buttons or first paint)
+        (async () => {
+          try {
+            await flushPendingCloudDeletes();
+            const prevSig = lastLiveSignature;
+            const data = await dbFetchAll();
+            state.listings = data.listings;
+            state.profiles = data.profiles;
+            const nextSig = computeFeedSignature(data.listings, data.profiles);
+            lastLiveSignature = nextSig;
+            if (!prevSig || nextSig !== prevSig) {
+              renderCountryOptionsGrid();
+              renderAllViews();
+            }
+            setTimeout(() => translateLoadedRecordsForLang(state.lang), 250);
+          } catch (err) {
+            console.warn('Background cloud init deferred:', err);
+          } finally {
+            startContinuousCloudSync();
+          }
+        })();
 
         // Manual Trilingual Header Switcher
         dom.langSwitchBtns.forEach((btn) => {
@@ -13727,10 +13719,10 @@
         // Country Quick-Switch Modal & Corridor Toggle Wiring
         const openCountryModal = () => {
           renderCountryOptionsGrid();
-          dom.countrySwitchDialog.showModal();
+          dom.countrySwitchDialog?.showModal();
         };
-        dom.headerCountryBtn.addEventListener('click', openCountryModal);
-        dom.geoOpenCountryModalBtn.addEventListener('click', openCountryModal);
+        dom.headerCountryBtn?.addEventListener('click', openCountryModal);
+        dom.geoOpenCountryModalBtn?.addEventListener('click', openCountryModal);
 
         dom.countryOptionsGrid.addEventListener('click', (e) => {
           const btn = e.target.closest('[data-select-country]');
@@ -13984,12 +13976,12 @@
         });
 
         // Open Modals
-        document.getElementById('open-post-job-btn').addEventListener('click', () => openPostJobModal());
-        document.getElementById('mobile-post-job-btn').addEventListener('click', () => openPostJobModal());
-        document.getElementById('open-register-teacher-btn').addEventListener('click', () => openRegisterTeacherModal());
-        document.getElementById('mobile-register-teacher-btn').addEventListener('click', () => openRegisterTeacherModal());
-        document.getElementById('mosque-post-opening-btn').addEventListener('click', () => openPostJobModal('mosque'));
-        document.getElementById('mosque-register-imam-btn').addEventListener('click', () => openRegisterTeacherModal('imam'));
+        document.getElementById('open-post-job-btn')?.addEventListener('click', () => openPostJobModal());
+        document.getElementById('mobile-post-job-btn')?.addEventListener('click', () => openPostJobModal());
+        document.getElementById('open-register-teacher-btn')?.addEventListener('click', () => openRegisterTeacherModal());
+        document.getElementById('mobile-register-teacher-btn')?.addEventListener('click', () => openRegisterTeacherModal());
+        document.getElementById('mosque-post-opening-btn')?.addEventListener('click', () => openPostJobModal('mosque'));
+        document.getElementById('mosque-register-imam-btn')?.addEventListener('click', () => openRegisterTeacherModal('imam'));
 
         // Modal Dynamic Mode Sync
         dom.postJobForm.querySelectorAll('input[name="openingType"]').forEach((radio) => {
@@ -14270,10 +14262,7 @@
             if (!record || !state.managingTarget) return;
             const { table } = state.managingTarget;
             dom.manageListingDialog.close('edit');
-            if (entryObj.province && !next.province) {
-          next.province = entryObj.province;
-        }
-        if (table === 'listings') {
+            if (table === 'listings') {
               openEditJobModal(record);
             } else {
               openEditTeacherModal(record);
@@ -14611,7 +14600,17 @@
             } catch (err) {}
           };
 
-          dlg.addEventListener('close', recordDismissal);
+          let pausedCookieBanner = false;
+          dlg.addEventListener('close', () => {
+            recordDismissal();
+            if (pausedCookieBanner) {
+              pausedCookieBanner = false;
+              const cb = document.getElementById('cookie-banner');
+              if (cb && !(window.MadarisCookieConsent && typeof window.MadarisCookieConsent.get === 'function' && window.MadarisCookieConsent.get())) {
+                cb.hidden = false;
+              }
+            }
+          });
           if (continueBtn) {
             continueBtn.addEventListener('click', () => {
               recordDismissal();
@@ -14638,6 +14637,11 @@
             setTimeout(() => {
               if (!dlg.open && !document.querySelector('dialog[open]')) {
                 try {
+                  const cb = document.getElementById('cookie-banner');
+                  if (cb && !cb.hidden) {
+                    cb.hidden = true;
+                    pausedCookieBanner = true;
+                  }
                   sessionStorage.setItem('madarisjob_welcome_shown_session', '1');
                   dlg.showModal();
                 } catch (err) {}
