@@ -12248,7 +12248,7 @@
           `
           : '';
 
-        const jobLocText = [tRecord(job, 'location'), (job.province && !String(job.location || '').includes(job.province)) ? tRecord(job, 'province') : ''].filter(Boolean).join(' — ') || tCountryName(getCountryMeta(job.country));
+        const jobLocText = [tRecord(profile, 'location'), (profile.province && !String(profile.location || '').includes(profile.province)) ? tRecord(profile, 'province') : ''].filter(Boolean).join(' — ') || tCountryName(getCountryMeta(profile.country));
         const contactActionHtml = isFulfilled
           ? `<button type="button" disabled class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-200 text-slate-500 font-bold text-xs cursor-not-allowed min-h-[48px]">
                <span>${escapeHtml(t('cards.contactClosed'))}</span>
