@@ -46,6 +46,18 @@
   </url>
 
   <url>
+    <loc>https://madarisjob.com/poster-maker</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ur" href="https://madarisjob.com/poster-maker?lang=ur" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://madarisjob.com/poster-maker?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://madarisjob.com/poster-maker?lang=en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://madarisjob.com/poster-maker?lang=hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://madarisjob.com/poster-maker" />
+  </url>
+
+  <url>
     <loc>https://madarisjob.com/?lang=ur</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>daily</changefreq>

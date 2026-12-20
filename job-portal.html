@@ -1659,6 +1659,10 @@
           <span aria-hidden="true">📄</span>
           <span data-i18n="ux.quickCvMaker">مفت اسلامی CV میکر</span>
         </button>
+        <a href="poster-maker.html" id="ux-quick-poster-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-900 to-emerald-800 hover:from-emerald-800 hover:to-emerald-700 text-amber-300 border border-amber-400/60 text-xs sm:text-sm font-bold shadow-xs transition min-h-[42px] shrink-0">
+          <span aria-hidden="true">🖼️</span>
+          <span data-i18n="ux.quickPosterMaker">پوسٹر میکر</span>
+        </a>
         <button type="button" id="ux-quick-verified-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 text-emerald-950 border border-emerald-200 text-xs sm:text-sm font-bold shadow-xs transition min-h-[42px]">
           <span aria-hidden="true">✅</span>
           <span data-i18n="ux.quickVerifiedDir">تصدیق شدہ ادارے</span>
@@ -2112,6 +2116,7 @@
           <span>madarisjob@gmail.com</span>
         </a>
         <a href="legal.html#privacy" data-i18n="footer.privacyPolicy" class="text-emerald-800 hover:text-emerald-950 underline underline-offset-4 font-semibold py-2 px-1">رازداری کی پالیسی</a>
+        <a href="poster-maker.html" data-i18n="ux.quickPosterMaker" class="text-emerald-800 hover:text-emerald-950 underline underline-offset-4 font-bold py-2 px-1">پوسٹر میکر</a>
         <a href="legal.html#terms" data-i18n="footer.termsConditions" class="text-emerald-800 hover:text-emerald-950 underline underline-offset-4 font-semibold py-2 px-1">شرائط و ضوابط</a>
         <button type="button" id="footer-cookie-settings-btn" data-i18n="footer.cookieSettings" class="text-emerald-800 hover:text-emerald-950 underline underline-offset-4 font-semibold py-2 px-1">کوکی ترتیبات</button>
         <button type="button" id="restore-sample-btn" hidden data-i18n="footer.restoreSample" class="text-slate-600 hover:text-emerald-800 underline underline-offset-4 font-semibold py-2 px-1">
@@ -5574,7 +5579,9 @@
             memberPoint1: 'مدرسہ یا مسجد کی باقاعدہ تصدیق (Verified Badge) کے لیے معلومات۔',
             memberPoint2: 'ہنگامی و نمایاں ملازمتی اشتہارات کی رہنمائی۔',
             memberPoint3: 'کسی بھی فیس یا منصوبے سے قبل ایڈمن سے باقاعدہ تحریری تصدیق لازمی ہوگی۔',
-            memberEmailBtn: 'ای میل پر رابطہ کریں'
+            memberEmailBtn: 'ای میل پر رابطہ کریں',
+            quickPosterMaker: 'پوسٹر میکر',
+            createPosterBtn: 'پریمیم پوسٹر بنائیں'
           },
           form: {
             selectCountry: 'ملک منتخب کریں',
@@ -6383,7 +6390,9 @@
             memberPoint1: 'إرشادات توثيق المدارس والمساجد (شارة موثّق).',
             memberPoint2: 'استفسار عن تمييز الشواغر العاجلة.',
             memberPoint3: 'أي رسوم أو باقات تُحدَّد وتُؤكَّد رسمياً من قِبل الإدارة قبل التنفيذ.',
-            memberEmailBtn: 'تواصل عبر البريد'
+            memberEmailBtn: 'تواصل عبر البريد',
+            quickPosterMaker: 'صانع الملصقات',
+            createPosterBtn: 'إنشاء ملصق فاخر'
           },
           form: {
             selectCountry: 'اختر الدولة',
@@ -7192,7 +7201,9 @@
             memberPoint1: 'Guidance for institution verification (Verified Badge).',
             memberPoint2: 'Inquiries regarding featured / urgent job promotion.',
             memberPoint3: 'No automated charges — any plan is confirmed directly by Admin.',
-            memberEmailBtn: 'Contact via Email'
+            memberEmailBtn: 'Contact via Email',
+            quickPosterMaker: 'Poster Maker',
+            createPosterBtn: 'Create Premium Poster'
           },
           form: {
             selectCountry: 'Select Country',
@@ -8001,7 +8012,9 @@
             memberPoint1: 'मदरसा / मस्जिद सत्यापन (Verified Badge) की जानकारी।',
             memberPoint2: 'तत्काल या प्रमुख नौकरी विज्ञापन के लिए पूछताछ।',
             memberPoint3: 'कोई स्वचालित शुल्क नहीं — किसी भी योजना की पुष्टि एडमिन द्वारा की जाती है।',
-            memberEmailBtn: 'ईमेल से संपर्क करें'
+            memberEmailBtn: 'ईमेल से संपर्क करें',
+            quickPosterMaker: 'पोस्टर मेकर',
+            createPosterBtn: 'प्रीमियम पोस्टर बनाएँ'
           },
           form: {
             selectCountry: 'देश चुनें',
@@ -10798,7 +10811,44 @@
         });
       }
 
-      function showToast(message, variant = 'success') {
+      function openPosterMakerForRecord(table, record) {
+        if (!record) {
+          window.location.href = `poster-maker.html?lang=${encodeURIComponent(getActiveLang())}`;
+          return;
+        }
+        try {
+          const isJob = table === 'listings';
+          const draft = isJob
+            ? {
+                type: 'hiring',
+                title: record.title || '',
+                organization: record.madrasa || '',
+                location: [record.location, record.province].filter(Boolean).join('، '),
+                qualifications: record.requiredQualification || '',
+                salary: record.salary || '',
+                benefits: Array.isArray(record.facilities) ? record.facilities.join('، ') : '',
+                details: record.requirements || '',
+                phone: record.phone || '',
+                whatsapp: record.whatsapp || ''
+              }
+            : {
+                type: 'seeking',
+                title: record.desiredPosition || record.department || '',
+                organization: record.name || '',
+                location: [record.city, record.province].filter(Boolean).join('، '),
+                qualifications: record.degree || '',
+                salary: record.desiredSalary || '',
+                benefits: Array.isArray(record.subjects) ? record.subjects.join('، ') : '',
+                details: record.bio || '',
+                phone: record.phone || '',
+                whatsapp: record.whatsapp || ''
+              };
+          sessionStorage.setItem('madarisjob_poster_draft_v1', JSON.stringify(draft));
+        } catch (err) {}
+        window.location.href = `poster-maker.html?lang=${encodeURIComponent(getActiveLang())}`;
+      }
+
+      function showToast(message, variant = 'success', action = null) {
         if (document.querySelector('dialog[open]')) {
           announceStatus(message);
           return;
@@ -10824,7 +10874,16 @@
         closeBtn.setAttribute('aria-label', t('common.closeNotice'));
         closeBtn.innerHTML = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18M6 6l12 12"/></svg>';
 
-        toast.append(iconSpan, textSpan, closeBtn);
+        if (action && action.label && typeof action.onClick === 'function') {
+          const actBtn = document.createElement('button');
+          actBtn.type = 'button';
+          actBtn.className = 'ms-2 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold whitespace-nowrap shrink-0';
+          actBtn.textContent = action.label;
+          actBtn.addEventListener('click', () => action.onClick());
+          toast.append(iconSpan, textSpan, actBtn, closeBtn);
+        } else {
+          toast.append(iconSpan, textSpan, closeBtn);
+        }
         dom.toastRegion.appendChild(toast);
 
         if (supportsPopover && typeof dom.toastRegion.showPopover === 'function') {
@@ -13081,6 +13140,10 @@
               <button type="button" data-copy-phone="${escapeHtml(job.phone)}" data-copy-country="${escapeHtml(job.country || 'IN')}" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-950 font-bold text-sm min-h-[48px]">
                 <span data-copy-label>${escapeHtml(t('jobDetail.copyBtn'))}</span>
               </button>
+              <button type="button" data-make-poster="job" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-emerald-700 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 font-bold text-sm min-h-[48px]">
+                <span aria-hidden="true">🖼️</span>
+                <span>${escapeHtml(t('ux.createPosterBtn'))}</span>
+              </button>
             </div>
             <a href="${escapeHtml(buildJobWhatsAppUrl(job))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm shadow-sm min-h-[48px]">
               <span>${escapeHtml(t('jobDetail.whatsappApplyBtn'))}</span>
@@ -13089,6 +13152,8 @@
 
         const copyBtn = dom.jobDetailFooter.querySelector('[data-copy-phone]');
         if (copyBtn) copyBtn.addEventListener('click', () => copyPhoneWithFeedback(copyBtn, copyBtn.dataset.copyPhone, copyBtn.dataset.copyCountry));
+        const posterBtn = dom.jobDetailFooter.querySelector('[data-make-poster]');
+        if (posterBtn) posterBtn.addEventListener('click', () => openPosterMakerForRecord('listings', job));
         const closeBtn = dom.jobDetailFooter.querySelector('[data-close-detail]');
         if (closeBtn) closeBtn.addEventListener('click', () => dom.jobDetailDialog.close('close'));
 
@@ -13242,6 +13307,10 @@
               <button type="button" data-copy-phone="${escapeHtml(profile.phone)}" data-copy-country="${escapeHtml(profile.country || 'IN')}" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-950 font-bold text-sm min-h-[48px]">
                 <span data-copy-label>${escapeHtml(t('jobDetail.copyBtn'))}</span>
               </button>
+              <button type="button" data-make-poster="profile" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-emerald-700 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 font-bold text-sm min-h-[48px]">
+                <span aria-hidden="true">🖼️</span>
+                <span>${escapeHtml(t('ux.createPosterBtn'))}</span>
+              </button>
             </div>
             <a href="${escapeHtml(buildTeacherWhatsAppUrl(profile))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm shadow-sm min-h-[48px]">
               <span>${escapeHtml(t('teacherDetail.whatsappBtn'))}</span>
@@ -13250,6 +13319,8 @@
 
         const copyBtn = dom.teacherDetailFooter.querySelector('[data-copy-phone]');
         if (copyBtn) copyBtn.addEventListener('click', () => copyPhoneWithFeedback(copyBtn, copyBtn.dataset.copyPhone, copyBtn.dataset.copyCountry));
+        const posterBtn = dom.teacherDetailFooter.querySelector('[data-make-poster]');
+        if (posterBtn) posterBtn.addEventListener('click', () => openPosterMakerForRecord('profiles', profile));
         const closeBtn = dom.teacherDetailFooter.querySelector('[data-close-detail]');
         if (closeBtn) closeBtn.addEventListener('click', () => dom.teacherDetailDialog.close('close'));
 
@@ -14521,7 +14592,10 @@
             renderAllViews();
             translateLoadedRecordsForLang(state.lang);
 
-            showToast(t(isEditing ? 'toast.jobUpdated' : 'toast.jobPublished'));
+            showToast(t(isEditing ? 'toast.jobUpdated' : 'toast.jobPublished'), 'success', {
+              label: `🖼️ ${t('ux.createPosterBtn')}`,
+              onClick: () => openPosterMakerForRecord('listings', record || payload)
+            });
           });
         });
 
@@ -14605,7 +14679,10 @@
             renderAllViews();
             translateLoadedRecordsForLang(state.lang);
 
-            showToast(t(isEditing ? 'toast.profileUpdated' : 'toast.profilePublished'));
+            showToast(t(isEditing ? 'toast.profileUpdated' : 'toast.profilePublished'), 'success', {
+              label: `🖼️ ${t('ux.createPosterBtn')}`,
+              onClick: () => openPosterMakerForRecord('profiles', record || payload)
+            });
           });
         });
 
