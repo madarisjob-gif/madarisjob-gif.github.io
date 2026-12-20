@@ -17,7 +17,10 @@
 (function () {
   'use strict';
 
-  const DEFAULT_ENDPOINT = 'https://dwlejyttqghvoqowkxsj.supabase.co/functions/v1/scan-poster';
+  const ENDPOINTS = [
+    '/api/scan-poster',
+    'https://dwlejyttqghvoqowkxsj.supabase.co/functions/v1/scan-poster'
+  ];
   const TESSERACT_CDN = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
 
   const MSG = {
@@ -253,34 +256,36 @@
       return { ok: false, error: 'compress_failed' };
     }
 
-    // 2. Try secure server-side Gemini Vision endpoint first
-    const endpoint = window.MADARIS_AI_SCAN_ENDPOINT || DEFAULT_ENDPOINT;
-    try {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 16000);
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ imageBase64: compressed.base64, mimeType: compressed.mimeType }),
-        signal: ctrl.signal
-      });
-      clearTimeout(timer);
-      if (res.ok) {
-        const json = await res.json();
-        if (json && json.ok && json.data) {
-          applyExtractedToForm(json.data, mode);
-          const uList = Array.isArray(json.data.uncertainFields) && json.data.uncertainFields.length
-            ? `\n${m('uncertainPrefix')}${json.data.uncertainFields.join(', ')}`
-            : '';
-          if (statusEl) {
-            statusEl.textContent = m('doneAi') + uList;
-            statusEl.className = 'text-xs font-bold text-emerald-900 bg-emerald-50 border border-emerald-300 rounded-xl p-2.5 mt-2 whitespace-pre-line';
+    // 2. Try secure server-side AI Vision endpoints (Cloudflare /api/scan-poster first, then Supabase Edge Function)
+    const endpoints = window.MADARIS_AI_SCAN_ENDPOINT ? [window.MADARIS_AI_SCAN_ENDPOINT] : ENDPOINTS;
+    for (const endpoint of endpoints) {
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 16000);
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ imageBase64: compressed.base64, mimeType: compressed.mimeType }),
+          signal: ctrl.signal
+        });
+        clearTimeout(timer);
+        if (res.ok) {
+          const json = await res.json();
+          if (json && json.ok && json.data) {
+            applyExtractedToForm(json.data, mode);
+            const uList = Array.isArray(json.data.uncertainFields) && json.data.uncertainFields.length
+              ? `\n${m('uncertainPrefix')}${json.data.uncertainFields.join(', ')}`
+              : '';
+            if (statusEl) {
+              statusEl.textContent = m('doneAi') + uList;
+              statusEl.className = 'text-xs font-bold text-emerald-900 bg-emerald-50 border border-emerald-300 rounded-xl p-2.5 mt-2 whitespace-pre-line';
+            }
+            return { ok: true, engine: json.engine || 'gemini', data: json.data };
           }
-          return { ok: true, engine: json.engine || 'gemini', data: json.data };
         }
+      } catch (e) {
+        // Endpoint not deployed or unreachable — try next endpoint or free OCR fallback
       }
-    } catch (e) {
-      // Backend not yet deployed or offline — fall through cleanly to free OCR fallback
     }
 
     // 3. Free lazy-loaded Tesseract.js fallback (always shows review warning!)
