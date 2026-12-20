@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>MadarisJob.com — پریمیم اسلامی پوسٹر میکر | Premium Islamic Poster Maker</title>
-  <meta name="description" content="Create high-resolution 1080×1350 Islamic job advertisement and candidate posters in Urdu, Arabic, English &amp; Hindi with emerald green and gold themes, privacy controls, and instant PNG download or WhatsApp sharing.">
+  <title>MadarisJob.com — پریمیم AI اسلامی پوسٹر اسٹوڈیو | AI Islamic Ad Studio</title>
+  <meta name="description" content="Design luxury 1080×1350 and 1200×628 Islamic job advertisement and candidate posters with 4 emerald/gold/ivory/teal templates, smart copywriting assistant, offline QR code, privacy controls, and Urdu/Arabic/English/Hindi typography.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#022c22">
   <link rel="icon" type="image/jpeg" href="assets/madarisjob-logo.jpg">
@@ -18,18 +18,18 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://madarisjob.com/poster-maker">
   <meta property="og:site_name" content="Madaris Job">
-  <meta property="og:title" content="MadarisJob.com — Premium Islamic Poster Maker">
-  <meta property="og:description" content="Design 1080×1350 emerald &amp; gold job vacancy or job-seeker posters in Urdu, Arabic, English &amp; Hindi.">
+  <meta property="og:title" content="MadarisJob.com — Premium AI Islamic Advertisement Studio">
+  <meta property="og:description" content="4 luxury Islamic templates, smart ad writer, Portrait &amp; Landscape HD PNG export, Auto QR code, and Urdu/Arabic/English/Hindi support.">
   <meta property="og:image" content="https://madarisjob.com/assets/madarisjob-logo.jpg">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="MadarisJob.com — Premium Islamic Poster Maker">
-  <meta name="twitter:description" content="Design 1080×1350 emerald &amp; gold job vacancy or job-seeker posters.">
+  <meta name="twitter:title" content="MadarisJob.com — Premium AI Islamic Advertisement Studio">
+  <meta name="twitter:description" content="Create luxury Islamic job vacancy or job-seeker posters with QR codes and smart copywriting.">
   <meta name="twitter:image" content="https://madarisjob.com/assets/madarisjob-logo.jpg">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "MadarisJob.com Premium Islamic Poster Maker",
+    "name": "MadarisJob.com AI Islamic Advertisement Studio",
     "url": "https://madarisjob.com/poster-maker",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "Web",
@@ -45,13 +45,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="js/qrcode.min.js"></script>
 
   <script>
     (function () {
       var l = '';
       try {
-        var qs = new URLSearchParams(window.location.search);
-        var q = (qs.get('lang') || '').trim().toLowerCase();
+        var q = (new URLSearchParams(window.location.search).get('lang') || '').trim().toLowerCase();
         if (q === 'ur' || q === 'ar' || q === 'en' || q === 'hi') l = q;
       } catch (e) {}
       if (!l) {
@@ -61,7 +61,7 @@
         } catch (e) {}
       }
       if (!l) l = 'ur';
-      window.__initialPosterLang = l;
+      window.__initialStudioLang = l;
       document.documentElement.lang = l;
       document.documentElement.dir = (l === 'ur' || l === 'ar') ? 'rtl' : 'ltr';
     })();
@@ -79,216 +79,300 @@
       src: url('assets/fonts/Jameel-Noori-Nastaleeq-Kasheeda.woff2') format('woff2');
       font-weight: 100 900; font-style: normal; font-display: swap;
     }
-    :root { --em-d: #022c22; --em: #065f46; --gold: #d4af37; --bg: #f4f1e8; }
+
+    :root { --em-d: #022c22; --em: #065f46; --teal: #0f766e; --gold: #c9a227; --gold-hi: #f3d26b; --ivory: #fffdf7; --bg: #efeadd; }
     * { box-sizing: border-box; }
     body {
-      margin: 0; padding: 12px 12px 32px;
-      background: var(--bg); color: #0f172a; line-height: 1.75;
-      min-height: 100dvh; overflow-x: hidden;
+      margin: 0; padding: 12px 12px 36px; min-height: 100dvh; overflow-x: hidden;
+      background: radial-gradient(circle at top, #f7f3e8, var(--bg));
+      color: #0f172a; line-height: 1.7;
     }
     html[lang="ur"] body { font-family: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', 'Amiri', serif; font-size: 1.05rem; }
     html[lang="ur"] h1, html[lang="ur"] h2 { font-family: 'Jameel Noori Nastaleeq Kasheeda', 'Jameel Noori Nastaleeq', serif; }
     html[lang="ar"] body { font-family: 'Scheherazade New', serif; font-size: 1.12rem; line-height: 1.8; }
     html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] button { font-family: 'Amiri', serif; }
-    html[lang="en"] body { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 0.94rem; line-height: 1.55; }
-    html[lang="hi"] body { font-family: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif; font-size: 0.96rem; line-height: 1.65; }
+    html[lang="en"] body { font-family: 'Inter', system-ui, -apple-system, sans-serif; font-size: 0.92rem; line-height: 1.55; }
+    html[lang="hi"] body { font-family: 'Noto Sans Devanagari', 'Inter', system-ui, sans-serif; font-size: 0.95rem; line-height: 1.65; }
 
-    .topbar {
-      max-width: 1120px; margin: 0 auto 14px; padding: 12px 16px;
-      border-radius: 18px; background: linear-gradient(135deg, #022c22, #065f46);
-      color: #fff; border: 1px solid rgba(212,175,55,.48);
+    .studio-header {
+      max-width: 1220px; margin: 0 auto 14px; padding: 12px 16px;
+      border-radius: 18px; background: linear-gradient(135deg, #011f17, #064e3b 58%, #0f766e);
+      color: #fff; border: 1px solid rgba(201,162,39,.55);
+      box-shadow: 0 12px 28px rgba(2,44,34,.2);
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      box-shadow: 0 10px 26px rgba(2,44,34,.18);
     }
-    .brand-link { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; min-width: 0; }
-    .brand-logo { width: 42px; height: 42px; border-radius: 12px; object-fit: cover; border: 1px solid rgba(250,204,21,.55); flex-shrink: 0; }
-    .topbar h1 { margin: 0; font-size: 1.2rem; color: #facc15; line-height: 1.35; }
-    .topbar-sub { font-size: .8rem; color: #d1fae5; }
-    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; min-width: 0; }
+    .brand-logo { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; border: 1.5px solid rgba(243,210,107,.65); flex-shrink: 0; }
+    .studio-header h1 { margin: 0; font-size: 1.2rem; color: #f3d26b; line-height: 1.3; }
+    .studio-sub { font-size: .78rem; color: #d1fae5; }
+    .hdr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .lang-pills { display: inline-flex; gap: 2px; padding: 2px; border-radius: 10px; background: rgba(2,44,34,.75); border: 1px solid rgba(243,210,107,.35); }
+    .lang-btn {
+      border: 0; background: transparent; color: #e2e8f0;
+      padding: 5px 9px; border-radius: 8px; font-size: .76rem; font-weight: 700; cursor: pointer; min-height: 32px;
+    }
+    .lang-btn.active { background: #f3d26b; color: #022c22; }
     .back-btn {
-      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
+      display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px;
       border-radius: 10px; background: rgba(255,255,255,.12); color: #fff;
-      border: 1px solid rgba(250,204,21,.4); text-decoration: none; font-size: .82rem; font-weight: 700; min-height: 38px;
+      border: 1px solid rgba(243,210,107,.4); text-decoration: none; font-size: .82rem; font-weight: 700; min-height: 36px;
     }
-    .back-btn:hover { background: rgba(255,255,255,.22); }
-    .lang-pills { display: inline-flex; gap: 2px; padding: 2px; border-radius: 10px; background: rgba(2,44,34,.75); border: 1px solid rgba(16,185,129,.35); }
-    .lang-pill {
-      border: 0; background: transparent; color: #d1fae5; padding: 5px 9px; border-radius: 8px;
-      font-size: .76rem; font-weight: 700; cursor: pointer; min-height: 32px;
-    }
-    .lang-pill.active { background: #facc15; color: #022c22; }
+    .back-btn:hover { background: rgba(255,255,255,.2); }
 
-    .wrap { max-width: 1120px; margin: auto; display: grid; grid-template-columns: 1.05fr .95fr; gap: 18px; align-items: start; }
-    @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } }
-    .box { background: #fffdf8; padding: 16px; border-radius: 18px; border: 1px solid #e2d9c2; box-shadow: 0 8px 24px rgba(2,44,34,.08); }
-    .section-title { margin: 0 0 10px; font-size: 1.05rem; color: var(--em-d); border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
-    .tpl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-    .tpl-btn {
-      border: 2px solid #cbd5e1; border-radius: 12px; padding: 8px 6px; cursor: pointer;
-      background: #f8fafc; font: 700 .8rem/1.35 inherit; color: #0f172a; transition: .15s; min-height: 66px;
+    .prefill-banner {
+      max-width: 1220px; margin: 0 auto 12px; padding: 9px 14px; border-radius: 12px;
+      background: #ecfdf5; border: 1px solid #6ee7b7; color: #064e3b;
+      font-size: .85rem; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .tpl-btn.active { border-color: var(--gold); background: #ecfdf5; color: var(--em-d); box-shadow: 0 0 0 2px rgba(212,175,55,.25); }
-    .tpl-swatch { display: block; height: 22px; border-radius: 6px; margin-bottom: 5px; }
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
-    label { display: block; font-size: .88rem; font-weight: 700; color: var(--em-d); margin-top: 8px; }
-    input[type="text"], input[type="tel"], input[type="file"], select, textarea {
+    .prefill-banner[hidden] { display: none; }
+    .clear-btn { background: #fff; border: 1px solid #6ee7b7; color: #064e3b; border-radius: 8px; padding: 4px 10px; font: 700 .78rem inherit; cursor: pointer; min-height: 34px; }
+
+    .studio-grid { max-width: 1220px; margin: auto; display: grid; grid-template-columns: 1.04fr .96fr; gap: 16px; align-items: start; }
+    @media (max-width: 920px) { .studio-grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--ivory); border: 1px solid rgba(201,162,39,.4);
+      border-radius: 20px; box-shadow: 0 10px 26px rgba(2,44,34,.08); overflow: hidden;
+    }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); background: #022c22; padding: 6px; gap: 4px; }
+    .tab-btn {
+      border: 0; border-radius: 12px; padding: 8px 4px; cursor: pointer;
+      background: transparent; color: #cbd5e1; font: 700 .78rem/1.25 inherit; min-height: 46px; transition: .15s;
+    }
+    .tab-btn.active { background: linear-gradient(135deg, #f3d26b, #c9a227); color: #022c22; }
+    .tab-pane { padding: 14px 16px; }
+    .tab-pane[hidden] { display: none; }
+
+    .tpl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tpl-card {
+      border: 2px solid #cbd5e1; border-radius: 14px; padding: 8px; cursor: pointer;
+      background: #fff; text-align: center; transition: .15s;
+    }
+    .tpl-card.active { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,162,39,.25); background: #f0fdf4; }
+    .tpl-thumb { height: 70px; border-radius: 10px; margin-bottom: 6px; position: relative; overflow: hidden; }
+    .tpl-name { font-size: .82rem; font-weight: 700; color: var(--em-d); }
+
+    .fmt-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .fmt-btn {
+      border: 2px solid #cbd5e1; border-radius: 12px; padding: 9px 6px; background: #fff;
+      font: 700 .8rem inherit; cursor: pointer; color: #334155; min-height: 44px;
+    }
+    .fmt-btn.active { border-color: var(--em); background: #ecfdf5; color: var(--em-d); }
+
+    label { display: block; font-size: .85rem; font-weight: 700; color: var(--em-d); margin-top: 9px; }
+    input[type="text"], input[type="tel"], input[type="url"], input[type="file"], select, textarea {
       width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 10px;
       font: inherit; background: #fff; color: #0f172a; min-height: 42px;
     }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--em); box-shadow: 0 0 0 2px rgba(6,95,70,.12); }
     .ltr { direction: ltr; text-align: left; font-family: 'Inter', system-ui, sans-serif; }
-    .privacy-box { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #f0fdf4; border: 1px solid #bbf7d0; }
-    .privacy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin-top: 4px; }
-    @media (max-width: 480px) { .privacy-grid { grid-template-columns: 1fr; } }
-    .chk { display: flex; align-items: center; gap: 7px; font-size: .84rem; margin-top: 4px; cursor: pointer; font-weight: 600; color: #064e3b; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
+
+    .privacy-card { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #ecfdf5; border: 1px solid #a7f3d0; }
+    .chk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin-top: 5px; }
+    @media (max-width: 480px) { .chk-grid { grid-template-columns: 1fr; } }
+    .chk { display: flex; align-items: center; gap: 7px; font-size: .82rem; font-weight: 600; color: #064e3b; margin: 0; cursor: pointer; }
     .chk.urgent { color: #991b1b; }
-    .chk input { width: 18px; height: 18px; margin: 0; accent-color: #065f46; }
-    .color-row { display: flex; gap: 8px; margin-top: 8px; align-items: center; flex-wrap: wrap; }
+    .chk input { width: 17px; height: 17px; margin: 0; accent-color: #065f46; }
+
+    .ai-note { font-size: .8rem; background: #fffbeb; border: 1px solid #fcd34d; color: #78350f; border-radius: 12px; padding: 9px 11px; margin-bottom: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      width: 100%; padding: 11px 14px; border: 0; border-radius: 12px;
+      font: 700 .9rem inherit; cursor: pointer; min-height: 46px; margin-top: 8px;
+    }
+    .btn-gold { background: linear-gradient(135deg, #f3d26b, #c9a227); color: #022c22; }
+    .btn-em { background: #065f46; color: #fff; }
+    .btn-wa { background: #15803d; color: #fff; }
+    .btn-fb { background: #1d4ed8; color: #fff; }
+    .btn-tg { background: #0284c7; color: #fff; }
+    .btn-out { background: #fff; color: #022c22; border: 1.5px solid #065f46; }
+    .share-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+    .color-row { display: flex; gap: 8px; margin-top: 12px; align-items: center; flex-wrap: wrap; }
     .color-dot { width: 30px; height: 30px; border-radius: 999px; border: 2px solid #fff; box-shadow: 0 0 0 1px #94a3b8; cursor: pointer; }
     .color-dot.active { box-shadow: 0 0 0 2px #0f172a; transform: scale(1.08); }
-    .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
-    .btns .full { grid-column: 1 / -1; }
-    button.act { padding: 11px 12px; border: 0; border-radius: 12px; font: 700 .92rem inherit; cursor: pointer; min-height: 46px; }
-    .b-dl { background: linear-gradient(135deg, #facc15, var(--gold)); color: #022c22; }
-    .b-sh { background: #065f46; color: #fff; }
-    .b-wa { background: #15803d; color: #fff; }
-    .preview-col { position: sticky; top: 12px; text-align: center; }
-    @media (max-width: 860px) { .preview-col { position: static; } }
-    canvas {
-      width: 100%; max-width: 440px; height: auto; border-radius: 14px;
-      display: block; margin: auto; box-shadow: 0 14px 32px rgba(2,44,34,.22); background: #022c22;
-    }
-    #statusMsg { margin-top: 8px; font-size: .85rem; color: #065f46; min-height: 22px; font-weight: 700; }
-    .prefill-banner {
-      max-width: 1120px; margin: 0 auto 12px; padding: 9px 14px; border-radius: 12px;
-      background: #ecfdf5; border: 1px solid #6ee7b7; color: #064e3b;
-      font-size: .86rem; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-    }
-    .prefill-banner[hidden] { display: none; }
-    .clear-btn { background: #fff; border: 1px solid #6ee7b7; color: #064e3b; border-radius: 8px; padding: 4px 10px; font: 700 .78rem inherit; cursor: pointer; }
+
+    .preview-panel { padding: 14px; text-align: center; position: sticky; top: 12px; }
+    @media (max-width: 920px) { .preview-panel { position: static; } }
+    canvas { width: 100%; max-width: 470px; height: auto; border-radius: 14px; box-shadow: 0 16px 36px rgba(2,44,34,.24); display: block; margin: auto; }
+    #status { margin-top: 8px; font-size: .84rem; font-weight: 700; color: #065f46; min-height: 22px; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <a href="index.html" class="brand-link">
-      <img src="assets/madarisjob-logo.jpg" alt="MadarisJob.com" class="brand-logo" width="42" height="42">
+  <header class="studio-header">
+    <a href="index.html" class="brand">
+      <img src="assets/madarisjob-logo.jpg" alt="MadarisJob.com" class="brand-logo" width="44" height="44">
       <div>
-        <h1 id="ui-page-title">پریمیم اسلامی پوسٹر میکر</h1>
-        <div class="topbar-sub" id="ui-page-sub">1080×1350 ہائی ریزولیوشن PNG • اردو، عربی، انگریزی و ہندی</div>
+        <h1 id="ui-title">AI اسلامی اشتہار اسٹوڈیو</h1>
+        <div class="studio-sub" id="ui-sub">4 پریمیم ٹیمپلیٹس • AI رائیٹر • آٹو QR • 1080×1350 و 1200×628</div>
       </div>
     </a>
-    <div class="topbar-actions">
+    <div class="hdr-actions">
       <div class="lang-pills" role="group" aria-label="Language">
-        <button type="button" class="lang-pill" data-lang="ur">اردو</button>
-        <button type="button" class="lang-pill" data-lang="ar">العربية</button>
-        <button type="button" class="lang-pill" data-lang="en">English</button>
-        <button type="button" class="lang-pill" data-lang="hi">हिन्दी</button>
+        <button type="button" class="lang-btn" data-lang="ur">اردو</button>
+        <button type="button" class="lang-btn" data-lang="ar">العربية</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
       </div>
-      <a href="index.html" class="back-btn" id="ui-back-btn">← جاب پورٹل</a>
+      <a href="index.html" class="back-btn" id="ui-back">← جاب پورٹل</a>
     </div>
   </header>
 
   <div id="prefillBanner" class="prefill-banner" hidden>
-    <span id="ui-prefill-text">آپ کے اشتہار / پروفائل کی معلومات خودکار بھر دی گئی ہیں۔ پوسٹر ڈاؤن لوڈ کرنے سے پہلے پرائیویسی کنٹرول ضرور چیک کریں۔</span>
+    <span id="ui-prefill">آپ کے اشتہار / پروفائل کی معلومات لوڈ ہو گئی ہیں۔ ڈاؤن لوڈ یا شیئر کرنے سے پہلے پرائیویسی کنٹرول چیک کریں۔</span>
     <button type="button" class="clear-btn" id="clearDraftBtn">خالی فارم کریں</button>
   </div>
 
-  <main class="wrap">
-    <section class="box">
-      <h2 class="section-title" id="ui-step1">1. ٹیمپلیٹ اور رنگ منتخب کریں</h2>
-      <div class="tpl-grid">
-        <button type="button" class="tpl-btn active" data-tpl="emerald-royal">
-          <span class="tpl-swatch" style="background:linear-gradient(135deg,#022c22,#065f46 70%,#d4af37)"></span>
-          <span id="ui-tpl1">شاہی سبز و سنہری</span>
-        </button>
-        <button type="button" class="tpl-btn" data-tpl="ivory-minimal">
-          <span class="tpl-swatch" style="background:linear-gradient(135deg,#fffdf8 55%,#065f46 55%,#d4af37)"></span>
-          <span id="ui-tpl2">سفید و زمردی سادہ</span>
-        </button>
-        <button type="button" class="tpl-btn" data-tpl="midnight-arch">
-          <span class="tpl-swatch" style="background:linear-gradient(135deg,#041f18,#0a4a36 65%,#facc15)"></span>
-          <span id="ui-tpl3">محرابِ شبِ زمرد</span>
-        </button>
-      </div>
+  <main class="studio-grid">
+    <section class="panel">
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="tpl" id="ui-tab-tpl">🎨 ٹیمپلیٹ</button>
+        <button type="button" class="tab-btn" data-tab="edit" id="ui-tab-edit">📝 تفصیلات</button>
+        <button type="button" class="tab-btn" data-tab="ai" id="ui-tab-ai">✨ AI رائیٹر</button>
+        <button type="button" class="tab-btn" data-tab="share" id="ui-tab-share">📤 شیئر / QR</button>
+      </nav>
 
-      <div class="color-row">
-        <span style="font-size:.85rem;font-weight:700;color:#022c22" id="ui-color-label">رنگ تھیم:</span>
-        <button type="button" class="color-dot active" data-theme="emerald" title="Emerald & Gold" style="background:#065f46"></button>
-        <button type="button" class="color-dot" data-theme="teal" title="Deep Teal & Gold" style="background:#0f766e"></button>
-        <button type="button" class="color-dot" data-theme="slate" title="Royal Navy & Gold" style="background:#1e3a5f"></button>
-      </div>
+      <!-- TAB 1: TEMPLATES & FORMAT -->
+      <div class="tab-pane" id="pane-tpl">
+        <div class="tpl-grid">
+          <button type="button" class="tpl-card active" data-tpl="emerald-gold">
+            <div class="tpl-thumb" style="background:linear-gradient(135deg,#022c22,#065f46 65%,#042f24);border:2px solid #c9a227">
+              <div style="position:absolute;inset:14px 18px 8px;background:#fffdf7;border-radius:6px;border-top:4px solid #c9a227"></div>
+            </div>
+            <div class="tpl-name" id="ui-tpl1">سبز و شاہی سنہری</div>
+          </button>
+          <button type="button" class="tpl-card" data-tpl="ivory-gold">
+            <div class="tpl-thumb" style="background:#fffdf7;border:2px solid #c9a227">
+              <div style="height:18px;background:#022c22;border-bottom:2px solid #c9a227"></div>
+              <div style="margin:10px auto 0;width:70%;height:6px;background:#065f46;border-radius:3px"></div>
+            </div>
+            <div class="tpl-name" id="ui-tpl2">سفید آئیوری و سنہری</div>
+          </button>
+          <button type="button" class="tpl-card" data-tpl="modern-teal">
+            <div class="tpl-thumb" style="background:linear-gradient(145deg,#0f766e 0%,#065f46 55%,#f4f7f5 55%)">
+              <div style="position:absolute;right:10px;bottom:8px;left:10px;height:28px;background:#fff;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,.15)"></div>
+            </div>
+            <div class="tpl-name" id="ui-tpl3">جدید ٹیل و زمردی</div>
+          </button>
+          <button type="button" class="tpl-card" data-tpl="luxury-dark">
+            <div class="tpl-thumb" style="background:linear-gradient(180deg,#01140f,#063b2d);border:2px solid #f3d26b">
+              <div style="position:absolute;inset:12px 16px;border:1.5px solid #f3d26b;border-radius:28px 28px 4px 4px"></div>
+            </div>
+            <div class="tpl-name" id="ui-tpl4">لگژری ڈارک محراب</div>
+          </button>
+        </div>
 
-      <h2 class="section-title" style="margin-top:14px" id="ui-step2">2. اشتہار کی تفصیلات</h2>
-      <div class="grid2">
-        <label><span id="ui-lbl-type">قسم</span>
-          <select id="adType">
-            <option value="hiring" id="ui-opt-hiring">عملہ درکار ہے (مدرسہ / مسجد)</option>
-            <option value="seeking" id="ui-opt-seeking">ملازمت کی تلاش (امیدوار)</option>
-          </select>
-        </label>
-        <label><span id="ui-lbl-logo">ادارہ / ذاتی لوگو (اختیاری)</span>
-          <input id="adLogo" type="file" accept="image/*">
-        </label>
-      </div>
+        <label style="margin-top:14px" id="ui-fmt-lbl">پوسٹر سائز (Format)</label>
+        <div class="fmt-row">
+          <button type="button" class="fmt-btn active" data-fmt="portrait">📱 1080×1350 (Portrait)</button>
+          <button type="button" class="fmt-btn" data-fmt="landscape">🖥️ 1200×628 (Landscape)</button>
+        </div>
 
-      <label><span id="ui-lbl-title">عنوان / عہدہ</span>
-        <input id="adTitle" type="text" placeholder="مثلاً: امام و خطیب یا استادِ درسِ نظامی درکار ہے">
-      </label>
-      <div class="grid2">
-        <label><span id="ui-lbl-org">ادارہ / امیدوار کا نام</span>
-          <input id="adOrg" type="text" placeholder="مدرسہ / مسجد یا امیدوار کا نام">
-        </label>
-        <label><span id="ui-lbl-loc">مقام / شہر و ملک</span>
-          <input id="adLocation" type="text" placeholder="شہر، ضلع، ملک">
-        </label>
-      </div>
-      <div class="grid2">
-        <label><span id="ui-lbl-qual">مطلوبہ / تعلیمی قابلیت</span>
-          <input id="adQual" type="text" placeholder="حفظ، قراءت، عالمیت، عصری تعلیم">
-        </label>
-        <label><span id="ui-lbl-salary">مشاہرہ / تنخواہ (اختیاری)</span>
-          <input id="adSalary" type="text" placeholder="باہمی مشورے سے یا رقم">
-        </label>
-      </div>
-      <label><span id="ui-lbl-ben">سہولیات / مہارتیں (اختیاری)</span>
-        <input id="adBenefits" type="text" placeholder="رہائش، طعام، ہفتہ وار چھٹی">
-      </label>
-      <label><span id="ui-lbl-details">مختصر تفصیل</span>
-        <textarea id="adDetails" rows="2" placeholder="ذمہ داریاں یا مختصر تعارف..."></textarea>
-      </label>
-      <div class="grid2">
-        <label><span id="ui-lbl-phone">فون نمبر</span>
-          <input id="adPhone" type="tel" class="ltr" placeholder="+91 00000 00000">
-        </label>
-        <label><span id="ui-lbl-wa">الگ واٹس ایپ نمبر (اختیاری)</span>
-          <input id="adWhatsapp" type="tel" class="ltr" placeholder="+91 00000 00000">
-        </label>
-      </div>
-
-      <div class="privacy-box">
-        <div style="font-size:.86rem;font-weight:700;color:#022c22" id="ui-privacy-title">🔒 پرائیویسی کنٹرول (کون سی معلومات پوسٹر پر نظر آئیں؟)</div>
-        <div class="privacy-grid">
-          <label class="chk"><input id="showOrg" type="checkbox" checked> <span id="ui-chk-org">ادارہ / نام دکھائیں</span></label>
-          <label class="chk"><input id="showSalary" type="checkbox" checked> <span id="ui-chk-sal">مشاہرہ دکھائیں</span></label>
-          <label class="chk"><input id="showPhone" type="checkbox"> <span id="ui-chk-ph">فون نمبر دکھائیں</span></label>
-          <label class="chk"><input id="showWhatsapp" type="checkbox"> <span id="ui-chk-wa">واٹس ایپ دکھائیں</span></label>
-          <label class="chk urgent"><input id="adUrgent" type="checkbox"> <span id="ui-chk-urg">"فوری ضرورت" بیج</span></label>
-          <label class="chk"><input id="showBrandLogo" type="checkbox" checked> <span id="ui-chk-logo">MadarisJob لوگو</span></label>
+        <div class="color-row">
+          <span style="font-size:.84rem;font-weight:700;color:#022c22" id="ui-accent-lbl">اکسنٹ رنگ:</span>
+          <button type="button" class="color-dot active" data-accent="gold" title="Royal Gold" style="background:#c9a227"></button>
+          <button type="button" class="color-dot" data-accent="teal" title="Emerald Teal" style="background:#0f766e"></button>
+          <button type="button" class="color-dot" data-accent="navy" title="Royal Navy" style="background:#1e3a5f"></button>
         </div>
       </div>
 
-      <div class="btns">
-        <button type="button" class="act b-dl full" id="btnDownload">⬇️ ہائی کوالٹی PNG ڈاؤن لوڈ (1080×1350)</button>
-        <button type="button" class="act b-sh" id="btnShare">📤 شیئر کریں</button>
-        <button type="button" class="act b-wa" id="btnWa">💬 واٹس ایپ شیئر</button>
+      <!-- TAB 2: DETAILS, MEDIA & PRIVACY -->
+      <div class="tab-pane" id="pane-edit" hidden>
+        <label><span id="ui-lbl-cat">اشتہار کی قسم</span>
+          <select id="adCategory">
+            <option value="madrasa_staff">مدرسہ و مسجد عملہ (Recruitment)</option>
+            <option value="imam">امام و خطیب (Imam &amp; Khatib)</option>
+            <option value="quran_arabic">قرآن و عربی استاد (Quran &amp; Arabic)</option>
+            <option value="female_teacher">معلمہ (Female Teacher)</option>
+            <option value="other_islamic">دیگر اسلامی تعلیمی عہدہ</option>
+            <option value="job_seeker">امیدوار کی تلاشِ ملازمت (Job Seeker)</option>
+            <option value="institution_intro">ادارہ تعارف (Institution Intro)</option>
+          </select>
+        </label>
+        <label><span id="ui-lbl-title">عنوان / عہدہ</span>
+          <input id="adTitle" type="text" placeholder="مثلاً: امام و خطیب یا استادِ قرآن درکار ہے">
+        </label>
+        <div class="grid2">
+          <label><span id="ui-lbl-org">ادارہ / مکمل نام</span>
+            <input id="adOrg" type="text" placeholder="مدرسہ / مسجد یا نام">
+          </label>
+          <label><span id="ui-lbl-loc">شہر / ضلع / ملک</span>
+            <input id="adLoc" type="text" placeholder="شہر، ضلع، ملک">
+          </label>
+        </div>
+        <div class="grid2">
+          <label><span id="ui-lbl-qual">مطلوبہ / تعلیمی قابلیت</span>
+            <input id="adQual" type="text" placeholder="حفظ، قراءت، عالمیت، عصری تعلیم">
+          </label>
+          <label><span id="ui-lbl-sal">مشاہرہ / تنخواہ (اختیاری)</span>
+            <input id="adSalary" type="text" placeholder="باہمی مشورے سے یا رقم">
+          </label>
+        </div>
+        <label><span id="ui-lbl-ben">سہولیات / مہارتیں (اختیاری)</span>
+          <input id="adBenefits" type="text" placeholder="رہائش، طعام، ہفتہ وار چھٹی">
+        </label>
+        <label><span id="ui-lbl-body">تفصیل / ذمہ داریاں / AI متن</span>
+          <textarea id="adBody" rows="3" placeholder="مختصر تعارف یا ذمہ داریاں لکھیں..."></textarea>
+        </label>
+        <div class="grid2">
+          <label><span id="ui-lbl-ph">فون نمبر</span>
+            <input id="adPhone" type="tel" class="ltr" placeholder="+91 00000 00000">
+          </label>
+          <label><span id="ui-lbl-wa">الگ واٹس ایپ نمبر (اختیاری)</span>
+            <input id="adWa" type="tel" class="ltr" placeholder="+91 00000 00000">
+          </label>
+        </div>
+        <div class="grid2">
+          <label><span id="ui-lbl-logo">ادارہ لوگو (اختیاری)</span>
+            <input id="adLogo" type="file" accept="image/*">
+          </label>
+          <label><span id="ui-lbl-photo">تصویر / عمارت (اختیاری)</span>
+            <input id="adPhoto" type="file" accept="image/*">
+          </label>
+        </div>
+
+        <div class="privacy-card">
+          <strong style="font-size:.82rem;color:#022c22" id="ui-priv-title">🔒 پرائیویسی کنٹرول (کون سی معلومات پوسٹر پر نظر آئیں؟)</strong>
+          <div class="chk-grid">
+            <label class="chk"><input id="chkOrg" type="checkbox" checked> <span id="ui-chk-org">ادارہ / نام دکھائیں</span></label>
+            <label class="chk"><input id="chkSal" type="checkbox" checked> <span id="ui-chk-sal">مشاہرہ دکھائیں</span></label>
+            <label class="chk"><input id="chkPhone" type="checkbox"> <span id="ui-chk-ph">فون نمبر دکھائیں</span></label>
+            <label class="chk"><input id="chkWa" type="checkbox"> <span id="ui-chk-wa">واٹس ایپ دکھائیں</span></label>
+            <label class="chk urgent"><input id="chkUrgent" type="checkbox"> <span id="ui-chk-urg">فوری ضرورت بیج</span></label>
+            <label class="chk"><input id="chkQr" type="checkbox" checked> <span id="ui-chk-qr">آٹو QR کوڈ</span></label>
+          </div>
+        </div>
       </div>
-      <div id="statusMsg" role="status" aria-live="polite"></div>
+
+      <!-- TAB 3: FREE SMART AI WRITER -->
+      <div class="tab-pane" id="pane-ai" hidden>
+        <div class="ai-note" id="ui-ai-note">✨ <strong>مفت اسمارٹ AI رائیٹر</strong> — کوئی Paid API یا API Key نہیں۔ صرف آپ کی فراہم کردہ معلومات سے پروفیشنل اشتہار تیار کرتا ہے، کوئی فرضی بات یا جعلی قابلیت شامل نہیں کرتا۔</div>
+        <button type="button" class="btn btn-gold" id="btnAiGen">✨ فراہم کردہ معلومات سے پروفیشنل اشتہار لکھیں</button>
+        <label id="ui-ai-out-lbl">AI کا تیار کردہ متن (پوسٹر پر لگانے سے پہلے ترمیم اور تصدیق کریں)</label>
+        <textarea id="aiOutput" rows="8" placeholder="اوپر بٹن دبائیں..."></textarea>
+        <button type="button" class="btn btn-em" id="btnAiApply">✅ منظور کر کے پوسٹر پر لگائیں</button>
+      </div>
+
+      <!-- TAB 4: EXPORT & SOCIAL SHARE -->
+      <div class="tab-pane" id="pane-share" hidden>
+        <label><span id="ui-lbl-url">QR کوڈ / اشتہار کا لنک (URL)</span>
+          <input id="adUrl" type="url" class="ltr" value="https://madarisjob.com/">
+        </label>
+        <button type="button" class="btn btn-gold" id="btnDl">⬇️ HD PNG ڈاؤن لوڈ کریں</button>
+        <button type="button" class="btn btn-em" id="btnNative">📤 ڈائریکٹ شیئر (PNG)</button>
+        <div class="share-grid">
+          <button type="button" class="btn btn-wa" id="btnWa">💬 WhatsApp</button>
+          <button type="button" class="btn btn-fb" id="btnFb">📘 Facebook</button>
+          <button type="button" class="btn btn-tg" id="btnTg">✈️ Telegram</button>
+          <button type="button" class="btn btn-out" id="btnCopy">🔗 Copy Link</button>
+        </div>
+      </div>
     </section>
 
-    <section class="box preview-col">
-      <h2 class="section-title" id="ui-preview-title">لائیو پوسٹر پری ویو (1080×1350)</h2>
-      <canvas id="posterCanvas" width="1080" height="1350" aria-label="Poster preview"></canvas>
+    <section class="panel preview-panel">
+      <canvas id="cv" width="1080" height="1350" aria-label="Live Poster Preview"></canvas>
+      <div id="status" role="status" aria-live="polite"></div>
     </section>
   </main>
 
@@ -298,441 +382,525 @@
       const DRAFT_KEY = 'madarisjob_poster_draft_v1';
       const $ = (id) => document.getElementById(id);
 
-      const THEMES = {
-        emerald: { dark: '#022c22', mid: '#065f46', deep: '#042f24', accent: '#0f766e', gold: '#d4af37', goldHi: '#facc15' },
-        teal:    { dark: '#042f2e', mid: '#0f766e', deep: '#083344', accent: '#0e7490', gold: '#d4af37', goldHi: '#fde047' },
-        slate:   { dark: '#0f172a', mid: '#1e3a5f', deep: '#0c1e38', accent: '#1d4ed8', gold: '#d4af37', goldHi: '#facc15' }
+      const ACCENTS = {
+        gold: { line: '#c9a227', hi: '#f3d26b', bar: '#0f766e' },
+        teal: { line: '#0d9488', hi: '#5eead4', bar: '#065f46' },
+        navy: { line: '#1e3a5f', hi: '#f3d26b', bar: '#1d4ed8' }
       };
 
-      const I18N = {
+      const UI = {
         ur: {
-          pageTitle: 'پریمیم اسلامی پوسٹر میکر', pageSub: '1080×1350 ہائی ریزولیوشن PNG • اردو، عربی، انگریزی و ہندی',
-          back: '← جاب پورٹل', prefill: 'آپ کے اشتہار / پروفائل کی معلومات خودکار بھر دی گئی ہیں۔ پوسٹر ڈاؤن لوڈ کرنے سے پہلے پرائیویسی کنٹرول ضرور چیک کریں۔',
-          clearDraft: 'خالی فارم کریں', step1: '1. ٹیمپلیٹ اور رنگ منتخب کریں', step2: '2. اشتہار کی تفصیلات',
-          tpl1: 'شاہی سبز و سنہری', tpl2: 'سفید و زمردی سادہ', tpl3: 'محرابِ شبِ زمرد', colorLbl: 'رنگ تھیم:',
-          type: 'قسم', hiring: 'عملہ درکار ہے (مدرسہ / مسجد)', seeking: 'ملازمت کی تلاش (امیدوار)', logo: 'ادارہ / ذاتی لوگو (اختیاری)',
-          title: 'عنوان / عہدہ', org: 'ادارہ / امیدوار کا نام', loc: 'مقام / شہر و ملک', qual: 'مطلوبہ / تعلیمی قابلیت',
-          salary: 'مشاہرہ / تنخواہ (اختیاری)', ben: 'سہولیات / مہارتیں (اختیاری)', details: 'مختصر تفصیل',
-          phone: 'فون نمبر', wa: 'الگ واٹس ایپ نمبر (اختیاری)',
-          privacy: '🔒 پرائیویسی کنٹرول (کون سی معلومات پوسٹر پر نظر آئیں؟)',
-          chkOrg: 'ادارہ / نام دکھائیں', chkSal: 'مشاہرہ دکھائیں', chkPh: 'فون نمبر دکھائیں', chkWa: 'واٹس ایپ دکھائیں',
-          chkUrg: '"فوری ضرورت" بیج', chkLogo: 'MadarisJob لوگو',
-          dl: '⬇️ ہائی کوالٹی PNG ڈاؤن لوڈ (1080×1350)', share: '📤 شیئر کریں', waBtn: '💬 واٹس ایپ شیئر',
-          previewTitle: 'لائیو پوسٹر پری ویو (1080×1350)',
-          brand: 'مدارس جاب', sub: 'مساجد و مدارس کی خدمات کا معتبر عالمی پلیٹ فارم',
-          pHire: 'ملازمت کا اعلان • عملہ درکار ہے', pSeek: 'ملازمت کی تلاش • امیدوار دستیاب ہے', urgent: 'فوری ضرورت',
-          kOrg: 'ادارہ:', kName: 'نام:', kLoc: 'مقام:', kQual: 'قابلیت:', kSal: 'مشاہرہ:', kBen: 'سہولیات:',
-          contact: 'براہِ راست رابطہ کریں', kWa: 'واٹس ایپ:', kPh: 'کال:',
-          footer: 'مفت اشتہار یا مزید اسامیوں کے لیے MadarisJob.com وزٹ کریں',
-          saved: 'PNG پوسٹر محفوظ ہو گیا (1080×1350)!', shared: 'پوسٹر شیئر ہو گیا!',
-          shareFallback: 'ڈائریکٹ شیئر دستیاب نہیں — پوسٹر PNG ڈاؤن لوڈ ہو گیا۔', dlErr: 'ڈاؤن لوڈ ناکام رہا۔',
-          waReady: 'واٹس ایپ شیئر کھولا گیا۔'
+          title: 'AI اسلامی اشتہار اسٹوڈیو', sub: '4 پریمیم ٹیمپلیٹس • AI رائیٹر • آٹو QR • 1080×1350 و 1200×628',
+          back: '← جاب پورٹل', prefill: 'آپ کے اشتہار / پروفائل کی معلومات لوڈ ہو گئی ہیں۔ ڈاؤن لوڈ یا شیئر کرنے سے پہلے پرائیویسی کنٹرول چیک کریں۔',
+          clear: 'خالی فارم کریں', tabTpl: '🎨 ٹیمپلیٹ', tabEdit: '📝 تفصیلات', tabAi: '✨ AI رائیٹر', tabShare: '📤 شیئر / QR',
+          tpl1: 'سبز و شاہی سنہری', tpl2: 'سفید آئیوری و سنہری', tpl3: 'جدید ٹیل و زمردی', tpl4: 'لگژری ڈارک محراب',
+          fmtLbl: 'پوسٹر سائز (Format)', accentLbl: 'اکسنٹ رنگ:', cat: 'اشتہار کی قسم', role: 'عنوان / عہدہ',
+          org: 'ادارہ / مکمل نام', loc: 'شہر / ضلع / ملک', qual: 'مطلوبہ / تعلیمی قابلیت', sal: 'مشاہرہ / تنخواہ (اختیاری)',
+          ben: 'سہولیات / مہارتیں (اختیاری)', body: 'تفصیل / ذمہ داریاں / AI متن', ph: 'فون نمبر', wa: 'الگ واٹس ایپ نمبر (اختیاری)',
+          logo: 'ادارہ لوگو (اختیاری)', photo: 'تصویر / عمارت (اختیاری)', priv: '🔒 پرائیویسی کنٹرول (کون سی معلومات پوسٹر پر نظر آئیں؟)',
+          cOrg: 'ادارہ / نام دکھائیں', cSal: 'مشاہرہ دکھائیں', cPh: 'فون نمبر دکھائیں', cWa: 'واٹس ایپ دکھائیں', cUrg: 'فوری ضرورت بیج', cQr: 'آٹو QR کوڈ',
+          aiNote: '✨ مفت اسمارٹ AI رائیٹر — کوئی Paid API یا API Key نہیں۔ صرف آپ کی فراہم کردہ معلومات سے پروفیشنل اشتہار تیار کرتا ہے، کوئی فرضی بات شامل نہیں کرتا۔',
+          aiGen: '✨ فراہم کردہ معلومات سے پروفیشنل اشتہار لکھیں', aiOutLbl: 'AI کا تیار کردہ متن (پوسٹر پر لگانے سے پہلے ترمیم اور تصدیق کریں)',
+          aiApply: '✅ منظور کر کے پوسٹر پر لگائیں', urlLbl: 'QR کوڈ / اشتہار کا لنک (URL)', dl: '⬇️ HD PNG ڈاؤن لوڈ کریں', native: '📤 ڈائریکٹ شیئر (PNG)',
+          brand: 'مدارس جاب', bSub: 'مساجد و مدارس کی خدمات کا معتبر عالمی پلیٹ فارم',
+          pHire: 'ملازمت کا اعلان • عملہ درکار ہے', pSeek: 'ملازمت کی تلاش • امیدوار دستیاب ہے', pIntro: 'تعارفِ ادارہ', urg: 'فوری ضرورت',
+          kOrg: 'ادارہ:', kName: 'نام:', kLoc: 'مقام:', kQual: 'قابلیت:', kSal: 'مشاہرہ:', kBen: 'سہولیات:', contact: 'براہِ راست رابطہ کریں',
+          sAiReady: '✨ اشتہار تیار ہے — ترمیم کر کے منظور کریں۔', sAiApplied: '✅ متن پوسٹر پر لاگو ہو گیا!',
+          sSaved: 'HD PNG محفوظ ہو گیا!', sShared: 'پوسٹر شیئر ہو گیا!', sCopied: '🔗 لنک کاپی ہو گیا!', sShareFb: 'ڈائریکٹ شیئر دستیاب نہیں — PNG ڈاؤن لوڈ ہو گیا۔'
         },
         ar: {
-          pageTitle: 'صانع الملصقات الإسلامية الفاخرة', pageSub: 'PNG بدقة 1080×1350 • الأردية والعربية والإنجليزية والهندية',
-          back: '← بوابة الوظائف', prefill: 'تمت تعبئة بيانات إعلانك تلقائياً. يرجى مراجعة إعدادات الخصوصية قبل التنزيل.',
-          clearDraft: 'تفريغ النموذج', step1: '1. اختر القالب واللون', step2: '2. تفاصيل الإعلان',
-          tpl1: 'أخضر ملكي وذهبي', tpl2: 'أبيض وزمردي أنيق', tpl3: 'محراب الزمرد الداكن', colorLbl: 'اللون:',
-          type: 'النوع', hiring: 'مطلوب كوادر (مدرسة / مسجد)', seeking: 'باحث عن عمل (مرشح)', logo: 'شعار اختياري',
-          title: 'العنوان / الوظيفة', org: 'المؤسسة / الاسم', loc: 'المدينة والدولة', qual: 'المؤهلات',
-          salary: 'الراتب (اختياري)', ben: 'المزايا / المهارات (اختياري)', details: 'وصف مختصر',
-          phone: 'رقم الهاتف', wa: 'رقم واتساب منفصل (اختياري)',
-          privacy: '🔒 التحكم في الخصوصية (ما يظهر على الملصق)',
-          chkOrg: 'إظهار المؤسسة / الاسم', chkSal: 'إظهار الراتب', chkPh: 'إظهار الهاتف', chkWa: 'إظهار واتساب',
-          chkUrg: 'شارة "عاجل جداً"', chkLogo: 'شعار MadarisJob',
-          dl: '⬇️ تنزيل PNG عالي الدقة (1080×1350)', share: '📤 مشاركة', waBtn: '💬 مشاركة واتساب',
-          previewTitle: 'معاينة مباشرة (1080×1350)',
-          brand: 'مدارس جاب', sub: 'المنصة العالمية الموثوقة لوظائف المدارس والمساجد',
-          pHire: 'إعلان وظيفة • مطلوب كوادر', pSeek: 'باحث عن عمل • مرشح متاح', urgent: 'عاجل جداً',
-          kOrg: 'المؤسسة:', kName: 'الاسم:', kLoc: 'الموقع:', kQual: 'المؤهل:', kSal: 'الراتب:', kBen: 'المزايا:',
-          contact: 'للتواصل المباشر', kWa: 'واتساب:', kPh: 'هاتف:',
-          footer: 'تفضل بزيارة MadarisJob.com لمزيد من الوظائف',
-          saved: 'تم حفظ الملصق PNG (1080×1350)!', shared: 'تمت مشاركة الملصق!',
-          shareFallback: 'المشاركة المباشرة غير متاحة — تم تنزيل PNG.', dlErr: 'فشل التنزيل.',
-          waReady: 'تم فتح واتساب للمشاركة.'
+          title: 'استوديو الإعلانات الإسلامية بالذكاء', sub: '4 قوالب فاخرة • كاتب ذكي • رمز QR تلقائي • 1080×1350 و 1200×628',
+          back: '← بوابة الوظائف', prefill: 'تم تحميل بيانات إعلانك تلقائياً. راجع خيارات الخصوصية قبل التنزيل أو المشاركة.',
+          clear: 'تفريغ النموذج', tabTpl: '🎨 القوالب', tabEdit: '📝 التفاصيل', tabAi: '✨ الكاتب الذكي', tabShare: '📤 مشاركة / QR',
+          tpl1: 'زمردي وذهبي ملكي', tpl2: 'عاجي وذهبي أنيق', tpl3: 'فيروزي وزمردي حديث', tpl4: 'محراب أخضر داكن',
+          fmtLbl: 'مقاس الملصق (Format)', accentLbl: 'لون التمييز:', cat: 'نوع الإعلان', role: 'العنوان / الوظيفة',
+          org: 'المؤسسة / الاسم الكامل', loc: 'المدينة / الدولة', qual: 'المؤهلات', sal: 'الراتب (اختياري)',
+          ben: 'المزايا / المهارات (اختياري)', body: 'الوصف / المهام / نص الكاتب', ph: 'رقم الهاتف', wa: 'واتساب منفصل (اختياري)',
+          logo: 'شعار المؤسسة (اختياري)', photo: 'صورة اختيارية', priv: '🔒 التحكم في الخصوصية (ما يظهر على الملصق)',
+          cOrg: 'إظهار المؤسسة / الاسم', cSal: 'إظهار الراتب', cPh: 'إظهار الهاتف', cWa: 'إظهار واتساب', cUrg: 'شارة عاجل', cQr: 'رمز QR تلقائي',
+          aiNote: '✨ كاتب ذكي مجاني — لا API مدفوع ولا مفتاح. يستخدم بياناتك فقط دون أي معلومات مختلقة.',
+          aiGen: '✨ صياغة إعلان احترافي من بياناتي', aiOutLbl: 'النص المقترح (عدّل واعتمد قبل التطبيق)',
+          aiApply: '✅ اعتماد وتطبيق على الملصق', urlLbl: 'رابط الإعلان / رمز QR', dl: '⬇️ تنزيل HD PNG', native: '📤 مشاركة مباشرة (PNG)',
+          brand: 'مدارس جاب', bSub: 'المنصة العالمية الموثوقة لوظائف المدارس والمساجد',
+          pHire: 'إعلان وظيفة • مطلوب كوادر', pSeek: 'باحث عن عمل • مرشح متاح', pIntro: 'نبذة عن المؤسسة', urg: 'عاجل جداً',
+          kOrg: 'المؤسسة:', kName: 'الاسم:', kLoc: 'الموقع:', kQual: 'المؤهل:', kSal: 'الراتب:', kBen: 'المزايا:', contact: 'للتواصل المباشر',
+          sAiReady: '✨ النص جاهز — راجعه ثم اعتمده.', sAiApplied: '✅ تم تطبيق النص على الملصق!',
+          sSaved: 'تم حفظ HD PNG!', sShared: 'تمت المشاركة!', sCopied: '🔗 تم نسخ الرابط!', sShareFb: 'المشاركة المباشرة غير متاحة — تم التنزيل.'
         },
         en: {
-          pageTitle: 'Premium Islamic Poster Maker', pageSub: 'High-Res 1080×1350 PNG • Urdu, Arabic, English & Hindi',
-          back: '← Back to Portal', prefill: 'Your advertisement / profile details were loaded automatically. Review privacy toggles before downloading.',
-          clearDraft: 'Clear Form', step1: '1. Choose Template & Theme', step2: '2. Advertisement Details',
-          tpl1: 'Emerald Royal', tpl2: 'Ivory Minimal', tpl3: 'Midnight Arch', colorLbl: 'Theme:',
-          type: 'Type', hiring: 'Hiring (Madrasa / Masjid)', seeking: 'Job Seeker (Candidate)', logo: 'Optional Custom Logo',
-          title: 'Title / Role', org: 'Institution / Full Name', loc: 'City & Country', qual: 'Qualifications',
-          salary: 'Salary (Optional)', ben: 'Benefits / Skills (Optional)', details: 'Short Description',
-          phone: 'Phone Number', wa: 'Separate WhatsApp (Optional)',
-          privacy: '🔒 Privacy Controls (Choose what appears publicly)',
-          chkOrg: 'Show Institution / Name', chkSal: 'Show Salary', chkPh: 'Show Phone', chkWa: 'Show WhatsApp',
-          chkUrg: '"Urgent" Badge', chkLogo: 'MadarisJob Logo',
-          dl: '⬇️ Download High-Res PNG (1080×1350)', share: '📤 Share Poster', waBtn: '💬 WhatsApp Share',
-          previewTitle: 'Live Poster Preview (1080×1350)',
-          brand: 'MadarisJob', sub: 'Trusted Global Madrasa & Mosque Jobs Portal',
-          pHire: 'JOB VACANCY • STAFF REQUIRED', pSeek: 'JOB SEEKER • AVAILABLE', urgent: 'URGENT',
-          kOrg: 'Institution:', kName: 'Name:', kLoc: 'Location:', kQual: 'Qualification:', kSal: 'Salary:', kBen: 'Benefits:',
-          contact: 'Direct Contact', kWa: 'WhatsApp:', kPh: 'Call:',
-          footer: 'Visit MadarisJob.com to post or explore vacancies',
-          saved: 'Poster PNG saved (1080×1350)!', shared: 'Poster shared!',
-          shareFallback: 'Direct share unavailable — PNG downloaded instead.', dlErr: 'Download failed.',
-          waReady: 'WhatsApp share opened.'
+          title: 'AI Islamic Advertisement Studio', sub: '4 Luxury Templates • Smart Writer • Auto QR • 1080×1350 & 1200×628',
+          back: '← Back to Portal', prefill: 'Your advertisement / profile was imported automatically. Review privacy toggles before sharing.',
+          clear: 'Clear Form', tabTpl: '🎨 Templates', tabEdit: '📝 Details', tabAi: '✨ AI Writer', tabShare: '📤 Share / QR',
+          tpl1: 'Emerald & Royal Gold', tpl2: 'Elegant Ivory & Gold', tpl3: 'Modern Teal & Emerald', tpl4: 'Luxury Dark Mihrab',
+          fmtLbl: 'Poster Format', accentLbl: 'Accent:', cat: 'Category', role: 'Headline / Role',
+          org: 'Institution / Full Name', loc: 'City / District / Country', qual: 'Qualifications', sal: 'Salary (Optional)',
+          ben: 'Benefits / Highlights (Optional)', body: 'Details / Responsibilities', ph: 'Phone Number', wa: 'Separate WhatsApp (Optional)',
+          logo: 'Institution Logo (Optional)', photo: 'Optional Photo', priv: '🔒 Privacy Controls (Choose public details)',
+          cOrg: 'Show Institution / Name', cSal: 'Show Salary', cPh: 'Show Phone', cWa: 'Show WhatsApp', cUrg: 'Urgent Badge', cQr: 'Auto QR Code',
+          aiNote: '✨ Free Smart Writer — no paid AI API, no frontend keys. Uses only your entered facts and never invents credentials.',
+          aiGen: '✨ Generate Professional Copy from My Details', aiOutLbl: 'Draft Copy (Edit & Approve before applying)',
+          aiApply: '✅ Approve & Apply to Poster', urlLbl: 'Published Ad URL / QR Code', dl: '⬇️ Download HD PNG', native: '📤 Native Share (PNG)',
+          brand: 'MadarisJob', bSub: 'Trusted Global Madrasa & Mosque Jobs Portal',
+          pHire: 'JOB VACANCY • STAFF REQUIRED', pSeek: 'JOB SEEKER • AVAILABLE', pIntro: 'INSTITUTION PROFILE', urg: 'URGENT',
+          kOrg: 'Institution:', kName: 'Name:', kLoc: 'Location:', kQual: 'Qualification:', kSal: 'Salary:', kBen: 'Benefits:', contact: 'Direct Contact',
+          sAiReady: '✨ Draft ready — edit and approve below.', sAiApplied: '✅ Copy applied to poster!',
+          sSaved: 'HD PNG saved!', sShared: 'Poster shared!', sCopied: '🔗 Link copied!', sShareFb: 'Direct share unavailable — PNG downloaded.'
         },
         hi: {
-          pageTitle: 'प्रीमियम इस्लामी पोस्टर मेकर', pageSub: '1080×1350 उच्च-रिज़ॉल्यूशन PNG • उर्दू, अरबी, अंग्रेज़ी व हिन्दी',
-          back: '← जॉब पोर्टल', prefill: 'आपके विज्ञापन / प्रोफ़ाइल की जानकारी अपने आप भर गई है। डाउनलोड से पहले गोपनीयता विकल्प जांच लें।',
-          clearDraft: 'फ़ॉर्म साफ़ करें', step1: '1. टेम्पलेट और रंग चुनें', step2: '2. विज्ञापन विवरण',
-          tpl1: 'शाही हरा व सुनहरा', tpl2: 'सफ़ेद व हरा सादा', tpl3: 'गहरा हरा मेहराब', colorLbl: 'थीम:',
-          type: 'प्रकार', hiring: 'कर्मचारी चाहिए (मदरसा / मस्जिद)', seeking: 'नौकरी की तलाश (उम्मीदवार)', logo: 'वैकल्पिक लोगो',
-          title: 'शीर्षक / पद', org: 'संस्थान / पूरा नाम', loc: 'शहर और देश', qual: 'योग्यता',
-          salary: 'वेतन (वैकल्पिक)', ben: 'सुविधाएँ / कौशल (वैकल्पिक)', details: 'संक्षिप्त विवरण',
-          phone: 'फ़ोन नंबर', wa: 'अलग व्हाट्सएप नंबर (वैकल्पिक)',
-          privacy: '🔒 गोपनीयता नियंत्रण (पोस्टर पर क्या दिखे?)',
-          chkOrg: 'संस्थान / नाम दिखाएँ', chkSal: 'वेतन दिखाएँ', chkPh: 'फ़ोन नंबर दिखाएँ', chkWa: 'व्हाट्सएप दिखाएँ',
-          chkUrg: '"तत्काल आवश्यकता" बैज', chkLogo: 'MadarisJob लोगो',
-          dl: '⬇️ PNG डाउनलोड करें (1080×1350)', share: '📤 शेयर करें', waBtn: '💬 व्हाट्सएप शेयर',
-          previewTitle: 'लाइव पूर्वावलोकन (1080×1350)',
-          brand: 'MadarisJob', sub: 'मदरसा व मस्जिद नौकरियों का विश्वसनीय पोर्टल',
-          pHire: 'नौकरी विज्ञापन • स्टाफ़ आवश्यक', pSeek: 'उम्मीदवार उपलब्ध • नौकरी की तलाश', urgent: 'तत्काल',
-          kOrg: 'संस्थान:', kName: 'नाम:', kLoc: 'स्थान:', kQual: 'योग्यता:', kSal: 'वेतन:', kBen: 'सुविधाएँ:',
-          contact: 'सीधा संपर्क करें', kWa: 'व्हाट्सएप:', kPh: 'कॉल:',
-          footer: 'अधिक नौकरियों के लिए MadarisJob.com देखें',
-          saved: 'PNG पोस्टर सेव हो गया (1080×1350)!', shared: 'पोस्टर शेयर हो गया!',
-          shareFallback: 'सीधा शेयर उपलब्ध नहीं — PNG डाउनलोड किया गया।', dlErr: 'डाउनलोड विफल।',
-          waReady: 'व्हाट्सएप शेयर खोला गया।'
+          title: 'AI इस्लामी विज्ञापन स्टूडियो', sub: '4 प्रीमियम टेम्पलेट • स्मार्ट राइटर • ऑटो QR • 1080×1350 व 1200×628',
+          back: '← जॉब पोर्टल', prefill: 'आपके विज्ञापन / प्रोफ़ाइल की जानकारी लोड हो गई है। साझा करने से पहले गोपनीयता विकल्प जांचें।',
+          clear: 'फ़ॉर्म साफ़ करें', tabTpl: '🎨 टेम्पलेट', tabEdit: '📝 विवरण', tabAi: '✨ AI राइटर', tabShare: '📤 शेयर / QR',
+          tpl1: 'हरा व शाही सुनहरा', tpl2: 'आइवरी सफ़ेद व सुनहरा', tpl3: 'आधुनिक टील व हरा', tpl4: 'लग्ज़री डार्क मेहराब',
+          fmtLbl: 'पोस्टर आकार (Format)', accentLbl: 'रंग:', cat: 'श्रेणी', role: 'शीर्षक / पद',
+          org: 'संस्थान / पूरा नाम', loc: 'शहर / ज़िला / देश', qual: 'योग्यता', sal: 'वेतन (वैकल्पिक)',
+          ben: 'सुविधाएँ / विशेषताएँ (वैकल्पिक)', body: 'विवरण / ज़िम्मेदारियाँ', ph: 'फ़ोन नंबर', wa: 'अलग व्हाट्सएप (वैकल्पिक)',
+          logo: 'संस्थान लोगो (वैकल्पिक)', photo: 'वैकल्पिक फ़ोटो', priv: '🔒 गोपनीयता नियंत्रण (क्या सार्वजनिक दिखे?)',
+          cOrg: 'संस्थान / नाम दिखाएँ', cSal: 'वेतन दिखाएँ', cPh: 'फ़ोन नंबर दिखाएँ', cWa: 'व्हाट्सएप दिखाएँ', cUrg: 'तत्काल बैज', cQr: 'ऑटो QR कोड',
+          aiNote: '✨ मुफ़्त स्मार्ट राइटर — कोई पेड API नहीं। केवल आपकी दी गई जानकारी का उपयोग करता है, कोई काल्पनिक तथ्य नहीं जोड़ता।',
+          aiGen: '✨ मेरी जानकारी से पेशेवर विज्ञापन लिखें', aiOutLbl: 'तैयार विज्ञापन (संपादित कर स्वीकृति दें)',
+          aiApply: '✅ स्वीकृत कर पोस्टर पर लगाएँ', urlLbl: 'QR कोड / विज्ञापन URL', dl: '⬇️ HD PNG डाउनलोड करें', native: '📤 सीधा शेयर (PNG)',
+          brand: 'MadarisJob', bSub: 'मदरसा व मस्जिद नौकरियों का विश्वसनीय पोर्टल',
+          pHire: 'नौकरी विज्ञापन • स्टाफ़ आवश्यक', pSeek: 'उम्मीदवार उपलब्ध • नौकरी की तलाश', pIntro: 'संस्थान परिचय', urg: 'तत्काल',
+          kOrg: 'संस्थान:', kName: 'नाम:', kLoc: 'स्थान:', kQual: 'योग्यता:', kSal: 'वेतन:', kBen: 'सुविधाएँ:', contact: 'सीधा संपर्क करें',
+          sAiReady: '✨ विज्ञापन तैयार — जांचकर लागू करें।', sAiApplied: '✅ टेक्स्ट पोस्टर पर लागू हो गया!',
+          sSaved: 'HD PNG सेव हो गया!', sShared: 'पोस्टर शेयर हो गया!', sCopied: '🔗 लिंक कॉपी हो गया!', sShareFb: 'सीधा शेयर उपलब्ध नहीं — PNG डाउनलोड किया गया।'
         }
       };
 
-      let activeLang = window.__initialPosterLang || 'ur';
-      let activeTpl = 'emerald-royal';
-      let activeTheme = 'emerald';
+      let lang = window.__initialStudioLang || 'ur';
+      let tpl = 'emerald-gold';
+      let fmt = 'portrait';
+      let accent = 'gold';
       let brandLogoImg = null;
       let customLogoImg = null;
+      let photoImg = null;
 
-      // Preload official same-origin MadarisJob logo (safe for canvas export — never taints!)
-      (function loadBrandLogo() {
-        try {
-          const img = new Image();
-          img.onload = () => { brandLogoImg = img; renderPoster(); };
-          img.src = 'assets/madarisjob-logo.jpg';
-        } catch (e) {}
-      })();
+      try {
+        const im = new Image();
+        im.onload = () => { brandLogoImg = im; render(); };
+        im.src = 'assets/madarisjob-logo.jpg';
+      } catch (e) {}
 
-      function applyUiLang(lang) {
-        activeLang = ['ur', 'ar', 'en', 'hi'].includes(lang) ? lang : 'ur';
-        document.documentElement.lang = activeLang;
-        document.documentElement.dir = (activeLang === 'ur' || activeLang === 'ar') ? 'rtl' : 'ltr';
-        try { localStorage.setItem('portal_lang', activeLang); } catch (e) {}
-        document.querySelectorAll('.lang-pill').forEach((b) => b.classList.toggle('active', b.dataset.lang === activeLang));
+      const fontsFor = (l) => l === 'ar'
+        ? { t: "'Amiri', serif", b: "'Scheherazade New', serif", lt: "'Inter', system-ui, sans-serif" }
+        : l === 'en' ? { t: "'Inter', system-ui, sans-serif", b: "'Inter', system-ui, sans-serif", lt: "'Inter', system-ui, sans-serif" }
+        : l === 'hi' ? { t: "'Noto Sans Devanagari', 'Inter', sans-serif", b: "'Noto Sans Devanagari', 'Inter', sans-serif", lt: "'Inter', system-ui, sans-serif" }
+        : { t: "'Jameel Noori Nastaleeq Kasheeda','Jameel Noori Nastaleeq','Noto Nastaliq Urdu','Amiri',serif", b: "'Jameel Noori Nastaleeq','Noto Nastaliq Urdu','Amiri',serif", lt: "'Inter', system-ui, sans-serif" };
 
-        const c = I18N[activeLang];
+      function applyLang(next) {
+        lang = ['ur', 'ar', 'en', 'hi'].includes(next) ? next : 'ur';
+        document.documentElement.lang = lang;
+        document.documentElement.dir = (lang === 'ur' || lang === 'ar') ? 'rtl' : 'ltr';
+        try { localStorage.setItem('portal_lang', lang); } catch (e) {}
+        document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
+        const c = UI[lang];
         const map = {
-          'ui-page-title': c.pageTitle, 'ui-page-sub': c.pageSub, 'ui-back-btn': c.back,
-          'ui-prefill-text': c.prefill, 'clearDraftBtn': c.clearDraft,
-          'ui-step1': c.step1, 'ui-step2': c.step2, 'ui-tpl1': c.tpl1, 'ui-tpl2': c.tpl2, 'ui-tpl3': c.tpl3,
-          'ui-color-label': c.colorLbl, 'ui-lbl-type': c.type, 'ui-opt-hiring': c.hiring, 'ui-opt-seeking': c.seeking,
-          'ui-lbl-logo': c.logo, 'ui-lbl-title': c.title, 'ui-lbl-org': c.org, 'ui-lbl-loc': c.loc,
-          'ui-lbl-qual': c.qual, 'ui-lbl-salary': c.salary, 'ui-lbl-ben': c.ben, 'ui-lbl-details': c.details,
-          'ui-lbl-phone': c.phone, 'ui-lbl-wa': c.wa, 'ui-privacy-title': c.privacy,
-          'ui-chk-org': c.chkOrg, 'ui-chk-sal': c.chkSal, 'ui-chk-ph': c.chkPh, 'ui-chk-wa': c.chkWa,
-          'ui-chk-urg': c.chkUrg, 'ui-chk-logo': c.chkLogo, 'btnDownload': c.dl, 'btnShare': c.share,
-          'btnWa': c.waBtn, 'ui-preview-title': c.previewTitle
+          'ui-title': c.title, 'ui-sub': c.sub, 'ui-back': c.back, 'ui-prefill': c.prefill, 'clearDraftBtn': c.clear,
+          'ui-tab-tpl': c.tabTpl, 'ui-tab-edit': c.tabEdit, 'ui-tab-ai': c.tabAi, 'ui-tab-share': c.tabShare,
+          'ui-tpl1': c.tpl1, 'ui-tpl2': c.tpl2, 'ui-tpl3': c.tpl3, 'ui-tpl4': c.tpl4,
+          'ui-fmt-lbl': c.fmtLbl, 'ui-accent-lbl': c.accentLbl, 'ui-lbl-cat': c.cat, 'ui-lbl-title': c.role,
+          'ui-lbl-org': c.org, 'ui-lbl-loc': c.loc, 'ui-lbl-qual': c.qual, 'ui-lbl-sal': c.sal,
+          'ui-lbl-ben': c.ben, 'ui-lbl-body': c.body, 'ui-lbl-ph': c.ph, 'ui-lbl-wa': c.wa,
+          'ui-lbl-logo': c.logo, 'ui-lbl-photo': c.photo, 'ui-priv-title': c.priv,
+          'ui-chk-org': c.cOrg, 'ui-chk-sal': c.cSal, 'ui-chk-ph': c.cPh, 'ui-chk-wa': c.cWa,
+          'ui-chk-urg': c.cUrg, 'ui-chk-qr': c.cQr, 'ui-ai-note': c.aiNote,
+          'btnAiGen': c.aiGen, 'ui-ai-out-lbl': c.aiOutLbl, 'btnAiApply': c.aiApply,
+          'ui-lbl-url': c.urlLbl, 'btnDl': c.dl, 'btnNative': c.native
         };
-        Object.entries(map).forEach(([id, txtVal]) => {
-          const el = $(id);
-          if (el) el.textContent = txtVal;
-        });
-        renderPoster();
+        Object.entries(map).forEach(([id, v]) => { const el = $(id); if (el) el.textContent = v; });
+        render();
       }
 
       function rr(c, x, y, w, h, r) {
-        c.beginPath();
-        c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+        c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
         c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
         c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
         c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath();
       }
-
-      function fontsFor(lang) {
-        if (lang === 'ar') return { title: "'Amiri', serif", body: "'Scheherazade New', serif", lt: "'Inter', system-ui, sans-serif" };
-        if (lang === 'en') return { title: "'Inter', system-ui, sans-serif", body: "'Inter', system-ui, sans-serif", lt: "'Inter', system-ui, sans-serif" };
-        if (lang === 'hi') return { title: "'Noto Sans Devanagari', 'Inter', sans-serif", body: "'Noto Sans Devanagari', 'Inter', sans-serif", lt: "'Inter', system-ui, sans-serif" };
-        return { title: "'Jameel Noori Nastaleeq Kasheeda','Jameel Noori Nastaleeq','Noto Nastaliq Urdu','Amiri',serif", body: "'Jameel Noori Nastaleeq','Noto Nastaliq Urdu','Amiri',serif", lt: "'Inter', system-ui, sans-serif" };
+      function tx(c, s, x, y, font, col, align = 'center', dir = 'rtl') {
+        c.font = font; c.fillStyle = col; c.textAlign = align; c.textBaseline = 'middle'; c.direction = dir;
+        c.fillText(String(s || ''), x, y);
       }
-
-      function txt(c, s, x, y, font, col, align = 'center', dir = 'rtl') {
-        c.font = font; c.fillStyle = col; c.textAlign = align;
-        c.textBaseline = 'middle'; c.direction = dir; c.fillText(String(s || ''), x, y);
-      }
-
       function wrap(c, s, maxW, maxL) {
-        const out = [];
-        for (const p of String(s || '').trim().split(/\r?\n/)) {
+        const o = [];
+        for (const p of String(s || '').split(/\r?\n/)) {
           let cur = '';
           for (const w of p.trim().split(/\s+/)) {
             if (!w) continue;
             const t = cur ? cur + ' ' + w : w;
-            if (c.measureText(t).width > maxW && cur) { out.push(cur); cur = w; } else cur = t;
+            if (c.measureText(t).width > maxW && cur) { o.push(cur); cur = w; } else cur = t;
           }
-          if (cur) out.push(cur);
+          if (cur) o.push(cur);
         }
-        if (out.length > maxL) { out.length = maxL; out[maxL - 1] = out[maxL - 1].replace(/\s*\S*$/, '') + '…'; }
-        return out;
+        if (o.length > maxL) { o.length = maxL; o[maxL - 1] = o[maxL - 1].replace(/\s*\S*$/, '') + '…'; }
+        return o;
       }
-
-      function drawGeometricBg(c, W, H, col) {
-        c.strokeStyle = col; c.lineWidth = 2;
-        for (let x = -60; x < W + 120; x += 120) {
-          for (let y = -60; y < H + 120; y += 120) {
-            c.beginPath(); c.moveTo(x, y - 42); c.lineTo(x + 42, y); c.lineTo(x, y + 42); c.lineTo(x - 42, y); c.closePath(); c.stroke();
+      function starPattern(c, W, H, col) {
+        c.strokeStyle = col; c.lineWidth = 1.8;
+        for (let x = -40; x < W + 100; x += 110) {
+          for (let y = -40; y < H + 100; y += 110) {
+            c.beginPath();
+            for (let i = 0; i < 8; i++) {
+              const a = i * Math.PI / 4, r = i % 2 ? 22 : 42;
+              const px = x + Math.cos(a) * r, py = y + Math.sin(a) * r;
+              i ? c.lineTo(px, py) : c.moveTo(px, py);
+            }
+            c.closePath(); c.stroke();
           }
         }
       }
-
-      function drawCircleImg(c, img, cx, cy, r, th) {
-        c.save();
-        c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.fillStyle = th.dark; c.fill();
-        c.lineWidth = 4; c.strokeStyle = th.goldHi; c.stroke();
+      function cornerFlourish(c, x, y, sx, sy, col) {
+        c.save(); c.translate(x, y); c.scale(sx, sy); c.strokeStyle = col; c.lineWidth = 3.5;
+        c.beginPath(); c.moveTo(0, 34); c.lineTo(0, 0); c.lineTo(34, 0); c.stroke();
+        c.fillStyle = col; c.beginPath(); c.arc(10, 10, 4, 0, Math.PI * 2); c.fill(); c.restore();
+      }
+      function drawCircle(c, img, cx, cy, r, ringCol) {
+        c.save(); c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.fillStyle = '#022c22'; c.fill();
+        c.lineWidth = 3.5; c.strokeStyle = ringCol; c.stroke();
         if (img) {
-          c.beginPath(); c.arc(cx, cy, r - 4, 0, Math.PI * 2); c.clip();
-          c.drawImage(img, cx - r + 4, cy - r + 4, (r - 4) * 2, (r - 4) * 2);
+          c.beginPath(); c.arc(cx, cy, r - 3.5, 0, Math.PI * 2); c.clip();
+          c.drawImage(img, cx - r + 3.5, cy - r + 3.5, (r - 3.5) * 2, (r - 3.5) * 2);
         } else {
-          txt(c, 'MJ', cx, cy + 2, `800 ${Math.round(r * 0.78)}px 'Inter', sans-serif`, th.goldHi, 'center', 'ltr');
+          tx(c, 'MJ', cx, cy + 1, `800 ${Math.round(r * 0.72)}px 'Inter', sans-serif`, ringCol, 'center', 'ltr');
         }
         c.restore();
       }
+      function drawQr(c, url, x, y, sz) {
+        c.fillStyle = '#ffffff'; rr(c, x - 6, y - 6, sz + 12, sz + 12, 10); c.fill();
+        if (typeof qrcode === 'function') {
+          try {
+            const qr = qrcode(0, 'M');
+            qr.addData(url || 'https://madarisjob.com/');
+            qr.make();
+            const n = qr.getModuleCount(), m = sz / n;
+            c.fillStyle = '#022c22';
+            for (let r = 0; r < n; r++) {
+              for (let col = 0; col < n; col++) {
+                if (qr.isDark(r, col)) c.fillRect(x + col * m, y + r * m, Math.ceil(m), Math.ceil(m));
+              }
+            }
+            return;
+          } catch (e) {}
+        }
+        c.strokeStyle = '#022c22'; c.lineWidth = 3; c.strokeRect(x + 4, y + 4, sz - 8, sz - 8);
+        tx(c, 'QR', x + sz / 2, y + sz / 2, `700 20px 'Inter', sans-serif`, '#022c22', 'center', 'ltr');
+      }
 
-      function getAd() {
+      function safeHttpUrl(raw) {
+        const s = String(raw || '').trim();
+        return /^https?:\/\//i.test(s) ? s : 'https://madarisjob.com/';
+      }
+
+      function readData() {
         return {
-          type: $('adType').value,
-          title: $('adTitle').value.trim(),
-          org: $('adOrg').value.trim(),
-          location: $('adLocation').value.trim(),
-          qual: $('adQual').value.trim(),
-          salary: $('adSalary').value.trim(),
-          benefits: $('adBenefits').value.trim(),
-          details: $('adDetails').value.trim(),
-          phone: $('adPhone').value.trim(),
-          whatsapp: $('adWhatsapp').value.trim(),
-          urgent: $('adUrgent').checked,
-          showOrg: $('showOrg').checked,
-          showSalary: $('showSalary').checked,
-          showPhone: $('showPhone').checked,
-          showWhatsapp: $('showWhatsapp').checked,
-          showBrandLogo: $('showBrandLogo').checked
+          cat: $('adCategory').value, title: $('adTitle').value.trim(), org: $('adOrg').value.trim(),
+          loc: $('adLoc').value.trim(), qual: $('adQual').value.trim(), salary: $('adSalary').value.trim(),
+          ben: $('adBenefits').value.trim(), body: $('adBody').value.trim(),
+          phone: $('adPhone').value.trim(), wa: $('adWa').value.trim(),
+          url: safeHttpUrl($('adUrl').value),
+          showOrg: $('chkOrg').checked, showSal: $('chkSal').checked,
+          showPhone: $('chkPhone').checked, showWa: $('chkWa').checked,
+          urgent: $('chkUrgent').checked, showQr: $('chkQr').checked
         };
       }
 
-      function renderPoster() {
-        const cv = $('posterCanvas'), c = cv.getContext('2d'), W = 1080, H = 1350;
-        const ad = getAd(), th = THEMES[activeTheme] || THEMES.emerald, cp = I18N[activeLang] || I18N.ur;
-        const f = fontsFor(activeLang), isRtl = activeLang === 'ur' || activeLang === 'ar', dir = isRtl ? 'rtl' : 'ltr';
-        const hire = ad.type !== 'seeking';
-        c.clearRect(0, 0, W, H);
+      function render() {
+        const cv = $('cv'), c = cv.getContext('2d'), isL = fmt === 'landscape';
+        const W = isL ? 1200 : 1080, H = isL ? 628 : 1350;
+        cv.width = W; cv.height = H;
+        const d = readData(), cp = UI[lang] || UI.ur, ac = ACCENTS[accent] || ACCENTS.gold;
+        const f = fontsFor(lang), rtl = lang === 'ur' || lang === 'ar', dir = rtl ? 'rtl' : 'ltr';
+        const isSeek = d.cat === 'job_seeker', isIntro = d.cat === 'institution_intro';
+        const badgeTxt = isSeek ? cp.pSeek : isIntro ? cp.pIntro : cp.pHire;
 
-        if (activeTpl === 'ivory-minimal') {
-          c.fillStyle = '#fffdf8'; c.fillRect(0, 0, W, H);
-          c.fillStyle = th.dark; rr(c, 0, 0, W, 240, 0); c.fill();
-          c.fillStyle = th.gold; c.fillRect(0, 234, W, 10);
-          c.strokeStyle = th.gold; c.lineWidth = 4; rr(c, 28, 28, W - 56, H - 56, 22); c.stroke();
-        } else if (activeTpl === 'midnight-arch') {
-          const bg = c.createLinearGradient(0, 0, 0, H);
-          bg.addColorStop(0, '#011812'); bg.addColorStop(0.5, th.dark); bg.addColorStop(1, '#011812');
-          c.fillStyle = bg; c.fillRect(0, 0, W, H);
-          drawGeometricBg(c, W, H, 'rgba(212,175,55,.07)');
-          c.fillStyle = th.gold; c.beginPath(); c.moveTo(72, 310); c.quadraticCurveTo(W / 2, 160, W - 72, 310);
-          c.lineTo(W - 72, 326); c.quadraticCurveTo(W / 2, 180, 72, 326); c.closePath(); c.fill();
-          c.strokeStyle = th.gold; c.lineWidth = 5; rr(c, 30, 30, W - 60, H - 60, 24); c.stroke();
+        if (tpl === 'ivory-gold') {
+          c.fillStyle = '#fffdf7'; c.fillRect(0, 0, W, H);
+          c.fillStyle = '#022c22'; c.fillRect(0, 0, W, isL ? 126 : 210);
+          c.fillStyle = ac.line; c.fillRect(0, isL ? 122 : 204, W, 7);
+          c.strokeStyle = ac.line; c.lineWidth = 3.5; rr(c, 20, 20, W - 40, H - 40, 18); c.stroke();
+          cornerFlourish(c, 30, 30, 1, 1, ac.line); cornerFlourish(c, W - 30, 30, -1, 1, ac.line);
+          cornerFlourish(c, 30, H - 30, 1, -1, ac.line); cornerFlourish(c, W - 30, H - 30, -1, -1, ac.line);
+        } else if (tpl === 'modern-teal') {
+          c.fillStyle = '#f4f7f5'; c.fillRect(0, 0, W, H);
+          const g = c.createLinearGradient(0, 0, W, H);
+          g.addColorStop(0, '#0f766e'); g.addColorStop(0.55, '#065f46'); g.addColorStop(1, '#022c22');
+          c.fillStyle = g; c.beginPath(); c.moveTo(0, 0); c.lineTo(W, 0); c.lineTo(W, isL ? 185 : 330);
+          c.quadraticCurveTo(W * 0.5, isL ? 245 : 410, 0, isL ? 165 : 290); c.closePath(); c.fill();
+          c.fillStyle = ac.line; c.fillRect(0, 0, W, 10);
+        } else if (tpl === 'luxury-dark') {
+          const g = c.createLinearGradient(0, 0, 0, H);
+          g.addColorStop(0, '#01140f'); g.addColorStop(0.5, '#063b2d'); g.addColorStop(1, '#01140f');
+          c.fillStyle = g; c.fillRect(0, 0, W, H); starPattern(c, W, H, 'rgba(243,210,107,.07)');
+          c.strokeStyle = ac.hi; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(46, H - 46); c.lineTo(46, isL ? 150 : 250);
+          c.quadraticCurveTo(W / 2, isL ? 12 : 14, W - 46, isL ? 150 : 250); c.lineTo(W - 46, H - 46); c.closePath(); c.stroke();
         } else {
-          const bg = c.createLinearGradient(0, 0, W, H);
-          bg.addColorStop(0, th.dark); bg.addColorStop(0.5, th.mid); bg.addColorStop(1, th.deep);
-          c.fillStyle = bg; c.fillRect(0, 0, W, H);
-          drawGeometricBg(c, W, H, 'rgba(212,175,55,.09)');
-          c.strokeStyle = th.gold; c.lineWidth = 5; rr(c, 30, 30, W - 60, H - 60, 24); c.stroke();
-          c.strokeStyle = 'rgba(250,204,21,.45)'; c.lineWidth = 2; rr(c, 42, 42, W - 84, H - 84, 18); c.stroke();
+          const g = c.createLinearGradient(0, 0, W, H);
+          g.addColorStop(0, '#022c22'); g.addColorStop(0.5, '#065f46'); g.addColorStop(1, '#042f24');
+          c.fillStyle = g; c.fillRect(0, 0, W, H); starPattern(c, W, H, 'rgba(201,162,39,.10)');
+          c.strokeStyle = ac.line; c.lineWidth = 5; rr(c, 26, 26, W - 52, H - 52, 22); c.stroke();
+          c.strokeStyle = 'rgba(243,210,107,.5)'; c.lineWidth = 2; rr(c, 38, 38, W - 76, H - 76, 16); c.stroke();
+          cornerFlourish(c, 46, 46, 1, 1, ac.hi); cornerFlourish(c, W - 46, 46, -1, 1, ac.hi);
+          cornerFlourish(c, 46, H - 46, 1, -1, ac.hi); cornerFlourish(c, W - 46, H - 46, -1, -1, ac.hi);
         }
 
-        const headerY = 98;
-        if (ad.showBrandLogo) drawCircleImg(c, brandLogoImg, isRtl ? W - 115 : 115, headerY + 14, 42, th);
-        if (customLogoImg) drawCircleImg(c, customLogoImg, isRtl ? 115 : W - 115, headerY + 14, 42, th);
-        txt(c, cp.brand, W / 2, headerY, `700 48px ${f.title}`, th.goldHi, 'center', dir);
-        txt(c, cp.sub, W / 2, headerY + 56, `400 24px ${f.body}`, '#e2e8f0', 'center', dir);
+        // Official MadarisJob logo + optional custom institution logo
+        const hY = isL ? 56 : 96;
+        drawCircle(c, brandLogoImg, rtl ? W - 95 : 95, isL ? 64 : 108, isL ? 30 : 40, ac.hi);
+        if (customLogoImg) drawCircle(c, customLogoImg, rtl ? 95 : W - 95, isL ? 64 : 108, isL ? 30 : 40, ac.hi);
+        tx(c, cp.brand, W / 2, hY, `700 ${isL ? 36 : 48}px ${f.t}`, ac.hi, 'center', dir);
+        tx(c, cp.bSub, W / 2, isL ? 96 : 148, `400 ${isL ? 17 : 22}px ${f.b}`, '#e2e8f0', 'center', dir);
 
-        const mTxt = hire ? cp.pHire : cp.pSeek;
-        c.font = `700 24px ${f.body}`;
-        const mW = Math.min(c.measureText(mTxt).width + 60, 640);
-        const uW = ad.urgent ? Math.max(150, c.measureText(cp.urgent).width + 48) : 0;
-        const gap = ad.urgent ? 18 : 0;
-        const bX = (W - (mW + uW + gap)) / 2, bY = activeTpl === 'ivory-minimal' ? 268 : 216, bH = 58;
-        if (ad.urgent) {
-          c.fillStyle = '#b91c1c'; rr(c, bX, bY, uW, bH, 29); c.fill();
-          txt(c, cp.urgent, bX + uW / 2, bY + 30, `700 23px ${f.body}`, '#fff', 'center', dir);
+        const bY = isL ? 140 : 220, bH = isL ? 38 : 52;
+        c.font = `700 ${isL ? 17 : 22}px ${f.b}`;
+        const bw = Math.max(180, Math.min(620, c.measureText(badgeTxt).width + 48));
+        const uw = d.urgent ? Math.max(120, c.measureText(cp.urg).width + 38) : 0;
+        const bx = (W - (bw + (d.urgent ? uw + 14 : 0))) / 2;
+        if (d.urgent) {
+          c.fillStyle = '#b91c1c'; rr(c, bx, bY, uw, bH, 26); c.fill();
+          tx(c, cp.urg, bx + uw / 2, bY + bH / 2 + 1, `700 ${isL ? 17 : 21}px ${f.b}`, '#fff', 'center', dir);
         }
-        const mX = bX + (ad.urgent ? uW + gap : 0);
-        c.fillStyle = hire ? th.goldHi : '#bae6fd'; rr(c, mX, bY, mW, bH, 29); c.fill();
-        txt(c, mTxt, mX + mW / 2, bY + 30, `700 23px ${f.body}`, th.dark, 'center', dir);
+        const mx = bx + (d.urgent ? uw + 14 : 0);
+        c.fillStyle = isSeek ? '#bae6fd' : ac.hi; rr(c, mx, bY, bw, bH, 26); c.fill();
+        tx(c, badgeTxt, mx + bw / 2, bY + bH / 2 + 1, `700 ${isL ? 17 : 21}px ${f.b}`, '#022c22', 'center', dir);
 
-        const cX = 68, cY = activeTpl === 'ivory-minimal' ? 350 : 302, cW = W - 136, cH = activeTpl === 'ivory-minimal' ? 682 : 730, pad = 48, iW = cW - pad * 2;
-        c.save();
-        if (activeTpl !== 'ivory-minimal') { c.shadowColor = 'rgba(0,0,0,.28)'; c.shadowBlur = 24; c.shadowOffsetY = 10; }
-        c.fillStyle = '#fffdf7'; rr(c, cX, cY, cW, cH, 26); c.fill(); c.restore();
-        c.fillStyle = th.gold; rr(c, cX, cY, cW, 10, 5); c.fill();
+        const cX = isL ? 48 : 66, cY = isL ? 196 : 298, cW = W - cX * 2, cH = isL ? 322 : 722;
+        c.save(); c.fillStyle = tpl === 'luxury-dark' ? 'rgba(255,253,247,.96)' : '#fffdf7';
+        if (tpl === 'modern-teal' || tpl === 'emerald-gold') { c.shadowColor = 'rgba(2,44,34,.18)'; c.shadowBlur = 22; c.shadowOffsetY = 8; }
+        rr(c, cX, cY, cW, cH, 24); c.fill(); c.restore();
+        c.fillStyle = ac.line; rr(c, cX, cY, cW, 9, 4); c.fill();
 
-        let y = cY + 72;
-        const tFont = `700 ${activeLang === 'en' ? 40 : 44}px ${f.title}`;
-        c.font = tFont;
-        const tLines = wrap(c, ad.title || (hire ? cp.pHire : cp.pSeek), iW - 12, 2);
-        tLines.forEach((l, i) => txt(c, l, W / 2, y + i * 74, tFont, th.dark, 'center', dir));
-        y += tLines.length * 74 - 12;
+        const pad = isL ? 34 : 46, iW = cW - pad * 2;
+        if (photoImg && !isL) {
+          c.save(); rr(c, cX + pad, cY + 26, iW, 168, 16); c.clip();
+          c.drawImage(photoImg, cX + pad, cY + 26, iW, 168); c.restore();
+        }
+        let y = cY + (photoImg && !isL ? 236 : (isL ? 48 : 68));
+        const tFont = `700 ${isL ? 32 : 44}px ${f.t}`; c.font = tFont;
+        const tLines = wrap(c, d.title || badgeTxt, iW - 16, isL ? 1 : 2);
+        tLines.forEach((ln, i) => tx(c, ln, W / 2, y + i * (isL ? 44 : 70), tFont, '#022c22', 'center', dir));
+        y += tLines.length * (isL ? 44 : 70) - (isL ? 6 : 12);
         c.strokeStyle = '#e2e8f0'; c.lineWidth = 2; c.beginPath(); c.moveTo(cX + pad, y); c.lineTo(cX + cW - pad, y); c.stroke();
-        y += 22;
+        y += (isL ? 16 : 22);
 
         const rows = [
-          ad.showOrg && ad.org ? [hire ? cp.kOrg : cp.kName, ad.org] : null,
-          ad.location ? [cp.kLoc, ad.location] : null,
-          ad.qual ? [cp.kQual, ad.qual] : null,
-          ad.showSalary && ad.salary ? [cp.kSal, ad.salary] : null,
-          ad.benefits ? [cp.kBen, ad.benefits] : null
+          d.showOrg && d.org ? [isSeek ? cp.kName : cp.kOrg, d.org] : null,
+          d.loc ? [cp.kLoc, d.loc] : null,
+          d.qual ? [cp.kQual, d.qual] : null,
+          d.showSal && d.salary ? [cp.kSal, d.salary] : null,
+          d.ben ? [cp.kBen, d.ben] : null
         ].filter(Boolean);
 
-        for (const [k, v] of rows) {
-          c.fillStyle = '#ecfdf5'; rr(c, cX + pad, y, iW, 56, 14); c.fill();
-          c.fillStyle = th.accent; rr(c, isRtl ? (cX + cW - pad - 8) : (cX + pad), y + 9, 8, 38, 4); c.fill();
-          const kX = isRtl ? (cX + cW - pad - 22) : (cX + pad + 22);
-          txt(c, k, kX, y + 29, `700 24px ${f.body}`, th.dark, isRtl ? 'right' : 'left', dir);
-          const kw = c.measureText(k).width + 20;
-          const vX = isRtl ? (kX - kw) : (kX + kw);
-          const maxVW = iW - kw - 42;
-          let sz = 24;
-          while (sz > 15) { c.font = `600 ${sz}px ${f.body}`; if (c.measureText(v).width <= maxVW) break; sz -= 1; }
-          txt(c, v, vX, y + 29, `600 ${sz}px ${f.body}`, '#1e293b', isRtl ? 'right' : 'left', dir);
-          y += 66;
+        if (isL) {
+          const colW = (iW - 16) / 2;
+          rows.slice(0, 4).forEach(([k, v], idx) => {
+            const col = idx % 2, row = Math.floor(idx / 2);
+            const rx = cX + pad + (rtl ? (1 - col) * (colW + 16) : col * (colW + 16)), ry = y + row * 48;
+            c.fillStyle = '#ecfdf5'; rr(c, rx, ry, colW, 40, 10); c.fill();
+            tx(c, `${k} ${v}`, rx + colW / 2, ry + 21, `600 18px ${f.b}`, '#064e3b', 'center', dir);
+          });
+          y += Math.ceil(Math.min(4, rows.length) / 2) * 48 + 10;
+        } else {
+          for (const [k, v] of rows) {
+            if (y > cY + cH - 110) break;
+            c.fillStyle = '#ecfdf5'; rr(c, cX + pad, y, iW, 54, 13); c.fill();
+            c.fillStyle = ac.bar; rr(c, rtl ? cX + cW - pad - 8 : cX + pad, y + 9, 8, 36, 4); c.fill();
+            const kx = rtl ? cX + cW - pad - 22 : cX + pad + 22;
+            tx(c, k, kx, y + 28, `700 23px ${f.b}`, '#022c22', rtl ? 'right' : 'left', dir);
+            const kw = c.measureText(k).width + 18;
+            const maxVW = iW - kw - 42;
+            let sz = 22;
+            while (sz > 15) { c.font = `600 ${sz}px ${f.b}`; if (c.measureText(v).width <= maxVW) break; sz -= 1; }
+            tx(c, v, rtl ? kx - kw : kx + kw, y + 28, `600 ${sz}px ${f.b}`, '#1e293b', rtl ? 'right' : 'left', dir);
+            y += 63;
+          }
         }
-
-        if (ad.details) {
-          y += 10;
-          const maxL = Math.max(0, Math.min(4, Math.floor((cY + cH - 24 - y) / 42)));
-          c.font = `400 23px ${f.body}`;
-          wrap(c, ad.details, iW - 12, maxL).forEach((l, i) => {
-            txt(c, l, isRtl ? (cX + cW - pad - 8) : (cX + pad + 8), y + 18 + i * 42, `400 23px ${f.body}`, '#334155', isRtl ? 'right' : 'left', dir);
+        if (d.body) {
+          c.font = `400 ${isL ? 18 : 22}px ${f.b}`;
+          const ml = Math.max(0, Math.min(isL ? 2 : 5, Math.floor((cY + cH - 18 - y) / (isL ? 28 : 38))));
+          wrap(c, d.body, iW - 16, ml).forEach((ln, i) => {
+            tx(c, ln, rtl ? cX + cW - pad - 8 : cX + pad + 8, y + 16 + i * (isL ? 28 : 38), `400 ${isL ? 18 : 22}px ${f.b}`, '#334155', rtl ? 'right' : 'left', dir);
           });
         }
 
-        const contacts = [];
-        if (ad.showPhone && ad.phone) contacts.push(`${cp.kPh} ${ad.phone}`);
-        if (ad.showWhatsapp && ad.whatsapp) contacts.push(`${cp.kWa} ${ad.whatsapp}`);
-        const cBarY = 1062;
-        const cg = c.createLinearGradient(cX, cBarY, cX + cW, cBarY + 112);
-        cg.addColorStop(0, th.goldHi); cg.addColorStop(1, th.gold);
-        c.fillStyle = cg; rr(c, cX, cBarY, cW, 112, 22); c.fill();
-        txt(c, cp.contact, W / 2, cBarY + 32, `700 24px ${f.body}`, th.dark, 'center', dir);
-        txt(c, contacts.length ? contacts.join('   •   ') : 'MadarisJob.com', W / 2, cBarY + 76, `800 ${contacts.length > 1 ? 28 : 38}px ${f.lt}`, th.dark, 'center', 'ltr');
+        const barY = isL ? 534 : 1052, barH = isL ? 76 : 116;
+        const barW = d.showQr ? cW - (isL ? 92 : 138) : cW;
+        const gBar = c.createLinearGradient(cX, barY, cX + barW, barY + barH);
+        gBar.addColorStop(0, ac.hi); gBar.addColorStop(1, ac.line);
+        c.fillStyle = gBar; rr(c, cX, barY, barW, barH, 18); c.fill();
+        const cCenter = cX + barW / 2;
+        const contacts = [d.showPhone && d.phone ? `📞 ${d.phone}` : '', d.showWa && d.wa ? `WhatsApp: ${d.wa}` : ''].filter(Boolean);
+        tx(c, cp.contact, cCenter, barY + (isL ? 22 : 34), `700 ${isL ? 16 : 23}px ${f.b}`, '#022c22', 'center', dir);
+        tx(c, contacts.length ? contacts.join('  •  ') : 'MadarisJob.com', cCenter, barY + (isL ? 50 : 78), `800 ${isL ? 22 : (contacts.length > 1 ? 25 : 36)}px ${f.lt}`, '#022c22', 'center', 'ltr');
+        if (d.showQr) drawQr(c, d.url, cX + cW - (isL ? 78 : 116), barY + 4, isL ? 68 : 108);
 
-        txt(c, 'madarisjob.com', W / 2, 1228, `800 32px ${f.lt}`, activeTpl === 'ivory-minimal' ? th.dark : th.goldHi, 'center', 'ltr');
-        txt(c, cp.footer, W / 2, 1272, `400 22px ${f.body}`, activeTpl === 'ivory-minimal' ? '#334155' : '#cbd5e1', 'center', dir);
+        if (!isL) {
+          const fCol = (tpl === 'ivory-gold' || tpl === 'modern-teal') ? '#022c22' : ac.hi;
+          tx(c, 'madarisjob.com', W / 2, 1232, `800 30px ${f.lt}`, fCol, 'center', 'ltr');
+          tx(c, cp.bSub, W / 2, 1274, `400 20px ${f.b}`, (tpl === 'ivory-gold' || tpl === 'modern-teal') ? '#334155' : '#cbd5e1', 'center', dir);
+        }
       }
 
-      function loadDraftFromSession() {
+      // Free Smart AI Islamic Ad Writer (Zero API keys, Zero invented facts!)
+      function composeSmartAd(d, l) {
+        const lines = [];
+        const isSeek = d.cat === 'job_seeker';
+        const isIntro = d.cat === 'institution_intro';
+        const catHeaders = {
+          madrasa_staff: { ur: 'مدارس و مساجد عملہ', ar: 'كوادر المدارس والمساجد', en: 'Madrasa & Masjid Staff', hi: 'मदरसा व मस्जिद स्टाफ़' },
+          imam: { ur: 'امامت و خطابت', ar: 'الإمامة والخطابة', en: 'Imam & Khatib', hi: 'इमामत व खिताबत' },
+          quran_arabic: { ur: 'تعلیمِ قرآن و عربی', ar: 'تعليم القرآن واللغة العربية', en: 'Quran & Arabic Teaching', hi: 'क़ुरआन व अरबी शिक्षण' },
+          female_teacher: { ur: 'معلمہ / شعبۂ بنات', ar: 'معلمة / قسم الطالبات', en: 'Female Teacher', hi: 'महिला शिक्षिका' },
+          other_islamic: { ur: 'اسلامی تعلیم', ar: 'التعليم الإسلامي', en: 'Islamic Education', hi: 'इस्लामी शिक्षा' },
+          job_seeker: { ur: 'تلاشِ خدمت / امیدوار', ar: 'مرشح باحث عن عمل', en: 'Candidate Available', hi: 'उम्मीदवार उपलब्ध' },
+          institution_intro: { ur: 'تعارفِ ادارہ', ar: 'نبذة عن المؤسسة', en: 'Institution Introduction', hi: 'संस्थान परिचय' }
+        };
+        const catLbl = (catHeaders[d.cat] || catHeaders.madrasa_staff)[l];
+        if (l === 'ur') {
+          if (d.title) lines.push(`${d.title} (${catLbl})`);
+          if (d.org) lines.push(isSeek ? `امیدوار: ${d.org}` : isIntro ? `${d.org} کا تعارف۔` : `${d.org} کی جانب سے باوقار دعوتِ خدمت۔`);
+          if (d.loc) lines.push(`مقام: ${d.loc}`);
+          if (d.qual) lines.push(`قابلیت / معیار: ${d.qual}`);
+          if (d.ben) lines.push(`سہولیات / خصوصیات: ${d.ben}`);
+          if (d.salary) lines.push(`مشاہرہ: ${d.salary}`);
+          lines.push(isIntro ? 'مزید معلومات اور رابطے کے لیے دیے گئے ذرائع سے رجوع فرمائیں۔' : 'اہل و سنجیدہ حضرات براہِ راست رابطہ فرمائیں۔');
+        } else if (l === 'ar') {
+          if (d.title) lines.push(`${d.title} (${catLbl})`);
+          if (d.org) lines.push(isSeek ? `المرشح: ${d.org}` : isIntro ? `تعريف بـ ${d.org}.` : `يسرّ ${d.org} الإعلان عن فرصة خدمة علمية.`);
+          if (d.loc) lines.push(`الموقع: ${d.loc}`);
+          if (d.qual) lines.push(`المؤهلات: ${d.qual}`);
+          if (d.ben) lines.push(`المزايا: ${d.ben}`);
+          if (d.salary) lines.push(`الراتب: ${d.salary}`);
+          lines.push('يرجى التواصل المباشر للراغبين الجادين.');
+        } else if (l === 'hi') {
+          if (d.title) lines.push(`${d.title} (${catLbl})`);
+          if (d.org) lines.push(isSeek ? `उम्मीदवार: ${d.org}` : isIntro ? `${d.org} का परिचय।` : `${d.org} की ओर से सम्मानजनक सेवा का अवसर।`);
+          if (d.loc) lines.push(`स्थान: ${d.loc}`);
+          if (d.qual) lines.push(`योग्यता: ${d.qual}`);
+          if (d.ben) lines.push(`सुविधाएँ / विशेषताएँ: ${d.ben}`);
+          if (d.salary) lines.push(`वेतन: ${d.salary}`);
+          lines.push('इच्छुक व योग्य व्यक्ति सीधे संपर्क करें।');
+        } else {
+          if (d.title) lines.push(`${d.title} (${catLbl})`);
+          if (d.org) lines.push(isSeek ? `Candidate: ${d.org}` : isIntro ? `About ${d.org}.` : `${d.org} invites applications for this service role.`);
+          if (d.loc) lines.push(`Location: ${d.loc}`);
+          if (d.qual) lines.push(`Qualifications: ${d.qual}`);
+          if (d.ben) lines.push(`Benefits / Highlights: ${d.ben}`);
+          if (d.salary) lines.push(`Salary: ${d.salary}`);
+          lines.push('Interested and eligible individuals may contact directly.');
+        }
+        return lines.join('\n');
+      }
+
+      function loadDraft() {
         try {
           const raw = sessionStorage.getItem(DRAFT_KEY);
           if (!raw) return;
           const d = JSON.parse(raw);
           if (!d || typeof d !== 'object') return;
-          $('adType').value = d.type === 'seeking' ? 'seeking' : 'hiring';
+          const validCats = ['madrasa_staff','imam','quran_arabic','female_teacher','other_islamic','job_seeker','institution_intro'];
+          if (d.category && validCats.includes(d.category)) $('adCategory').value = d.category;
+          else $('adCategory').value = d.type === 'seeking' ? 'job_seeker' : 'madrasa_staff';
           if (d.title) $('adTitle').value = String(d.title);
           if (d.organization) $('adOrg').value = String(d.organization);
-          if (d.location) $('adLocation').value = String(d.location);
+          if (d.location) $('adLoc').value = String(d.location);
           if (d.qualifications) $('adQual').value = String(d.qualifications);
           if (d.salary) $('adSalary').value = String(d.salary);
           if (d.benefits) $('adBenefits').value = String(d.benefits);
-          if (d.details) $('adDetails').value = String(d.details);
+          if (d.details) $('adBody').value = String(d.details);
           if (d.phone) $('adPhone').value = String(d.phone);
-          if (d.whatsapp) $('adWhatsapp').value = String(d.whatsapp);
-          // Privacy-first: keep phone/whatsapp unchecked until user consents explicitly
-          $('showPhone').checked = false;
-          $('showWhatsapp').checked = false;
+          if (d.whatsapp) $('adWa').value = String(d.whatsapp);
+          if (d.url && /^https?:\/\//i.test(d.url)) $('adUrl').value = String(d.url);
+          $('chkPhone').checked = false;
+          $('chkWa').checked = false;
           $('prefillBanner').hidden = false;
         } catch (e) {}
       }
 
       $('clearDraftBtn').addEventListener('click', () => {
         try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
-        ['adTitle','adOrg','adLocation','adQual','adSalary','adBenefits','adDetails','adPhone','adWhatsapp'].forEach((id) => { $(id).value = ''; });
-        $('showPhone').checked = false; $('showWhatsapp').checked = false; $('adUrgent').checked = false;
-        customLogoImg = null; $('adLogo').value = '';
-        $('prefillBanner').hidden = true;
-        renderPoster();
+        ['adTitle','adOrg','adLoc','adQual','adSalary','adBenefits','adBody','adPhone','adWa'].forEach((id) => { $(id).value = ''; });
+        $('adUrl').value = 'https://madarisjob.com/';
+        $('chkPhone').checked = false; $('chkWa').checked = false; $('chkUrgent').checked = false;
+        customLogoImg = null; photoImg = null; $('adLogo').value = ''; $('adPhoto').value = '';
+        $('prefillBanner').hidden = true; render();
       });
 
-      document.querySelectorAll('.lang-pill').forEach((b) => b.addEventListener('click', () => applyUiLang(b.dataset.lang)));
+      document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => {
+        document.querySelectorAll('[data-tab]').forEach((x) => x.classList.remove('active')); b.classList.add('active');
+        document.querySelectorAll('.tab-pane').forEach((p) => { p.hidden = p.id !== 'pane-' + b.dataset.tab; });
+      }));
       document.querySelectorAll('[data-tpl]').forEach((b) => b.addEventListener('click', () => {
-        document.querySelectorAll('[data-tpl]').forEach((x) => x.classList.remove('active'));
-        b.classList.add('active'); activeTpl = b.dataset.tpl; renderPoster();
+        document.querySelectorAll('[data-tpl]').forEach((x) => x.classList.remove('active')); b.classList.add('active');
+        tpl = b.dataset.tpl; render();
       }));
-      document.querySelectorAll('[data-theme]').forEach((b) => b.addEventListener('click', () => {
-        document.querySelectorAll('[data-theme]').forEach((x) => x.classList.remove('active'));
-        b.classList.add('active'); activeTheme = b.dataset.theme; renderPoster();
+      document.querySelectorAll('[data-fmt]').forEach((b) => b.addEventListener('click', () => {
+        document.querySelectorAll('[data-fmt]').forEach((x) => x.classList.remove('active')); b.classList.add('active');
+        fmt = b.dataset.fmt; render();
       }));
-      $('adLogo').addEventListener('change', (e) => {
+      document.querySelectorAll('[data-accent]').forEach((b) => b.addEventListener('click', () => {
+        document.querySelectorAll('[data-accent]').forEach((x) => x.classList.remove('active')); b.classList.add('active');
+        accent = b.dataset.accent; render();
+      }));
+      document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+      ['adCategory','adTitle','adOrg','adLoc','adQual','adSalary','adBenefits','adBody','adPhone','adWa','adUrl','chkOrg','chkSal','chkPhone','chkWa','chkUrgent','chkQr'].forEach((id) => {
+        $(id).addEventListener('input', render); $(id).addEventListener('change', render);
+      });
+      const wireImg = (input, setter) => input.addEventListener('change', (e) => {
         const file = e.target.files?.[0];
-        if (!file) { customLogoImg = null; renderPoster(); return; }
+        if (!file) { setter(null); render(); return; }
         const r = new FileReader();
-        r.onload = () => {
-          const img = new Image();
-          img.onload = () => { customLogoImg = img; renderPoster(); };
-          img.src = r.result;
-        };
+        r.onload = () => { const im = new Image(); im.onload = () => { setter(im); render(); }; im.src = r.result; };
         r.readAsDataURL(file);
       });
-      ['adType','adTitle','adOrg','adLocation','adQual','adSalary','adBenefits','adDetails','adPhone','adWhatsapp','showOrg','showSalary','showPhone','showWhatsapp','adUrgent','showBrandLogo'].forEach((id) => {
-        $(id).addEventListener('input', renderPoster);
-        $(id).addEventListener('change', renderPoster);
+      wireImg($('adLogo'), (im) => { customLogoImg = im; });
+      wireImg($('adPhoto'), (im) => { photoImg = im; });
+
+      $('btnAiGen').addEventListener('click', () => {
+        $('aiOutput').value = composeSmartAd(readData(), lang);
+        $('status').textContent = (UI[lang] || UI.ur).sAiReady;
+      });
+      $('btnAiApply').addEventListener('click', () => {
+        const v = $('aiOutput').value.trim();
+        if (!v) return;
+        $('adBody').value = v; render();
+        $('status').textContent = (UI[lang] || UI.ur).sAiApplied;
       });
 
-      const makeBlob = () => new Promise((r) => $('posterCanvas').toBlob(r, 'image/png'));
+      const makeBlob = () => new Promise((r) => $('cv').toBlob(r, 'image/png'));
       const saveBlob = (b) => {
         if (!b) return false;
         const u = URL.createObjectURL(b);
-        const a = Object.assign(document.createElement('a'), { href: u, download: 'madarisjob-poster-1080x1350.png' });
+        const a = Object.assign(document.createElement('a'), { href: u, download: `madarisjob-poster-${fmt}.png` });
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(u), 1000);
         return true;
       };
+      const shareText = () => {
+        const d = readData();
+        return [d.title, d.showOrg && d.org ? d.org : '', d.loc, d.showPhone && d.phone ? d.phone : '', d.showWa && d.wa ? `WhatsApp: ${d.wa}` : '', d.url].filter(Boolean).join('\n');
+      };
 
-      $('btnDownload').addEventListener('click', async () => {
-        const cp = I18N[activeLang] || I18N.ur;
-        $('statusMsg').textContent = saveBlob(await makeBlob()) ? cp.saved : cp.dlErr;
+      $('btnDl').addEventListener('click', async () => { if (saveBlob(await makeBlob())) $('status').textContent = (UI[lang] || UI.ur).sSaved; });
+      $('btnNative').addEventListener('click', async () => {
+        const cp = UI[lang] || UI.ur, b = await makeBlob(); if (!b) return;
+        const f = new File([b], `madarisjob-poster-${fmt}.png`, { type: 'image/png' });
+        if (navigator.canShare?.({ files: [f] })) {
+          try { await navigator.share({ files: [f], title: readData().title || 'MadarisJob.com', text: shareText() }); $('status').textContent = cp.sShared; }
+          catch (e) { if (e.name !== 'AbortError') { saveBlob(b); $('status').textContent = cp.sShareFb; } }
+        } else { saveBlob(b); $('status').textContent = cp.sShareFb; }
       });
-      $('btnShare').addEventListener('click', async () => {
-        const cp = I18N[activeLang] || I18N.ur;
-        const b = await makeBlob(); if (!b) { $('statusMsg').textContent = cp.dlErr; return; }
-        const ad = getAd(), file = new File([b], 'madarisjob-poster.png', { type: 'image/png' });
-        if (navigator.canShare?.({ files: [file] })) {
-          try {
-            await navigator.share({ files: [file], title: ad.title || 'MadarisJob.com', text: `${ad.title || 'MadarisJob.com'}\nhttps://madarisjob.com` });
-            $('statusMsg').textContent = cp.shared;
-          } catch (e) {
-            if (e.name !== 'AbortError') { saveBlob(b); $('statusMsg').textContent = cp.shareFallback; }
-          }
-        } else {
-          saveBlob(b); $('statusMsg').textContent = cp.shareFallback;
-        }
-      });
-      $('btnWa').addEventListener('click', () => {
-        const cp = I18N[activeLang] || I18N.ur, ad = getAd();
-        const lines = [
-          ad.title,
-          ad.showOrg && ad.org ? ad.org : '',
-          ad.location,
-          ad.qual,
-          ad.showSalary && ad.salary ? ad.salary : '',
-          ad.showPhone && ad.phone ? `${cp.kPh} ${ad.phone}` : '',
-          ad.showWhatsapp && ad.whatsapp ? `${cp.kWa} ${ad.whatsapp}` : '',
-          'https://madarisjob.com'
-        ].filter(Boolean).join('\n');
-        window.open(`https://wa.me/?text=${encodeURIComponent(lines)}`, '_blank', 'noopener,noreferrer');
-        $('statusMsg').textContent = cp.waReady;
+      $('btnWa').addEventListener('click', () => window.open(`https://wa.me/?text=${encodeURIComponent(shareText())}`, '_blank', 'noopener,noreferrer'));
+      $('btnFb').addEventListener('click', () => window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(readData().url)}`, '_blank', 'noopener,noreferrer'));
+      $('btnTg').addEventListener('click', () => window.open(`https://t.me/share/url?url=${encodeURIComponent(readData().url)}&text=${encodeURIComponent(readData().title || 'MadarisJob.com')}`, '_blank', 'noopener,noreferrer'));
+      $('btnCopy').addEventListener('click', async () => {
+        try { await navigator.clipboard?.writeText(readData().url); } catch (e) {}
+        $('status').textContent = (UI[lang] || UI.ur).sCopied;
       });
 
-      loadDraftFromSession();
-      applyUiLang(activeLang);
-      if (document.fonts?.ready) document.fonts.ready.then(renderPoster);
+      loadDraft();
+      applyLang(lang);
+      if (document.fonts?.ready) document.fonts.ready.then(render);
     })();
   </script>
 </body>

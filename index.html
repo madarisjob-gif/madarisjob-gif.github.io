@@ -10818,9 +10818,19 @@
         }
         try {
           const isJob = table === 'listings';
+          const inferCat = () => {
+            if (!isJob) return 'job_seeker';
+            const blob = `${record.position || ''} ${record.department || ''} ${record.title || ''}`.toLowerCase();
+            if (/imam|muazzin|امام|مؤذن|خطيب|خطیب/.test(blob)) return 'imam';
+            if (/hafiz|qari|quran|arabic|حافظ|قاری|قرآن|عربی|تجوید/.test(blob)) return 'quran_arabic';
+            if (/female|معلمہ|خاتون|بنات/.test(blob)) return 'female_teacher';
+            return 'madrasa_staff';
+          };
           const draft = isJob
             ? {
                 type: 'hiring',
+                category: inferCat(),
+                url: 'https://madarisjob.com/',
                 title: record.title || '',
                 organization: record.madrasa || '',
                 location: [record.location, record.province].filter(Boolean).join('، '),
@@ -10833,6 +10843,8 @@
               }
             : {
                 type: 'seeking',
+                category: 'job_seeker',
+                url: 'https://madarisjob.com/',
                 title: record.desiredPosition || record.department || '',
                 organization: record.name || '',
                 location: [record.city, record.province].filter(Boolean).join('، '),
