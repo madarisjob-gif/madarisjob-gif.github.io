@@ -1298,7 +1298,7 @@
     }
 
     /* ---------- MOBILE RESPONSIVE HARDENING (any phone) ---------- */
-    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)); }
     *, *::before, *::after { box-sizing: border-box; }
     html, body { max-width: 100%; overflow-x: hidden; }
     body { min-height: 100dvh; min-height: -webkit-fill-available; }
@@ -1310,6 +1310,59 @@
     body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
     body > div.fixed.inset-x-0.bottom-0, body > div.fixed.bottom-0 { padding-bottom: env(safe-area-inset-bottom); }
     .mobile-floating-dock { bottom: max(0.75rem, env(safe-area-inset-bottom, 0px)); }
+
+    /* Smooth mobile horizontal scroll-snap + subtle edge cue for category strips */
+    .edu-nav-scroller {
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .edu-nav-scroller::-webkit-scrollbar { display: none; }
+    .edu-nav-scroller > * { scroll-snap-align: start; }
+    .quick-hub-strip {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-block: 0.15rem;
+    }
+    .quick-hub-strip::-webkit-scrollbar { display: none; }
+    .quick-hub-strip > button { flex-shrink: 0; scroll-snap-align: start; }
+
+    /* Collapsible mobile filters summary arrow */
+    #job-filters-details > summary { list-style: none; }
+    #job-filters-details > summary::-webkit-details-marker { display: none; }
+    #job-filters-details[open] .filters-chevron { transform: rotate(180deg); }
+
+    /* Offset cookie banner cleanly above mobile floating dock so nothing overlaps */
+    @media (max-width: 767px) {
+      #cookie-banner { bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important; }
+    }
+
+    /* Clean Print Stylesheet for Free Islamic CV Maker */
+    @media print {
+      body > *:not(#cv-maker-dialog) { display: none !important; }
+      #cv-maker-dialog {
+        position: static !important;
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        max-height: none !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+      }
+      #cv-maker-dialog .cv-no-print { display: none !important; }
+      #cv-preview-sheet {
+        border: 2px solid #065f46 !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 1.5rem !important;
+      }
+    }
+
     @media (max-width: 480px) {
       body { overflow-wrap: break-word; word-break: break-word; }
       header h1, .font-nastaliq-title { overflow-wrap: anywhere; }
@@ -1317,7 +1370,7 @@
     }
   </style>
 </head>
-<body class="pb-24 md:pb-10">
+<body class="pb-32 md:pb-10">
 
   <!-- Anti-FOUT Micro-Loader (hidden cleanly as soon as Jameel Noori Nastaleeq fonts are ready) -->
   <div id="font-micro-loader" class="font-micro-loader" aria-hidden="true">
@@ -1392,22 +1445,22 @@
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-7">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-5">
         <!-- Brand Identity -->
-        <div class="flex items-start gap-3 sm:gap-4 min-w-0">
-          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center shrink-0 shadow-inner overflow-hidden" aria-hidden="true">
+        <div class="flex items-start gap-2.5 sm:gap-4 min-w-0">
+          <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center shrink-0 shadow-inner overflow-hidden" aria-hidden="true">
             <img src="assets/madarisjob-logo.jpg" alt="" class="w-full h-full object-cover rounded-2xl" width="56" height="56">
           </div>
           <div class="min-w-0 flex-1">
-            <h1 class="font-nastaliq-title text-2xl sm:text-3xl lg:text-4xl font-normal text-white" data-i18n="hero.title">
+            <h1 class="font-nastaliq-title text-xl sm:text-3xl lg:text-4xl font-normal text-white leading-snug" data-i18n="hero.title">
               مدارس و مساجد جاب و خدمات پورٹل
             </h1>
-            <p class="font-urdu-body text-emerald-100/95 text-base sm:text-lg mt-1 max-w-2xl" data-i18n="hero.subtitle">
+            <p class="font-urdu-body text-emerald-100/95 text-sm sm:text-lg mt-0.5 max-w-2xl line-clamp-2 sm:line-clamp-none" data-i18n="hero.subtitle">
               مستند مدارس، مکاتب اور مساجد کمیٹیوں کے لیے اساتذہ، ائمہ و مؤذنین کی تلاش اور براہِ راست رابطے کا خودکار پورٹل۔
             </p>
-            <!-- Islamic Hijri & Gregorian Date Strip -->
-            <div id="hero-dates-bar" class="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-2.5 px-3 py-1.5 rounded-xl bg-emerald-950/60 border border-amber-400/35 text-xs sm:text-sm shadow-inner">
+            <!-- Compact Islamic Hijri & Gregorian Date Strip -->
+            <div id="hero-dates-bar" class="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1.5 sm:mt-2.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-emerald-950/60 border border-amber-400/35 text-[11px] sm:text-sm shadow-inner">
               <span class="inline-flex items-center gap-1.5 font-bold text-amber-300">
                 <span aria-hidden="true">🌙</span>
                 <span id="portal-hijri-date"></span>
@@ -1518,7 +1571,7 @@
         </div>
 
         <!-- Educational & Islamic Content Hub Strip (6 Admin-Managed Pages) -->
-        <div id="edu-nav-bar" class="mt-2 pt-2 border-t border-emerald-100/90 flex items-center gap-2 overflow-x-auto pb-1">
+        <div id="edu-nav-bar" class="edu-nav-scroller mt-2 pt-2 border-t border-emerald-100/90 flex items-center gap-2 overflow-x-auto pb-1">
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-emerald-900 to-emerald-800 text-amber-300 text-[11px] sm:text-xs font-extrabold shrink-0 shadow-sm border border-amber-400/40">
             <span aria-hidden="true">🕌</span>
             <span data-i18n="edu.hubBadge">تعلیمی و علمی مرکز</span>
@@ -1591,17 +1644,51 @@
       </div>
     </section>
 
+    <!-- ===== COMPACT QUICK-ACCESS SERVICES & HUB STRIP (Reuses Existing Live Flows) ===== -->
+    <section aria-label="Quick services" class="mb-4">
+      <div class="quick-hub-strip">
+        <button type="button" id="ux-quick-post-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-amber-300 border border-amber-400/40 text-xs sm:text-sm font-bold shadow-xs transition min-h-[42px]">
+          <span aria-hidden="true">🏫</span>
+          <span data-i18n="ux.quickPostInstitution">مدرسہ / مسجد اندراج</span>
+        </button>
+        <button type="button" id="ux-quick-teacher-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 text-emerald-950 border border-emerald-300 text-xs sm:text-sm font-bold shadow-xs transition min-h-[42px]">
+          <span aria-hidden="true">👨‍🏫</span>
+          <span data-i18n="ux.quickTeacherProfile">استاد / امام پروفائل</span>
+        </button>
+        <button type="button" id="ux-quick-cv-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs sm:text-sm font-bold shadow-xs transition min-h-[42px]">
+          <span aria-hidden="true">📄</span>
+          <span data-i18n="ux.quickCvMaker">مفت اسلامی CV میکر</span>
+        </button>
+        <button type="button" id="ux-quick-verified-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 text-emerald-950 border border-emerald-200 text-xs sm:text-sm font-bold shadow-xs transition min-h-[42px]">
+          <span aria-hidden="true">✅</span>
+          <span data-i18n="ux.quickVerifiedDir">تصدیق شدہ ادارے</span>
+        </button>
+        <button type="button" id="ux-quick-library-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 text-emerald-950 border border-emerald-200 text-xs sm:text-sm font-bold shadow-xs transition min-h-[42px]">
+          <span aria-hidden="true">📚</span>
+          <span data-i18n="ux.quickLibrary">ڈیجیٹل کتب خانہ</span>
+        </button>
+        <button type="button" id="ux-quick-blog-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 text-emerald-950 border border-emerald-200 text-xs sm:text-sm font-bold shadow-xs transition min-h-[42px]">
+          <span aria-hidden="true">📝</span>
+          <span data-i18n="ux.quickBlog">کیریئر بلاگ و دروس</span>
+        </button>
+        <button type="button" id="ux-quick-membership-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-100 to-amber-50 hover:from-amber-200 hover:to-amber-100 text-amber-950 border border-amber-400/70 text-xs sm:text-sm font-bold shadow-xs transition min-h-[42px]">
+          <span aria-hidden="true">⭐</span>
+          <span data-i18n="ux.quickMembership">رکنیت / نمایاں اشتہار</span>
+        </button>
+      </div>
+    </section>
+
     <!-- ===== TAB A: JOB OPENINGS ===== -->
-    <section id="panel-jobs" role="tabpanel" aria-labelledby="tab-jobs" class="space-y-6">
-      <search data-i18n-aria-label="jobs.searchRegionLabel" aria-label="ملازمتیں تلاش کریں" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
-          <div class="sm:col-span-2 lg:col-span-5">
-            <label for="job-search-input" data-i18n="jobs.searchLabel" class="block text-sm font-bold text-slate-700 mb-1.5">
+    <section id="panel-jobs" role="tabpanel" aria-labelledby="tab-jobs" class="space-y-5">
+      <search data-i18n-aria-label="jobs.searchRegionLabel" aria-label="ملازمتیں تلاش کریں" class="bg-white rounded-2xl border-2 border-emerald-700/30 shadow-md p-3.5 sm:p-5 space-y-3">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
+          <div class="lg:col-span-12">
+            <label for="job-search-input" data-i18n="jobs.searchLabel" class="block text-sm font-bold text-emerald-950 mb-1.5">
               ملازمت، مدرسہ، مسجد یا ضلع تلاش کریں
             </label>
             <div class="relative">
-              <span class="absolute inset-y-0 start-0 flex items-center ps-3.5 text-slate-400 pointer-events-none" aria-hidden="true">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <span class="absolute inset-y-0 start-0 flex items-center ps-3.5 text-emerald-700 pointer-events-none" aria-hidden="true">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                   <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
                 </svg>
               </span>
@@ -1614,19 +1701,32 @@
                 spellcheck="false"
                 data-i18n-placeholder="jobs.searchPlaceholder"
                 placeholder="مثلاً: دیوبند، بجنور، حفظ، امامت، انگریزی..."
-                class="w-full ps-11 pe-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-700 transition text-slate-900 placeholder:text-slate-400"
+                class="w-full ps-11 pe-4 py-3 rounded-xl border border-emerald-300 bg-emerald-50/40 focus:bg-white focus:border-emerald-700 transition text-slate-900 placeholder:text-slate-400 text-base"
               >
             </div>
           </div>
+        </div>
 
-          <div class="lg:col-span-2">
+        <details id="job-filters-details" class="rounded-xl border border-slate-200 bg-slate-50/70">
+          <summary class="flex items-center justify-between gap-2 px-3.5 py-2.5 cursor-pointer select-none text-xs sm:text-sm font-bold text-emerald-950 min-h-[44px]">
+            <span class="inline-flex items-center gap-2">
+              <span aria-hidden="true">⚙️</span>
+              <span data-i18n="ux.filtersToggleLabel">اضافی فلٹرز (عہدہ، قابلیت، سہولت)</span>
+              <span id="job-active-filter-count" hidden class="font-latin-num px-2 py-0.5 rounded-full bg-emerald-800 text-white text-[11px] font-extrabold">0</span>
+            </span>
+            <svg class="filters-chevron w-4 h-4 text-emerald-800 transition-transform shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/>
+            </svg>
+          </summary>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 pt-2 border-t border-slate-200/80">
+          <div>
             <label for="job-position-filter" data-i18n="jobs.positionFilterLabel" class="block text-sm font-bold text-slate-700 mb-1.5">
               مطلوبہ عہدہ
             </label>
             <select
               id="job-position-filter"
               name="jobPositionFilter"
-              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-700 text-slate-900 text-sm"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-emerald-700 text-slate-900 text-sm"
             >
               <option value="all" data-i18n="jobs.allPositions">تمام عہدے</option>
               <option value="Ustad" data-pos-opt="Ustad">استاد / مدرس</option>
@@ -1639,14 +1739,14 @@
             </select>
           </div>
 
-          <div class="lg:col-span-3">
+          <div>
             <label for="job-qual-filter" data-i18n="jobs.qualFilterLabel" class="block text-sm font-bold text-slate-700 mb-1.5">
               مطلوبہ قابلیت
             </label>
             <select
               id="job-qual-filter"
               name="jobQualFilter"
-              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-700 text-slate-900 text-sm"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-emerald-700 text-slate-900 text-sm"
             >
               <option value="all" data-i18n="jobs.allQuals">تمام قابلتیں</option>
               <option value="حافظ و قاری" data-qual-opt="حافظ و قاری">حافظ و قاری</option>
@@ -1659,14 +1759,14 @@
             </select>
           </div>
 
-          <div class="sm:col-span-2 lg:col-span-2">
+          <div>
             <label for="job-facility-filter" data-i18n="jobs.facilityFilterLabel" class="block text-sm font-bold text-slate-700 mb-1.5">
               سہولت کے لحاظ سے فلٹر
             </label>
             <select
               id="job-facility-filter"
               name="facilityFilter"
-              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-700 text-slate-900 text-sm"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white focus:border-emerald-700 text-slate-900 text-sm"
             >
               <option value="all" data-i18n="jobs.allFacilities">تمام سہولیات</option>
               <option value="رہائش" data-facility-opt="رہائش">رہائش شامل</option>
@@ -1678,10 +1778,11 @@
               <option value="سالانہ چھٹیاں" data-facility-opt="سالانہ چھٹیاں">سالانہ چھٹیاں</option>
             </select>
           </div>
-        </div>
+          </div>
+        </details>
 
         <div>
-          <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center justify-between mb-1.5">
             <span class="text-xs font-bold text-slate-500" data-i18n="jobs.selectDeptLabel">شعبہ منتخب کریں:</span>
             <button type="button" id="reset-job-filters-btn" data-i18n="common.clearFilters" class="hidden text-xs font-bold text-amber-700 hover:text-amber-800 underline underline-offset-4 py-1 px-2">
               فلٹر صاف کریں
@@ -1692,10 +1793,22 @@
       </search>
 
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="font-nastaliq-title text-xl sm:text-2xl font-bold text-emerald-950" data-i18n="jobs.sectionHeading">
-          تازہ خالی ملازمتیں
-        </h2>
-        <p id="jobs-results-meta" class="text-sm font-semibold text-slate-600"></p>
+        <div class="flex flex-wrap items-center gap-2">
+          <h2 class="font-nastaliq-title text-xl sm:text-2xl font-bold text-emerald-950" data-i18n="jobs.sectionHeading">
+            تازہ خالی ملازمتیں
+          </h2>
+          <p id="jobs-results-meta" class="text-xs sm:text-sm font-semibold text-slate-600"></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="job-verified-only-btn" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-300 bg-white hover:bg-emerald-50 text-emerald-900 text-xs font-bold transition min-h-[38px]">
+            <span aria-hidden="true">✅</span>
+            <span data-i18n="ux.verifiedOnlyBtn">صرف تصدیق شدہ</span>
+          </button>
+          <select id="job-sort-select" aria-label="Sort jobs" class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-800 text-xs font-bold min-h-[38px]">
+            <option value="newest" data-i18n="ux.sortNewest">تازہ ترین پہلے</option>
+            <option value="verified" data-i18n="ux.sortVerified">تصدیق شدہ پہلے</option>
+          </select>
+        </div>
       </div>
 
       <div id="jobs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -4109,6 +4222,113 @@
     </div>
   </dialog>
 
+  <!-- ================= DIALOG: FREE ISLAMIC CV MAKER (Client-Side, Print/PDF) ================= -->
+  <dialog id="cv-maker-dialog" class="portal-dialog" closedby="any" aria-labelledby="cv-maker-heading" style="width:min(820px,96vw);max-width:96vw;">
+    <div class="cv-no-print flex items-center justify-between gap-3 px-5 py-4 bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-800 text-white border-b border-amber-400/40">
+      <div>
+        <h2 id="cv-maker-heading" class="font-nastaliq-title text-xl font-bold text-amber-300" data-i18n="ux.cvHeading">مفت اسلامی CV / کوائف نامہ میکر</h2>
+        <p class="text-xs text-emerald-100 mt-0.5" data-i18n="ux.cvSubtitle">اپنے براؤزر میں سادہ و معیاری CV بنائیں اور PDF محفوظ یا پرنٹ کریں — ڈیٹا سرور پر محفوظ نہیں ہوتا۔</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" value="cancel" data-i18n-aria-label="common.close" aria-label="بند کریں" class="w-10 h-10 rounded-xl bg-emerald-900/90 hover:bg-emerald-800 text-white flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </form>
+    </div>
+    <div class="dialog-scroll-body p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="cv-no-print space-y-2.5 text-sm">
+        <div>
+          <label for="cv-in-name" class="block font-bold text-emerald-950 mb-1" data-i18n="ux.cvName">مکمل نام</label>
+          <input id="cv-in-name" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-700">
+        </div>
+        <div>
+          <label for="cv-in-role" class="block font-bold text-emerald-950 mb-1" data-i18n="ux.cvRole">مطلوبہ عہدہ / شعبہ</label>
+          <input id="cv-in-role" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-700">
+        </div>
+        <div>
+          <label for="cv-in-qual" class="block font-bold text-emerald-950 mb-1" data-i18n="ux.cvQual">دینی و عصری قابلیت</label>
+          <textarea id="cv-in-qual" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-700"></textarea>
+        </div>
+        <div>
+          <label for="cv-in-exp" class="block font-bold text-emerald-950 mb-1" data-i18n="ux.cvExp">تجربہ (سال / تفصیل)</label>
+          <textarea id="cv-in-exp" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-700"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="cv-in-city" class="block font-bold text-emerald-950 mb-1" data-i18n="ux.cvCity">شہر و ملک</label>
+            <input id="cv-in-city" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-700">
+          </div>
+          <div>
+            <label for="cv-in-phone" class="block font-bold text-emerald-950 mb-1" data-i18n="ux.cvPhone">فون / واٹس ایپ</label>
+            <input id="cv-in-phone" type="tel" dir="ltr" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-700 font-latin-num">
+          </div>
+        </div>
+        <div>
+          <label for="cv-in-summary" class="block font-bold text-emerald-950 mb-1" data-i18n="ux.cvSummary">مختصر تعارف / مہارتیں</label>
+          <textarea id="cv-in-summary" rows="2" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-700"></textarea>
+        </div>
+        <button type="button" id="cv-print-btn" class="w-full mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm min-h-[46px]">
+          <span aria-hidden="true">🖨️</span>
+          <span data-i18n="ux.cvPrintBtn">پرنٹ / PDF محفوظ کریں</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-2">
+        <span class="cv-no-print self-start px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-300 text-[11px] font-bold" data-i18n="ux.cvPreviewBadge">لائیو پیش نظارہ</span>
+        <article id="cv-preview-sheet" class="flex-1 rounded-2xl border-2 border-emerald-800/35 bg-[#fffdf8] p-5 shadow-inner space-y-3">
+          <div class="border-b-2 border-amber-400 pb-2.5">
+            <p class="text-[11px] font-bold text-emerald-700 tracking-wide">MadarisJob.com</p>
+            <h3 id="cv-prev-name" class="font-nastaliq-title text-2xl font-bold text-emerald-950 break-words">—</h3>
+            <p id="cv-prev-role" class="text-sm font-bold text-amber-800 mt-0.5">—</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700 bg-emerald-50/70 rounded-xl p-2.5 border border-emerald-200/70">
+            <div><strong class="text-emerald-900" data-i18n="ux.cvCity">شہر و ملک</strong>: <span id="cv-prev-city">—</span></div>
+            <div><strong class="text-emerald-900" data-i18n="ux.cvPhone">فون / واٹس ایپ</strong>: <span id="cv-prev-phone" dir="ltr" class="font-latin-num">—</span></div>
+          </div>
+          <div class="space-y-1">
+            <h4 class="text-xs font-extrabold text-emerald-900 border-b border-emerald-100 pb-0.5" data-i18n="ux.cvQual">دینی و عصری قابلیت</h4>
+            <p id="cv-prev-qual" class="font-urdu-body text-sm text-slate-800 whitespace-pre-line">—</p>
+          </div>
+          <div class="space-y-1">
+            <h4 class="text-xs font-extrabold text-emerald-900 border-b border-emerald-100 pb-0.5" data-i18n="ux.cvExp">تجربہ (سال / تفصیل)</h4>
+            <p id="cv-prev-exp" class="font-urdu-body text-sm text-slate-800 whitespace-pre-line">—</p>
+          </div>
+          <div class="space-y-1">
+            <h4 class="text-xs font-extrabold text-emerald-900 border-b border-emerald-100 pb-0.5" data-i18n="ux.cvSummary">مختصر تعارف / مہارتیں</h4>
+            <p id="cv-prev-summary" class="font-urdu-body text-sm text-slate-800 whitespace-pre-line">—</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ================= DIALOG: INSTITUTION MEMBERSHIP & PROMOTION INQUIRY (No Online Checkout) ================= -->
+  <dialog id="membership-inquiry-dialog" class="portal-dialog dialog-compact" closedby="any" aria-labelledby="membership-inquiry-heading">
+    <div class="flex items-center justify-between gap-3 px-5 py-4 bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-800 text-white border-b border-amber-400/40">
+      <div>
+        <h2 id="membership-inquiry-heading" class="font-nastaliq-title text-xl font-bold text-amber-300" data-i18n="ux.memberHeading">ادارہ رکنیت و نمایاں اشتہار</h2>
+        <p class="text-xs text-emerald-100 mt-0.5" data-i18n="ux.memberSubtitle">آن لائن ادائیگی فی الحال فعال نہیں ہے۔ براہِ کرم تصدیق اور نمایاں اشتہار کی معلومات کے لیے براہِ راست رابطہ کریں۔</p>
+      </div>
+      <form method="dialog">
+        <button type="submit" value="cancel" data-i18n-aria-label="common.close" aria-label="بند کریں" class="w-10 h-10 rounded-xl bg-emerald-900/90 hover:bg-emerald-800 text-white flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </form>
+    </div>
+    <div class="dialog-scroll-body p-5 space-y-4">
+      <ul class="space-y-2.5 text-sm text-slate-800 bg-amber-50/70 border border-amber-200 rounded-2xl p-4">
+        <li class="flex items-start gap-2"><span class="text-emerald-700 font-extrabold" aria-hidden="true">✓</span><span class="font-urdu-body" data-i18n="ux.memberPoint1">مدرسہ یا مسجد کی باقاعدہ تصدیق (Verified Badge) کے لیے معلومات۔</span></li>
+        <li class="flex items-start gap-2"><span class="text-emerald-700 font-extrabold" aria-hidden="true">✓</span><span class="font-urdu-body" data-i18n="ux.memberPoint2">ہنگامی و نمایاں ملازمتی اشتہارات کی رہنمائی۔</span></li>
+        <li class="flex items-start gap-2"><span class="text-emerald-700 font-extrabold" aria-hidden="true">✓</span><span class="font-urdu-body" data-i18n="ux.memberPoint3">کسی بھی فیس یا منصوبے سے قبل ایڈمن سے باقاعدہ تحریری تصدیق لازمی ہوگی۔</span></li>
+      </ul>
+      <div class="flex flex-wrap gap-2.5">
+        <a href="mailto:madarisjob@gmail.com?subject=MadarisJob%20Institution%20Verification%20%2F%20Promotion%20Inquiry" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-sm min-h-[46px]">
+          <span aria-hidden="true">✉️</span>
+          <span data-i18n="ux.memberEmailBtn">ای میل پر رابطہ کریں</span>
+        </a>
+      </div>
+    </div>
+  </dialog>
+
   <!-- ================= APPLICATION JAVASCRIPT ================= -->
   <script>
     (() => {
@@ -5325,6 +5545,37 @@
             postJob: 'ضرورت پوسٹ کریں',
             registerProfile: 'استاد / امام اندراج'
           },
+          ux: {
+            quickPostInstitution: 'مدرسہ / مسجد اندراج',
+            quickTeacherProfile: 'استاد / امام پروفائل',
+            quickCvMaker: 'مفت اسلامی CV میکر',
+            quickVerifiedDir: 'تصدیق شدہ ادارے',
+            quickLibrary: 'ڈیجیٹل کتب خانہ',
+            quickBlog: 'کیریئر بلاگ و دروس',
+            quickMembership: 'رکنیت / نمایاں اشتہار',
+            filtersToggleLabel: 'اضافی فلٹرز (عہدہ، قابلیت، سہولت)',
+            verifiedOnlyBtn: 'صرف تصدیق شدہ',
+            sortNewest: 'تازہ ترین پہلے',
+            sortVerified: 'تصدیق شدہ پہلے',
+            verifiedEmptyHint: 'ابھی کوئی تصدیق شدہ ادارہ موجود نہیں۔ ایڈمن تصدیق کے بعد ادارے یہاں نمایاں ہوں گے۔',
+            cvHeading: 'مفت اسلامی CV / کوائف نامہ میکر',
+            cvSubtitle: 'اپنے براؤزر میں سادہ و معیاری CV بنائیں اور PDF محفوظ یا پرنٹ کریں — ڈیٹا سرور پر محفوظ نہیں ہوتا۔',
+            cvName: 'مکمل نام',
+            cvRole: 'مطلوبہ عہدہ / شعبہ',
+            cvQual: 'دینی و عصری قابلیت',
+            cvExp: 'تجربہ (سال / تفصیل)',
+            cvCity: 'شہر و ملک',
+            cvPhone: 'فون / واٹس ایپ',
+            cvSummary: 'مختصر تعارف / مہارتیں',
+            cvPrintBtn: 'پرنٹ / PDF محفوظ کریں',
+            cvPreviewBadge: 'لائیو پیش نظارہ',
+            memberHeading: 'ادارہ رکنیت و نمایاں اشتہار',
+            memberSubtitle: 'آن لائن ادائیگی فی الحال فعال نہیں ہے۔ براہِ کرم تصدیق اور نمایاں اشتہار کی معلومات کے لیے براہِ راست رابطہ کریں۔',
+            memberPoint1: 'مدرسہ یا مسجد کی باقاعدہ تصدیق (Verified Badge) کے لیے معلومات۔',
+            memberPoint2: 'ہنگامی و نمایاں ملازمتی اشتہارات کی رہنمائی۔',
+            memberPoint3: 'کسی بھی فیس یا منصوبے سے قبل ایڈمن سے باقاعدہ تحریری تصدیق لازمی ہوگی۔',
+            memberEmailBtn: 'ای میل پر رابطہ کریں'
+          },
           form: {
             selectCountry: 'ملک منتخب کریں',
             stateLabel: 'صوبہ / ریاست (اختیاری)',
@@ -6102,6 +6353,37 @@
           mobile: {
             postJob: 'نشر شاغر',
             registerProfile: 'تسجيل معلم / إمام'
+          },
+          ux: {
+            quickPostInstitution: 'تسجيل مدرسة / مسجد',
+            quickTeacherProfile: 'ملف معلم / إمام',
+            quickCvMaker: 'صانع السيرة الذاتية',
+            quickVerifiedDir: 'المؤسسات الموثّقة',
+            quickLibrary: 'المكتبة الرقمية',
+            quickBlog: 'المدونة والدروس',
+            quickMembership: 'العضوية / إعلان مميّز',
+            filtersToggleLabel: 'مرشحات إضافية (الوظيفة، المؤهل، المزايا)',
+            verifiedOnlyBtn: 'الموثّقة فقط',
+            sortNewest: 'الأحدث أولاً',
+            sortVerified: 'الموثّقة أولاً',
+            verifiedEmptyHint: 'لا توجد مؤسسات موثّقة بعد. تظهر هنا بعد اعتماد الإدارة.',
+            cvHeading: 'صانع السيرة الذاتية الإسلامية المجاني',
+            cvSubtitle: 'أنشئ سيرتك الذاتية داخل المتصفح واحفظها كملف PDF أو اطبعها — لا يتم حفظ بياناتك على الخادم.',
+            cvName: 'الاسم الكامل',
+            cvRole: 'الوظيفة المطلوبة / القسم',
+            cvQual: 'المؤهلات الشرعية والأكاديمية',
+            cvExp: 'سنوات الخبرة / التفاصيل',
+            cvCity: 'المدينة والدولة',
+            cvPhone: 'الهاتف / واتساب',
+            cvSummary: 'نبذة مختصرة / المهارات',
+            cvPrintBtn: 'طباعة / حفظ PDF',
+            cvPreviewBadge: 'معاينة مباشرة',
+            memberHeading: 'عضوية المؤسسات والإعلانات المميّزة',
+            memberSubtitle: 'الدفع الإلكتروني غير مفعّل حالياً. تواصل معنا مباشرة للاستفسار عن التوثيق أو تمييز الإعلانات.',
+            memberPoint1: 'إرشادات توثيق المدارس والمساجد (شارة موثّق).',
+            memberPoint2: 'استفسار عن تمييز الشواغر العاجلة.',
+            memberPoint3: 'أي رسوم أو باقات تُحدَّد وتُؤكَّد رسمياً من قِبل الإدارة قبل التنفيذ.',
+            memberEmailBtn: 'تواصل عبر البريد'
           },
           form: {
             selectCountry: 'اختر الدولة',
@@ -6881,6 +7163,37 @@
             postJob: 'Post Opening',
             registerProfile: 'Join Teacher / Imam'
           },
+          ux: {
+            quickPostInstitution: 'Madrasa / Masjid Post',
+            quickTeacherProfile: 'Teacher / Imam Profile',
+            quickCvMaker: 'Free Islamic CV Maker',
+            quickVerifiedDir: 'Verified Directory',
+            quickLibrary: 'Digital Library',
+            quickBlog: 'Career Blog & Lectures',
+            quickMembership: 'Membership / Promotion',
+            filtersToggleLabel: 'More Filters (Role, Qualification, Facility)',
+            verifiedOnlyBtn: 'Verified Only',
+            sortNewest: 'Newest First',
+            sortVerified: 'Verified First',
+            verifiedEmptyHint: 'No verified institutions yet. Institutions appear here once verified by Admin.',
+            cvHeading: 'Free Islamic CV Maker',
+            cvSubtitle: 'Create a clean RTL/LTR CV right in your browser and print or Save as PDF — nothing is uploaded to any server.',
+            cvName: 'Full Name',
+            cvRole: 'Desired Role / Department',
+            cvQual: 'Islamic & Academic Qualifications',
+            cvExp: 'Work Experience',
+            cvCity: 'City & Country',
+            cvPhone: 'Phone / WhatsApp',
+            cvSummary: 'Short Introduction & Skills',
+            cvPrintBtn: 'Print / Save PDF',
+            cvPreviewBadge: 'Live Preview',
+            memberHeading: 'Institution Membership & Promotion Inquiry',
+            memberSubtitle: 'Online payments are not enabled yet. Contact the team directly to inquire about verification or featured listings.',
+            memberPoint1: 'Guidance for institution verification (Verified Badge).',
+            memberPoint2: 'Inquiries regarding featured / urgent job promotion.',
+            memberPoint3: 'No automated charges — any plan is confirmed directly by Admin.',
+            memberEmailBtn: 'Contact via Email'
+          },
           form: {
             selectCountry: 'Select Country',
             stateLabel: 'State / Province (Optional)',
@@ -7658,6 +7971,37 @@
           mobile: {
             postJob: 'ज़रूरत पोस्ट करें',
             registerProfile: 'शिक्षक / इमाम जुड़ें'
+          },
+          ux: {
+            quickPostInstitution: 'मदरसा / मस्जिद पोस्ट',
+            quickTeacherProfile: 'शिक्षक / इमाम प्रोफ़ाइल',
+            quickCvMaker: 'मुफ़्त इस्लामी CV मेकर',
+            quickVerifiedDir: 'सत्यापित संस्थान',
+            quickLibrary: 'डिजिटल लाइब्रेरी',
+            quickBlog: 'करियर ब्लॉग व दर्स',
+            quickMembership: 'सदस्यता / प्रमुख विज्ञापन',
+            filtersToggleLabel: 'अतिरिक्त फ़िल्टर (पद, योग्यता, सुविधा)',
+            verifiedOnlyBtn: 'केवल सत्यापित',
+            sortNewest: 'नवीनतम पहले',
+            sortVerified: 'सत्यापित पहले',
+            verifiedEmptyHint: 'अभी कोई सत्यापित संस्थान मौजूद नहीं है। एडमिन सत्यापन के बाद यहाँ दिखाई देगा।',
+            cvHeading: 'मुफ़्त इस्लामी CV मेकर',
+            cvSubtitle: 'अपने ब्राउज़र में साफ़ CV बनाएँ और PDF सेव या प्रिंट करें — डेटा सर्वर पर नहीं भेजा जाता।',
+            cvName: 'पूरा नाम',
+            cvRole: 'वांछित पद / विभाग',
+            cvQual: 'इस्लामी व शैक्षणिक योग्यता',
+            cvExp: 'कार्य अनुभव',
+            cvCity: 'शहर और देश',
+            cvPhone: 'फ़ोन / व्हाट्सएप',
+            cvSummary: 'संक्षिप्त परिचय व कौशल',
+            cvPrintBtn: 'प्रिंट / PDF सहेजें',
+            cvPreviewBadge: 'लाइव पूर्वावलोकन',
+            memberHeading: 'संस्थान सदस्यता व प्रमोशन पूछताछ',
+            memberSubtitle: 'ऑनलाइन भुगतान अभी सक्रिय नहीं है। सत्यापन या प्रमुख विज्ञापन के लिए सीधे संपर्क करें।',
+            memberPoint1: 'मदरसा / मस्जिद सत्यापन (Verified Badge) की जानकारी।',
+            memberPoint2: 'तत्काल या प्रमुख नौकरी विज्ञापन के लिए पूछताछ।',
+            memberPoint3: 'कोई स्वचालित शुल्क नहीं — किसी भी योजना की पुष्टि एडमिन द्वारा की जाती है।',
+            memberEmailBtn: 'ईमेल से संपर्क करें'
           },
           form: {
             selectCountry: 'देश चुनें',
@@ -10099,75 +10443,6 @@
         return updated;
       }
 
-      async function dbUpdateRecord(table, id, recordPayload) {
-        const isListings = table === 'listings';
-        const storageKey = isListings ? STORAGE_KEYS.listings : STORAGE_KEYS.profiles;
-        const fallback = isListings ? INITIAL_LISTINGS : INITIAL_PROFILES;
-        const mediaField = getMediaFieldForTable(table);
-        const mediaUrl = sanitizeImageUrl(recordPayload && recordPayload[mediaField] ? recordPayload[mediaField] : '');
-        const metaExtras = sanitizeMetaExtras(recordPayload || {});
-        const patch = { ...(recordPayload || {}) };
-        if (mediaUrl) patch[mediaField] = mediaUrl;
-        else delete patch[mediaField];
-        if (!metaExtras.whatsapp) delete patch.whatsapp;
-        if (!metaExtras.position) { delete patch.position; delete patch.desiredPosition; }
-        if (!metaExtras.requiredQualification) delete patch.requiredQualification;
-        if (!metaExtras.province) delete patch.province;
-        if (!metaExtras.candidateOrigin) delete patch.candidateOrigin;
-        if (!metaExtras.cvUrl) { delete patch.cvUrl; delete patch.cvName; }
-
-        let cloudSaved = false;
-        if (isSupabaseConfigured()) {
-          try {
-            const res = await supabaseFetchWithRetry(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${encodeURIComponent(id)}`, {
-              method: 'PATCH',
-              headers: {
-                apikey: SUPABASE_KEY,
-                Authorization: `Bearer ${SUPABASE_KEY}`,
-                'Content-Type': 'application/json'
-              },
-              body: JSON.stringify(recordToDbRow(table, patch))
-            });
-            if (res.ok) {
-              cloudSaved = true;
-            } else {
-              console.warn(`Supabase dbUpdateRecord(${table}) queued local update:`, res.status);
-            }
-          } catch (err) {
-            console.warn(`Supabase dbUpdateRecord(${table}) kept local update:`, err);
-          }
-        }
-
-        if (hasAnyRecordMeta(mediaUrl, metaExtras)) {
-          await saveRecordMedia(id, mediaUrl, metaExtras);
-        } else {
-          await clearRecordMedia(id);
-        }
-
-        const current = readLocalCollection(storageKey, fallback);
-        let updatedRecord = null;
-        const updated = current.map((item) => {
-          if (item.id !== id) return item;
-          const next = { ...item, ...patch, _pendingSync: !cloudSaved };
-          if (!mediaUrl) delete next[mediaField];
-          if (!metaExtras.whatsapp) delete next.whatsapp;
-          if (!metaExtras.position) { delete next.position; delete next.desiredPosition; }
-          if (!metaExtras.requiredQualification) delete next.requiredQualification;
-          if (!metaExtras.province) delete next.province;
-          if (!metaExtras.candidateOrigin) delete next.candidateOrigin;
-          if (!metaExtras.cvUrl) { delete next.cvUrl; delete next.cvName; }
-          updatedRecord = next;
-          return next;
-        });
-        writeLocalCollection(storageKey, updated);
-        lastLiveSignature = computeFeedSignature(
-          isListings ? updated : state.listings,
-          isListings ? state.profiles : updated
-        );
-        if (cloudSaved) notifyCrossDeviceChange(table, 'update', id);
-        return { record: updatedRecord, list: updated };
-      }
-
       function clearSampleMockData() {
         const nextListings = readLocalCollection(STORAGE_KEYS.listings, INITIAL_LISTINGS).filter((i) => !i.is_sample);
         const nextProfiles = readLocalCollection(STORAGE_KEYS.profiles, INITIAL_PROFILES).filter((i) => !i.is_sample);
@@ -10302,7 +10577,7 @@
         activeTeacherDetailId: null,
         cloudConnected: true,
         realtimeConnected: false,
-        jobFilters: { query: '', department: 'سبھی', position: 'all', qualification: 'all', facility: 'all' },
+        jobFilters: { query: '', department: 'سبھی', position: 'all', qualification: 'all', facility: 'all', verifiedOnly: false, sort: 'newest' },
         teacherFilters: { query: '', position: 'all', qualification: 'all', minExperience: 0 },
         mosqueFilters: { query: '', category: 'all', view: 'both' },
         adminFilters: { section: 'overview', query: '', status: 'all' }
@@ -12508,8 +12783,11 @@
         const pos = state.jobFilters.position || 'all';
         const qual = state.jobFilters.qualification || 'all';
         const facility = state.jobFilters.facility;
+        const verifiedOnly = Boolean(state.jobFilters.verifiedOnly);
+        const sortMode = state.jobFilters.sort || 'newest';
 
         const filtered = publicJobs.filter((job) => {
+          if (verifiedOnly && !(job.verified === true || job.verified === 1 || job.verified === '1')) return false;
           if (dept !== 'سبھی' && job.department !== dept) return false;
           if (pos !== 'all' && inferJobPosition(job) !== pos) return false;
           if (qual !== 'all' && !jobMatchesQualFilter(job, qual)) return false;
@@ -12529,7 +12807,33 @@
           return true;
         });
 
-        const hasActiveFilter = Boolean(q || dept !== 'سبھی' || pos !== 'all' || qual !== 'all' || facility !== 'all');
+        if (sortMode === 'verified') {
+          filtered.sort((a, b) => {
+            const av = (a.verified === true || a.verified === 1 || a.verified === '1') ? 1 : 0;
+            const bv = (b.verified === true || b.verified === 1 || b.verified === '1') ? 1 : 0;
+            if (bv !== av) return bv - av;
+            return new Date(b.created_at || 0) - new Date(a.created_at || 0);
+          });
+        } else {
+          filtered.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+        }
+
+        const extraFilterCount = [pos !== 'all', qual !== 'all', facility !== 'all', verifiedOnly].filter(Boolean).length;
+        const filterCountEl = document.getElementById('job-active-filter-count');
+        if (filterCountEl) {
+          filterCountEl.textContent = String(extraFilterCount);
+          filterCountEl.hidden = extraFilterCount === 0;
+        }
+        const vBtn = document.getElementById('job-verified-only-btn');
+        if (vBtn) {
+          vBtn.setAttribute('aria-pressed', String(verifiedOnly));
+          vBtn.classList.toggle('bg-emerald-800', verifiedOnly);
+          vBtn.classList.toggle('text-white', verifiedOnly);
+          vBtn.classList.toggle('bg-white', !verifiedOnly);
+          vBtn.classList.toggle('text-emerald-900', !verifiedOnly);
+        }
+
+        const hasActiveFilter = Boolean(q || dept !== 'سبھی' || pos !== 'all' || qual !== 'all' || facility !== 'all' || verifiedOnly);
         dom.resetJobFiltersBtn.classList.toggle('hidden', !hasActiveFilter);
         dom.jobsResultsMeta.textContent = t('jobs.resultsMeta', { filtered: filtered.length, total: publicJobs.length });
 
@@ -12537,7 +12841,7 @@
           dom.jobsGrid.innerHTML = `
             <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-8 sm:p-12 text-center space-y-3">
               <h3 class="font-nastaliq-title text-xl font-bold text-slate-800">${escapeHtml(t('jobs.emptyTitle'))}</h3>
-              <p class="font-urdu-body text-slate-600 max-w-md mx-auto">${escapeHtml(t('jobs.emptySubtitle'))}</p>
+              <p class="font-urdu-body text-slate-600 max-w-md mx-auto">${escapeHtml(verifiedOnly ? t('ux.verifiedEmptyHint') : t('jobs.emptySubtitle'))}</p>
               <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
                 ${hasActiveFilter ? `<button type="button" data-action="clear-job-filters" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-sm min-h-[48px]">${escapeHtml(t('jobs.showAllBtn'))}</button>` : ''}
                 ${state.geoScope !== 'global' ? `<button type="button" data-action="switch-geo-global" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm min-h-[48px]">${escapeHtml(t('geo.global'))}</button>` : ''}
@@ -14014,13 +14318,80 @@
 
         // Filters
         const clearJobFilters = (skipRender = false) => {
-          state.jobFilters = { query: '', department: 'سبھی', position: 'all', qualification: 'all', facility: 'all' };
+          state.jobFilters = { query: '', department: 'سبھی', position: 'all', qualification: 'all', facility: 'all', verifiedOnly: false, sort: state.jobFilters.sort || 'newest' };
           dom.jobSearchInput.value = '';
           if (dom.jobPositionFilter) dom.jobPositionFilter.value = 'all';
           if (dom.jobQualFilter) dom.jobQualFilter.value = 'all';
           dom.jobFacilityFilter.value = 'all';
           if (!skipRender) renderJobs();
         };
+        const syncFiltersDisclosure = () => {
+          const det = document.getElementById('job-filters-details');
+          if (!det) return;
+          try { det.open = window.matchMedia('(min-width: 1024px)').matches; } catch (err) {}
+        };
+        syncFiltersDisclosure();
+        document.getElementById('job-verified-only-btn')?.addEventListener('click', () => {
+          state.jobFilters.verifiedOnly = !state.jobFilters.verifiedOnly;
+          renderJobs();
+        });
+        document.getElementById('job-sort-select')?.addEventListener('change', (e) => {
+          state.jobFilters.sort = e.target.value === 'verified' ? 'verified' : 'newest';
+          renderJobs();
+        });
+
+        // Quick-Access Services Strip Wiring
+        document.getElementById('ux-quick-post-btn')?.addEventListener('click', () => openPostJobModal('madrasa'));
+        document.getElementById('ux-quick-teacher-btn')?.addEventListener('click', () => openRegisterTeacherModal('teacher'));
+        document.getElementById('ux-quick-verified-btn')?.addEventListener('click', () => {
+          state.jobFilters.verifiedOnly = true;
+          switchTab('jobs');
+          renderJobs();
+          document.getElementById('panel-jobs')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        document.getElementById('ux-quick-library-btn')?.addEventListener('click', () => {
+          if (window.MadarisEduHub && typeof window.MadarisEduHub.openPage === 'function') {
+            window.MadarisEduHub.openPage('library');
+          }
+        });
+        document.getElementById('ux-quick-blog-btn')?.addEventListener('click', () => {
+          if (window.MadarisEduHub && typeof window.MadarisEduHub.openPage === 'function') {
+            window.MadarisEduHub.openPage('lectures');
+          }
+        });
+        document.getElementById('ux-quick-membership-btn')?.addEventListener('click', () => {
+          document.getElementById('membership-inquiry-dialog')?.showModal();
+        });
+
+        // Free Islamic CV Maker (100% client-side, safe textContent preview + Print/PDF)
+        const cvDlg = document.getElementById('cv-maker-dialog');
+        const syncCvPreview = () => {
+          const map = [
+            ['cv-in-name', 'cv-prev-name'],
+            ['cv-in-role', 'cv-prev-role'],
+            ['cv-in-qual', 'cv-prev-qual'],
+            ['cv-in-exp', 'cv-prev-exp'],
+            ['cv-in-city', 'cv-prev-city'],
+            ['cv-in-phone', 'cv-prev-phone'],
+            ['cv-in-summary', 'cv-prev-summary']
+          ];
+          map.forEach(([inId, outId]) => {
+            const inp = document.getElementById(inId);
+            const out = document.getElementById(outId);
+            if (out) out.textContent = (inp && inp.value.trim()) ? inp.value.trim() : '—';
+          });
+        };
+        document.getElementById('ux-quick-cv-btn')?.addEventListener('click', () => {
+          syncCvPreview();
+          cvDlg?.showModal();
+        });
+        ['cv-in-name', 'cv-in-role', 'cv-in-qual', 'cv-in-exp', 'cv-in-city', 'cv-in-phone', 'cv-in-summary'].forEach((id) => {
+          document.getElementById(id)?.addEventListener('input', syncCvPreview);
+        });
+        document.getElementById('cv-print-btn')?.addEventListener('click', () => {
+          syncCvPreview();
+          if (typeof window.print === 'function') window.print();
+        });
         dom.jobSearchInput.addEventListener('input', (e) => { state.jobFilters.query = e.target.value; renderJobs(); });
         if (dom.jobPositionFilter) {
           dom.jobPositionFilter.addEventListener('change', (e) => { state.jobFilters.position = e.target.value; renderJobs(); });

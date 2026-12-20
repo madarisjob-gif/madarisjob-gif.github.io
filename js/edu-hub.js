@@ -1554,6 +1554,7 @@
                 <h3 class="font-nastaliq-title text-lg sm:text-xl font-extrabold text-emerald-950 leading-snug break-words">${esc(title)}</h3>
                 ${item.author ? `<p class="text-xs font-bold text-emerald-800 mt-1">${esc(pickItemAuthor(item))}</p>` : ''}
                 ${catLabel ? `<span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200">${esc(catLabel)}</span>` : ''}
+                ${(item.sourceBadge === 'authorized_original' || extUrl) ? `<span class="inline-flex items-center gap-1 mt-1 ms-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-900 border border-emerald-200">✓ ${esc(extUrl ? (getLang() === 'ar' ? 'رابط المصدر الأصلي' : getLang() === 'en' ? 'Original Source' : getLang() === 'hi' ? 'मूल स्रोत' : 'اصل ماخذ لنک') : (getLang() === 'ar' ? 'محتوى معتمد' : getLang() === 'en' ? 'Authorized' : getLang() === 'hi' ? 'अधिकृत सामग्री' : 'مستند مواد'))}</span>` : ''}
               </div>
             </div>
 
