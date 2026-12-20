@@ -1,0 +1,9 @@
+{
+  "name": "madarisjob-gif-github-io",
+  "compatibility_date": "2026-12-01",
+  "main": "cloudflare/worker-entry.js",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  }
+}

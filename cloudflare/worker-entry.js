@@ -1,9 +1,10 @@
 // ============================================================================
-// MadarisJob.com — Cloudflare Pages Function: POST /api/scan-poster
+// MadarisJob.com — Unified Cloudflare Worker Entry (Static Assets + /api/scan-poster)
 //
-// Reads GEMINI_API_KEY from Cloudflare encrypted Secret (context.env.GEMINI_API_KEY).
-// ZERO API keys ever appear in frontend code or Git.
-// Uses Gemini Interactions API (gemini-3.8-flash) with store: false.
+// * Routes POST/OPTIONS /api/scan-poster -> Gemini 3.8 Flash Vision
+//   using encrypted Worker Secret `env.GEMINI_API_KEY` (zero keys in frontend!).
+// * Routes everything else -> env.ASSETS.fetch(request) (full static site,
+//   clean URLs, _headers, _redirects preserved unchanged).
 // ============================================================================
 const ALLOWED_ORIGINS = new Set([
   'https://madarisjob.com',
@@ -22,14 +23,14 @@ function corsHeaders(origin) {
   };
 }
 
-export async function onRequestOptions(context) {
-  return new Response(null, { status: 204, headers: corsHeaders(context.request.headers.get('Origin')) });
-}
-
-export async function onRequestPost(context) {
-  const { request, env } = context;
+async function handleScanPoster(request, env) {
   const h = corsHeaders(request.headers.get('Origin'));
-
+  if (request.method === 'OPTIONS') {
+    return new Response(null, { status: 204, headers: h });
+  }
+  if (request.method !== 'POST') {
+    return new Response(JSON.stringify({ ok: false, error: 'method_not_allowed' }), { status: 405, headers: h });
+  }
   if (!env || !env.GEMINI_API_KEY) {
     return new Response(JSON.stringify({ ok: false, error: 'ai_not_configured' }), { status: 503, headers: h });
   }
@@ -90,3 +91,13 @@ export async function onRequestPost(context) {
     return new Response(JSON.stringify({ ok: false, error: 'scan_failed' }), { status: 500, headers: h });
   }
 }
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === '/api/scan-poster') {
+      return handleScanPoster(request, env);
+    }
+    return env.ASSETS.fetch(request);
+  }
+};
