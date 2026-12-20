@@ -1663,6 +1663,10 @@
           <span aria-hidden="true">🖼️</span>
           <span data-i18n="ux.quickPosterMaker">پوسٹر میکر</span>
         </a>
+        <button type="button" id="ux-quick-scan-poster-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-emerald-950 border border-amber-400 text-xs sm:text-sm font-bold shadow-xs transition min-h-[42px] shrink-0">
+          <span aria-hidden="true">📸</span>
+          <span data-i18n="ux.scanPosterQuick">پوسٹر سے اشتہار</span>
+        </button>
         <button type="button" id="ux-quick-verified-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 text-emerald-950 border border-emerald-200 text-xs sm:text-sm font-bold shadow-xs transition min-h-[42px]">
           <span aria-hidden="true">✅</span>
           <span data-i18n="ux.quickVerifiedDir">تصدیق شدہ ادارے</span>
@@ -2208,6 +2212,21 @@
     </div>
 
     <form id="post-job-form" novalidate aria-labelledby="post-job-heading" class="dialog-scroll-body p-5 space-y-4">
+      <div class="rounded-2xl border-2 border-dashed border-amber-400/80 bg-gradient-to-r from-amber-50/90 to-emerald-50/70 p-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-extrabold text-emerald-950" data-i18n="ux.scanPosterTitle">📸 پہلے سے بنا ہوا پوسٹر اپ لوڈ کریں (AI آٹو فل)</p>
+            <p class="text-xs text-slate-700 mt-0.5" data-i18n="ux.scanPosterHint">واٹس ایپ / فیس بک کا پوسٹر منتخب کریں — AI تفصیلات خود بھر دے گا۔ شائع کرنے سے پہلے چیک اور درست کر لیں۔</p>
+          </div>
+          <label for="job-poster-scan-input" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-amber-300 text-xs font-extrabold shadow-sm min-h-[42px] shrink-0">
+            <span aria-hidden="true">⬆️</span>
+            <span data-i18n="ux.scanPosterBtn">پوسٹر اپ لوڈ کریں</span>
+            <input type="file" id="job-poster-scan-input" accept="image/jpeg,image/png,image/webp" class="sr-only">
+          </label>
+        </div>
+        <div id="job-poster-scan-status" role="status" aria-live="polite"></div>
+      </div>
+
       <fieldset class="border border-emerald-200 rounded-xl p-3 bg-emerald-50/60">
         <legend class="text-sm font-bold text-emerald-950 px-1.5" data-i18n="jobForm.openingTypeLegend">ملازمت کی نوعیت</legend>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-1">
@@ -2676,6 +2695,21 @@
     </div>
 
     <form id="register-teacher-form" novalidate aria-labelledby="register-teacher-heading" class="dialog-scroll-body p-5 space-y-4">
+      <div class="rounded-2xl border-2 border-dashed border-amber-400/80 bg-gradient-to-r from-amber-50/90 to-emerald-50/70 p-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-extrabold text-emerald-950" data-i18n="ux.scanPosterTitle">📸 پہلے سے بنا ہوا پوسٹر اپ لوڈ کریں (AI آٹو فل)</p>
+            <p class="text-xs text-slate-700 mt-0.5" data-i18n="ux.scanPosterHint">واٹس ایپ / فیس بک کا پوسٹر منتخب کریں — AI تفصیلات خود بھر دے گا۔ شائع کرنے سے پہلے چیک اور درست کر لیں۔</p>
+          </div>
+          <label for="teacher-poster-scan-input" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-amber-300 text-xs font-extrabold shadow-sm min-h-[42px] shrink-0">
+            <span aria-hidden="true">⬆️</span>
+            <span data-i18n="ux.scanPosterBtn">پوسٹر اپ لوڈ کریں</span>
+            <input type="file" id="teacher-poster-scan-input" accept="image/jpeg,image/png,image/webp" class="sr-only">
+          </label>
+        </div>
+        <div id="teacher-poster-scan-status" role="status" aria-live="polite"></div>
+      </div>
+
       <fieldset class="border border-emerald-200 rounded-xl p-3 bg-emerald-50/60">
         <legend class="text-sm font-bold text-emerald-950 px-1.5" data-i18n="teacherForm.typeLegend">رجسٹریشن کی نوعیت</legend>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-1">
@@ -5581,7 +5615,11 @@
             memberPoint3: 'کسی بھی فیس یا منصوبے سے قبل ایڈمن سے باقاعدہ تحریری تصدیق لازمی ہوگی۔',
             memberEmailBtn: 'ای میل پر رابطہ کریں',
             quickPosterMaker: 'پوسٹر میکر',
-            createPosterBtn: 'پریمیم پوسٹر بنائیں'
+            createPosterBtn: 'پریمیم پوسٹر بنائیں',
+            scanPosterQuick: 'پوسٹر سے اشتہار',
+            scanPosterTitle: '📸 پہلے سے بنا ہوا پوسٹر اپ لوڈ کریں (AI آٹو فل)',
+            scanPosterHint: 'واٹس ایپ / فیس بک کا پوسٹر منتخب کریں — AI تفصیلات خود بھر دے گا۔ شائع کرنے سے پہلے چیک اور درست کر لیں۔',
+            scanPosterBtn: 'پوسٹر اپ لوڈ کریں'
           },
           form: {
             selectCountry: 'ملک منتخب کریں',
@@ -6392,7 +6430,11 @@
             memberPoint3: 'أي رسوم أو باقات تُحدَّد وتُؤكَّد رسمياً من قِبل الإدارة قبل التنفيذ.',
             memberEmailBtn: 'تواصل عبر البريد',
             quickPosterMaker: 'صانع الملصقات',
-            createPosterBtn: 'إنشاء ملصق فاخر'
+            createPosterBtn: 'إنشاء ملصق فاخر',
+            scanPosterQuick: 'ملصق ← إعلان',
+            scanPosterTitle: '📸 ارفع ملصقاً جاهزاً (تعبئة تلقائية بالذكاء)',
+            scanPosterHint: 'اختر ملصق واتساب / فيسبوك وسيملأ النظام الحقول تلقائياً. راجع وعدّل البيانات قبل النشر.',
+            scanPosterBtn: 'رفع ملصق'
           },
           form: {
             selectCountry: 'اختر الدولة',
@@ -7203,7 +7245,11 @@
             memberPoint3: 'No automated charges — any plan is confirmed directly by Admin.',
             memberEmailBtn: 'Contact via Email',
             quickPosterMaker: 'Poster Maker',
-            createPosterBtn: 'Create Premium Poster'
+            createPosterBtn: 'Create Premium Poster',
+            scanPosterQuick: 'Scan Poster → Ad',
+            scanPosterTitle: '📸 Upload Existing Poster (AI Auto-Fill)',
+            scanPosterHint: 'Upload a WhatsApp / Facebook poster image — fields auto-fill for quick review & editing before publishing.',
+            scanPosterBtn: 'Upload Poster'
           },
           form: {
             selectCountry: 'Select Country',
@@ -8014,7 +8060,11 @@
             memberPoint3: 'कोई स्वचालित शुल्क नहीं — किसी भी योजना की पुष्टि एडमिन द्वारा की जाती है।',
             memberEmailBtn: 'ईमेल से संपर्क करें',
             quickPosterMaker: 'पोस्टर मेकर',
-            createPosterBtn: 'प्रीमियम पोस्टर बनाएँ'
+            createPosterBtn: 'प्रीमियम पोस्टर बनाएँ',
+            scanPosterQuick: 'पोस्टर से विज्ञापन',
+            scanPosterTitle: '📸 पहले से बना पोस्टर अपलोड करें (AI ऑटो-फ़िल)',
+            scanPosterHint: 'व्हाट्सएप / फ़ेसबुक पोस्टर चुनें — विवरण अपने आप भर जाएगा। प्रकाशित करने से पहले जांचकर सुधार लें।',
+            scanPosterBtn: 'पोस्टर अपलोड करें'
           },
           form: {
             selectCountry: 'देश चुनें',
@@ -8702,6 +8752,28 @@
         if (changed) saveDynamicTranslationsLocal();
         return changed;
       }
+
+      window.MadarisRegisterTranslations = (aiTranslations, sourceData = {}) => {
+        if (!aiTranslations || typeof aiTranslations !== 'object') return false;
+        const fieldMap = [
+          ['title', sourceData.title],
+          ['organization', sourceData.organization],
+          ['location', sourceData.location],
+          ['requirements', sourceData.requirements]
+        ];
+        const normalized = {};
+        ['ur', 'ar', 'en', 'hi'].forEach((lng) => {
+          const bucket = aiTranslations[lng];
+          if (!bucket || typeof bucket !== 'object') return;
+          normalized[lng] = {};
+          fieldMap.forEach(([key, srcVal]) => {
+            const orig = String(srcVal || '').trim();
+            const tr = String(bucket[key] || '').trim();
+            if (orig && tr && orig !== tr) normalized[lng][orig] = tr;
+          });
+        });
+        return mergeDynamicTranslations(normalized);
+      };
 
       async function saveDynamicTranslationsToSupabase() {
         if (!isSupabaseConfigured()) return;
@@ -14425,6 +14497,10 @@
 
         // Quick-Access Services Strip Wiring
         document.getElementById('ux-quick-post-btn')?.addEventListener('click', () => openPostJobModal('madrasa'));
+        document.getElementById('ux-quick-scan-poster-btn')?.addEventListener('click', () => {
+          openPostJobModal('madrasa');
+          setTimeout(() => document.getElementById('job-poster-scan-input')?.click(), 180);
+        });
         document.getElementById('ux-quick-teacher-btn')?.addEventListener('click', () => openRegisterTeacherModal('teacher'));
         document.getElementById('ux-quick-verified-btn')?.addEventListener('click', () => {
           state.jobFilters.verifiedOnly = true;
@@ -15193,6 +15269,7 @@
   <script src="js/visitor-analytics.js?v=20261206_visitors_v3"></script>
   <script src="js/edu-hub.js?v=20261207_edu_v5"></script>
   <script src="js/admin-pro-cms.js?v=20261207_cms_v1"></script>
+  <script src="js/poster-ai-scan.js?v=20261220_aiscan_v1"></script>
   <script>
   /* Live Visitor Tracker admin stats backed by Supabase `site_collections.visitorAnalytics`. */
   (function () {
