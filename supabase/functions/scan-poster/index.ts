@@ -39,11 +39,15 @@ const RESPONSE_SCHEMA = {
     title: { type: "string" },
     organization: { type: "string" },
     location: { type: "string" },
+    province: { type: "string" },
     country: { type: "string" },
+    department: { type: "string" },
     position: { type: "string" },
+    qualCategory: { type: "string" },
     qualification: { type: "string" },
     salary: { type: "string" },
     facilities: { type: "array", items: { type: "string" } },
+    responsibilities: { type: "array", items: { type: "string" } },
     phone: { type: "string" },
     whatsapp: { type: "string" },
     requirements: { type: "string" },
@@ -68,8 +72,8 @@ Rules:
 1. Extract ONLY facts explicitly printed on the poster. NEVER guess, invent, or fabricate any missing phone number, salary, qualification, institution name, or facility.
 2. Leave unreadable or missing text fields as "" (empty string), and facilities as [].
 3. Carefully double-check every single digit of phone and WhatsApp numbers (including country codes like +91, +92, +977, +966). If ANY digit or word is blurry/ambiguous, add that field name to "uncertainFields".
-4. Preserve names, phone numbers, and numbers accurately. Set "country" as 2-letter ISO code if clearly stated (IN, PK, NP, SA, AE, BD, GB, etc.) or "".
-5. Set "position" to one of: Ustad, Imam, Muazzin, Hafiz, Qari, Safeer, Other (or "" if unclear).
+4. Preserve names, phone numbers, and numbers accurately. Set "country" as 2-letter ISO code if clearly stated (IN, PK, NP, SA, AE, BD, GB, etc.) or "". Extract "province" (state/province) if printed.
+5. Set "position" to one of: Ustad, Imam, Muazzin, Hafiz, Qari, Safeer, Other (or "" if unclear). Map "department" to one of: شعبہ حفظ, ناظرہ مع تجوید, کتبِ درس نظامی, عصری تعلیم / انگلش و حساب, کمپیوٹر و ایڈمن, سفیرِ مدرسہ (سفارت و رابطہ), شعبۂ امامت و خطابت, شعبۂ مؤذنی و خدماتِ مسجد (or ""). Map "qualCategory" to one of: حافظ و قاری, امام و خطیب / عالمِ دین, عالم و فاضل (درس نظامی), مفتی / تخصص, عصری تعلیم (B.A / B.Ed / M.A), کمپیوٹر و اکاؤنٹس, سفیرِ مدرسہ / رابطہ کار (or "").
 6. Provide accurate, faithful translations of title, organization, location, and requirements into ur, ar, en, and hi inside "translations". Do NOT invent extra details during translation.
 7. Return strictly valid JSON matching the schema.`;
 
@@ -116,7 +120,16 @@ Deno.serve(async (req: Request) => {
       },
     });
 
-    const parsed = JSON.parse(interaction.output_text || "{}");
+    let rawText = interaction.output_text || "";
+    if (!rawText && Array.isArray((interaction as { steps?: Array<{ content?: Array<{ type?: string; text?: string }> }> }).steps)) {
+      const steps = (interaction as { steps: Array<{ content?: Array<{ type?: string; text?: string }> }> }).steps;
+      for (let i = steps.length - 1; i >= 0; i--) {
+        const hit = steps[i]?.content?.find((p) => p?.type === "text" && p?.text);
+        if (hit?.text) { rawText = hit.text; break; }
+      }
+    }
+    const cleanJson = rawText.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+    const parsed = JSON.parse(cleanJson || "{}");
     return new Response(JSON.stringify({ ok: true, engine: "gemini-3.8-flash", data: parsed }), { status: 200, headers });
   } catch (err) {
     console.error("scan-poster error:", err);

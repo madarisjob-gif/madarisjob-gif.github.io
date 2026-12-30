@@ -25,6 +25,25 @@ function headersFor(origin) {
   };
 }
 
+function extractText(apiJson) {
+  if (!apiJson || typeof apiJson !== 'object') return '{}';
+  if (typeof apiJson.output_text === 'string' && apiJson.output_text.trim()) return apiJson.output_text;
+  const steps = Array.isArray(apiJson.steps) ? apiJson.steps : [];
+  for (let i = steps.length - 1; i >= 0; i--) {
+    const s = steps[i];
+    if (!s || typeof s !== 'object') continue;
+    if (Array.isArray(s.content)) {
+      const hit = s.content.find((p) => p && p.type === 'text' && typeof p.text === 'string' && p.text.trim());
+      if (hit) return hit.text;
+    }
+    if (Array.isArray(s.outputs)) {
+      const hit = s.outputs.find((p) => p && p.type === 'text' && typeof p.text === 'string' && p.text.trim());
+      if (hit) return hit.text;
+    }
+  }
+  return '{}';
+}
+
 export default {
   async fetch(request, env) {
     const h = headersFor(request.headers.get('Origin'));
@@ -40,7 +59,7 @@ export default {
         return new Response(JSON.stringify({ ok: false, error: 'invalid_image' }), { status: 400, headers: h });
       }
 
-      const prompt = 'Extract ONLY explicitly printed facts from this Islamic madrasa/mosque recruitment or candidate poster (Urdu Nastaliq, Arabic, Hindi, or English). Never invent missing data. Return strict JSON with keys: adType ("hiring"|"seeking"), isMosqueService (boolean), detectedLanguage ("ur"|"ar"|"en"|"hi"), title, organization, location, country (2-letter ISO or ""), position (Ustad|Imam|Muazzin|Hafiz|Qari|Safeer|Other|""), qualification, salary, facilities (string[]), phone, whatsapp, requirements, experienceYears (number), uncertainFields (string[]), translations ({ur,ar,en,hi} each with {title,organization,location,requirements}). Flag any blurry digit or uncertain text in uncertainFields.';
+      const prompt = 'Extract ONLY explicitly printed facts from this Islamic madrasa/mosque recruitment or candidate poster (Urdu Nastaliq, Arabic, Hindi, or English). Never invent missing data. Return strict JSON with keys: adType ("hiring"|"seeking"), isMosqueService (boolean), detectedLanguage ("ur"|"ar"|"en"|"hi"), title, organization, location, province, country (2-letter ISO or ""), department, position (Ustad|Imam|Muazzin|Hafiz|Qari|Safeer|Other|""), qualCategory, qualification, salary, facilities (string[]), responsibilities (string[]), phone, whatsapp, requirements, experienceYears (number), uncertainFields (string[]), translations ({ur,ar,en,hi} each with {title,organization,location,requirements}). Flag any blurry digit or uncertain text in uncertainFields.';
 
       const apiRes = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
         method: 'POST',
@@ -63,10 +82,8 @@ export default {
         return new Response(JSON.stringify({ ok: false, error: 'upstream_error', status: apiRes.status }), { status: 502, headers: h });
       }
       const apiJson = await apiRes.json();
-      const textOut = apiJson?.output_text
-        || apiJson?.steps?.flatMap((s) => s.outputs || []).find((o) => o.type === 'text')?.text
-        || '{}';
-      const data = JSON.parse(textOut);
+      const raw = extractText(apiJson).trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      const data = JSON.parse(raw || '{}');
       return new Response(JSON.stringify({ ok: true, engine: 'gemini-3.8-flash', data }), { status: 200, headers: h });
     } catch (err) {
       return new Response(JSON.stringify({ ok: false, error: 'scan_failed' }), { status: 500, headers: h });

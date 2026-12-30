@@ -10883,13 +10883,16 @@
         });
       }
 
-      function openPosterMakerForRecord(table, record) {
+      function openPosterMakerForRecord(table, record, opts = {}) {
         if (!record) {
           window.location.href = `poster-maker.html?lang=${encodeURIComponent(getActiveLang())}`;
           return;
         }
         try {
           const isJob = table === 'listings';
+          const deepUrl = record.id
+            ? `https://madarisjob.com/?${isJob ? 'job' : 'profile'}=${encodeURIComponent(record.id)}`
+            : 'https://madarisjob.com/';
           const inferCat = () => {
             if (!isJob) return 'job_seeker';
             const blob = `${record.position || ''} ${record.department || ''} ${record.title || ''}`.toLowerCase();
@@ -10902,7 +10905,7 @@
             ? {
                 type: 'hiring',
                 category: inferCat(),
-                url: 'https://madarisjob.com/',
+                url: deepUrl,
                 title: record.title || '',
                 organization: record.madrasa || '',
                 location: [record.location, record.province].filter(Boolean).join('، '),
@@ -10911,12 +10914,13 @@
                 benefits: Array.isArray(record.facilities) ? record.facilities.join('، ') : '',
                 details: record.requirements || '',
                 phone: record.phone || '',
-                whatsapp: record.whatsapp || ''
+                whatsapp: record.whatsapp || '',
+                imageUrl: record.institutionLogoUrl || record.institution_logo_url || record.logoUrl || ''
               }
             : {
                 type: 'seeking',
                 category: 'job_seeker',
-                url: 'https://madarisjob.com/',
+                url: deepUrl,
                 title: record.desiredPosition || record.department || '',
                 organization: record.name || '',
                 location: [record.city, record.province].filter(Boolean).join('، '),
@@ -10925,10 +10929,15 @@
                 benefits: Array.isArray(record.subjects) ? record.subjects.join('، ') : '',
                 details: record.bio || '',
                 phone: record.phone || '',
-                whatsapp: record.whatsapp || ''
+                whatsapp: record.whatsapp || '',
+                imageUrl: record.profilePhotoUrl || record.photo || record.photoUrl || ''
               };
           sessionStorage.setItem('madarisjob_poster_draft_v1', JSON.stringify(draft));
         } catch (err) {}
+        if (window.MadarisAutoBanner && typeof window.MadarisAutoBanner.open === 'function' && !opts.forceStudio) {
+          window.MadarisAutoBanner.open(table, record, Boolean(opts.isNew));
+          return;
+        }
         window.location.href = `poster-maker.html?lang=${encodeURIComponent(getActiveLang())}`;
       }
 
@@ -14496,10 +14505,19 @@
         });
 
         // Quick-Access Services Strip Wiring
+        window.MadarisOpenPostJobForScan = () => {
+          if (!dom.postJobDialog?.open) openPostJobModal('madrasa');
+        };
+        window.MadarisOpenTeacherForScan = () => {
+          if (!dom.registerTeacherDialog?.open) openRegisterTeacherModal('teacher');
+        };
         document.getElementById('ux-quick-post-btn')?.addEventListener('click', () => openPostJobModal('madrasa'));
         document.getElementById('ux-quick-scan-poster-btn')?.addEventListener('click', () => {
-          openPostJobModal('madrasa');
-          setTimeout(() => document.getElementById('job-poster-scan-input')?.click(), 180);
+          if (window.MadarisAutoBanner && typeof window.MadarisAutoBanner.openScanChooser === 'function') {
+            window.MadarisAutoBanner.openScanChooser();
+          } else {
+            openPostJobModal('madrasa');
+          }
         });
         document.getElementById('ux-quick-teacher-btn')?.addEventListener('click', () => openRegisterTeacherModal('teacher'));
         document.getElementById('ux-quick-verified-btn')?.addEventListener('click', () => {
@@ -14684,6 +14702,10 @@
               label: `🖼️ ${t('ux.createPosterBtn')}`,
               onClick: () => openPosterMakerForRecord('listings', record || payload)
             });
+            // Automatically generate & display luxury shareable banner right after publishing!
+            if (!isEditing) {
+              setTimeout(() => openPosterMakerForRecord('listings', record || payload, { isNew: true }), 160);
+            }
           });
         });
 
@@ -14771,6 +14793,10 @@
               label: `🖼️ ${t('ux.createPosterBtn')}`,
               onClick: () => openPosterMakerForRecord('profiles', record || payload)
             });
+            // Automatically generate & display luxury shareable banner right after publishing!
+            if (!isEditing) {
+              setTimeout(() => openPosterMakerForRecord('profiles', record || payload, { isNew: true }), 160);
+            }
           });
         });
 
@@ -15122,7 +15148,7 @@
         dom.adminLogoutBtn.addEventListener('click', handleAdminLogout);
         dom.adminMobileLogoutBtn.addEventListener('click', handleAdminLogout);
 
-        // Deep links from the homepage welcome popup (e.g. job-portal.html?open=post-job)
+        // Deep links from the homepage welcome popup & shared banners (?open=post-job, ?job=<id>, ?profile=<id>)
         try {
           const params = new URLSearchParams(window.location.search);
           if (params.get('open') === 'post-job') {
@@ -15130,6 +15156,30 @@
             if (window.history && typeof window.history.replaceState === 'function') {
               window.history.replaceState(null, '', window.location.pathname + window.location.hash);
             }
+          }
+          const deepJobId = params.get('job');
+          const deepProfileId = params.get('profile');
+          if (deepJobId || deepProfileId) {
+            const tryOpenDeep = (attempt = 0) => {
+              if (deepJobId) {
+                const hit = state.listings.find((j) => String(j.id) === String(deepJobId));
+                if (hit) {
+                  switchTab(hit.isMosqueService ? 'mosques' : 'jobs');
+                  openJobDetailModal(hit.id);
+                  return;
+                }
+              }
+              if (deepProfileId) {
+                const hit = state.profiles.find((p) => String(p.id) === String(deepProfileId));
+                if (hit) {
+                  switchTab(hit.isImamProfile ? 'mosques' : 'teachers');
+                  openTeacherDetailModal(hit.id);
+                  return;
+                }
+              }
+              if (attempt < 14) setTimeout(() => tryOpenDeep(attempt + 1), 350);
+            };
+            setTimeout(() => tryOpenDeep(0), 250);
           }
         } catch (err) {}
 
@@ -15170,7 +15220,7 @@
 
           let shouldAutoShow = true;
           try {
-            if (window.location.search && window.location.search.includes('open=')) shouldAutoShow = false;
+            if (window.location.search && (window.location.search.includes('open=') || window.location.search.includes('job=') || window.location.search.includes('profile='))) shouldAutoShow = false;
             if (sessionStorage.getItem('madarisjob_welcome_shown_session') === '1') shouldAutoShow = false;
             const raw = localStorage.getItem(STORAGE_KEYS.welcomeNoticeSeen);
             if (raw) {
@@ -15269,7 +15319,10 @@
   <script src="js/visitor-analytics.js?v=20261206_visitors_v3"></script>
   <script src="js/edu-hub.js?v=20261207_edu_v5"></script>
   <script src="js/admin-pro-cms.js?v=20261207_cms_v1"></script>
-  <script src="js/poster-ai-scan.js?v=20261220_aiscan_v1"></script>
+  <script src="js/qrcode.min.js"></script>
+  <script src="js/poster-studio-renderer.js?v=20261230_v3"></script>
+  <script src="js/auto-banner-modal.js?v=20261230_v3"></script>
+  <script src="js/poster-ai-scan.js?v=20261230_v3"></script>
   <script>
   /* Live Visitor Tracker admin stats backed by Supabase `site_collections.visitorAnalytics`. */
   (function () {
